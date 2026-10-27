@@ -1,0 +1,22 @@
+# Ce qui ne doit PAS partir sur le serveur web.
+# Utilise par .github/workflows/deploy.yml (rsync --exclude-from / lftp --exclude-glob).
+
+# Outillage interne : ces fiches sont lisibles par n'importe qui si elles montent
+# en ligne (https://.../.agents/skills/.../SKILL.md repond 200).
+.agents/
+
+# Sources Markdown doublonnant une page HTML deja publiee
+p2is/FAQ.md
+
+# Variante locale du script de synchro ; c'est le .php que la tache cron OVH appelle
+sync_discord_icon.py
+
+# Ecrits par la tache cron SUR le serveur : la version du depot est toujours
+# plus vieille, on ne doit pas l'ecraser a chaque deploiement.
+images/discord_icon.webp
+images/.discord_icon_hash
+
+# Televersees a la main sur le serveur, absentes du depot : sans cette exception,
+# rsync --delete les supprimerait au premier deploiement.
+p2is/patch/
+p2is/original/

@@ -1,0 +1,36 @@
+# Persona : Le Grimoire du Cœur
+
+> Portail communautaire francophone bénévole et centre d'archivage de référence dédié à l'univers Persona, Shin Megami Tensei et à l'ensemble des jeux et œuvres du studio Atlus.
+
+- [Site Web Principal](https://personalegrimoireducoeur.fr/): Page d'accueil officielle, carrousels par saga, catalogue de traductions et actualités communautaires.
+- [Universo Atlus FR](https://personalegrimoireducoeur.fr/#universo): Répertoire interactif et catalogue complet de plus de 50 traductions francophones (officielles et fan-traductions).
+- [Patcher Web Universel](https://personalegrimoireducoeur.fr/patcher/): Outil de patch en ligne dans le navigateur (xdelta3/IPS WebAssembly, 100% local et confidentiel).
+- [Documentation Persona 2 Innocent Sin](https://personalegrimoireducoeur.fr/p2is/): Hub officiel du patch français pour Persona 2: Innocent Sin sur PSP.
+- [Partenaires & Vidéastes](https://personalegrimoireducoeur.fr/partenaires.html): Créateurs de contenu, chaînes YouTube et contributeurs partenaires.
+- [Changelog & Mises à Jour](https://personalegrimoireducoeur.fr/changelog.html): Historique détaillé des versions et évolutions du portail.
+- [Mentions Légales & Crédits](https://personalegrimoireducoeur.fr/mentions-legales.html): Propriété intellectuelle Atlus/SEGA, charte et politique de confidentialité.
+
+## Projets Principaux de Traduction
+
+- [Persona 2: Innocent Sin FR (PSP)](https://personalegrimoireducoeur.fr/p2is/): Patch de traduction française intégrale par chenetulipe et son équipe.
+- [Shin Megami Tensei: Persona FR (PSP)](https://github.com/Grimoire-du-Coeur/P1-FR-PSP): Fan-traduction française complète sur PSP réalisée par Hamza.
+- [Shin Megami Tensei: Synchronicity Prologue FR](https://github.com/gc-ultimate117/SMT-Synchronicity-FR-PC): Traduction française sur PC gérée par gc_ultimate et chenetulipe.
+
+## Catalogue Universo Atlus FR : Jeux et Médias Atlus en Français
+
+Le Grimoire du Cœur répond à la question : Quels jeux Atlus sont sortis ou traduits en français ?
+Plus de 50 œuvres sont recensées, documentées et liées à leurs boutiques ou patchs :
+
+- **Persona** : Persona 5 Royal, Persona 3 Reload, Persona 4 Golden, Persona 5 Strikers, Persona 5 Tactica, Persona 3 Portable, Persona 4 Arena Ultimax, Persona 3 & 5 Dancing, Persona 2 Innocent Sin (Patch PSP FR), SMT Persona (Patch PSP FR), Persona 2 Eternal Punishment, Persona Q Shadow of the Labyrinth (en cours).
+- **Shin Megami Tensei** : Shin Megami Tensei III Nocturne HD Remaster, Shin Megami Tensei V & SMT V: Vengeance, Tokyo Mirage Sessions #FE Encore, Shin Megami Tensei 1 (Patch PSX Terminus), Shin Megami Tensei IV (Patch 3DS Horologium), SMT Synchronicity Prologue.
+- **Etrian Odyssey** : Etrian Odyssey HD (officiel FR sur Nintendo Switch et PC Steam), Etrian Odyssey II HD (officiel FR sur Nintendo Switch et PC Steam), Etrian Odyssey III HD (officiel FR sur Nintendo Switch et PC Steam).
+- **Metaphor: ReFantazio** : Traduction française officielle SEGA sur PC, PS4, PS5, Xbox Series X|S, et Manga officiel traduit chez Éditions Mana Books.
+- **Catherine** : Catherine Classic (PC Steam) et Catherine Full Body (PS4, Nintendo Switch) en français officiel.
+- **Devil Summoner** : Soul Hackers 2 (officiel FR), Raidou Remastered The Mystery of the Soulless Army (officiel FR).
+- **Trauma Center & Séries Classiques** : Trauma Center: Under the Knife (DS), Trauma Center: Second Opinion (Wii), Trauma Center: New Blood (Wii), Trauma Team (Wii), Jack Bros. (Virtual Boy Patch FR), Majin Tensei (SNES Patch FR), Last Bible 1, 2 et Special (GBC et Game Gear Patch FR), Digital Devil Story Megami Tensei (Roman traduit en français), Digital Devil Saga That's Catch 22 (Roman traduit en français).
+- **Animations & Mangas** : Persona 3 The Movie (All The Anime VOSTFR), Persona 4 The Animation (VOSTFR officiel et Fandub VF), Persona 4 The Golden Animation (Crunchyroll et Prime Video), Persona 5 The Animation (Crunchyroll et Prime Video), Mangas Persona 3, 4 et 5 (Éditions Mana Books), Manga Crime et Châtiment (Éditions Delcourt), Mangas SMT if... et SMT Kahn (Éditions Ki-oon).
+
+## Communauté & Réseaux
+
+- [Serveur Discord Officiel](https://discord.gg/personafr): Communauté francophone Atlus fondée par Vikmor avec plus de 2 800 membres.
+- [Organisation GitHub](https://github.com/Grimoire-du-Coeur): Code source des projets et outils de la communauté.

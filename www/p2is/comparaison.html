@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pack de Textures HD &amp; Comparatif | Persona 2: Innocent Sin FR</title>
+  <meta name="description" content="Comparatif avant/après des textures haute définition (HD) retouchées en français pour Persona 2: Innocent Sin sur émulateur PPSSPP.">
+  <meta name="keywords" content="textures hd persona 2, p2is textures hd, pack hd persona 2 innocent sin, ppsspp textures fr persona 2, comparatif textures p2is">
+  <meta name="author" content="chenetulipe">
+  <meta name="robots" content="index, follow">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+
+
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <link rel="canonical" href="https://personalegrimoireducoeur.fr/p2is/comparaison.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css?v=9.8">
+
+  <style>
+    .slider-card {
+      background: #11131a;
+      border: 1px solid #262c3e;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .slider-card:hover {
+      border-color: rgba(255, 56, 77, 0.4);
+      transform: translateY(-3px);
+    }
+    .slider-card .name {
+      font-family: var(--font-title);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .comparison {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: ew-resize;
+      user-select: none;
+    }
+    .comparison img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .before-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 50% 0 0);
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos, 50%);
+      width: 3px;
+      background: #ff384d;
+      box-shadow: 0 0 10px #ff384d;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .slider-handle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      background: #ff384d;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .label-left, .label-right {
+      position: absolute;
+      bottom: 8px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.75);
+      border: 1px solid rgba(255,255,255,0.15);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .label-left { left: 8px; color: #94a3b8; }
+    .label-right { right: 8px; color: #4ade80; }
+    .filter-buttons {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      padding: 0.6rem 1.4rem;
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .filter-btn.active {
+      background: #ff384d;
+      border-color: #ff384d;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255, 56, 77, 0.4);
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://personalegrimoireducoeur.fr/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Persona 2: Innocent Sin",
+        "item": "https://personalegrimoireducoeur.fr/p2is/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Textures HD & Comparatif",
+        "item": "https://personalegrimoireducoeur.fr/p2is/comparaison.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Ambient Backdrop -->
+  <div class="bg-ambient"></div>
+
+  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
+  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
+    <div class="announcement-inner">
+      <div class="announcement-left">
+        <span class="announcement-title">
+          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
+        </span>
+      </div>
+      <div class="announcement-right">
+        <a href="../index.html#synchronicity" class="announcement-btn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
+          <span>Voir la fiche</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <div class="nav-brand-group" style="display: flex; align-items: center; gap: 0.85rem;">
+        <a href="../index.html" class="nav-brand">
+          <span class="brand-kicker">COMMUNAUTÉ ATLUS FR</span>
+          <span class="brand-name">LE GRIMOIRE <span>DU CŒUR</span></span>
+        </a>
+        <span style="color: rgba(255,255,255,0.2); font-weight: 800; font-size: 1.15rem;">/</span>
+        <a href="index.html" style="text-decoration: none; font-family: var(--font-title); font-size: 1.15rem; font-weight: 800; color: #ff384d; letter-spacing: 0.5px;">P2:IS <span style="color: #fff;">FR</span></a>
+      </div>
+
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="siteNavMenu">
+        <a href="index.html#hero" class="nav-item">Accueil</a>
+        <a href="index.html#histoire" class="nav-item">Histoire</a>
+        <a href="index.html#captures" class="nav-item">Captures</a>
+        <a href="comparaison.html" class="nav-item active">Pack Textures HD</a>
+        <a href="index.html#patch" class="nav-item nav-tag-p2">Patch FR</a>
+        <a href="faq.html" class="nav-item">F.A.Q</a>
+        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-discord-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+        Discord
+      </a>
+    </nav>
+  </div>
+</header>
+
+  <main class="page-container" style="max-width: 1180px; margin: 0 auto; padding-top: 3.5rem; padding-bottom: 6rem;">
+
+    <div class="page-header" style="margin-bottom: 2rem;">
+      <div class="page-kicker">REMASTERISATION GRAPHIQUE</div>
+      <h1 class="page-title">Comparatif des <span style="color: #ff384d;">Textures HD</span></h1>
+      <p class="page-lead">
+        Glissez le séparateur interactif de chaque carte pour observer le travail de retouche graphique haute définition appliqué sur l'émulateur PPSSPP (Original à gauche vs Patch FR à droite).
+      </p>
+    </div>
+
+    <!-- Filtres Catégories -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-category="Text">Textes de Combat &amp; Menus</button>
+      <button class="filter-btn" data-category="UI">Interface &amp; HUD</button>
+    </div>
+
+    <!-- Grille de Sliders Comparatifs -->
+    <div class="slider-grid" id="sliderGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+      <!-- Injecté dynamiquement par script.js -->
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3 class="footer-brand-h3">PERSONA : LE GRIMOIRE DU CŒUR</h3>
+        <p class="footer-brand-p">
+          Portail communautaire et centre d'archivage bénévole fondé, conçu et développé par chenetulipe pour les projets de traduction et les passionnés de Shin Megami Tensei et Persona en France.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading">COMMUNAUTÉ</h4>
+        <ul class="footer-nav-list">
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a></li>
+          <li><a href="index.html">Patch Persona 2 PSP</a></li>
+          <li><a href="faq.html">F.A.Q &amp; Installation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">PROJETS DU HUB</h4>
+        <ul class="footer-nav-list">
+          <li><a href="../index.html#universo">Catalogue des Traductions FR</a></li>
+          <li><a href="../partenaires.html">Partenaires &amp; Vidéastes</a></li>
+          <li><a href="../mentions-legales.html">Mentions Légales &amp; Crédits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legalese">
+      Shin Megami Tensei, Persona, Metaphor: ReFantazio, Catherine et l'ensemble des éléments affiliés sont la propriété de © ATLUS / © SEGA.
+    </div>
+  </footer>
+
+  <script src="script.js?v=6.2" defer></script>
+</body>
+</html>

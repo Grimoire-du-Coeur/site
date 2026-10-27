@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Meta Tags Ultimes -->
+  <meta name="description" content="Téléchargez la version bêta jouable du patch français de Persona 2: Innocent Sin sur PSP. Scénario principal traduit, tutoriel d'installation et retours de bugs.">
+  <meta name="keywords" content="persona 2 traduction, persona 2 français, persona 2 innocent sin fr, patch fr persona 2 psp, atlus, jrpg, traduction fr, romhack psp">
+  <meta name="author" content="chenetulipe">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Réseaux Sociaux -->
+  <title>Télécharger le Patch Bêta FR | Persona 2: Innocent Sin PSP</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+  <link rel="shortcut icon" href="../favicon/favicon.ico">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css?v=9.8">
+
+  <!-- Canonical URL / OG -->
+  <link rel="canonical" href="https://personalegrimoireducoeur.fr/p2is/beta.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://personalegrimoireducoeur.fr/">
+  <meta property="og:title" content="Persona 2 Traduction | Patch Français Innocent Sin (PSP)">
+  <meta property="og:description" content="Téléchargez le patch complet de traduction française pour Persona 2: Innocent Sin sur PSP. Persona 2 français intégral, textures HD et romhack optimisé.">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Le Grimoire du Cœur - Portail Atlus FR et Patchs de Traduction">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://personalegrimoireducoeur.fr/">
+  <meta name="twitter:title" content="Persona 2 Traduction | Patch Français Innocent Sin (PSP)">
+  <meta name="twitter:description" content="Téléchargez le patch complet de traduction française pour Persona 2: Innocent Sin sur PSP. Persona 2 français intégral, textures HD et romhack optimisé.">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Patch Français Persona 2: Innocent Sin",
+    "operatingSystem": "PSP, PPSSPP",
+    "applicationCategory": "GameApplication",
+    "author": {
+      "@type": "Person",
+      "name": "chenetulipe"
+    },
+    "description": "Patch de traduction française amateur du jeu Persona 2: Innocent Sin pour PSP, incluant un Pack de textures HD.",
+    "url": "https://personalegrimoireducoeur.fr/",
+    "image": "https://personalegrimoireducoeur.fr/images/banner.png"
+  }
+  </script>
+
+  <style>
+    /* ===== Réutilisations locales ===== */
+    .step-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: #e60012;
+      color: white;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(230, 0, 18, 0.35);
+    }
+    .beta-section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid rgba(255,255,255,0.08);
+      padding-bottom: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .beta-section-title span {
+      color: var(--red);
+    }
+
+    .info-card {
+      background: #11131a;
+      border: 1px solid #262c3e;
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      height: 100%;
+    }
+    .info-card:hover {
+      border-color: rgba(255, 56, 77, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .info-card .icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.6rem;
+    }
+    .info-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: white;
+    }
+    .info-card p {
+      color: #d1d5db;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    .info-card ul {
+      color: #d1d5db;
+      margin-left: 1.2rem;
+      line-height: 1.7;
+      padding-left: 0.5rem;
+    }
+    .info-card ul li {
+      margin-bottom: 0.4rem;
+    }
+    .info-card .highlight-text {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      display: block;
+    }
+
+    /* Gradient text pour le hero */
+    .hero-title-gradient {
+      background: linear-gradient(to right, #fff 30%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @media (max-width: 768px) {
+      .info-card { padding: 1.5rem; }
+      .beta-section-title { font-size: 1.4rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://personalegrimoireducoeur.fr/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Persona 2: Innocent Sin",
+        "item": "https://personalegrimoireducoeur.fr/p2is/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Bêta Jouable",
+        "item": "https://personalegrimoireducoeur.fr/p2is/beta.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Effet Flamme Rouge en fond -->
+  <div class="blob-bg"></div>
+
+  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
+  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
+    <div class="announcement-inner">
+      <div class="announcement-left">
+        <span class="announcement-title">
+          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
+        </span>
+      </div>
+      <div class="announcement-right">
+        <a href="../index.html#synchronicity" class="announcement-btn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
+          <span>Voir la fiche</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+  
+
+  <div class="page-wrapper">
+    
+        <header class="top-nav">
+      <div class="top-nav-inner">
+        <div class="nav-brand-group">
+          <a href="../index.html" class="nav-back-link" title="Retour au portail Le Grimoire du Cœur">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span>Le Grimoire du Cœur</span>
+          </a>
+          <span class="nav-brand-sep">/</span>
+          <a href="index.html" class="nav-brand">P2:IS <span>FR</span></a>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+          <div class="nav-links-cluster">
+            <a href="index.html#hero" class="nav-link">Accueil</a>
+            <a href="index.html#histoire" class="nav-link">Histoire</a>
+            <a href="index.html#captures" class="nav-link">Captures</a>
+            <a href="index.html#equipe" class="nav-link">L'Équipe</a>
+            <a href="index.html#patch" class="nav-link">Patch FR</a>
+          </div>
+          <div class="nav-actions-cluster">
+            <a href="faq.html" class="nav-btn-faq ">F.A.Q</a>
+            <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-btn-discord">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+              <span>Discord</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main style="max-width: 1100px; margin: 0 auto; padding: 0 2rem;">
+
+      <!-- ============================================ -->
+      <!-- HERO BÊTA -->
+      <!-- ============================================ -->
+      <section class="hero fade-in" style="padding: 5rem 0 3rem 0; text-align: center;">
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
+          <h1 style="font-size: clamp(2.8rem, 10vw, 5rem); font-weight: 900; letter-spacing: -2px; line-height: 0.95; margin-bottom: 0.5rem;">
+            <span class="hero-title-gradient">Bêta Publique</span>
+          </h1>
+          <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--red); letter-spacing: 1px; margin-bottom: 2rem;"><span data-p2-release-version>v0.2.6-beta</span></h2>
+          
+          <p style="font-size: 1.2rem; color: #d1d5db; max-width: 750px; margin-bottom: 2.5rem; line-height: 1.7;">
+            La première version de test est disponible. L'histoire principale est <strong>100% jouable en français</strong>.<br>
+            On a besoin de toi pour traquer les derniers bugs et peaufiner la version finale.
+          </p>
+          
+          <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+            <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/releases" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.05rem; transition: 0.2s; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4); text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(139, 92, 246, 0.6)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(139, 92, 246, 0.4)'">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Télécharger la Bêta
+            </a>
+            <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/tree/main/p2is_patcher" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; background: rgba(255,255,255,0.05); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; border: 1px solid rgba(255,255,255,0.15); transition: 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='#8b5cf6'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.borderColor='rgba(255,255,255,0.15)'">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Patcher Web
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- DÉTAILS DE LA VERSION (2 cartes côte à côte) -->
+      <!-- ============================================ -->
+      <section class="fade-in" style="margin: 3rem auto 5rem auto; max-width: 1000px; padding: 0 1rem;">
+        <h2 class="beta-section-title">Détails de la <span>Bêta</span></h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch;">
+          
+          <!-- Carte Contenu -->
+          <div class="info-card">
+            <div class="icon-wrapper" style="background: rgba(22, 163, 74, 0.15);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <h3>Ce qui est inclus</h3>
+            <p>
+              Pour cette première version, <strong>seul le fichier de l'histoire principale (<code>event.bin</code>) est traduit</strong>. 
+              L'histoire est donc jouable du début à la fin en français.
+            </p>
+            <span class="highlight-text">
+              <strong>Pourquoi les autres fichiers ne sont pas encore intégrés ?</strong> 
+              L'intégration des dialogues de carte (MMAP) et des combats (F_BE) provoquait des crashs. 
+              On travaille dessus. Le fichier <code>TM_EVE</code> est aussi en cours.
+            </span>
+          </div>
+
+          <!-- Carte Objectif -->
+          <div class="info-card">
+            <div class="icon-wrapper" style="background: rgba(59, 130, 246, 0.15);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <h3>Objectif : vos retours</h3>
+            <p>Le but principal de cette bêta est de faire tester le jeu à grande échelle. On a besoin de vous pour :</p>
+            <ul>
+              <li>Signaler les <strong>crashs</strong> (plantages, freezes).</li>
+              <li>Repérer les <strong>textes restés en anglais</strong>.</li>
+              <li>Remonter les <strong>erreurs de traduction</strong> ou les textes qui dépassent.</li>
+            </ul>
+            <span class="highlight-text">
+              Des salons dédiés aux retours sont ouverts sur le Discord. N'hésitez pas à enregistrer vos sessions de jeu !
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- TUTORIEL VIDÉO -->
+      <!-- ============================================ -->
+      <section class="fade-in" style="margin: 0 auto 5rem auto; max-width: 1000px; padding: 0 1rem;">
+        <h2 class="beta-section-title">Tutoriel <span>d'installation</span></h2>
+        <p style="color: #d1d5db; line-height: 1.7; margin-bottom: 2rem;">
+          Regarde la vidéo ci-dessous pour apprendre à patcher ton jeu et installer le Pack HD, ou suis les instructions écrites plus bas.
+        </p>
+        <div style="border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);">
+          <iframe title="Tutoriel d'Installation" loading="lazy" width="100%" height="450" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
+          src="https://www.youtube.com/embed/vuuCnP3waik" 
+          srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black;transition:transform 0.2s}a:hover span{transform:scale(1.1)}</style><a href=https://www.youtube.com/embed/vuuCnP3waik?autoplay=1><img src=https://img.youtube.com/vi/vuuCnP3waik/hqdefault.jpg alt='Tutoriel Vidéo' style='object-fit:cover;width:100%;height:100%;'><span>▶</span></a>">
+          </iframe>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- PROCÉDURE D'INSTALLATION -->
+      <!-- ============================================ -->
+      <section class="fade-in" style="margin: 0 auto 6rem auto; max-width: 1000px; padding: 0 1rem;">
+        <h2 class="beta-section-title">Procédure <span>d'installation</span></h2>
+
+        <div style="display: flex; flex-direction: column; gap: 3rem;">
+
+          <!-- Étape 1 -->
+          <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+            <div class="step-circle">1</div>
+            <div>
+              <h3 style="font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Patcher l'ISO</h3>
+              <p style="color: #d1d5db; line-height: 1.7;">
+                Pour jouer en français, tu dois appliquer notre patch sur une image disque (ISO) originale du jeu.
+              </p>
+              <ol style="color: #d1d5db; margin-left: 1.2rem; padding-left: 0.5rem; line-height: 1.8;">
+                <li>Procure-toi une copie légale européenne de Persona 2: Innocent Sin (<code>ULES01557</code>).</li>
+                <li>Télécharge notre fichier de patch <code>.xdelta</code> et un logiciel comme <strong>DeltaPatcher</strong> (PC) ou <strong>xdeltaUI</strong> (Android).</li>
+                <li>Ouvre le logiciel, sélectionne ton ISO originale (<em>Original file</em>), puis notre fichier <code>.xdelta</code> (<em>Patch</em>).</li>
+                <li>Clique sur "Apply Patch" – ton ISO est maintenant traduite !</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Étape 2 -->
+          <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+            <div class="step-circle">2</div>
+            <div>
+              <h3 style="font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">
+                Pack HD <span style="color: var(--red); font-size: 0.9rem; font-weight: 600; border: 1px solid var(--red); padding: 0.1rem 0.7rem; border-radius: 999px; margin-left: 0.5rem;">Obligatoire</span>
+              </h3>
+              <p style="color: #d1d5db; line-height: 1.7;">
+                Le Pack HD est <strong>indispensable</strong> pour afficher l'interface (menus, inventaire) en français. 
+                Sans lui, les caractères accentués seront remplacés par des symboles japonais.
+              </p>
+              <p style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.3rem;">⚠️ Cette amélioration nécessite l'émulateur PPSSPP – elle ne fonctionne pas sur console physique.</p>
+              <ol style="color: #d1d5db; margin-left: 1.2rem; padding-left: 0.5rem; line-height: 1.8; margin-top: 0.5rem;">
+                <li>Télécharge le Pack HD original depuis GameBanana (lien dans les notes de la release).</li>
+                <li>Télécharge notre archive de textures traduites <code>P2IS-HD-FR-betaX.X.zip</code>.</li>
+                <li>Extrais et remplace les dossiers <code>Text</code> et <code>UI</code> dans <code>PSP/TEXTURES/ULES01557/</code>.</li>
+                <li>Dans PPSSPP (Outils > Outils développeur), active l'option <strong>"Remplacer les textures"</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="premium-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>P2:IS <span>FR</span></h3>
+          <p>Projet de traduction amateur de Persona 2: Innocent Sin pour le public francophone, mené par chenetulipe &amp; l'équipe. Fait avec passion.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="histoire.html">L'Histoire</a></li>
+            <li><a href="comparaison.html">Textures HD</a></li>
+            <li><a href="patch-notes.html">Avancées</a></li>
+            <li><a href="faq.html">F.A.Q</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informations</h4>
+          <ul>
+            <li><a href="../index.html#communaute">Communauté</a></li>
+            <li><a href="../mentions-legales.html#mentions">Mentions Légales</a>
+          <a href="../mentions-legales.html#cgu">Conditions Générales (CGU)</a>
+          <a href="../mentions-legales.html#confidentialite">Confidentialité (RGPD)</a></li>
+            <li><a href="credits.html">Crédits</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Réseaux</h4>
+          <div class="footer-socials">
+            <a href="https://discord.gg/personafr" target="_blank" class="footer-social-btn" aria-label="Discord">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+            </a>
+            <a href="https://github.com/chenetulipe" target="_blank" class="footer-social-btn" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Projet P2:IS FR. Traduction non officielle.</span>
+        <span>Persona 2: Innocent Sin est une marque déposée de © ATLUS / SEGA.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js?v=13.0" defer></script>
+</body>
+</html>

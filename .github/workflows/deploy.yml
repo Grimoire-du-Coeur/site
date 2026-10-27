@@ -1,0 +1,111 @@
+name: Deploiement OVH
+
+# Deploie www/ sur l'hebergement OVH a chaque arrivee sur main
+# (merge de PR ou push direct). Voir DEPLOIEMENT.md pour la mise en place.
+on:
+  push:
+    branches: [main]
+    paths: ['www/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+    inputs:
+      essai_a_blanc:
+        description: "Essai a blanc : montre ce qui serait transfere, sans rien ecrire"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploiement-ovh
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verifier que les secrets sont en place
+        env:
+          METHODE: ${{ vars.METHODE_DEPLOIEMENT }}
+        run: |
+          METHODE="${METHODE:-ssh}"
+          echo "Methode : $METHODE"
+          manque=0
+          verifier() {
+            if [ -z "$2" ]; then echo "::error::Secret manquant : $1"; manque=1;
+            else echo "  ok  $1"; fi
+          }
+          verifier OVH_HOTE           "${{ secrets.OVH_HOTE }}"
+          verifier OVH_UTILISATEUR    "${{ secrets.OVH_UTILISATEUR }}"
+          verifier OVH_CHEMIN_DISTANT "${{ secrets.OVH_CHEMIN_DISTANT }}"
+          if [ "$METHODE" = "ssh" ]; then
+            verifier OVH_CLE_PRIVEE "${{ secrets.OVH_CLE_PRIVEE }}"
+          else
+            verifier OVH_MOT_DE_PASSE "${{ secrets.OVH_MOT_DE_PASSE }}"
+          fi
+          [ "$manque" = 0 ] || { echo "::error::Voir DEPLOIEMENT.md"; exit 1; }
+          echo "METHODE=$METHODE" >> "$GITHUB_ENV"
+
+      # ----------------------------------------------------------------
+      # Voie 1 : SSH / SFTP  (offres OVH Pro et Performance)
+      # rsync n'envoie que ce qui a change -- un deploiement courant
+      # transfere quelques Ko au lieu des 7 Mo du site.
+      # ----------------------------------------------------------------
+      - name: Preparer la cle SSH
+        if: env.METHODE == 'ssh'
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.OVH_CLE_PRIVEE }}" > ~/.ssh/id_deploiement
+          chmod 600 ~/.ssh/id_deploiement
+          # On epingle l'empreinte du serveur si elle est fournie, sinon on
+          # la releve (TOFU). Fournir OVH_EMPREINTE_HOTE est plus sur.
+          if [ -n "${{ secrets.OVH_EMPREINTE_HOTE }}" ]; then
+            printf '%s\n' "${{ secrets.OVH_EMPREINTE_HOTE }}" > ~/.ssh/known_hosts
+          else
+            echo "::warning::OVH_EMPREINTE_HOTE absent : l'identite du serveur n'est pas verifiee."
+            ssh-keyscan -H "${{ secrets.OVH_HOTE }}" >> ~/.ssh/known_hosts 2>/dev/null
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Transferer (rsync over SSH)
+        if: env.METHODE == 'ssh'
+        run: |
+          [ "${{ inputs.essai_a_blanc }}" = "true" ] && BLANC="--dry-run" || BLANC=""
+          rsync -rlvz --checksum --delete $BLANC \
+            -e "ssh -i ~/.ssh/id_deploiement -p ${{ secrets.OVH_PORT_SSH || 22 }}" \
+            --exclude-from=.deployignore \
+            www/ \
+            "${{ secrets.OVH_UTILISATEUR }}@${{ secrets.OVH_HOTE }}:${{ secrets.OVH_CHEMIN_DISTANT }}/"
+
+      # ----------------------------------------------------------------
+      # Voie 2 : FTPS  (toutes les offres OVH, y compris Perso)
+      # A utiliser si l'hebergement n'a pas d'acces SSH.
+      # ----------------------------------------------------------------
+      - name: Transferer (FTPS)
+        if: env.METHODE == 'ftps'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          [ "${{ inputs.essai_a_blanc }}" = "true" ] && BLANC="--dry-run" || BLANC=""
+          EXCLUS=$(grep -vE '^\s*(#|$)' .deployignore | sed 's|^|--exclude-glob |' | tr '\n' ' ')
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            open -u '${{ secrets.OVH_UTILISATEUR }}','${{ secrets.OVH_MOT_DE_PASSE }}' ftp://${{ secrets.OVH_HOTE }};
+            mirror -R --delete --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
+          "
+
+      - name: Verifier que le site repond
+        if: ${{ !inputs.essai_a_blanc }}
+        run: |
+          sleep 5
+          for url in "" "p2is/" "patcher/" "favicon.ico"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+                   "https://personalegrimoireducoeur.fr/$url")
+            echo "  $code  /$url"
+            [ "$code" = "200" ] || { echo "::error::/$url renvoie $code"; exit 1; }
+          done
+
+      - name: Nettoyer la cle
+        if: always()
+        run: rm -f ~/.ssh/id_deploiement

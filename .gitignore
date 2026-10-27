@@ -1,0 +1,7 @@
+# Rien a ignorer dans www/ : ce qui est la est ce qui part en ligne.
+# (.htaccess et .well-known/ sont volontairement versionnes)
+
+# Artefacts locaux
+.DS_Store
+Thumbs.db
+*.log

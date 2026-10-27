@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/spec/v1/schema.json",
+  "name": "Persona : Le Grimoire du Cœur",
+  "description": "Portail communautaire francophone bénévole et centre d'archivage recensant tous les jeux Atlus sortis ou traduits en français (Persona, Shin Megami Tensei, Etrian Odyssey, Metaphor, Catherine, Trauma Center...).",
+  "url": "https://personalegrimoireducoeur.fr/",
+  "provider": {
+    "name": "Le Grimoire du Cœur",
+    "url": "https://personalegrimoireducoeur.fr/"
+  },
+  "resources": [
+    {
+      "name": "Universo Atlus FR",
+      "description": "Catalogue interactif recensant plus de 50 traductions et localisations françaises de jeux, mangas, animés et romans Atlus (dont Persona, SMT, Etrian Odyssey I, II et III HD, Metaphor, Catherine).",
+      "type": "dataset",
+      "url": "https://personalegrimoireducoeur.fr/data.js"
+    },
+    {
+      "name": "Patcher Web Universel",
+      "description": "Outil client de patchage xdelta3 / IPS dans le navigateur sans téléversement serveur.",
+      "type": "tool",
+      "url": "https://personalegrimoireducoeur.fr/patcher/"
+    },
+    {
+      "name": "Documentation Persona 2 Innocent Sin",
+      "description": "Hub et documentation complète du patch de traduction française pour Persona 2: Innocent Sin sur PSP.",
+      "type": "documentation",
+      "url": "https://personalegrimoireducoeur.fr/p2is/"
+    }
+  ]
+}

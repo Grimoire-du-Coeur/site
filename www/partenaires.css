@@ -1,0 +1,547 @@
+/* ==========================================================================
+   PARTENAIRES & CRÉATEURS : STYLING OFFICIEL (LE GRIMOIRE DU CŒUR)
+   Atlus Aesthetic • Zero AI Slop • Crisp Handcrafted Community Design
+   ========================================================================== */
+
+/* 1. Header & Community Badges Strip */
+.partenaires-hero {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  position: relative;
+}
+
+.partenaires-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--atlus-red);
+  background: rgba(230, 0, 18, 0.08);
+  border: 1px solid rgba(230, 0, 18, 0.25);
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.2rem;
+}
+
+.partenaires-kicker .kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--atlus-red);
+  box-shadow: 0 0 8px var(--atlus-red);
+}
+
+.partenaires-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.partenaires-title span {
+  color: var(--atlus-red);
+  position: relative;
+  display: inline-block;
+}
+
+.partenaires-lead {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 720px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.75;
+}
+
+/* Feature stats pills */
+.partenaires-badges-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.p-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.p-pill-red {
+  background: rgba(255, 56, 77, 0.08);
+  border-color: rgba(255, 56, 77, 0.25);
+  color: #ff8593;
+}
+
+.p-pill-purple {
+  background: rgba(168, 85, 247, 0.08);
+  border-color: rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+}
+
+.p-pill-blue {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+/* 2. Section Category Titles */
+.partenaires-section-header {
+  margin: 3.5rem 0 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.partenaires-section-header:first-of-type {
+  margin-top: 2rem;
+}
+
+.partenaires-section-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--atlus-red);
+}
+
+.partenaires-section-title {
+  font-family: var(--font-title);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+.partenaires-section-title span {
+  color: var(--atlus-red);
+}
+
+.partenaires-section-sub {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 680px;
+}
+
+/* 3. Cards Grid */
+.partenaires-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* 4. Individual Partner Card */
+.partner-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(20, 24, 36, 0.88) 0%, rgba(12, 14, 22, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.partner-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 56, 77, 0.8), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 56, 77, 0.35);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 56, 77, 0.14);
+}
+
+.partner-card:hover::before {
+  opacity: 1;
+}
+
+/* Card Header */
+.partner-header {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.partner-avatar-wrap {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+}
+
+.partner-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #10121a;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.partner-card:hover .partner-avatar-img {
+  transform: scale(1.04);
+  border-color: rgba(255, 56, 77, 0.5);
+  box-shadow: 0 8px 22px rgba(255, 56, 77, 0.22);
+}
+
+.partner-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.partner-name {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Specific Role Pills */
+.partner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+}
+
+.badge-lead {
+  background: rgba(255, 56, 77, 0.14);
+  color: #ff6b7a;
+  border: 1px solid rgba(255, 56, 77, 0.32);
+}
+
+.badge-discord {
+  background: rgba(88, 101, 242, 0.14);
+  color: #a5b4fc;
+  border: 1px solid rgba(88, 101, 242, 0.35);
+}
+
+.badge-dev {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.badge-creator {
+  background: rgba(168, 85, 247, 0.14);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.32);
+}
+
+.badge-lore {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.badge-fandub {
+  background: rgba(6, 182, 212, 0.14);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.32);
+}
+
+/* Card Bio */
+.partner-bio {
+  font-size: 0.90rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+  margin: 1.15rem 0 1.4rem 0;
+  flex: 1;
+}
+
+.partner-bio em {
+  font-style: normal;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.partner-bio a {
+  color: #ff6b7a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.partner-bio a:hover {
+  color: #fff;
+}
+
+/* 5. Card Actions / Links Group */
+.partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Modern Handcrafted Action Buttons with SVG Icons */
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.p-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.p-btn:hover {
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+/* YouTube Button */
+.p-btn-yt {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+.p-btn-yt:hover {
+  background: #ff0000;
+  border-color: #ff0000;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255, 0, 0, 0.45);
+}
+
+/* TikTok Button */
+.p-btn-tt {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+.p-btn-tt:hover {
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  border-color: #38bdf8;
+  color: #050b14;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+}
+
+/* Discord Button */
+.p-btn-discord {
+  background: rgba(88, 101, 242, 0.12);
+  border-color: rgba(88, 101, 242, 0.3);
+  color: #c7d2fe;
+}
+
+.p-btn-discord:hover {
+  background: #5865F2;
+  border-color: #5865F2;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(88, 101, 242, 0.5);
+}
+
+/* GitHub Button */
+.p-btn-gh {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f1f5f9;
+}
+
+.p-btn-gh:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #090a0f;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.3);
+}
+
+/* Patch P2IS Crimson Button */
+.p-btn-p2 {
+  background: rgba(255, 56, 77, 0.12);
+  border-color: rgba(255, 56, 77, 0.35);
+  color: #ff7b8b;
+}
+
+.p-btn-p2:hover {
+  background: var(--atlus-red);
+  border-color: var(--atlus-red);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255, 56, 77, 0.45);
+}
+
+/* Web / Tool Surface Button */
+.p-btn-web {
+  background: rgba(245, 158, 11, 0.09);
+  border-color: rgba(245, 158, 11, 0.28);
+  color: #fde68a;
+}
+
+.p-btn-web:hover {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #090a0f;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+}
+
+/* Anime / Streaming Button */
+.p-btn-anime {
+  background: rgba(168, 85, 247, 0.1);
+  border-color: rgba(168, 85, 247, 0.3);
+  color: #e9d5ff;
+}
+
+.p-btn-anime:hover {
+  background: #9333ea;
+  border-color: #9333ea;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.45);
+}
+
+/* 6. High-End Community Call to Action */
+.partenaires-cta-box {
+  margin-top: 4.5rem;
+  background: linear-gradient(135deg, rgba(26, 18, 30, 0.95) 0%, rgba(13, 15, 24, 0.98) 100%);
+  border: 1px solid rgba(255, 56, 77, 0.25);
+  border-radius: 20px;
+  padding: 2.2rem 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 56, 77, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.partenaires-cta-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--atlus-red);
+}
+
+.partenaires-cta-content {
+  flex: 1;
+  min-width: 280px;
+}
+
+.partenaires-cta-title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+}
+
+.partenaires-cta-desc {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 620px;
+}
+
+.partenaires-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.8rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  background: #5865F2;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 20px rgba(88, 101, 242, 0.45);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.partenaires-cta-btn:hover {
+  background: #4752c4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(88, 101, 242, 0.65);
+}
+
+.partenaires-cta-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .partenaires-cta-box {
+    padding: 1.8rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .partenaires-cta-btn {
+    width: 100%;
+  }
+}

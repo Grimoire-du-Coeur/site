@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Web Patcher Universel (.xdelta / .ips) | Le Grimoire du Cœur</title>
+  <meta name="description" content="Application locale de patchs de traduction français (.xdelta et .ips) pour Persona 2 Innocent Sin, SMT et spin-offs Atlus. Traitement binaire 100% exécuté dans le navigateur.">
+  <meta name="keywords" content="web patcher xdelta ips, patch persona 2 innocent sin fr, terminus traduction patch, majin tensei fr, last bible fr, jack bros fr, romhack fr">
+  <meta name="author" content="Le Grimoire du Cœur">
+  <link rel="canonical" href="https://personalegrimoireducoeur.fr/patcher/">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
+  <meta property="og:title" content="Web Patcher Universel (.xdelta / .ips) | Le Grimoire du Cœur">
+  <meta property="og:description" content="Appliquez vos patchs de traduction français (.xdelta et .ips) en local dans votre navigateur. Zéro téléversement.">
+  <meta property="og:url" content="https://personalegrimoireducoeur.fr/patcher/">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Le Grimoire du Cœur - Web Patcher Universel">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web Patcher Universel (.xdelta / .ips) | Le Grimoire du Cœur">
+  <meta name="twitter:description" content="Outil web de patchage binaire local pour les jeux Atlus et Megaten.">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <!-- Polices optimisées -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  </noscript>
+
+  <link rel="stylesheet" href="../styles.css?v=11.0">
+
+  <!-- Données Structurées Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Web Patcher Universel - Le Grimoire du Cœur",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All modern web browsers",
+    "description": "Outil web de patch de ROM et ISO en ligne 100% local, compatible avec les formats xdelta3 et IPS. Conçu et développé par chenetulipe pour la communauté Atlus FR.",
+    "url": "https://personalegrimoireducoeur.fr/patcher/",
+    "author": {
+      "@type": "Person",
+      "name": "chenetulipe",
+      "url": "https://github.com/chenetulipe"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://personalegrimoireducoeur.fr/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Patcher Web Universel",
+        "item": "https://personalegrimoireducoeur.fr/patcher/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Ambiances lumineuses -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="ambient-glow-red"></div>
+    <div class="ambient-glow-blue"></div>
+  </div>
+
+  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
+  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
+    <div class="announcement-inner">
+      <div class="announcement-left">
+        <span class="announcement-title">
+          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
+        </span>
+      </div>
+      <div class="announcement-right">
+        <a href="../index.html#synchronicity" class="announcement-btn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
+          <span>Voir la fiche</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Barre de Navigation Globale -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">
+        <span class="brand-kicker">COMMUNAUTÉ ATLUS FR</span>
+        <span class="brand-name">LE GRIMOIRE <span>DU CŒUR</span></span>
+      </a>
+
+      <!-- Bouton Menu Mobile -->
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="siteNavMenu">
+        <a href="../index.html" class="nav-item">Accueil</a>
+        <a href="../index.html#communaute" class="nav-item">Communauté</a>
+        <a href="../index.html#universo" class="nav-item">Universo Atlus</a>
+        <a href="../p2is/index.html" class="nav-item nav-tag-p2">Patch P2IS</a>
+        <a href="index.html" class="nav-item active">Patcher Web</a>
+        <a href="../partenaires.html" class="nav-item">Partenaires</a>
+        <a href="../changelog.html" class="nav-item">Changelog</a>
+        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-discord-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          <span>Discord</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="patcher-container">
+      
+      <!-- En-tête de la page -->
+      <div class="patcher-header" style="margin-bottom: 2rem;">
+        <span class="brand-kicker" style="margin-bottom: 0.5rem; display: inline-block;">OUTIL DE PATCHAGE BINAIRE LOCAL</span>
+        <h1 class="patcher-title" style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 0.6rem;">Patcher Web <span>Universel</span></h1>
+        <p class="patcher-lead" style="max-width: 650px; margin: 0 auto; font-size: 0.95rem;">
+          Appliquez vos patchs de traduction français <strong>.xdelta</strong> et <strong>.ips</strong> directement dans votre navigateur. Conçu et développé par <strong>chenetulipe</strong> pour la communauté Atlus FR. Traitement 100% local : aucun fichier n'est envoyé sur un serveur.
+        </p>
+      </div>
+
+      <!-- Carte Principale du Patcher -->
+      <div class="patcher-card">
+
+        <!-- Notice de Fonctionnement Neutre & Indépendant -->
+        <div class="patcher-universal-notice" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem;">
+          <div style="flex-shrink: 0; color: #38bdf8; margin-top: 2px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </div>
+          <div style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.65;">
+            <strong style="color: #fff;">Outil Technique 100% Local :</strong> Ce patcher applique vos patchs directement dans votre navigateur sans aucun envoi sur un serveur distant. <em>Le Grimoire du Cœur n'héberge et ne distribue aucun jeu (ROM/ISO).</em> Vous devez fournir votre propre copie originale du jeu ainsi que votre propre fichier de patch (format <code>.xdelta</code> ou <code>.ips</code>).<br>
+            <div style="margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.84rem;">
+              <span>• <strong>Persona 2 Innocent Sin :</strong> Requiert strictement l'image <strong>Europe (ULES-01557)</strong>. Les versions Japonaise (ULJM-05807) ou USA échoueront (erreur -17712).</span>
+              <span>• <strong>Mobile (iOS / Android) :</strong> Moteur direct en flux de stockage (OPFS) intégré pour traiter les ISO de 1 Go sans saturation de RAM.</span>
+              <span>• <strong>Joueurs PPSSPP :</strong> Activez le Pack de textures HD dans PPSSPP pour afficher les accents français (é, è, à, ç...).</span>
+            </div>
+            <span style="display: inline-block; margin-top: 0.5rem; color: #94a3b8;">Vous n'avez pas encore votre patch ? <a href="../index.html#universo" style="color: #38bdf8; font-weight: 700; text-decoration: underline;">Consultez l'annuaire Universo Atlus FR</a> pour trouver les projets et leurs téléchargements officiels.</span>
+          </div>
+        </div>
+        
+        <!-- Zones de glisser-déposer -->
+        <div class="patcher-dropzones-grid">
+          
+          <!-- Zone 1 : Fichier ROM -->
+          <div class="patcher-dropzone" id="zoneRom" role="button" tabindex="0" aria-label="Sélectionner le fichier original (ROM ou ISO)">
+            <input type="file" id="inputRom" style="display: none;" accept=".iso,.cso,.bin,.img,.sfc,.smc,.gb,.gbc,.gba,.vb,.gg,.nds">
+            <div class="dropzone-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h3 class="dropzone-title">1. Fichier de Jeu Original (ROM / ISO)</h3>
+            <p class="dropzone-sub" id="labelRom">Glissez votre copie propre (.iso, .bin, .sfc, etc.) ou cliquez</p>
+            <span class="dropzone-file-info" id="infoRom"></span>
+          </div>
+
+          <!-- Zone 2 : Fichier Patch -->
+          <div class="patcher-dropzone" id="zonePatch" role="button" tabindex="0" aria-label="Sélectionner le fichier de patch">
+            <input type="file" id="inputPatch" style="display: none;" accept=".xdelta,.ips">
+            <div class="dropzone-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <h3 class="dropzone-title">2. Fichier de Patch</h3>
+            <p class="dropzone-sub" id="labelPatch">Fichier de correctif .xdelta ou .ips</p>
+            <span class="dropzone-file-info" id="infoPatch"></span>
+          </div>
+
+        </div>
+
+        <!-- Bouton d'action -->
+        <div class="patcher-action-bar">
+          <button type="button" id="btnApplyPatch" class="btn-apply-patch" disabled>
+            <svg id="btnApplySpinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display: none; animation: spin 1s linear infinite;">
+              <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+            </svg>
+            <span id="btnApplyText">SÉLECTIONNEZ UNE ROM ET UN PATCH</span>
+          </button>
+        </div>
+
+        <!-- Barre de Progression -->
+        <div class="patcher-progress-box" id="patcherProgress">
+          <div class="patcher-progress-bar-wrap">
+            <div class="patcher-progress-bar-fill" id="patcherProgressBar"></div>
+          </div>
+          <div class="patcher-progress-meta">
+            <span class="patcher-status-msg" id="patcherStatus">Traitement binaire en cours...</span>
+            <span id="patcherPct">0%</span>
+          </div>
+        </div>
+
+        <!-- Boîte de Notification / Résultat -->
+        <div class="patcher-alert" id="patcherAlert" role="alert">
+          <div style="flex-shrink: 0; display: flex; align-items: center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div>
+            <strong id="patcherAlertTitle" style="display: block; font-family: var(--font-title); font-size: 1.05rem; margin-bottom: 0.25rem;"></strong>
+            <div id="patcherAlertMsg"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Aide & Support -->
+      <div style="text-align: center; margin-top: 2.5rem; padding: 1.25rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; font-size: 0.86rem; color: #94a3b8;">
+        Une question sur le patchage ? Pour Persona 2 Innocent Sin, consultez le <a href="../p2is/faq.html" style="color: #ff4d61; font-weight: 700; text-decoration: underline;">Guide &amp; F.A.Q Persona 2</a>. Pour tout autre jeu ou romhack, rejoignez l'entraide technique sur notre <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 700; text-decoration: underline;">serveur Discord</a>.
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Pied de page unifié -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3 class="footer-brand-h3">PERSONA : LE GRIMOIRE DU CŒUR</h3>
+        <p class="footer-brand-p">
+          Portail communautaire et centre d'archivage bénévole fondé, conçu et développé par chenetulipe pour les projets de traduction et les passionnés de Shin Megami Tensei et Persona en France.
+        </p>
+        <div class="footer-quick-links">
+          <a href="../index.html">Accueil</a>
+          <a href="../index.html#universo">Universo Atlus</a>
+          <a href="../p2is/index.html">Patch P2IS</a>
+          <a href="index.html">Patcher Web</a>
+          <a href="../partenaires.html">Partenaires</a>
+          <a href="../changelog.html">Changelog</a>
+          <a href="../mentions-legales.html#mentions">Mentions Légales</a>
+          <a href="../mentions-legales.html#cgu">Conditions Générales (CGU)</a>
+          <a href="../mentions-legales.html#confidentialite">Confidentialité (RGPD)</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-nav-list">
+          <li><a href="../index.html">Le Grimoire</a></li>
+          <li><a href="../index.html#communaute">Communauté</a></li>
+          <li><a href="../index.html#universo">Universo Atlus</a></li>
+          <li><a href="index.html">Patcher Web (.xdelta / .ips)</a></li>
+          <li><a href="../partenaires.html">Partenaires</a></li>
+          <li><a href="../changelog.html">Changelog du Site</a></li>
+          <li><a href="../mentions-legales.html#mentions">Mentions Légales</a></li>
+          <li><a href="../mentions-legales.html#cgu">Conditions Générales (CGU)</a></li>
+          <li><a href="../mentions-legales.html#confidentialite">Politique de Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Projets Notables</h4>
+        <ul class="footer-nav-list">
+          <li><a href="../p2is/index.html">Persona 2 Innocent Sin (PSP)</a></li>
+          <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium (SMT IV)</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad (P2 EP)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legalese">
+      Persona, Shin Megami Tensei et l'ensemble des titres, logos et personnages associés sont la propriété exclusive de © ATLUS / SEGA. Ce site bénévole a pour seule vocation de documenter les traductions francophones et d'animer la communauté de fans.
+    </div>
+  </footer>
+
+  <script src="patcher.js?v=10.7" defer></script>
+  <script>
+    const mobileToggleBtn = document.getElementById('mobileNavToggle');
+    const siteNavMenu = document.getElementById('siteNavMenu');
+    if (mobileToggleBtn && siteNavMenu) {
+      mobileToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = siteNavMenu.classList.toggle('open');
+        mobileToggleBtn.setAttribute('aria-expanded', isOpen);
+      });
+      document.addEventListener('click', (e) => {
+        if (!siteNavMenu.contains(e.target) && !mobileToggleBtn.contains(e.target)) {
+          siteNavMenu.classList.remove('open');
+          mobileToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

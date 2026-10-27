@@ -45,15 +45,15 @@ async function fetchGitHubStats() {
 
   // Données de secours (Fallback) en cas de Rate Limit API
   const fallbackHTML = `
-    <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/graphs/contributors?all=1" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
+    <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/graphs/contributors?all=1" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
       <div class="stat-label">Contributeurs</div>
       <div class="stat-value">46</div>
     </a>
-    <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/stargazers" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
+    <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/stargazers" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
       <div class="stat-label">Stars GitHub</div>
       <div class="stat-value">120+</div>
     </a>
-    <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/commits/main/" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
+    <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/commits/main/" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
       <div class="stat-label">Dernière Mise à Jour</div>
       <div class="stat-value">Actif</div>
     </a>
@@ -65,8 +65,8 @@ async function fetchGitHubStats() {
     const timeoutId = setTimeout(() => controller.abort(), 3000);
 
     const [repoRes, contRes] = await Promise.all([
-      fetch('https://api.github.com/repos/chenetulipe/P2-FR-IS-PSP', { signal: controller.signal }),
-      fetch('https://api.github.com/repos/chenetulipe/P2-FR-IS-PSP/contributors?per_page=100&anon=1', { signal: controller.signal })
+      fetch('https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP', { signal: controller.signal }),
+      fetch('https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP/contributors?per_page=100&anon=1', { signal: controller.signal })
     ]);
     
     clearTimeout(timeoutId);
@@ -83,15 +83,15 @@ async function fetchGitHubStats() {
     const top3 = contributors.slice(0, 3).map(c => `@${c.login}`).join(', ');
 
     container.innerHTML = `
-      <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/graphs/contributors?all=1" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
+      <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/graphs/contributors?all=1" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
         <div class="stat-label">Contributeurs</div>
         <div class="stat-value">${contributors.length}</div>
       </a>
-      <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/stargazers" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
+      <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/stargazers" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
         <div class="stat-label">Stars GitHub</div>
         <div class="stat-value">${repoData.stargazers_count || 0}</div>
       </a>
-      <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/commits/main/" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
+      <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/commits/main/" target="_blank" class="stat-card" style="text-decoration: none; color: inherit; display: flex;">
         <div class="stat-label">Dernière Mise à Jour</div>
         <div class="stat-value">${new Date(repoData.pushed_at).toLocaleDateString('fr-FR')}</div>
       </a>
@@ -375,7 +375,7 @@ if (grid) {
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
     async function fetchGithubStats() {
-        const repo = 'chenetulipe/P2-FR-IS-PSP';
+        const repo = 'Grimoire-du-Coeur/P2-IS-FR-PSP';
         const starsEl = document.getElementById('gh-stars');
         const contribsEl = document.getElementById('gh-contributors');
         const lastCommitEl = document.getElementById('gh-lastcommit');
@@ -423,14 +423,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- DYNAMIC GITHUB LATEST RELEASE ---
     async function fetchLatestRelease() {
-        const repo = 'chenetulipe/P2-FR-IS-PSP';
+        const repo = 'Grimoire-du-Coeur/P2-IS-FR-PSP';
         const cacheKey = 'p2is_latest_release_cache_v3';
         const cacheTTL = 10 * 60 * 1000; // 10 min
 
         function applyReleaseData(data) {
             if (!data) return;
             const tag = data.tag_name || 'v0.2.6-beta';
-            const releaseUrl = data.html_url || 'https://github.com/chenetulipe/P2-FR-IS-PSP/releases';
+            const releaseUrl = data.html_url || 'https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases';
             const dlUrl = data.download_url || releaseUrl;
             const isPrerelease = data.prerelease !== false;
 

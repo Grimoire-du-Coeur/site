@@ -241,7 +241,7 @@ Nos outils et nos fichiers de travail sont sous licence **CC BY-NC-SA 4.0**. Vou
 
 ### Le projet est-il open source ? Où est le dépôt GitHub ?
 **Oui.** L'ensemble de la chaîne d'outils, les scripts d'extraction et les sources de traduction sont publics sur GitHub :  
-👉 **[https://github.com/chenetulipe/P2-FR-IS-PSP](https://github.com/chenetulipe/P2-FR-IS-PSP)**
+👉 **[https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP](https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP)**
 
 ### Où suivre l’avancement du projet ?
 - Sur notre **[Serveur Discord](https://discord.gg/personafr)** (annonces prioritaires et discussions quotidiennes).

@@ -1056,7 +1056,7 @@ const megatenData = [
     "notes": "Jack Frost, Pyro Jack et Jack Skelton ont franchi la porte du monde des humains pour célébrer Halloween ! Mais attention : ils ne disposent que de quelques heures pour retrouver le chemin de leur royaume féerique avant que la porte ne se referme à jamais. Un jeu d'action frénétique en vue du dessus.",
     "traduction": "chenetulipe",
     "wiki": "https://megamitensei.fandom.com/wiki/Jack_Bros.",
-    "links": "https://github.com/chenetulipe/JackBros-FR-VB",
+    "links": "https://github.com/Grimoire-du-Coeur/JackBros-FR-VB",
     "status": "yellow",
     "folder_name": "jack-bros-virtual-boy-fr",
     "coverUrl": "covers/jack-bros-virtual-boy-fr.webp",

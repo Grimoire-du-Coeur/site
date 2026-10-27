@@ -69,26 +69,50 @@ Doublon retiré, la directive de la section 5 conservée.
 
 ## À décider
 
-### 7. La page de comparaison des textures HD est cassée en production
+### 7. Deux pages retirées sont toujours annoncées à Google
 
-`p2is/script.js` construit `patch/<cat>/<nom>.webp` et `original/<cat>/<nom>.webp` pour
-**37 textures**, soit 74 images. Aucune n'existe — ni dans l'archive, ni en ligne :
+D'après chene, `p2is/beta.html` et `p2is/comparaison.html` **ne servent plus** et ne sont
+plus censées être accessibles. C'est cohérent avec le code : plus aucune page du gabarit
+actuel (`p2is/index.html`, `p2is/faq.html`, ni le site racine) ne pointe vers elles.
 
-```
+Sauf que le site continue activement de les mettre en avant :
+
+| Où | Quoi |
+|---|---|
+| `sitemap.xml` | les deux y figurent, priorité `0.70` — on demande à Google de les indexer |
+| `.htaccess` l. 40 | `RewriteRule ^beta(\.html)?$ → /p2is/beta.html [R=301]` |
+| `.htaccess` l. 43 | `RewriteRule ^comparaison(\.html)?$ → /p2is/comparaison.html [R=301]` |
+| `credits`, `patch-notes`, `mentions-legales` de `/p2is/` | lient encore `comparaison.html` |
+
+**Et `comparaison.html` est visiblement cassée.** `p2is/script.js` y construit
+`patch/<cat>/<nom>.webp` et `original/<cat>/<nom>.webp` pour 37 textures, soit 74 images.
+Aucune n'existe, ni dans l'archive ni en production :
+
+```text
 https://personalegrimoireducoeur.fr/p2is/patch/Text/CardTypes.webp  →  404
 ```
 
-Et comme `.htaccess` fait `ErrorDocument 404 /index.html`, **chaque image manquante
-renvoie les 69 Ko de la page d'accueil**. Un seul chargement de `/p2is/comparaison.html`
-télécharge donc ~**4,9 Mo** de pages d'accueil pour n'afficher aucune image.
+Comme `.htaccess` fait `ErrorDocument 404 /index.html`, **chaque image manquante renvoie
+les 69 Ko de la page d'accueil** : un chargement de `/p2is/comparaison.html` télécharge
+~**4,9 Mo** pour n'afficher aucune image. Une page morte, mais coûteuse — et indexée.
 
-Deux choses à faire, indépendantes :
+**À trancher :**
 
-- **retrouver et téléverser les 74 captures** (`.deployignore` protège déjà ces deux
-  dossiers d'un `rsync --delete`, ils peuvent être déposés à la main) ;
-- **remplacer le `ErrorDocument 404` par une vraie page 404 légère**. Renvoyer l'accueil
-  est un « soft 404 » : Google le pénalise, et ça transforme chaque ressource manquante
-  en 69 Ko de trafic inutile.
+- **Si elles sont bien retirées** → les sortir du `sitemap.xml`, supprimer les deux
+  `RewriteRule`, retirer les liens restants dans `credits` / `patch-notes` /
+  `mentions-legales`, et supprimer les fichiers (ou les servir en `410 Gone`, ce qui dit
+  explicitement à Google de les désindexer — un 301 vers l'accueil garderait l'URL en vie).
+- **Si `comparaison` doit revivre** → il faut retrouver et téléverser les 74 captures.
+  `.deployignore` protège déjà `p2is/patch/` et `p2is/original/` d'un `rsync --delete`,
+  elles peuvent être déposées à la main sans risque d'être effacées au déploiement suivant.
+
+Je n'ai rien supprimé : c'est une décision de contenu, pas une correction.
+
+### 7 bis. Le `ErrorDocument 404` renvoie l'accueil
+
+Indépendamment de ce qui précède : renvoyer la page d'accueil sur une 404 est un
+« soft 404 ». Google le pénalise, et ça transforme chaque ressource manquante en 69 Ko de
+trafic inutile. Une vraie page 404 légère coûte quelques lignes.
 
 ### 8. <a name="minification"></a>Minification appliquée à moitié
 

@@ -41,9 +41,17 @@ Tu peux envoyer les deux d'un coup, ou séparément.
 > Discord**, je te passerai une clé publique que tu colleras dans OVH, et tu me donneras
 > juste l'hôte / l'utilisateur / le chemin (ça, ce n'est pas secret).
 >
-> Dernier truc : tu sais ce qui est arrivé aux captures de `/p2is/comparaison.html` ?
-> Les 74 images (`p2is/patch/…` et `p2is/original/…`) renvoient toutes des 404 en prod,
-> la page de comparaison des textures HD est vide. Tu les as encore quelque part ?
+> **3 — `beta` et `comparaison`**
+>
+> Tu m'as dit qu'elles ne servaient plus. Effectivement plus rien ne les lie depuis le
+> menu — mais elles sont **toujours dans le `sitemap.xml`** (donc on demande à Google de
+> les indexer) et `.htaccess` garde des raccourcis `/beta` et `/comparaison` qui
+> redirigent dessus. `comparaison` est en plus visiblement cassée : ses 74 captures de
+> textures renvoient des 404.
+>
+> Tu veux qu'on les retire proprement (sortie du sitemap + suppression des redirections
+> + `410 Gone` pour que Google les désindexe), ou tu préfères ressusciter `comparaison`
+> et je te dis où redéposer les images ?
 
 ---
 

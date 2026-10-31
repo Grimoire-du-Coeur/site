@@ -49,11 +49,11 @@ jobs:
           verifier OVH_HOTE           "${{ secrets.OVH_HOTE }}"
           verifier OVH_UTILISATEUR    "${{ secrets.OVH_UTILISATEUR }}"
           verifier OVH_CHEMIN_DISTANT "${{ secrets.OVH_CHEMIN_DISTANT }}"
-          if [ "$METHODE" = "ssh" ]; then
-            verifier OVH_CLE_PRIVEE "${{ secrets.OVH_CLE_PRIVEE }}"
-          else
-            verifier OVH_MOT_DE_PASSE "${{ secrets.OVH_MOT_DE_PASSE }}"
-          fi
+          case "$METHODE" in
+            ssh|sftp) verifier OVH_CLE_PRIVEE   "${{ secrets.OVH_CLE_PRIVEE }}" ;;
+            ftps)     verifier OVH_MOT_DE_PASSE "${{ secrets.OVH_MOT_DE_PASSE }}" ;;
+            *) echo "::error::METHODE_DEPLOIEMENT vaut '$METHODE' : attendu ssh, sftp ou ftps"; manque=1 ;;
+          esac
           [ "$manque" = 0 ] || { echo "::error::Voir DEPLOIEMENT.md"; exit 1; }
           echo "METHODE=$METHODE" >> "$GITHUB_ENV"
 
@@ -63,7 +63,7 @@ jobs:
       # transfere quelques Ko au lieu des 7 Mo du site.
       # ----------------------------------------------------------------
       - name: Preparer la cle SSH
-        if: env.METHODE == 'ssh'
+        if: ${{ env.METHODE == 'ssh' || env.METHODE == 'sftp' }}
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "${{ secrets.OVH_CLE_PRIVEE }}" > ~/.ssh/id_deploiement
@@ -94,6 +94,45 @@ jobs:
       # A utiliser si l'hebergement n'a pas d'acces SSH.
       # ----------------------------------------------------------------
       # ----------------------------------------------------------------
+      # Voie 3 : SFTP  (port 22, ouvert a toutes les offres OVH)
+      #
+      # C'est la voie de cet hebergement. Le cluster annonce AUTH TLS dans
+      # ses capacites FTP mais le refuse a l'usage -- « 500 This security
+      # scheme is not implemented » -- donc FTPS est hors jeu, et le FTP
+      # en clair enverrait le mot de passe sur le reseau.
+      #
+      # lftp en sftp:// ne sait pas transmettre un mot de passe : il
+      # delegue a ssh. L'authentification se fait donc par CLE, ce qui
+      # vaut mieux : aucun mot de passe n'est stocke dans le depot.
+      # ----------------------------------------------------------------
+      - name: Transferer (SFTP)
+        if: ${{ env.METHODE == 'sftp' && !inputs.lister_seulement }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          [ "${{ inputs.essai_a_blanc }}" = "true" ] && BLANC="--dry-run" || BLANC=""
+          [ "${{ inputs.supprimer_absents }}" = "false" ] && SUPPR="" || SUPPR="--delete"
+          EXCLUS=$(grep -vE '^\s*(#|$)' .deployignore | sed 's|^|--exclude-glob |' | tr '\n' ' ')
+          lftp -c "
+            set cmd:fail-exit yes;
+            set sftp:connect-program 'ssh -a -x -i ~/.ssh/id_deploiement -o UserKnownHostsFile=~/.ssh/known_hosts';
+            open sftp://'${{ secrets.OVH_UTILISATEUR }}'@'${{ secrets.OVH_HOTE }}':${{ secrets.OVH_PORT_SSH || 22 }};
+            mirror -R $SUPPR --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
+          "
+
+      - name: Lister l'arborescence distante (SFTP)
+        if: ${{ env.METHODE == 'sftp' && inputs.lister_seulement }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -c "
+            set cmd:fail-exit yes;
+            set sftp:connect-program 'ssh -a -x -i ~/.ssh/id_deploiement -o UserKnownHostsFile=~/.ssh/known_hosts';
+            open sftp://'${{ secrets.OVH_UTILISATEUR }}'@'${{ secrets.OVH_HOTE }}':${{ secrets.OVH_PORT_SSH || 22 }};
+            echo '=== ou la session atterrit ==='; pwd;
+            echo '=== contenu de ce dossier ==='; cls -l .;
+            echo '=== contenu de la cible configuree ==='; cls -l '${{ secrets.OVH_CHEMIN_DISTANT }}/';
+          "
+
+      # ----------------------------------------------------------------
       # Reconnaissance : lftp en --dry-run n'inspecte PAS la cible, il
       # annonce la totalite des fichiers quel que soit le chemin. Pour
       # savoir ou on atterrit vraiment, il faut regarder.
@@ -103,6 +142,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           lftp -c "
+            set cmd:fail-exit yes;
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate true;
@@ -123,6 +163,7 @@ jobs:
           [ "${{ inputs.supprimer_absents }}" = "false" ] && SUPPR="" || SUPPR="--delete"
           EXCLUS=$(grep -vE '^\s*(#|$)' .deployignore | sed 's|^|--exclude-glob |' | tr '\n' ' ')
           lftp -c "
+            set cmd:fail-exit yes;
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate true;

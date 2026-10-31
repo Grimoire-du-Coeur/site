@@ -112,10 +112,15 @@ jobs:
           [ "${{ inputs.essai_a_blanc }}" = "true" ] && BLANC="--dry-run" || BLANC=""
           [ "${{ inputs.supprimer_absents }}" = "false" ] && SUPPR="" || SUPPR="--delete"
           EXCLUS=$(grep -vE '^\s*(#|$)' .deployignore | sed 's|^|--exclude-glob |' | tr '\n' ' ')
+          # `~` n'est pas developpe a l'interieur d'une chaine lftp, et sans
+          # `-u <user>,` (virgule = mot de passe vide) lftp reclame un mot de
+          # passe au lieu d'utiliser la cle : « GetPass() failed ».
+          CLE="$HOME/.ssh/id_deploiement"
+          KH="$HOME/.ssh/known_hosts"
           lftp -c "
             set cmd:fail-exit yes;
-            set sftp:connect-program 'ssh -a -x -i ~/.ssh/id_deploiement -o UserKnownHostsFile=~/.ssh/known_hosts';
-            open sftp://'${{ secrets.OVH_UTILISATEUR }}'@'${{ secrets.OVH_HOTE }}':${{ secrets.OVH_PORT_SSH || 22 }};
+            set sftp:connect-program 'ssh -a -x -i $CLE -o UserKnownHostsFile=$KH';
+            open -u ${{ secrets.OVH_UTILISATEUR }}, sftp://${{ secrets.OVH_HOTE }}:${{ secrets.OVH_PORT_SSH || 22 }};
             mirror -R $SUPPR --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
           "
 
@@ -123,10 +128,15 @@ jobs:
         if: ${{ env.METHODE == 'sftp' && inputs.lister_seulement }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # `~` n'est pas developpe a l'interieur d'une chaine lftp, et sans
+          # `-u <user>,` (virgule = mot de passe vide) lftp reclame un mot de
+          # passe au lieu d'utiliser la cle : « GetPass() failed ».
+          CLE="$HOME/.ssh/id_deploiement"
+          KH="$HOME/.ssh/known_hosts"
           lftp -c "
             set cmd:fail-exit yes;
-            set sftp:connect-program 'ssh -a -x -i ~/.ssh/id_deploiement -o UserKnownHostsFile=~/.ssh/known_hosts';
-            open sftp://'${{ secrets.OVH_UTILISATEUR }}'@'${{ secrets.OVH_HOTE }}':${{ secrets.OVH_PORT_SSH || 22 }};
+            set sftp:connect-program 'ssh -a -x -i $CLE -o UserKnownHostsFile=$KH';
+            open -u ${{ secrets.OVH_UTILISATEUR }}, sftp://${{ secrets.OVH_HOTE }}:${{ secrets.OVH_PORT_SSH || 22 }};
             echo '=== ou la session atterrit ==='; pwd;
             echo '=== contenu de ce dossier ==='; cls -l .;
             echo '=== contenu de la cible configuree ==='; cls -l '${{ secrets.OVH_CHEMIN_DISTANT }}/';

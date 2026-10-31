@@ -5,13 +5,24 @@ name: Deploiement OVH
 on:
   push:
     branches: [main]
-    paths: ['www/**', '.github/workflows/deploy.yml']
+    # Seulement le contenu du site. Modifier ce fichier-ci ne doit pas
+    # declencher une mise en ligne : on corrige souvent le script de
+    # deploiement sans vouloir rien deployer.
+    paths: ['www/**']
   workflow_dispatch:
     inputs:
       essai_a_blanc:
         description: "Essai a blanc : montre ce qui serait transfere, sans rien ecrire"
         type: boolean
         default: false
+      lister_seulement:
+        description: "Ne rien transferer : afficher l'arborescence distante telle qu'elle est"
+        type: boolean
+        default: false
+      supprimer_absents:
+        description: "Supprimer sur le serveur ce qui n'est pas dans www/ (decocher pour un premier essai)"
+        type: boolean
+        default: true
 
 concurrency:
   group: deploiement-ovh
@@ -68,10 +79,11 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
 
       - name: Transferer (rsync over SSH)
-        if: env.METHODE == 'ssh'
+        if: ${{ env.METHODE == 'ssh' && !inputs.lister_seulement }}
         run: |
           [ "${{ inputs.essai_a_blanc }}" = "true" ] && BLANC="--dry-run" || BLANC=""
-          rsync -rlvz --checksum --delete $BLANC \
+          [ "${{ inputs.supprimer_absents }}" = "false" ] && SUPPR="" || SUPPR="--delete"
+          rsync -rlvz --checksum $SUPPR $BLANC \
             -e "ssh -i ~/.ssh/id_deploiement -p ${{ secrets.OVH_PORT_SSH || 22 }}" \
             --exclude-from=.deployignore \
             www/ \
@@ -81,22 +93,45 @@ jobs:
       # Voie 2 : FTPS  (toutes les offres OVH, y compris Perso)
       # A utiliser si l'hebergement n'a pas d'acces SSH.
       # ----------------------------------------------------------------
+      # ----------------------------------------------------------------
+      # Reconnaissance : lftp en --dry-run n'inspecte PAS la cible, il
+      # annonce la totalite des fichiers quel que soit le chemin. Pour
+      # savoir ou on atterrit vraiment, il faut regarder.
+      # ----------------------------------------------------------------
+      - name: Lister l'arborescence distante
+        if: ${{ env.METHODE == 'ftps' && inputs.lister_seulement }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            open -u '${{ secrets.OVH_UTILISATEUR }}','${{ secrets.OVH_MOT_DE_PASSE }}' ftp://${{ secrets.OVH_HOTE }};
+            echo '=== ou la session atterrit ==='; pwd;
+            echo '=== contenu de ce dossier ==='; cls -l .;
+            echo '=== contenu de la cible configuree ==='; cls -l '${{ secrets.OVH_CHEMIN_DISTANT }}/' || echo 'CIBLE INTROUVABLE';
+          "
+
       - name: Transferer (FTPS)
-        if: env.METHODE == 'ftps'
+        if: ${{ env.METHODE == 'ftps' && !inputs.lister_seulement }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           [ "${{ inputs.essai_a_blanc }}" = "true" ] && BLANC="--dry-run" || BLANC=""
+          # --delete efface sur le serveur tout ce qui n'est pas dans www/.
+          # On le decoche pour un premier deploiement, tant qu'on n'a pas vu
+          # ce que le serveur contient reellement.
+          [ "${{ inputs.supprimer_absents }}" = "false" ] && SUPPR="" || SUPPR="--delete"
           EXCLUS=$(grep -vE '^\s*(#|$)' .deployignore | sed 's|^|--exclude-glob |' | tr '\n' ' ')
           lftp -c "
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate true;
             open -u '${{ secrets.OVH_UTILISATEUR }}','${{ secrets.OVH_MOT_DE_PASSE }}' ftp://${{ secrets.OVH_HOTE }};
-            mirror -R --delete --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
+            mirror -R $SUPPR --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
           "
 
       - name: Verifier que le site repond
-        if: ${{ !inputs.essai_a_blanc }}
+        if: ${{ !inputs.essai_a_blanc && !inputs.lister_seulement }}
         run: |
           sleep 5
           for url in "" "p2is/" "patcher/" "favicon.ico"; do

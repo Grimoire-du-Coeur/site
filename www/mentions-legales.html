@@ -15,9 +15,9 @@
   <meta property="og:description" content="Cadre juridique complet, gouvernance du serveur Discord, propriété des marques Atlus / Sega, statut des fan-traductions, Patcher Web local et protection des données.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/mentions-legales.html">
-  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
+  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Le Grimoire du Cœur - Portail Atlus FR et Patchs de Traduction">
@@ -32,11 +32,6 @@
   <link rel="manifest" href="favicon/site.webmanifest">
   
   <!-- Fonts & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=13.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,349 +52,170 @@
     ]
   }
   </script>
+  <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="grimoire.css?v=17.2">
+  <link rel="stylesheet" href="pages.css?v=17.2">
 </head>
 <body>
-
-
-
-  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
-  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
-    <div class="announcement-inner">
-      <div class="announcement-left">
-        <span class="announcement-title">
-          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
-        </span>
-      </div>
-      <div class="announcement-right">
-        <a href="index.html#synchronicity" class="announcement-btn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
-          <span>Voir la fiche</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Navigation Unifiée -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-brand">
-        <span class="brand-kicker">COMMUNAUTÉ ATLUS FR</span>
-        <span class="brand-name">LE GRIMOIRE <span>DU CŒUR</span></span>
-      </a>
-
-      <!-- Mobile Menu Toggle Button (Touch 44x44px) -->
-      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Persona : Le Grimoire du Cœur, accueil"><img src="images/logo-96.webp" alt="Logo du Grimoire du Cœur" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-
-            <nav class="nav-menu" id="siteNavMenu">
-        <a href="index.html#accueil" class="nav-item">Accueil</a>
-        <a href="index.html#communaute" class="nav-item">Communauté</a>
-        <a href="index.html#universo" class="nav-item">Universo Atlus</a>
-        <a href="p2is/index.html" class="nav-item nav-tag-p2">Patch P2IS</a>
-        <a href="patcher/index.html" class="nav-item">Patcher Web</a>
-        <a href="partenaires.html" class="nav-item">Partenaires</a>
-        <a href="changelog.html" class="nav-item">Changelog</a>
-        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-discord-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          <span>Discord</span>
-        </a>
+      <nav class="nav" id="siteNav" aria-label="Navigation principale">
+        <a href="./#traductions" data-sec="traductions">Nos patchs FR</a>
+        <a href="./#universo" data-sec="universo">Universo Atlus</a>
+        <a href="./#communaute" data-sec="communaute">Discord</a>
+        <a href="patcher/">Patcher web</a>
+        <a href="faq.html">F.A.Q</a>
+        <a href="partenaires.html">Partenaires</a>
+        <a href="changelog.html">Changelog</a>
+        <a class="nav-icon" href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub du Grimoire du Cœur" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav-icon-label">GitHub</span></a>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre</a>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="page-container" style="max-width: 980px;">
-    
-    <div class="page-header" style="margin-bottom: 2rem;">
-      <div class="page-kicker">[ CADRE JURIDIQUE, GOUVERNANCE &amp; CHARTE DE TRANSPARENCE ]</div>
-      <h1 class="page-title">Cadre Légal &amp; Protection des Données</h1>
-      <p class="page-lead">
-        Portail documentaire et archivage communautaire bénévole pour l'univers Persona et Shin Megami Tensei. Retrouvez ici nos mentions légales complètes, nos conditions d'utilisation avec charte stricte anti-piratage, et notre politique de confidentialité certifiée sans aucun tracker commercial.
-      </p>
-    </div>
-
-    <!-- Sélecteur d'Accès Rapide aux 3 Piliers Juridiques -->
-    <div class="legal-nav-tabs" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem;">
-      <a href="#mentions" class="btn btn-surface" style="flex: 1; min-width: 220px; text-align: center; font-size: 0.82rem;">1. Mentions Légales &amp; Édition</a>
-      <a href="#cgu" class="btn btn-surface" style="flex: 1; min-width: 220px; text-align: center; font-size: 0.82rem;">2. CGU &amp; Charte Anti-Piratage</a>
-      <a href="#confidentialite" class="btn btn-surface" style="flex: 1; min-width: 220px; text-align: center; font-size: 0.82rem;">3. Confidentialité &amp; RGPD</a>
-    </div>
-
-    <div class="legal-box">
-
-      <!-- 1. Éditeur & Hébergement -->
-      <section class="legal-section">
-        <div id="mentions" style="scroll-margin-top: 100px;"></div>
-        <h2>1. Édition du Site &amp; Hébergement (Loi LCEN)</h2>
-        <p>
-          Le site internet <strong>personalegrimoireducoeur.fr</strong> (ci-après « le Site ») est un portail documentaire, communautaire et culturel indépendant, entièrement conçu, programmé et édité par <strong>chenetulipe</strong> à titre <strong>bénévole et non commercial</strong>. Le site sert d'espace d'archivage des patchs de fan-traduction et de vitrine web officielle pour la communauté francophone réunie autour du serveur Discord <em>Le Grimoire du Cœur</em> fondé par <strong>Vikmor</strong>.
-        </p>
-
-        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.94rem;">
-          <div><strong>Fondateur, éditeur &amp; développeur du site web :</strong> chenetulipe</div>
-          <div><strong>Fondateur &amp; propriétaire du serveur Discord officiel :</strong> Vikmor (serveur fondé le 1er août 2025)</div>
-          <div><strong>Courriel de contact administratif :</strong> <a href="mailto:chenetulipe@gmail.com" style="color: var(--atlus-red); text-decoration: underline; font-weight: 700;">chenetulipe@gmail.com</a></div>
-          <div><strong>Contact Discord :</strong> <code style="background: rgba(0,0,0,0.4); padding: 0.15rem 0.45rem; border-radius: 4px; color: #ff7885;">chenetulipe</code> / serveur <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">discord.gg/personafr</a></div>
-          <div><strong>Hébergeur :</strong> OVHcloud (OVH SAS - 2 rue Kellermann, 59100 Roubaix, France - Tél : 1007 - <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer" style="color: #cbd5e1; text-decoration: underline;">ovhcloud.com</a>)</div>
+  <main id="contenu">
+    <section class="page-hero short">
+      
+      <div class="wrap">
+        <div>
+          <h1>Mentions légales</h1>
+          <p class="lead">Qui édite le site, qui l'héberge, d'où viennent les images, ce que vous pouvez faire avec les patchs, et ce qui arrive à vos données : rien n'est collecté, aucun cookie, aucun traceur.</p>
+          
         </div>
+      </div>
+    </section>
+    <section class="band" style="border-top:0;padding-top:24px">
+      <div class="wrap"><nav class="toc" aria-label="Sections"><a class="btn btn-line" href="#mentions">Éditeur et hébergeur</a><a class="btn btn-line" href="#cgu">Conditions d'utilisation</a><a class="btn btn-line" href="#confidentialite">Données personnelles</a></nav><div class="prose">
+<h2 id="mentions">1. Éditeur du site</h2>
+<p>Le site <strong>personalegrimoireducoeur.fr</strong> (ci-après « le site ») est un site communautaire, bénévole et non commercial consacré aux séries Persona, Shin Megami Tensei et aux autres jeux Atlus. Il est conçu, développé et édité par <strong>chenetulipe</strong>, à titre personnel et non professionnel. Le serveur Discord associé, « Persona : Le Grimoire du Cœur », a été fondé par <strong>Vikmor</strong> le 1er août 2025.</p>
+<ul>
+  <li><strong>Directeur de la publication :</strong> chenetulipe.</li>
+  <li><strong>Contact :</strong> <a href="mailto:chenetulipe@gmail.com">chenetulipe@gmail.com</a>, ou en message privé à chenetulipe sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">serveur Discord</a>.</li>
+  <li><strong>Code source :</strong> <a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">organisation GitHub Grimoire-du-Coeur</a>.</li>
+</ul>
+<p>Conformément à l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), l'éditeur, qui agit à titre non professionnel, peut ne tenir à la disposition du public que le nom et l'adresse de son hébergeur, après lui avoir communiqué ses éléments d'identification personnelle.</p>
 
-        <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7;">
-          Conformément aux dispositions de l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les éditeurs non professionnels préservent leur anonymat civil vis-à-vis du public. L'ensemble des éléments d'identification personnelle requis par la législation ont été régulièrement transmis et sont conservés par l'hébergeur OVH SAS, tandis que des canaux de contact directs et réactifs restent ouverts en permanence.
-        </p>
-      </section>
+<h2>2. Hébergeur</h2>
+<p><strong>OVH SAS</strong> (OVHcloud), société par actions simplifiée, RCS Lille Métropole 424 761 419, siège social : 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007 (depuis la France). Site : <a href="https://www.ovhcloud.com/fr/" target="_blank" rel="noopener noreferrer">ovhcloud.com</a>.</p>
+<p>Le code source est également hébergé par GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis), qui sert à publier le site sur OVH.</p>
 
-      <!-- 2. Propriété Intellectuelle & Marques Déposées -->
-      <section class="legal-section">
-        <h2>2. Propriété Intellectuelle, Marques Déposées &amp; Éditeurs</h2>
-        <p>
-          Tous les éléments visuels, sonores, narratifs, personnages, marques, logos et univers issus des séries <strong>Shin Megami Tensei</strong>, <strong>Persona</strong>, <strong>Metaphor: ReFantazio</strong>, <strong>Catherine</strong>, <strong>Devil Summoner</strong>, <strong>Soul Hackers</strong>, <strong>Digital Devil Saga</strong>, <strong>Etrian Odyssey</strong>, <strong>Trauma Center</strong>, <strong>Last Bible</strong>, <strong>Majin Tensei</strong> et <strong>Jack Bros.</strong> sont la propriété exclusive et inaliénable de <strong>© ATLUS Co., Ltd.</strong> et <strong>© SEGA Corporation</strong> ou de leurs concédants respectifs.
-        </p>
+<h2>3. Propriété intellectuelle</h2>
+<p>Persona, Shin Megami Tensei, Devil Summoner, Soul Hackers, Digital Devil Saga, Majin Tensei, Last Bible, Jack Bros., Metaphor: ReFantazio, Catherine, Etrian Odyssey, Trauma Center, ainsi que leurs titres, personnages, illustrations, musiques et logos, appartiennent à <strong>ATLUS Co., Ltd.</strong> et <strong>SEGA Corporation</strong> ou à leurs ayants droit. Le roman Digital Devil Story appartient à son auteur, Aya Nishitani, et à son éditeur.</p>
+<p>Les noms de consoles et de boutiques cités (PlayStation, PSP, PS Vita, Nintendo Switch, DS, 3DS, Wii, Virtual Boy, Super Nintendo, Game Boy, Game Gear, Xbox, Windows, Steam) appartiennent à Sony Interactive Entertainment, Nintendo, SEGA, Microsoft et Valve. Ils ne servent qu'à indiquer sur quelles machines les jeux sont disponibles.</p>
+<p>Les éditions françaises des mangas et livres cités appartiennent à leurs éditeurs (notamment Mana Books, Ki-oon et Delcourt). Le site n'a aucun lien commercial avec ces éditeurs et renvoie vers les boutiques officielles.</p>
+<p>Le Grimoire du Cœur n'est ni affilié, ni soutenu, ni approuvé par ATLUS, SEGA ou ces sociétés.</p>
 
-        <h3 style="color: #ff4d5a; font-size: 1.1rem; margin: 1.5rem 0 0.6rem 0;">Marques de Consoles et Systèmes Matériels :</h3>
-        <p>
-          Les appellations et sigles de matériels cités sur le site appartiennent à leurs constructeurs respectifs :
-        </p>
-        <ul style="margin-bottom: 1.2rem;">
-          <li><strong>Sony Interactive Entertainment Inc. :</strong> <em>PlayStation, PSX, PS1, PS2, PS4, PS5, PSP (PlayStation Portable)</em> et <em>PS Vita</em>.</li>
-          <li><strong>Nintendo Co., Ltd. :</strong> <em>Nintendo Switch, Switch 2, 3DS, DS, Wii, Virtual Boy, Super Nintendo (SNES)</em> et <em>Game Boy</em>.</li>
-          <li><strong>Valve Corporation :</strong> <em>Steam</em> et <em>Steam Deck</em>.</li>
-          <li><strong>Microsoft Corporation :</strong> <em>Xbox One, Xbox Series X|S</em> et <em>Windows</em>.</li>
-          <li><strong>SEGA Corporation :</strong> <em>Game Gear</em>.</li>
-        </ul>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">
-          Ces marques ne sont mentionnées qu'à titre strictement <strong>informatif et descriptif</strong> afin d'indiquer aux joueurs les plates-formes d'origine des jeux et la compatibilité matérielle.
-        </p>
+<h2>4. Origine des images</h2>
+<ul>
+  <li><strong>Jaquettes du catalogue :</strong> visuels officiels d'ATLUS et SEGA, et créations communautaires issues de SteamGridDB.</li>
+  <li><strong>Grandes illustrations :</strong> visuels officiels publiés par ATLUS et SEGA sur leurs pages Steam, et illustrations officielles reproduites sur le Megami Tensei Wiki et le Trauma Center Wiki (Fandom).</li>
+  <li><strong>Captures d'écran :</strong> réalisées par l'équipe à partir des patchs de traduction du Grimoire.</li>
+  <li><strong>Logo du Grimoire du Cœur, avatars et vignettes vidéo :</strong> issus des profils GitHub et YouTube des personnes concernées, enregistrés sur le site.</li>
+</ul>
+<p>Ces images sont utilisées à des fins d'illustration et d'information, sans but commercial. Tout ayant droit qui souhaite le retrait ou la modification d'une image peut écrire à l'adresse de contact : elle sera retirée sans discussion.</p>
 
-        <h3 style="color: #ff4d5a; font-size: 1.1rem; margin: 1.5rem 0 0.6rem 0;">Éditions Littéraires &amp; Mangas :</h3>
-        <p>
-          Les mangas et ouvrages officiels traduits en français sont protégés par les droits de propriété intellectuelle de leurs éditeurs respectifs en France :
-        </p>
-        <ul>
-          <li><strong>Mana Books :</strong> Éditeur officiel des mangas <em>Persona 3</em>, <em>Persona 4</em>, <em>Persona 5</em> et <em>Metaphor: ReFantazio</em>.</li>
-          <li><strong>Éditions Ki-oon :</strong> Éditeur officiel des mangas <em>Shin Megami Tensei: if...</em> et <em>Shin Megami Tensei: Kahn</em>.</li>
-          <li><strong>Éditions Delcourt :</strong> Éditeur officiel de <em>Persona : Crime et Châtiment</em>.</li>
-        </ul>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">
-          Le Grimoire du Cœur n'a aucun lien commercial ni partenariat d'affiliation avec ces éditeurs et oriente systématiquement les visiteurs vers les canaux légaux d'acquisition en librairie.
-        </p>
-      </section>
 
-      <!-- 3. Crédits Graphiques & SteamGridDB -->
-      <section class="legal-section">
-        <h2>3. Crédits Graphiques, Affiches &amp; Provenance des Visuels</h2>
-        <p>
-          Dans le cadre de l'annuaire <em>Universo Atlus FR</em>, les affiches verticales (ratio 2:3) illustrant chaque titre sont issues :
-        </p>
-        <ul>
-          <li>D'artworks officiels et kits de presse distribués par ATLUS et SEGA.</li>
-          <li>De créations et restaurations graphiques communautaires hébergées sur la plateforme <a href="https://www.steamgriddb.com/" target="_blank" rel="noopener noreferrer" style="color: #ff5c6d; text-decoration: underline;">SteamGridDB (steamgriddb.com)</a>.</li>
-        </ul>
-        <p>
-          Ces visuels sont présentés à des fins purement <strong>documentaires, identificatoires et non commerciales</strong> (droit d'information et courte citation). Le Site ne revendique aucun droit d'auteur sur ces œuvres et s'engage à retirer ou modifier tout visuel à la simple demande de son créateur ou ayant droit légitime.
-        </p>
-      </section>
+<h2 id="annuaire">Un annuaire, pas un catalogue de nos œuvres</h2>
+<p>L'Universo Atlus FR est avant tout un <strong>répertoire</strong> : il recense, en priorité, tout ce qui existe en français dans l'univers Atlus, qu'il s'agisse de localisations officielles, de traductions amateurs terminées ou de projets en cours. Le Grimoire du Cœur <strong>n'est pas propriétaire</strong> des traductions qu'il ne réalise pas : elles appartiennent à leurs auteurs, que le site crédite et vers lesquels il renvoie. Si vous êtes l'auteur d'une traduction listée et souhaitez une correction ou un retrait de la fiche, écrivez-nous.</p>
+<h2 id="piratage">Pas de piratage</h2>
+<p>Le site n'autorise ni n'encourage le piratage. Pour utiliser un patch, vous devez posséder le jeu original et en extraire vous-même une copie (dump) à partir de votre support, conformément au droit applicable dans votre pays. Toute demande de fichier de jeu est refusée, sur le site comme sur le serveur Discord.</p>
+<h2 id="preservation">Préservation du jeu vidéo</h2>
+<p>Beaucoup des jeux recensés ne sont jamais sortis en France et ne sont plus vendus. Le Grimoire du Cœur documente ces œuvres et leurs traductions dans un but culturel et de <strong>préservation du patrimoine vidéoludique</strong>, pour qu'elles restent accessibles au public francophone. Lorsqu'une version officielle française existe, le site renvoie en priorité vers les boutiques officielles.</p>
+<h2 id="cgu">5. Conditions d'utilisation</h2>
+<p>En utilisant le site, vous acceptez les conditions suivantes.</p>
+<h3>Aucun jeu n'est distribué</h3>
+<p>Le site, son serveur Discord et ses dépôts GitHub ne fournissent, ne partagent et ne mettent en lien aucune image disque, ROM, ISO, CSO, firmware ou autre fichier protégé d'un jeu. Les demandes de fichiers de jeu ne reçoivent aucune réponse et peuvent entraîner une exclusion du serveur.</p>
+<h3>Les patchs de traduction</h3>
+<p>Les patchs proposés par l'équipe (format <code>.xdelta</code> ou <code>.ips</code>) ne contiennent que les différences nécessaires à la traduction : textes, pointeurs, images retouchées. Ils ne fonctionnent qu'appliqués sur une copie du jeu que vous possédez déjà et que vous avez extraite vous-même de votre support original. Le travail d'analyse des fichiers du jeu, mené pour adapter les textes, polices et menus, vise uniquement à rendre ces jeux lisibles en français.</p>
+<p>Les patchs sont fournis gratuitement, tels quels, sans garantie. Une bêta peut contenir des erreurs de traduction, des bugs d'affichage ou des plantages : sauvegardez régulièrement et gardez une copie de votre ISO d'origine.</p>
+<h3>Projets de l'équipe et projets recensés</h3>
+<p>L'équipe du Grimoire réalise les traductions de Persona 2: Innocent Sin, Shin Megami Tensei: Persona (PSP), Jack Bros. et, avec gc_ultimate, SMT: Synchronicity Prologue, ainsi que le patcher web et les outils de relecture. Les autres traductions listées dans l'Universo Atlus (par exemple celles de Terminus Traduction, Horologium, DenshoTrad ou yo_2ds) appartiennent à leurs auteurs : le site se contente de les recenser et de renvoyer vers leurs pages officielles, sans en être responsable.</p>
+<h3>Le patcher web</h3>
+<p>Le patcher fonctionne entièrement dans votre navigateur (WebAssembly). Votre jeu et votre patch ne quittent jamais votre appareil : aucun fichier n'est envoyé, stocké ou analysé sur un serveur. Sur téléphone, le navigateur peut utiliser un espace de stockage temporaire local, vidé une fois l'ISO récupérée.</p>
+<h3>Liens externes</h3>
+<p>Le site renvoie vers des sites tiers (GitHub, Discord, YouTube, TikTok, boutiques officielles, sites de traduction). Leur contenu et leurs conditions relèvent de leurs éditeurs.</p>
 
-      <!-- 4. Cadre Légal des Fan-Traductions & Zéro Piratage -->
-      <section class="legal-section">
-        <div id="cgu" style="scroll-margin-top: 100px;"></div>
-        <h2>4. Conditions Générales d'Utilisation (CGU) &amp; Charte Anti-Piratage</h2>
-        <p>
-          Le projet applique une <strong>charte de tolérance zéro envers le piratage et la contrefaçon</strong> :
-        </p>
-        <ul>
-          <li><strong>Aucun fichier de jeu propriétaire n'est hébergé :</strong> Le Site et son serveur Discord <strong>ne fournissent, ne partagent, ne vendent et ne lient AUCUNE image disque de jeu (ISO, ROM, CSO, dumps), aucun fichier binaire propriétaire ni aucun firmware</strong> sous copyright.</li>
-          <li><strong>Nature différentielle des patchs (.xdelta) :</strong> Les patchs de fan-traduction créés par l'équipe (notamment pour <em>Persona 2: Innocent Sin</em>) sont diffusés au format différentiel <code>.xdelta</code>. Ils ne contiennent que les données textuelles traduites bénévolement et quelques octets de pointeurs. <strong>Ils sont rigoureusement inutilisables sans posséder au préalable une copie originale et légitime du jeu commercial</strong> acquise par l'utilisateur.</li>
-          <li><strong>Cadre d'interopérabilité logicielle :</strong> Le travail de reverse-engineering réalisé pour adapter les polices et menus s'inscrit dans le cadre strict de l'article L. 122-6-1 du Code de la Propriété Intellectuelle français (droit à l'interopérabilité pour l'adaptation d'un logiciel légalement acquis).</li>
-          <li><strong>Incitation au circuit légal :</strong> Chaque fiche du catalogue redirige systématiquement vers les boutiques officielles vérifiées (PlayStation Store, Steam, Nintendo eShop, Xbox Store) pour inviter les joueurs à soutenir les créateurs originaux.</li>
-        </ul>
-      </section>
+<h2>6. Licence</h2>
+<p>Les textes rédigés par l'équipe et le code du site peuvent être réutilisés à des fins non commerciales, en citant le Grimoire du Cœur et en renvoyant vers le site. Les patchs de traduction et leurs outils sont publiés sous la licence indiquée dans chaque dépôt GitHub (par exemple CC BY-NC-SA 4.0 pour Persona 2: Innocent Sin). Les éléments appartenant à ATLUS, SEGA ou à des tiers ne sont pas concernés par cette autorisation.</p>
 
-      <!-- 5. Outils Web & Traitement Local (Patcher Web) -->
-      <section class="legal-section">
-        <h2>5. Outils en Ligne &amp; Patcher Web (Traitement Local Client-Side)</h2>
-        <p>
-          Le portail met à disposition un outil de patchage en ligne (<a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer" style="color: #ff5c6d; text-decoration: underline;">Patcher Web</a>) pour faciliter l'application des fichiers <code>.xdelta</code> :
-        </p>
-        <ul>
-          <li><strong>Fonctionnement 100 % local (Client-Side) :</strong> L'outil s'exécute intégralement dans le navigateur de l'utilisateur grâce aux technologies WebAssembly et JavaScript modernes.</li>
-          <li><strong>Absence de transfert de fichiers :</strong> Votre fichier ISO et votre patch ne quittent à aucun moment votre ordinateur ou smartphone. <strong>Aucune donnée de jeu n'est transmise, transférée, analysée ou stockée sur nos serveurs.</strong></li>
-          <li><strong>Respect absolu de la vie privée :</strong> Aucune copie temporaire n'est créée sur le réseau, assurant une sécurité et une conformité technique totale.</li>
-        </ul>
-      </section>
+<h2 id="confidentialite">7. Données personnelles et confidentialité</h2>
+<p>Le site respecte le Règlement général sur la protection des données (RGPD, règlement UE 2016/679) et la loi Informatique et Libertés. Il n'a ni compte utilisateur, ni formulaire, ni publicité, ni outil de mesure d'audience, ni cookie.</p>
+<h3>Ce qui reste dans votre navigateur</h3>
+<p>Ces informations sont enregistrées uniquement sur votre appareil, ne sont jamais envoyées au site et peuvent être effacées à tout moment en vidant les données du site dans votre navigateur :</p>
+<ul>
+  <li><strong>vos favoris</strong> de l'Universo Atlus (stockage local, clé <code>grimoire_favorites_v1</code>), conservés jusqu'à ce que vous les retiriez ;</li>
+  <li><strong>votre dernière recherche</strong> dans le catalogue, le temps de la session ;</li>
+  <li><strong>une copie temporaire</strong> du nombre de membres Discord et de la dernière version du patch Persona 2, le temps de la session, pour éviter de les redemander à chaque page.</li>
+</ul>
+<p>Ces mécanismes servent uniquement au fonctionnement demandé par l'utilisateur ; ils ne nécessitent donc pas de consentement préalable (article 82 de la loi Informatique et Libertés).</p>
+<h3>Services tiers contactés par votre navigateur</h3>
+<p>Pour afficher certaines informations à jour, votre navigateur contacte directement ces services, qui reçoivent alors votre adresse IP et les informations techniques de votre navigateur :</p>
+<ul>
+  <li><strong>Discord</strong> (discord.com, cdn.discordapp.com), sur l'accueil : nombre de membres et icône du serveur. <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Discord</a>.</li>
+  <li><strong>GitHub</strong> (api.github.com), sur les pages du patch Persona 2 : numéro, date et lien de la dernière version. Le téléchargement d'un patch se fait aussi depuis GitHub. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Déclaration de confidentialité de GitHub</a>.</li>
+  <li><strong>YouTube</strong>, seulement si vous cliquez sur une vidéo : le lecteur est chargé depuis youtube-nocookie.com, le mode de YouTube qui ne dépose pas de cookie avant la lecture. <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a>.</li>
+</ul>
+<p>Les polices, images, avatars et vignettes vidéo sont servis directement par le site : aucune requête n'est faite à Google Fonts ou à d'autres services pour les afficher.</p>
+<h3>Journaux techniques de l'hébergeur</h3>
+<p>Comme tout hébergeur, OVH enregistre des journaux de connexion (adresse IP, date, page demandée, navigateur) pour assurer la sécurité et le bon fonctionnement du serveur. L'éditeur ne les exploite pas à des fins de suivi. Ils sont conservés par OVH selon ses propres règles et obligations légales.</p>
+<h3>Le serveur Discord</h3>
+<p>Le serveur Discord est un service distinct, régi par les conditions et la politique de confidentialité de Discord. Les messages qui y sont publiés relèvent de leurs auteurs et des règles du serveur.</p>
+<h3>Vos droits</h3>
+<p>Le site ne détient aucune donnée vous concernant en dehors des journaux techniques décrits plus haut. Vous pouvez néanmoins exercer vos droits d'accès, de rectification, d'effacement, d'opposition et de limitation en écrivant à <a href="mailto:chenetulipe@gmail.com">chenetulipe@gmail.com</a>, et introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>, 3 place de Fontenoy, 75007 Paris).</p>
 
-      <!-- 6. Statut d'Annuaire : Projets Internes vs Projets Tiers Indépendants -->
-      <section class="legal-section">
-        <h2>6. Statut d'Annuaire : Projets Internes vs Projets Tiers Indépendants</h2>
-        <p>
-          Il convient de distinguer clairement les projets réalisés par notre équipe de ceux recensés à titre purement documentaire :
-        </p>
+<h2>8. Responsabilité</h2>
+<p>Les informations du site (dates, plateformes, statut des traductions) sont données de bonne foi et vérifiées autant que possible, mais peuvent contenir des erreurs ou ne plus être à jour. L'éditeur ne peut être tenu responsable d'un dommage lié à l'utilisation du site, des patchs ou du patcher, ni du contenu des sites tiers vers lesquels il renvoie. Signalez toute erreur sur le Discord ou par e-mail : elle sera corrigée.</p>
 
-        <h3 style="color: #ff4d5a; font-size: 1.1rem; margin: 1.5rem 0 0.6rem 0;">A. Projets Internes &amp; Outils « Le Grimoire du Cœur » :</h3>
-        <ul>
-          <li><strong>Persona 2: Innocent Sin (PSP) :</strong> Traduction française intégrale (scénario, eboot, menus) et Pack HD pour PPSSPP, menés par chenetulipe avec le concours actif de Hamza, Garloulou et des relecteurs communautaires.</li>
-          <li><strong>Jack Bros. (Virtual Boy) :</strong> Traduction française intégrale et romhack complet réalisés par chenetulipe.</li>
-          <li><strong>Shin Megami Tensei: Synchronicity Prologue (PC) :</strong> Projet de fan-traduction française en cours mené conjointement par gc_ultimate et chenetulipe.</li>
-          <li><strong>Patcher Web Universel (.xdelta / .ips) :</strong> Outil web d'application binaire de patchs 100% local dans le navigateur, conçu et développé par chenetulipe.</li>
-          <li><strong>Persona 3 Portable Comic Anthology :</strong> Traduction française du chapitre inédit <em>Kochou no Yume</em> (Hamuko) menée par Vikmor.</li>
-        </ul>
+<h2>9. Demande de retrait</h2>
+<p>Si vous êtes titulaire de droits et estimez qu'un contenu du site, du serveur Discord ou des dépôts GitHub porte atteinte à vos droits, écrivez à <a href="mailto:chenetulipe@gmail.com">chenetulipe@gmail.com</a> en précisant : votre identité et votre qualité, le contenu concerné et son adresse exacte, et les droits invoqués. Le contenu sera examiné et, si la demande est fondée, retiré dans les meilleurs délais, en principe sous 72 heures. Le projet étant un travail de fans fait par passion, l'équipe se conformera à toute demande de retrait d'ATLUS ou de SEGA.</p>
 
-        <h3 style="color: #ff4d5a; font-size: 1.1rem; margin: 1.5rem 0 0.6rem 0;">B. Collectifs &amp; Traducteurs Tiers Indépendants :</h3>
-        <p>
-          Pour les autres traductions recensées dans l'annuaire (ex: <em>DenshoTrad</em> pour Persona 2: Eternal Punishment, <em>Terminus Traduction</em> pour SMT 1 / Majin Tensei / Last Bible, <em>Équipe Horologium</em> pour SMT IV, <em>yo_2ds</em> pour Persona Q, <em>Reika</em> pour That's Catch 22, <em>PersonaDLE</em>, etc.) :
-        </p>
-        <p>
-          <em>Le Grimoire du Cœur</em> agit en simple <strong>relais documentaire bénévole</strong>. L'équipe ne possède <strong>aucun droit, aucun pouvoir hiérarchique, aucune paternité ni aucune responsabilité juridique</strong> sur les travaux, fichiers ou prises de position de ces groupes indépendants. Les crédits d'auteurs et liens officiels vers leurs plateformes sont scrupuleusement mentionnés.
-        </p>
-      </section>
-
-      <!-- 7. Données Personnelles (RGPD) & Cookies -->
-      <section class="legal-section">
-        <div id="confidentialite" style="scroll-margin-top: 100px;"></div>
-        <h2>7. Politique de Confidentialité (RGPD) &amp; Absence de Traçage</h2>
-        <p>
-          En conformité avec le Règlement Général sur la Protection des Données (RGPD - Règlement UE 2016/679) et la loi Informatique et Libertés :
-        </p>
-        <ul>
-          <li><strong>Aucune collecte de données nominatives :</strong> Le Site ne propose aucun système d'inscription payant, aucun formulaire de collecte commerciale, et ne vend ni ne cède aucune donnée à des tiers.</li>
-          <li><strong>Zéro cookie publicitaire ou traceur intrusif :</strong> Aucun cookie publicitaire, aucun réseau d'affiliation et aucun outil de profilage inter-sites n'est implanté sur le site.</li>
-          <li><strong>Stockage local technique (LocalStorage) :</strong> Le site peut uniquement utiliser le stockage local de votre navigateur pour mémoriser des préférences d'affichage non identifiantes (filtres sélectionnés dans l'annuaire, état de l'accordéon FAQ). Conformément aux recommandations de la CNIL, ces mécanismes purement fonctionnels sont exemptés de bandeau de consentement intrusif.</li>
-          <li><strong>Journaux d'hébergement :</strong> Seuls les journaux de connexion techniques (adresses IP anonymisées) nécessaires à la sécurité du réseau et à la prévention des attaques informatiques sont conservés par l'hébergeur OVH SAS, selon ses obligations légales strictes.</li>
-        </ul>
-      </section>
-
-      <!-- 8. Responsabilité, Discord & Liens Externes -->
-      <section class="legal-section">
-        <h2>8. Limitation de Responsabilité &amp; Liens Externes</h2>
-        <ul>
-          <li><strong>Utilisation des patchs et émulateurs :</strong> Les patchs et guides sont fournis « en l'état » (*as is*), sans garantie implicite ou explicite. L'utilisateur assume l'entière responsabilité de ses manipulations informatiques, de ses sauvegardes et de la compatibilité de son matériel. L'équipe ne saurait être tenue responsable en cas de corruption de sauvegarde ou de mauvaise manipulation de fichiers.</li>
-          <li><strong>Liens hypertextes externes :</strong> Le Site contient des liens vers des sites tiers (GitHub, Discord, YouTube, SteamDB, boutiques de vente de jeux). <em>Le Grimoire du Cœur</em> n'exerce aucun contrôle sur le contenu de ces services extérieurs et décline toute responsabilité quant à leurs pratiques ou politiques de confidentialité.</li>
-          <li><strong>Communauté Discord :</strong> Le serveur Discord officiel (<a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">discord.gg/personafr</a>) est soumis aux Conditions d'Utilisation de Discord Inc. Les propos tenus par les membres sur les salons publics engagent leur seule responsabilité personnelle. Une équipe de modération bénévole veille au respect de la courtoisie et à l'interdiction stricte du piratage.</li>
-        </ul>
-      </section>
-
-      <!-- 9. Licence Libre & Open Source -->
-      <section class="legal-section">
-        <h2>9. Licence Libre, Code Source &amp; Usage Non Commercial</h2>
-        <p>
-          Les scripts d'extraction, outils de romhacking et documentations conçus par l'équipe sont mis à disposition publiquement sur notre dépôt GitHub (<a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP" target="_blank" rel="noopener noreferrer" style="color: #ff5c6d; text-decoration: underline;">github.com/Grimoire-du-Coeur/P2-IS-FR-PSP</a>) sous licence <strong>Creative Commons Attribution - Pas d’Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)</strong> :
-        </p>
-        <ul>
-          <li>Vous êtes libres de partager, copier et réutiliser ces travaux à des fins personnelles et éducatives.</li>
-          <li><strong>Toute revente, commercialisation ou inclusion dans une offre payante (repro UMD, cartouches pirates, distributions commerciales) est strictement interdite.</strong></li>
-          <li>Toute réutilisation doit obligatoirement créditer les auteurs d'origine et être partagée sous la même licence.</li>
-        </ul>
-      </section>
-
-      <!-- 10. Procédure de Retrait (Notice & Takedown) -->
-      <section class="legal-section">
-        <h2>10. Procédure de Retrait d'Urgence (Notice &amp; Takedown / DMCA)</h2>
-        <p>
-          Si vous êtes un ayant droit ou un représentant légal de <strong>© ATLUS</strong>, <strong>© SEGA</strong>, d'une maison d'édition, d'un constructeur ou d'un artiste graphique cité, et que vous souhaitez exercer un droit de retrait, de rectification ou de suppression concernant un visuel, un texte ou un lien hébergé sur le site :
-        </p>
-        <p>
-          Vous pouvez adresser directement votre demande par courriel à :<br>
-          <a href="mailto:chenetulipe@gmail.com" style="color: var(--atlus-red); text-decoration: underline; font-weight: 700; font-size: 1.05rem;">chenetulipe@gmail.com</a><br>
-          ou par message privé Discord auprès de <code style="background: rgba(0,0,0,0.4); padding: 0.2rem 0.5rem; border-radius: 4px; color: #ff7885;">chenetulipe</code> (sur le serveur officiel <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">discord.gg/personafr</a>).
-        </p>
-        <p>
-          Toute demande fondée et légitime sera traitée et appliquée avec diligence dans un délai de <strong>24 à 48 heures ouvrées</strong>.
-        </p>
-      </section>
-
-      <!-- 11. Droit Applicable & Juridiction -->
-      <section class="legal-section">
-        <h2>11. Droit Applicable &amp; Juridiction Compétente</h2>
-        <p>
-          Les présentes mentions légales et conditions d'utilisation sont régies et interprétées conformément au <strong>droit français</strong>. En cas de litige relatif à l'interprétation, la validité ou l'utilisation du Site, et à défaut de résolution amiable, les tribunaux français compétents seront seuls habilités à trancher.
-        </p>
-      </section>
-
-    </div>
-
+<h2>10. Droit applicable</h2>
+<p>Les présentes mentions sont régies par le droit français. En cas de litige, et à défaut de solution amiable, les tribunaux français seront compétents.</p>
+<p><em>Dernière mise à jour : 15 novembre 2026.</em></p>
+</div></div>
+    </section>
   </main>
-
-  <!-- Footer Unifié -->
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <footer class="foot">
+    <div class="wrap">
       <div>
-        <h3 class="footer-brand-h3">PERSONA : LE GRIMOIRE DU CŒUR</h3>
-        <p class="footer-brand-p">
-          Portail communautaire et centre d'archivage bénévole fondé, conçu et développé par chenetulipe pour les projets de traduction et les passionnés de Shin Megami Tensei et Persona en France.
-        </p>
-        <div class="footer-quick-links">
-          <a href="index.html#accueil">Accueil</a>
-          <a href="index.html#universo">Universo Atlus</a>
-          <a href="p2is/index.html">Patch P2IS</a>
-          <a href="patcher/index.html">Patcher Web</a>
-          <a href="partenaires.html">Partenaires</a>
-          <a href="changelog.html">Changelog</a>
-          <a href="mentions-legales.html#mentions">Mentions Légales</a>
-          <a href="mentions-legales.html#cgu">Conditions Générales (CGU)</a>
-          <a href="mentions-legales.html#confidentialite">Confidentialité (RGPD)</a>
-        </div>
+        <img class="foot-logo" src="images/logo-96.webp" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
       </div>
       <div>
-        <h4 class="footer-heading">COMMUNAUTÉ</h4>
-        <ul class="footer-nav-list">
-          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a></li>
-          <li><a href="https://www.personadle.net/" target="_blank" rel="noopener noreferrer">PersonaDLE (Jeu Web)</a></li>
-          <li><a href="p2is/index.html">Patch Persona 2 PSP</a></li>
-          <li><a href="p2is/faq.html">F.A.Q &amp; Installation</a></li>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="./#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="faq.html">F.A.Q et installation</a></li>
+          <li><a href="patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="./#universo">Universo Atlus FR</a></li>
+          <li><a href="partenaires.html">Partenaires</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer-heading">PROJETS DU HUB</h4>
-        <ul class="footer-nav-list">
-          <li><a href="index.html#universo">Catalogue des Traductions FR</a></li>
-          <li><a href="partenaires.html">Partenaires &amp; Vidéastes</a></li>
-          <li><a href="changelog.html">Changelog du Site</a></li>
-          <li><a href="mentions-legales.html">Mentions Légales &amp; Crédits</a></li>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
+          <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
         </ul>
       </div>
-    </div>
-    <div class="footer-legalese">
-      Shin Megami Tensei, Persona, Metaphor: ReFantazio, Catherine et l'ensemble des éléments affiliés sont la propriété de © ATLUS / © SEGA. Ce site communautaire indépendant et à but non lucratif n'est ni affilié ni soutenu par ATLUS ou SEGA.
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-
-  <script>
-    (function() {
-      const toggleBtn = document.getElementById('mobileNavToggle');
-      const navMenu = document.getElementById('siteNavMenu');
-      if (toggleBtn && navMenu) {
-        toggleBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = navMenu.classList.toggle('open');
-          toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          toggleBtn.innerHTML = isOpen 
-            ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
-            : '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
-        });
-        navMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            navMenu.classList.remove('open');
-            toggleBtn.setAttribute('aria-expanded', 'false');
-            toggleBtn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
-          });
-        });
-        document.addEventListener('click', (e) => {
-          if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
-            navMenu.classList.remove('open');
-            toggleBtn.setAttribute('aria-expanded', 'false');
-            toggleBtn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
-          }
-        });
-      }
-    })();
-  </script>
+  <script src="pages.js?v=17.2" defer></script>
 </body>
 </html>

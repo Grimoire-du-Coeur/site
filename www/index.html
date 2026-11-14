@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
   <title>Persona &amp; Shin Megami Tensei FR | Patchs, Traductions Atlus &amp; Annuaire - Le Grimoire du Cœur</title>
   
   <meta name="description" content="Découvrez tous les patchs FR et traductions françaises des jeux Atlus : Persona 2 Innocent Sin, Persona 1 PSP, Last Bible, Majin Tensei, Soul Hackers 2, Shin Megami Tensei, Etrian Odyssey, Catherine, Trauma Center. Téléchargements, guides et patcher web gratuit.">
@@ -16,9 +17,9 @@
   <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
   <meta property="og:title" content="Persona : Le Grimoire du Cœur | Hub Communautaire & Traductions Megaten FR">
   <meta property="og:description" content="Portail communautaire fondé et développé par chenetulipe : patchs FR Persona 2 Innocent Sin, Jack Bros, SMT Synchronicity, Web Patcher et serveur Discord officiel créé par Vikmor.">
-  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
+  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Le Grimoire du Cœur - Portail Atlus FR et Patchs de Traduction">
@@ -28,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Persona : Le Grimoire du Cœur | Hub Communautaire & Traductions Megaten FR">
   <meta name="twitter:description" content="Portail communautaire fondé et développé par chenetulipe : patchs FR Persona 2 Innocent Sin, Jack Bros, SMT Synchronicity, Web Patcher et serveur Discord officiel créé par Vikmor.">
-  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -38,17 +39,13 @@
   <link rel="manifest" href="favicon/site.webmanifest">
 
   <!-- Polices et origines optimisées (Lighthouse Performance & Core Web Vitals) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://discord.com" crossorigin>
   <link rel="dns-prefetch" href="https://discord.com">
   <link rel="dns-prefetch" href="https://cdn.discordapp.com">
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-  </noscript>
-  
-  <link rel="stylesheet" href="styles.min.css?v=14.7">
+  <link rel="preload" href="images/series/persona-p3r-mobile.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" href="images/series/persona-p3r.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="stylesheet" href="grimoire.css?v=17.2">
+  <link rel="stylesheet" href="pages.css?v=17.2">
 
     <!-- Données Structurées Schema.org pour Référencement Google Rich Snippets & Navigation Agentique -->
   <script type="application/ld+json">
@@ -635,474 +632,253 @@
   </script>
 </head>
 <body>
-
-
-  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
-  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
-    <div class="announcement-inner">
-      <div class="announcement-left">
-        <span class="announcement-title">
-          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
-        </span>
-      </div>
-      <div class="announcement-right">
-        <button type="button" class="announcement-btn" id="topAnnouncementBtn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
-          <span>Voir la fiche</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Navigation -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-brand">
-        <span class="brand-kicker">COMMUNAUTÉ ATLUS FR</span>
-        <span class="brand-name">LE GRIMOIRE <span>DU CŒUR</span></span>
-      </a>
-
-      <!-- Mobile Menu Toggle Button (Touch 44x44px) -->
-      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Persona : Le Grimoire du Cœur, accueil"><img src="images/logo-96.webp" alt="Logo du Grimoire du Cœur" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-
-      <nav class="nav-menu" id="siteNavMenu">
-        <a href="#accueil" class="nav-item active">Accueil</a>
-        <a href="#communaute" class="nav-item">Communauté</a>
-        <a href="#projets-en-cours" class="nav-item">Projets</a>
-        <a href="#universo" class="nav-item">Universo Atlus</a>
-        <a href="p2is/index.html" class="nav-item nav-tag-p2">Patch P2IS</a>
-        <a href="patcher/index.html" class="nav-item">Patcher Web</a>
-        <a href="changelog.html" class="nav-item">Changelog</a>
-        <a href="partenaires.html" class="nav-item">Partenaires</a>
-        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-discord-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          <span>Discord</span>
-        </a>
+      <nav class="nav" id="siteNav" aria-label="Navigation principale">
+        <a href="./#traductions" data-sec="traductions">Nos patchs FR</a>
+        <a href="./#universo" data-sec="universo">Universo Atlus</a>
+        <a href="./#communaute" data-sec="communaute">Discord</a>
+        <a href="patcher/">Patcher web</a>
+        <a href="faq.html">F.A.Q</a>
+        <a href="partenaires.html">Partenaires</a>
+        <a href="changelog.html">Changelog</a>
+        <a class="nav-icon" href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub du Grimoire du Cœur" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav-icon-label">GitHub</span></a>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content">
+  <aside class="news" aria-label="Nouveautés">
+    <ul class="wrap news-list">
+      <li><button class="news-item is-new" type="button" data-open="shin-megami-tensei-ii-psx-fr"><span class="news-kind">Nouveau projet</span><span class="news-text">Shin Megami Tensei II : la traduction FR démarre, avec MegaTen [FR]</span></button></li>
+      <li><a class="news-item" href="p2is/patch-notes.html"><span class="news-kind">Mise à jour</span><span class="news-text">Persona 2: Innocent Sin passe en v0.3.1 bêta</span></a></li>
+      <li><a class="news-item" href="p1/"><span class="news-kind">Avancement</span><span class="news-text">Persona 1 : tout le texte est traduit, la relecture a commencé</span></a></li>
+      <li><button class="news-item" type="button" data-open="shin-megami-tensei-synchronicity-prologue-pc-fr"><span class="news-kind">Sortie</span><span class="news-text">SMT: Synchronicity Prologue : le patch FR v1 est disponible</span></button></li>
+    </ul>
+  </aside>
 
-  <!-- Hero Section -->
-  <section class="hero-wrapper" id="accueil">
-    <div class="hero-main">
-      <div class="hero-editorial-kicker">
-        <span class="kicker-title">COMMUNAUTÉ ATLUS FR</span>
-        <span class="kicker-sep">•</span>
-        <span class="kicker-origin">LE GRIMOIRE DU CŒUR</span>
+  <main id="contenu">
+
+    <section class="hero" id="accueil">
+      <div class="hero-media">
+        <picture><source media="(max-width: 760px)" srcset="images/series/persona-p3r-mobile.webp" width="860" height="620"><img src="images/series/persona-p3r.webp" alt="Persona 3 Reload, illustration officielle" width="1920" height="620" fetchpriority="high"></picture>
+        <img data-src="images/series/persona-p4g.webp" alt="Persona 4 Golden, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
+        <img data-src="images/series/persona-p5r.webp" alt="Persona 5 Royal, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
       </div>
-      <h1 class="hero-h1">
-        Persona : <span class="highlight-red">Le Grimoire</span> du Cœur
-      </h1>
-      <p class="hero-lead">
-        Le portail francophone dédié aux sagas <strong>Persona</strong> et <strong>Shin Megami Tensei</strong>. Retrouvez les projets de fan-traduction de l'équipe, les patchs prêts à l'emploi et l'annuaire complet des œuvres localisées en français.
-      </p>
-
-      <div class="hero-cta-group">
-        <a href="#universo" class="btn btn-hero-primary">
-          <span>Explorer les Traductions</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <a href="p2is/index.html" class="btn btn-hero-p2is">
-          <span>Patch Persona 2: Innocent Sin</span>
-        </a>
-        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="btn btn-hero-discord">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          <span>Serveur Discord</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- LA COMMUNAUTÉ DISCORD (TERMINAL INTERACTIF & VRAIES ACTIVITÉS DU SERVEUR) -->
-  <!-- ========================================================================= -->
-  <section class="community-section" id="communaute">
-    <div class="section-head">
-      <div class="head-eyebrow">COMMUNAUTÉ ATLUS FRANCOPHONE</div>
-      <h2 class="head-title">Le Serveur Discord Officiel</h2>
-      <p class="head-desc">
-        Fondé le 1er août 2025 par <strong>@Vikmor</strong>, le serveur <em>Persona: Le Grimoire du Cœur</em> rassemble plus de <span id="discord-fans-count">2 500</span> passionnés de JRPG, traducteurs et fans de la franchise.
-      </p>
-    </div>
-
-    <!-- Clean Authentic Discord Community Card -->
-    <div class="community-banner-card">
-      <div class="community-banner-main">
-        <div class="community-avatar-wrap">
-          <img src="images/discord_icon.webp" id="discord-server-icon" alt="Persona: Le Grimoire Du Cœur" class="community-avatar-img" width="84" height="84" loading="lazy">
-        </div>
-        <div class="community-info">
-          <div class="community-title-row">
-            <h3 class="community-server-title">Persona : Le Grimoire du Cœur</h3>
-            <span class="community-tag">discord.gg/personafr</span>
+      <div class="wrap">
+        <div>
+          <h1 class="cut">Le Grimoire<br>du Cœur</h1>
+          <p class="lead"><strong>Persona et Shin Megami Tensei en français.</strong> Nos patchs de traduction FR (Persona 2: Innocent Sin, Persona 1 PSP, Jack Bros., SMT Synchronicity, Shin Megami Tensei II), et la liste complète des jeux, mangas, romans et animés Atlus que l'on peut lire ou jouer en français, officiels ou traduits par des fans.</p>
+          <div class="actions">
+            <a class="btn btn-heart" href="p2is/">Patch FR Persona 2: Innocent Sin</a>
+            <a class="btn btn-line" href="#universo">Quels jeux Atlus existent en français ?</a>
           </div>
-          <p class="community-server-desc">
-            Suivi des traductions de l'équipe (P2:IS, P1, Jack Bros, Synchronicity), salons dédiés à chaque jeu Atlus, entraide et événements communautaires.
-          </p>
-          <div class="community-meta-row">
-            <div class="community-stat stat-online">
-              <span class="pulse-dot"></span>
-              <strong id="stat-online-card">960</strong>
-              <span>En ligne</span>
-            </div>
-            <div class="community-stat stat-members">
-              <strong id="stat-members-card">2 467</strong>
-              <span>Membres</span>
-            </div>
-            <div class="community-creator">
-              <span>Fondé par <strong>@Vikmor</strong></span>
-            </div>
-          </div>
+          <p class="facts" id="heroFacts">56 œuvres recensées.</p>
         </div>
       </div>
+    </section>
 
-      <div class="community-actions">
-        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="btn btn-discord-main">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          <span>Rejoindre le Serveur Discord</span>
-        </a>
-        <button class="btn btn-discord-secondary" id="btnCopyInvite">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span id="copyInviteText">Copier l'invitation</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- FOCUS PROJETS DU GRIMOIRE DU CŒUR & DE LA COMMUNAUTÉ                     -->
-  <!-- ========================================================================= -->
-  <section class="featured-projects-section" id="projets-en-cours">
-    <div class="featured-projects-container">
-      <div class="featured-projects-header">
-        <div class="head-eyebrow">PROJETS DE LA COMMUNAUTÉ</div>
-        <h2 class="featured-projects-title">LES CRÉATIONS DU GRIMOIRE DU CŒUR</h2>
-        <p class="featured-projects-subtitle">
-          Patchs de traduction, romhacks et outils web créés et maintenus par l'équipe et les membres du serveur.
-        </p>
+    <section id="traductions" aria-labelledby="tradTitle">
+      <div class="wrap section-head">
+        <h2 id="tradTitle">Nos patchs FR</h2>
+        <p>Ce que l'équipe et les membres du serveur traduisent. Chaque patch s'applique sur <strong>votre propre copie</strong> du jeu, avec le patcher du site ou un outil xdelta : aucun jeu n'est distribué ici.</p>
       </div>
 
-      <!-- GRILLE DES 4 JEUX DU GRIMOIRE (DESIGN UNIFORME 2x2) -->
-      <div class="creations-games-grid">
-
-        <!-- Jeu 1 : Persona 2 Innocent Sin -->
-        <article class="creation-game-card">
-          <div class="game-card-cover-wrap">
-            <img src="covers/persona-2-innocent-sin-psp-fr.webp" alt="Persona 2: Innocent Sin FR" class="game-card-cover-img" width="124" height="180" loading="lazy">
-          </div>
-          <div class="game-card-content">
-            <div class="game-card-platform-row">
-              <span class="game-platform-tag">
-                <img src="images/platforms/psp.webp" alt="PSP" class="game-platform-icon" width="48" height="18" loading="lazy">
-                <span>PSP • PPSSPP</span>
-              </span>
+      <article class="feature" data-lb-actions="&lt;a class=&quot;btn btn-heart&quot; href=&quot;p2is/&quot;&gt;Télécharger le patch&lt;/a&gt;&lt;a class=&quot;btn btn-line&quot; href=&quot;p2is/#installer&quot;&gt;Comment l&#x27;installer&lt;/a&gt;&lt;button class=&quot;btn btn-line&quot; type=&quot;button&quot; data-open=&quot;persona-2-innocent-sin-psp-fr&quot;&gt;Fiche du jeu&lt;/button&gt;">
+        <img class="bg" src="images/series/persona-2-promo.webp" alt="" loading="lazy" decoding="async" width="1400" height="2274" style="object-position:50% 72%">
+        <div class="wrap">
+          <div>
+            <h3>Persona 2: Innocent Sin</h3>
+            <p class="meta"><span>PSP, jouable sur PPSSPP</span><span class="status" data-status-of="persona-2-innocent-sin-psp-fr"></span></p>
+            <p class="credit">Traduit par <b>chenetulipe et l'équipe</b> (Hamza, Garloulou)</p>
+            <p class="syn">À Sumaru City, les rumeurs deviennent réalité. Le Joker exauce les vœux de ceux qui l'appellent et leur vole leurs rêves. Tatsuya Suou et ses amis réveillent leur Persona pour l'arrêter. Tout le texte du jeu est traduit ; la bêta sert à la relecture.</p>
+            <div class="actions">
+              <a class="btn btn-heart" href="p2is/">Télécharger le patch</a>
+              <a class="btn btn-line" href="p2is/#installer">Comment l'installer</a>
+              <button class="btn btn-line" type="button" data-open="persona-2-innocent-sin-psp-fr">Fiche du jeu</button>
             </div>
-            <h3 class="game-card-title">Persona 2: Innocent Sin</h3>
-            <p class="game-card-author">
-              Traduction : <strong>chenetulipe &amp; équipe</strong> (Hamza, Garloulou)
-            </p>
-            <p class="game-card-desc">
-              À Sumaru City, chaque rumeur colportée devient réalité et le mystérieux Joker exauce les vœux en volant les rêves. Tatsuya Suou et ses camarades réveillent leurs Personas pour briser la malédiction.
-            </p>
-            <div class="game-card-actions">
-              <a href="p2is/index.html" class="btn btn-crimson">Page Officielle P2IS</a>
-              <button type="button" class="btn btn-surface" onclick="openGameModal('Persona 2: Innocent Sin')">Voir la fiche</button>
-            </div>
+            <div class="shots"><a href="images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp" data-lb="p2"><img src="images/captures/mini/persona-2-innocent-sin-fr-02-ecran-titre.webp" alt="Écran titre de Persona 2: Innocent Sin en français" loading="lazy" decoding="async" width="960" height="539"></a><a href="images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp" data-lb="p2"><img src="images/captures/mini/persona-2-innocent-sin-fr-35-joker-apparition.webp" alt="Le Joker : « Je suis le Joker… » (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a><a href="images/captures/persona-2-innocent-sin-fr-32-philemon.webp" data-lb="p2"><img src="images/captures/mini/persona-2-innocent-sin-fr-32-philemon.webp" alt="Philémon : « Bienvenue dans l&#x27;abîme entre conscience et inconscience » (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a><a href="images/captures/persona-2-innocent-sin-fr-11-combat-menu-commandes.webp" data-lb="p2"><img src="images/captures/mini/persona-2-innocent-sin-fr-11-combat-menu-commandes.webp" alt="Combat : menu des commandes en français (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a></div>
+            <p class="shots-caption">Captures du patch en jeu : cliquez pour agrandir.</p>
           </div>
-        </article>
-
-        <!-- Jeu 2 : Shin Megami Tensei: Persona -->
-        <article class="creation-game-card">
-          <div class="game-card-cover-wrap">
-            <img src="covers/persona-1-psp-fr.webp" alt="Shin Megami Tensei: Persona FR" class="game-card-cover-img" width="124" height="180" loading="lazy">
-          </div>
-          <div class="game-card-content">
-            <div class="game-card-platform-row">
-              <span class="game-platform-tag">
-                <img src="images/platforms/psp.webp" alt="PSP" class="game-platform-icon" width="48" height="18" loading="lazy">
-                <span>PSP • PPSSPP</span>
-              </span>
-            </div>
-            <h3 class="game-card-title">SMT: Persona</h3>
-            <p class="game-card-author">
-              Traduction : <strong>Hamza (CodeByHaamza)</strong>
-            </p>
-            <p class="game-card-desc">
-              À Mikage-cho, des lycéens réveillent leurs Personas après un rituel occulte, alors qu'une brèche dimensionnelle isole la ville et libère une invasion démoniaque menée par la corporation SEBEC.
-            </p>
-            <div class="game-card-actions">
-              <a href="https://github.com/CodeByHaamza/P1-FR-PSP" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Dépôt GitHub</a>
-              <button type="button" class="btn btn-surface" onclick="openGameModal('Shin Megami Tensei: Persona')">Voir la fiche</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Jeu 3 : Jack Bros. -->
-        <article class="creation-game-card">
-          <div class="game-card-cover-wrap">
-            <img src="covers/jack-bros-virtual-boy-fr.webp" alt="Jack Bros. FR" class="game-card-cover-img" width="124" height="180" loading="lazy">
-          </div>
-          <div class="game-card-content">
-            <div class="game-card-platform-row">
-              <span class="game-platform-tag">
-                <img src="images/platforms/vb.webp" alt="Virtual Boy" class="game-platform-icon vb-icon" width="48" height="15" loading="lazy">
-                <span>Virtual Boy</span>
-              </span>
-            </div>
-            <h3 class="game-card-title">Jack Bros.</h3>
-            <p class="game-card-author">
-              Romhack &amp; Traduction : <strong>chenetulipe</strong>
-            </p>
-            <p class="game-card-desc">
-              Action-labyrinthe déjanté où Jack Frost, Pyro Jack et Jack Skelton visitent le monde des humains pour Halloween. Ils doivent franchir les étages et regagner le Monde des Ténèbres avant minuit.
-            </p>
-            <div class="game-card-actions">
-              <a href="https://github.com/Grimoire-du-Coeur/JackBros-FR-VB" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Dépôt GitHub</a>
-              <button type="button" class="btn btn-surface" onclick="openGameModal('Jack Bros.')">Voir la fiche</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Jeu 4 : SMT: Synchronicity Prologue -->
-        <article class="creation-game-card">
-          <div class="game-card-cover-wrap">
-            <img src="covers/shin-megami-tensei-synchronicity-prologue-pc-fr.webp" alt="SMT: Synchronicity Prologue FR" class="game-card-cover-img" width="124" height="180" loading="lazy">
-          </div>
-          <div class="game-card-content">
-            <div class="game-card-platform-row">
-              <span class="game-platform-tag">
-                <img src="images/platforms/windows.webp" alt="PC Windows" class="game-platform-icon" width="48" height="18" loading="lazy">
-                <span>PC Windows</span>
-              </span>
-              <span style="font-size: 0.72rem; font-weight: 700; color: #4ade80; background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.3); border-radius: 9999px; padding: 0.15rem 0.55rem; text-transform: uppercase;">Patch v1 Dispo</span>
-            </div>
-            <h3 class="game-card-title">SMT: Synchronicity</h3>
-            <p class="game-card-author">
-              Traduction : <strong>gc_ultimate &amp; chenetulipe</strong>
-            </p>
-            <p class="game-card-desc">
-              Action-plateformer 2D nerveux créé par Team Ladybug où Jack Frost et Pyro Jack explorent un monde gelé, affrontant pièges et démons légendaires du panthéon Shin Megami Tensei.
-            </p>
-            <div class="game-card-actions">
-              <a href="https://github.com/gc-ultimate117/SMT-Synchronicity-FR-PC" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Dépôt GitHub (v1)</a>
-              <button type="button" class="btn btn-surface" onclick="openGameModal('Shin Megami Tensei: Synchronicity Prologue')">Voir la fiche</button>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- PROJET WEB : PERSONADLE (DESIGN AUTHENTIQUE BANNIÈRE DISCORD) -->
-      <article class="community-banner-card personadle-card">
-        <div class="community-banner-main">
-          <div class="community-avatar-wrap">
-            <img src="images/personadle_icon.webp" alt="PersonaDLE" class="community-avatar-img" width="84" height="84" loading="lazy">
-          </div>
-          <div class="community-info">
-            <div class="community-title-row">
-              <h3 class="community-server-title">PersonaDLE</h3>
-              <span class="community-tag">personadle.net</span>
-            </div>
-            <p class="community-server-desc">
-              Quiz interactif en ligne créé par Hamza. Testez votre culture Shin Megami Tensei et Persona à travers 6 épreuves thématiques : Silhouette, All-Out Attack, Blind Test musical et devinettes de démons.
-            </p>
-            <div class="community-meta-row">
-              <div class="community-stat stat-online">
-                <span class="pulse-dot"></span>
-                <strong>6 Épreuves</strong>
-                <span>En ligne</span>
-              </div>
-              <div class="community-stat stat-members">
-                <strong>Quiz Gratuit</strong>
-                <span>Web &amp; Mobile</span>
-              </div>
-              <div class="community-creator">
-                <span>Développé par <strong>@Hamza</strong></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="community-actions">
-          <a href="https://www.personadle.net/" target="_blank" rel="noopener noreferrer" class="btn btn-discord-main">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            <span>Jouer à PersonaDLE</span>
-          </a>
-          <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="btn btn-discord-secondary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            <span>Salons Discord Dédiés</span>
-          </a>
+          <button class="cover" type="button" data-open="persona-2-innocent-sin-psp-fr" aria-label="Fiche de Persona 2: Innocent Sin"><img src="covers/persona-2-innocent-sin-psp-fr.webp" alt="" loading="lazy" width="200" height="300"></button>
         </div>
       </article>
-    </div>
-  </section>
 
-  <!-- ========================================================================= -->
-  <!-- UNIVERSO ATLUS FR (Carrousels Proportioned, 33 Jaquettes Téléchargées)     -->
-  <!-- ========================================================================= -->
-  <section class="universo-section" id="universo">
-    <div class="universo-header-wrapper">
-      <div class="head-eyebrow">RÉPERTOIRE DE TRADUCTION COMMUNAUTAIRE</div>
-      <h2 class="universo-title">UNIVERSO <span>ATLUS</span> FR</h2>
-      <p class="universo-intro">
-        Hommage direct au portail conçu par nos confrères brésiliens de <a href="https://www.phantasietranslate.com.br/universo-atlus" target="_blank" rel="noopener noreferrer">Phantasie Translate</a>. <strong>Quels jeux Atlus sont sortis ou traduits en français ?</strong> Retrouvez ici la totalité des 50+ jeux et médias de l'univers Atlus disponibles en français : localisations officielles (<em>Persona 3 Reload</em>, <em>Persona 4 Golden</em>, <em>Persona 5 Royal</em>, trilogie <em>Etrian Odyssey HD</em> I, II et III, <em>Metaphor: ReFantazio</em>, <em>Catherine</em>, <em>Trauma Center</em>...), fan-traductions terminées et projets communautaires en cours.
-      </p>
-
-      <!-- Barre de Recherche Instantanée Universo -->
-      <div class="universo-search-container" role="search">
-        <div class="universo-search-input-wrapper">
-          <svg class="universo-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input 
-            type="search" 
-            id="universoSearchInput" 
-            class="universo-search-input" 
-            placeholder="Rechercher un jeu, une console, un traducteur (ex: Innocent Sin, SNES, Terminus, PSP...)" 
-            autocomplete="off" 
-            spellcheck="false" 
-            aria-label="Rechercher un jeu dans le catalogue Universo Atlus FR"
-          >
-          <button id="universoSearchClear" class="universo-search-clear" aria-label="Effacer la recherche" title="Effacer la recherche" style="display: none;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
+      <article class="feature" data-lb-actions="&lt;a class=&quot;btn btn-heart&quot; href=&quot;p1/&quot;&gt;Page de la traduction&lt;/a&gt;&lt;button class=&quot;btn btn-line&quot; type=&quot;button&quot; data-open=&quot;persona-1-psp-fr&quot;&gt;Fiche du jeu&lt;/button&gt;">
+        <img class="bg" src="images/series/persona-1-psp.webp" alt="" loading="lazy" decoding="async" width="1200" height="1800" style="object-position:50% 78%">
+        <div class="wrap">
+          <div>
+            <h3>Shin Megami Tensei: Persona</h3>
+            <p class="meta"><span>PSP, jouable sur PPSSPP</span><span class="status" data-status-of="persona-1-psp-fr"></span></p>
+            <p class="credit">Traduit par <b>Hamza</b> et l'équipe du Grimoire</p>
+            <p class="syn">Le tout premier Persona, dans sa version PSP, n'est jamais sorti en français. Tout le texte est désormais traduit, accents compris : l'équipe relit et teste avant la sortie du patch. À Mikage-cho, des lycéens tentent un rituel et se réveillent avec le pouvoir d'invoquer leur Persona, pendant que la corporation SEBEC livre la ville aux démons.</p>
+            <div class="actions">
+              <a class="btn btn-heart" href="p1/">Page de la traduction</a>
+              <button class="btn btn-line" type="button" data-open="persona-1-psp-fr">Fiche du jeu</button>
+            </div>
+            <div class="shots three"><a href="images/captures/shin-megami-tensei-persona-psp-fr-menu-titre.webp" data-lb="p1"><img src="images/captures/mini/shin-megami-tensei-persona-psp-fr-menu-titre.webp" alt="Menu titre de Shin Megami Tensei: Persona en français (PSP)" loading="lazy" decoding="async" width="1280" height="720"></a><a href="images/captures/shin-megami-tensei-persona-psp-fr-dialogue-eleve-arrogant.webp" data-lb="p1"><img src="images/captures/mini/shin-megami-tensei-persona-psp-fr-dialogue-eleve-arrogant.webp" alt="Dialogue en français : « Héhéhé… Y a plus là-dedans qu&#x27;une simple blague ! »" loading="lazy" decoding="async" width="1280" height="720"></a><a href="images/captures/shin-megami-tensei-persona-psp-fr-citation-papillon.webp" data-lb="p1"><img src="images/captures/mini/shin-megami-tensei-persona-psp-fr-citation-papillon.webp" alt="Citation d&#x27;ouverture : « Jadis, je rêvai être un papillon. »" loading="lazy" decoding="async" width="1280" height="720"></a></div>
+            <p class="shots-caption">Captures de la traduction : cliquez pour agrandir.</p>
+          </div>
+          <button class="cover" type="button" data-open="persona-1-psp-fr" aria-label="Fiche de Shin Megami Tensei: Persona"><img src="covers/persona-1-psp-fr.webp" alt="" loading="lazy" width="200" height="300"></button>
         </div>
-        <div id="universoSearchFeedback" class="universo-search-feedback" style="display: none;" aria-live="polite"></div>
+      </article>
+
+      <article class="feature">
+        <img class="bg" src="images/series/smt-ii-hero.webp" alt="" loading="lazy" decoding="async" width="1920" height="620" style="object-position:75% 40%">
+        <div class="wrap">
+          <div>
+            <h3>Shin Megami Tensei II</h3>
+            <p class="meta"><span>PlayStation (version de 2002)</span><span class="status" data-status-of="shin-megami-tensei-ii-psx-fr"></span></p>
+            <p class="credit">Un projet en duo du <b>Grimoire du Cœur</b> et de l'équipe <b>MegaTen [FR]</b>, d'après la traduction anglaise de Roman215</p>
+            <p class="syn">Tokyo, bien des années après la Grande Destruction. Hawk, un combattant sans mémoire, se réveille dans les bas-fonds de Valhalla et doit choisir entre la Loi des Messiens et le Chaos des Gaïens. Jamais sorti hors du Japon. Le projet vient de démarrer : chaque ligne traduite se voit tout de suite en jeu, et tout le monde peut participer.</p>
+            <div class="actions">
+              <a class="btn btn-heart" href="https://github.com/Grimoire-du-Coeur/SMT-II-FR-PSX" target="_blank" rel="noopener noreferrer">Suivre le projet sur GitHub</a>
+              <a class="btn btn-line" href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">Discord MegaTen [FR]</a>
+              <button class="btn btn-line" type="button" data-open="shin-megami-tensei-ii-psx-fr">Fiche du jeu</button>
+            </div>
+          </div>
+          <button class="cover" type="button" data-open="shin-megami-tensei-ii-psx-fr" aria-label="Fiche de Shin Megami Tensei II"><img src="covers/shin-megami-tensei-ii-psx-fr.webp" alt="" loading="lazy" width="200" height="300"></button>
+        </div>
+      </article>
+
+      <article class="feature">
+        <img class="bg" src="images/series/synchronicity-jeu.webp" alt="" loading="lazy" decoding="async" width="1280" height="720" style="object-position:60% 50%">
+        <div class="wrap">
+          <div>
+            <h3>SMT: Synchronicity Prologue</h3>
+            <p class="meta"><span>PC Windows, jeu gratuit</span><span class="status" data-status-of="shin-megami-tensei-synchronicity-prologue-pc-fr"></span></p>
+            <p class="credit">Traduit par <b>gc_ultimate et chenetulipe</b></p>
+            <p class="syn">Un jeu de plateforme et d'action en 2D réalisé par la Team Ladybug pour Atlus. Jack Frost et Pyro Jack traversent un monde gelé, entre pièges et démons du panthéon Shin Megami Tensei. Le patch v1 traduit tout le jeu.</p>
+            <div class="actions">
+              <a class="btn btn-heart" href="https://github.com/gc-ultimate117/SMT-Synchronicity-FR-PC" target="_blank" rel="noopener noreferrer">Télécharger la v1</a>
+              <button class="btn btn-line" type="button" data-open="shin-megami-tensei-synchronicity-prologue-pc-fr">Fiche du jeu</button>
+            </div>
+          </div>
+          <button class="cover" type="button" data-open="shin-megami-tensei-synchronicity-prologue-pc-fr" aria-label="Fiche de Synchronicity Prologue"><img src="covers/shin-megami-tensei-synchronicity-prologue-pc-fr.webp" alt="" loading="lazy" width="200" height="300"></button>
+        </div>
+      </article>
+
+      <article class="feature" data-lb-actions="&lt;a class=&quot;btn btn-heart&quot; href=&quot;https://github.com/Grimoire-du-Coeur/JackBros-FR-VB/releases/latest&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Télécharger le patch v1.0&lt;/a&gt;&lt;button class=&quot;btn btn-line&quot; type=&quot;button&quot; data-open=&quot;jack-bros-virtual-boy-fr&quot;&gt;Fiche du jeu&lt;/button&gt;">
+        <img class="bg pixel" src="images/captures/jack-bros-virtual-boy-fr-ecran-titre.webp" alt="" loading="lazy" decoding="async" width="1532" height="896" style="object-position:50% 0%">
+        <div class="wrap">
+          <div>
+            <h3>Jack Bros.</h3>
+            <p class="meta"><span>Virtual Boy</span><span class="status" data-status-of="jack-bros-virtual-boy-fr"></span></p>
+            <p class="credit">Romhack et traduction par <b>chenetulipe</b></p>
+            <p class="syn">Le seul Megami Tensei sorti sur Virtual Boy, en 1995. Jack Frost, Pyro Jack et Jack Skelton se sont trop amusés chez les humains pour Halloween : il faut descendre les étages du labyrinthe et rentrer au Monde des Ténèbres avant minuit. La traduction v1.0 est complète.</p>
+            <div class="actions">
+              <a class="btn btn-heart" href="https://github.com/Grimoire-du-Coeur/JackBros-FR-VB/releases/latest" target="_blank" rel="noopener noreferrer">Télécharger le patch v1.0</a>
+              <button class="btn btn-line" type="button" data-open="jack-bros-virtual-boy-fr">Fiche du jeu</button>
+            </div>
+            <div class="shots three"><a href="images/captures/jack-bros-virtual-boy-fr-ecran-titre.webp" data-lb="jb"><img class="pixel" src="images/captures/mini/jack-bros-virtual-boy-fr-ecran-titre.webp" alt="Écran titre de Jack Bros. en français (Virtual Boy)" loading="lazy" decoding="async" width="1530" height="890"></a><a href="images/captures/jack-bros-virtual-boy-fr-dialogue-pixie.webp" data-lb="jb"><img class="pixel" src="images/captures/mini/jack-bros-virtual-boy-fr-dialogue-pixie.webp" alt="Pixie : « Jack, que fais-tu ? Il est l&#x27;heure pour toi de rentrer ! »" loading="lazy" decoding="async" width="1530" height="890"></a><a href="images/captures/jack-bros-virtual-boy-fr-foret-des-fees.webp" data-lb="jb"><img class="pixel" src="images/captures/mini/jack-bros-virtual-boy-fr-foret-des-fees.webp" alt="Jack Bros. : le niveau de la Forêt des Fées" loading="lazy" decoding="async" width="1530" height="890"></a></div>
+            <p class="shots-caption">Captures du patch en jeu : cliquez pour agrandir.</p>
+          </div>
+          <button class="cover" type="button" data-open="jack-bros-virtual-boy-fr" aria-label="Fiche de Jack Bros."><img src="covers/jack-bros-virtual-boy-fr.webp" alt="" loading="lazy" width="200" height="300"></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="duo" id="communaute" aria-label="Communauté">
+      <div>
+        <img src="images/discord_icon.webp" id="discord-server-icon" alt="Icône du serveur Discord Persona : Le Grimoire du Cœur" width="76" height="76" loading="lazy">
+        <div>
+          <h3>Le serveur Discord</h3>
+          <p class="counts"><b id="stat-members-card">2 900</b> membres, <span class="pulse" aria-hidden="true"></span><b id="stat-online-card">700</b> en ligne</p>
+          <p>Fondé le 1er août 2025 et dirigé par Vikmor. On y suit les traductions en direct, avec un salon par jeu Atlus, de l'entraide pour installer les patchs, des fanarts et des événements.</p>
+          <div class="actions">
+            <a class="btn btn-heart" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Rejoindre le serveur</a>
+            <button class="btn btn-line" type="button" id="btnCopyInvite"><span id="copyInviteText">Copier l'invitation</span></button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="images/personadle_icon.webp" alt="Logo de PersonaDLE" width="76" height="76" loading="lazy">
+        <div>
+          <h3>PersonaDLE</h3>
+          <p>Le jeu quotidien créé par Hamza : devinez un personnage de Persona en six modes (classique, emoji, silhouette, musique, All-Out Attack, Personae), avec classements et séries de victoires.</p>
+          <div class="actions">
+            <a class="btn btn-line" href="https://www.personadle.net/" target="_blank" rel="noopener noreferrer">Jouer sur personadle.net</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="universo" aria-labelledby="univTitle">
+      <div class="wrap section-head">
+        <h2 id="univTitle">Universo Atlus FR</h2>
+        <p><strong>Quels jeux Atlus sont sortis ou traduits en français ?</strong> Toutes les œuvres de l'univers Megami Tensei et des autres séries Atlus que l'on peut lire, regarder ou jouer en français : les localisations officielles (Persona 3 Reload, Persona 4 Golden, Persona 5 Royal, Metaphor: ReFantazio, la trilogie Etrian Odyssey HD…), les fan-traductions terminées et les projets en cours. Un hommage au portail de nos confrères brésiliens de <a href="https://www.phantasietranslate.com.br/universo-atlus" target="_blank" rel="noopener noreferrer">Phantasie Translate</a>.</p>
       </div>
 
-      <!-- Filtres -->
-      <div class="filter-pills-row" role="group" aria-label="Filtrer par statut de projet">
-        <button class="filter-btn active" data-filter="all" aria-pressed="true">
-          <span>Tous les projets</span>
-          <span class="filter-count" id="count-all">50</span>
-        </button>
-        <button class="filter-btn pill-yellow" data-filter="yellow" aria-pressed="false">
-          <span>Fan Trad Terminée</span>
-          <span class="filter-count" id="count-yellow">8</span>
-        </button>
-        <button class="filter-btn pill-orange" data-filter="orange" aria-pressed="false">
-          <span>Fan Trad en Cours</span>
-          <span class="filter-count" id="count-orange">6</span>
-        </button>
-        <button class="filter-btn pill-green" data-filter="green" aria-pressed="false">
-          <span>Traductions Officielles</span>
-          <span class="filter-count" id="count-green">37</span>
-        </button>
-        <button class="filter-btn pill-fav" data-filter="favorites" id="filterBtnFav" aria-label="Filtrer par favoris" aria-pressed="false">
-          <svg class="pill-fav-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          <span>Mes Favoris</span>
-          <span class="filter-count" id="count-fav">0</span>
-        </button>
+      <div class="tools">
+        <div class="wrap">
+          <div class="search" id="searchBox" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="universoSearchInput" placeholder="Un jeu, une console, un traducteur…" autocomplete="off" spellcheck="false" aria-label="Chercher dans l'Universo Atlus FR">
+            <button class="clear" type="button" id="searchClear" aria-label="Effacer la recherche"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrer par statut" id="filters">
+            <button type="button" data-filter="all" aria-pressed="true"><span class="status all">Tout</span><span class="n" data-count="all"></span></button>
+            <button type="button" data-filter="green" aria-pressed="false"><span class="status official">Officielles</span><span class="n" data-count="green"></span></button>
+            <button type="button" data-filter="yellow" aria-pressed="false"><span class="status done">Fan-trads terminées</span><span class="n" data-count="yellow"></span></button>
+            <button type="button" data-filter="orange" aria-pressed="false"><span class="status wip">Fan-trads en cours</span><span class="n" data-count="orange"></span></button>
+            <button type="button" data-filter="favorites" aria-pressed="false"><span class="status fav">Mes favoris</span><span class="n" data-count="favorites"></span></button>
+          </div>
+          <label class="jump"><span class="sr-only">Aller à une série</span><select id="seriesJump"><option value="">Aller à une série</option></select></label>
+          <p class="feedback" id="searchFeedback" aria-live="polite"></p>
+        </div>
       </div>
-    </div>
 
-    <!-- Conteneur dynamique des Carrousels -->
-    <div class="catalog-list" id="universo-catalog">
-      <!-- Injecté par JavaScript -->
-    </div>
-  </section>
+      <div id="universo-catalog"></div>
+    </section>
 
   </main>
 
-  <!-- Modale de Détails d'une Œuvre -->
-  <div class="modal-layer" id="gameModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" aria-label="Détails de l'œuvre" inert style="display: none;">
-    <div class="modal-window">
-      <button class="modal-dismiss-btn" id="closeModal" aria-label="Fermer" title="Fermer la fiche">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-      <div class="modal-layout">
-        <div class="modal-cover-col">
-          <img id="modalCover" src="covers/persona-2-innocent-sin-psp-fr.webp" alt="Jaquette" class="modal-cover-img" width="240" height="360" loading="eager" decoding="async">
-        </div>
-        <div class="modal-details-col">
-          <div class="modal-header-strip">
-            <span class="modal-badge-tag" id="modalBadge" style="display:none;" aria-hidden="true"></span>
-            <span class="modal-series-path" id="modalSeries">SÉRIE / SOUS-CATÉGORIE</span>
-          </div>
-          <h3 class="modal-item-title" id="modalTitle">Titre de l'œuvre</h3>
-          <div id="modalPlatform"></div>
-          <div id="modalTrad" style="display:none;"></div>
-          <p class="modal-notes-paragraph" id="modalNotes">Détails et historique du projet de traduction...</p>
-          <div class="modal-buttons-row" id="modalActions">
-            <!-- Injecté par JavaScript -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <footer class="foot">
+    <div class="wrap">
       <div>
-        <h3 class="footer-brand-h3">PERSONA : LE GRIMOIRE DU CŒUR</h3>
-        <p class="footer-brand-p">
-          Portail communautaire et centre d'archivage bénévole fondé, conçu et développé par chenetulipe pour les projets de traduction et les passionnés de Shin Megami Tensei et Persona en France.
-        </p>
-        <div class="footer-quick-links">
-          <a href="#accueil">Accueil</a>
-          <a href="#universo">Universo Atlus</a>
-          <a href="p2is/index.html">Patch P2IS</a>
-          <a href="patcher/index.html">Patcher Web</a>
-          <a href="partenaires.html">Partenaires</a>
-          <a href="changelog.html">Changelog</a>
-          <a href="mentions-legales.html#mentions">Mentions Légales</a>
-          <a href="mentions-legales.html#cgu">Conditions Générales (CGU)</a>
-          <a href="mentions-legales.html#confidentialite">Confidentialité (RGPD)</a>
-        </div>
+        <img class="foot-logo" src="images/logo-96.webp" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
       </div>
       <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-nav-list">
-          <li><a href="#accueil">Le Grimoire</a></li>
-          <li><a href="#communaute">Discord & Projets</a></li>
-          <li><a href="#universo">Universo Atlus FR</a></li>
-          <li><a href="patcher/index.html">Patcher Web (.xdelta / .ips)</a></li>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="./#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="faq.html">F.A.Q et installation</a></li>
+          <li><a href="patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="./#universo">Universo Atlus FR</a></li>
           <li><a href="partenaires.html">Partenaires</a></li>
-          <li><a href="changelog.html">Changelog du Site</a></li>
-          <li><a href="mentions-legales.html#mentions">Mentions Légales</a></li>
-          <li><a href="mentions-legales.html#cgu">Conditions Générales (CGU)</a></li>
-          <li><a href="mentions-legales.html#confidentialite">Politique de Confidentialité</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer-heading">Projets Notables</h4>
-        <ul class="footer-nav-list">
-          <li><a href="p2is/index.html">Persona 2 Innocent Sin (PSP)</a></li>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
           <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
-          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium (SMT IV)</a></li>
-          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad (P2 EP)</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
         </ul>
       </div>
-    </div>
-    <div class="footer-legalese">
-      Persona, Shin Megami Tensei et l'ensemble des titres, logos et personnages associés sont la propriété exclusive de © ATLUS / SEGA. Ce site bénévole a pour seule vocation de documenter les traductions francophones et d'animer la communauté de fans.
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
 
-  <script src="data.min.js?v=14.4" defer></script>
-  <script src="app.min.js?v=14.6" defer></script>
+  <div class="scrim" id="scrim"></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true"></aside>
 
-  <script>
-    // Les pages secondaires pointent vers index.html#synchronicity pour ouvrir la fiche
-    // du patch SMT: Synchronicity Prologue. L'ancre n'existe nulle part dans le DOM :
-    // sans ce relais, le bouton "Voir la fiche" deposait juste le visiteur en haut
-    // de l'accueil, sans rien ouvrir. Les scripts sont en defer, donc ils ont fini
-    // de s'executer quand DOMContentLoaded se declenche.
-    window.addEventListener('DOMContentLoaded', function () {
-      if (window.location.hash !== '#synchronicity') return;
-      if (typeof window.openSynchronicityModal === 'function') window.openSynchronicityModal();
-    });
-  </script>
+  <script src="data.min.js?v=17.2" defer></script>
+  <script src="grimoire.js?v=17.2" defer></script>
+  <script src="pages.js?v=17.2" defer></script>
 </body>
 </html>

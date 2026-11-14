@@ -1,0 +1,195 @@
+/* Pages secondaires : menu mobile, galerie, dernière version du patch, recherche dans la F.A.Q. */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* site ouvert directement depuis le disque (file://) : un lien vers un dossier (« p2is/ », « ./ »)
+     afficherait la liste des fichiers ; on vise son index.html. En ligne, rien ne change. */
+  if (location.protocol === "file:") {
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (/^[a-z]+:|^\/\//i.test(href) || href.startsWith("#")) return;
+      const [path, hash] = href.split("#");
+      if (path === "" || path.endsWith("/")) a.setAttribute("href", path + "index.html" + (hash !== undefined ? "#" + hash : ""));
+    }, true);
+  }
+
+  /* menu mobile */
+  const toggle = $("#navToggle"), nav = $("#siteNav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+    });
+    nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
+  }
+
+  /* illustrations suivantes de l'accueil : chargées après la page, pour ne pas retarder la première */
+  const later = $$("img[data-src]");
+  if (later.length) addEventListener("load", () => setTimeout(() => later.forEach(im => { im.src = im.dataset.src; }), 1200));
+
+  /* visionneuse : toute image marquée data-lb s'agrandit dans la page.
+     Les images d'un même groupe (data-lb="nom") défilent ensemble ; le conteneur [data-lb-actions]
+     le plus proche fournit les boutons affichés sous l'image (fiche du jeu, installation…). */
+  const triggers = $$("[data-lb]");
+  if (triggers.length) {
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Image agrandie");
+    box.innerHTML = `<div class="lb-stage"><img alt="" decoding="async"></div>
+      <div class="lb-bar"><p class="lb-cap"></p><span class="lb-count"></span><div class="lb-actions"></div></div>
+      <button class="lb-close" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="lb-nav lb-prev" type="button" aria-label="Image précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="lb-nav lb-next" type="button" aria-label="Image suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    document.body.appendChild(box);
+    const img = $("img", box), cap = $(".lb-cap", box), count = $(".lb-count", box), acts = $(".lb-actions", box);
+    let group = [], i = 0, last = null;
+    const srcOf = t => t.dataset.full || t.getAttribute("href") || $("img", t).src;
+    const show = n => {
+      i = (n + group.length) % group.length;
+      const t = group[i], im = $("img", t);
+      img.src = srcOf(t);
+      img.alt = im ? im.alt : "";
+      img.classList.toggle("pixel", !!(im && im.classList.contains("pixel")));
+      cap.textContent = img.alt;
+      count.textContent = group.length > 1 ? `${i + 1} / ${group.length}` : "";
+      box.classList.toggle("single", group.length < 2);
+      // précharge la suivante pour un défilement sans attente
+      if (group.length > 1) { const p = new Image(); p.src = srcOf(group[(i + 1) % group.length]); }
+    };
+    const open = t => {
+      last = t;
+      group = triggers.filter(x => x.dataset.lb === t.dataset.lb);
+      const holder = t.closest("[data-lb-actions]");
+      acts.innerHTML = holder ? holder.dataset.lbActions : "";
+      show(group.indexOf(t));
+      box.classList.add("open");
+      document.documentElement.classList.add("locked");
+      $(".lb-close", box).focus({ preventScroll: true });
+    };
+    const close = () => { box.classList.remove("open"); document.documentElement.classList.remove("locked"); if (last) last.focus({ preventScroll: true }); };
+    triggers.forEach(t => t.addEventListener("click", e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); open(t); }));
+    $(".lb-close", box).onclick = close;
+    $(".lb-prev", box).onclick = () => show(i - 1);
+    $(".lb-next", box).onclick = () => show(i + 1);
+    acts.addEventListener("click", e => { if (e.target.closest("a, button")) close(); });
+    box.addEventListener("click", e => { if (e.target === box || e.target.classList.contains("lb-stage")) close(); });
+    let x0 = null;
+    box.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", e => {
+      if (x0 === null || group.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener("keydown", e => {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") show(i + 1);
+      if (e.key === "ArrowLeft") show(i - 1);
+    });
+  }
+
+  /* dernière version du patch : lue sur GitHub, la page garde ses valeurs si l'appel échoue */
+  const rel = $$("[data-release]");
+  if (rel.length) {
+    const KEY = "p2is_latest_release_v1";
+    const apply = r => {
+      if (!r || !r.tag) return;
+      const date = new Date(r.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      rel.forEach(el => {
+        const k = el.dataset.release;
+        if (k === "version") el.textContent = r.tag.replace(/^v\.?/, "v").replace("-beta", " bêta");
+        if (k === "date") el.textContent = date;
+        if (k === "size" && r.size) el.textContent = Math.round(r.size / 1048576) + " Mo";
+        if (k === "link" && r.asset) el.href = r.asset;
+      });
+    };
+    try { const c = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (c) apply(c); } catch (e) {}
+    fetch("https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP/releases?per_page=1")
+      .then(r => r.ok ? r.json() : null)
+      .then(list => {
+        const r = list && list[0];
+        if (!r) return;
+        const x = (r.assets || []).find(a => /\.xdelta$/i.test(a.name));
+        const data = { tag: r.tag_name, date: r.published_at, asset: x ? x.browser_download_url : r.html_url, size: x ? x.size : 0 };
+        apply(data);
+        try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+        // notes de version : une version sortie après la génération de la page est ajoutée en tête
+        const tl = $(".timeline[data-releases]");
+        const id = r.tag_name.replace(/\./g, "-");
+        if (tl && !document.getElementById(id)) {
+          const li = document.createElement("li");
+          li.id = id;
+          li.className = "fresh";
+          li.innerHTML = `<div class="when"><b></b><time></time><span class="latest">Dernière version</span></div><div class="body"><h3></h3><p>Cette version vient de sortir : ses notes complètes sont sur GitHub.</p><p><a class="btn btn-heart" target="_blank" rel="noopener noreferrer">Voir la version sur GitHub</a></p></div>`;
+          $("b", li).textContent = r.tag_name.replace(/^v\.?/, "v").replace("-beta", " bêta");
+          $("time", li).textContent = new Date(r.published_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+          $("h3", li).textContent = r.name || r.tag_name;
+          $("a", li).href = r.html_url;
+          $$(".latest", tl).forEach(x => x.remove());
+          tl.prepend(li);
+        }
+      })
+      .catch(() => {});
+  }
+
+  /* vidéos YouTube : le lecteur se lance dans la page au clic (youtube-nocookie, rien n'est chargé avant) */
+  $$(".videos a[data-yt]").forEach(a => a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = $(".thumb", a);
+    if (box.classList.contains("playing")) return;
+    box.classList.add("playing");
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+    f.title = a.textContent.trim();
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  }));
+
+  /* sous-menu du patch : « Installer » s'allume quand sa section est à l'écran */
+  const inst = document.getElementById("installer");
+  const subPatch = $('.subnav a[href="index.html"]'), subInst = $('.subnav a[href="index.html#installer"]');
+  if (inst && subPatch && subInst) {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { subInst.setAttribute("aria-current", "page"); subPatch.removeAttribute("aria-current"); }
+      else if (e.boundingClientRect.top > 0) { subPatch.setAttribute("aria-current", "page"); subInst.removeAttribute("aria-current"); }
+    }), { rootMargin: "-30% 0px -60% 0px" }).observe(inst);
+  }
+
+  /* F.A.Q : recherche, catégorie active, ouverture depuis un lien #question */
+  const faq = $(".faq");
+  if (faq) {
+    const input = $("#faqSearch"), items = $$("details", faq), cats = $$(".faq-cat", faq), empty = $(".faq-empty");
+    const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const text = items.map(d => fold(d.textContent));
+    if (input) input.addEventListener("input", () => {
+      const q = fold(input.value.trim());
+      items.forEach((d, n) => {
+        const hit = !q || q.split(/\s+/).every(w => text[n].includes(w));
+        d.hidden = !hit;
+        if (q && hit) d.open = true;
+        if (!q) d.open = false;
+      });
+      cats.forEach(c => c.hidden = !$$("details:not([hidden])", c).length);
+      if (empty) empty.hidden = !!$$("details:not([hidden])", faq).length;
+    });
+    const openHash = () => {
+      const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView({ block: "start" }); }
+    };
+    addEventListener("hashchange", openHash);
+    openHash();
+    const links = $$(".faq-side a");
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-35% 0px -60% 0px" });
+    cats.forEach(c => obs.observe(c));
+  }
+})();

@@ -5,16 +5,16 @@ const megatenData = [
     "title": "Shin Megami Tensei: Persona",
     "platform": "PSP",
     "notes": "À l'académie Saint Hermelin de Mikage-cho, une bande de lycéens teste le rituel urbain « Persona » et sombre dans l'inconscience. Réveillés par l'entité Philemon avec le pouvoir d'invoquer leurs Personas, ils découvrent leur ville coupée du monde et envahie de démons après la dérive du Deva System de la corporation SEBEC. Le titre propose deux campagnes distinctes : la trame principale SEBEC et la route occulte de la Reine des Neiges (Snow Queen Quest).",
-    "traduction": "Hamza (CodeByHaamza)",
+    "traduction": "Hamza & Le Grimoire du Cœur",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei%3A_Persona",
-    "links": "https://github.com/CodeByHaamza/P1-FR-PSP",
+    "links": "https://github.com/Grimoire-du-Coeur/P1-FR-PSP",
     "status": "orange",
     "folder_name": "persona-1-psp-fr",
     "coverUrl": "covers/persona-1-psp-fr.webp",
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "Hamza (CodeByHaamza)"
+    "localization": "Hamza & Le Grimoire du Cœur"
   },
   {
     "series": "Persona",
@@ -213,6 +213,23 @@ const megatenData = [
     "developer": "Atlus",
     "publisher": "Atlus",
     "localization": "yo_2ds"
+  },
+  {
+    "stores": [],
+    "wiki": "https://megamitensei.fandom.com/wiki/Persona_Q2:_New_Cinema_Labyrinth",
+    "developer": "Atlus",
+    "series": "Persona",
+    "subcategory": "Spin-offs Persona",
+    "title": "Persona Q2: New Cinema Labyrinth",
+    "platform": "Nintendo 3DS",
+    "notes": "Les héros de Persona 3, 4 et 5 se retrouvent piégés dans un mystérieux cinéma. Chaque salle projette un film qui devient un labyrinthe à explorer, à cartographier soi-même au stylet comme dans Etrian Odyssey. Sorti en 2018 au Japon et en 2019 en Europe, uniquement en anglais. Une fan-traduction française est en cours, menée par Tyron.",
+    "traduction": "Tyron",
+    "localization": "Tyron (fan-traduction en cours)",
+    "links": "https://github.com/tyron2611",
+    "status": "orange",
+    "folder_name": "persona-q2-new-cinema-labyrinth-fr",
+    "coverUrl": "covers/persona-q2-new-cinema-labyrinth-fr.webp",
+    "publisher": "Atlus"
   },
   {
     "series": "Persona",
@@ -656,6 +673,23 @@ const megatenData = [
     "localization": "Terminus Traduction"
   },
   {
+    "stores": [],
+    "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_II",
+    "developer": "Atlus",
+    "series": "Shin Megami Tensei",
+    "subcategory": "Jeux Principaux Shin Megami Tensei",
+    "title": "Shin Megami Tensei II",
+    "platform": "PSX",
+    "notes": "Tokyo, bien des années après la Grande Destruction. Un combattant sans mémoire que l'on appelle Hawk se réveille dans les bas-fonds de Valhalla, à l'ombre du Centre et de son Millénium promis. Entre la Loi des Messiens, le Chaos des Gaïens et ceux qui refusent l'un comme l'autre, c'est à lui de choisir. Sorti sur Super Famicom en 1994 puis refait sur PlayStation en 2002, le jeu n'a jamais quitté le Japon. Le Grimoire du Cœur en prépare la traduction française, accents compris, sur la base de la traduction anglaise de Roman215 ; chacun peut participer depuis GitHub.",
+    "traduction": "Le Grimoire du Cœur",
+    "localization": "Le Grimoire du Cœur (d'après la traduction anglaise de Roman215)",
+    "links": "https://github.com/Grimoire-du-Coeur/SMT-II-FR-PSX",
+    "status": "orange",
+    "folder_name": "shin-megami-tensei-ii-psx-fr",
+    "coverUrl": "covers/shin-megami-tensei-ii-psx-fr.webp",
+    "publisher": "Atlus"
+  },
+  {
     "series": "Shin Megami Tensei",
     "subcategory": "Jeux Principaux Shin Megami Tensei",
     "title": "Shin Megami Tensei IV",
@@ -853,14 +887,14 @@ const megatenData = [
   },
   {
     "series": "Shin Megami Tensei",
-    "subcategory": "Jeux Dérivés & Spin-offs SMT",
+    "subcategory": "Jeux Annexes Shin Megami Tensei",
     "title": "Shin Megami Tensei: Synchronicity Prologue",
     "platform": "PC",
     "notes": "Metroidvania d'action 2D officiel développé par Team Ladybug mettant en scène Jack Frost et Pyro Jack dans une mission au cœur du laboratoire Schwarzwelt. Patch français v1 complet disponible, mené par gc_ultimate & chenetulipe.",
-    "traduction": "gc_ultimate & chenetulipe",
+    "traduction": "gc_ultimate & chenetulipe (fan-traduction, patch v1)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei%3A_Synchronicity_Prologue",
     "links": "https://github.com/gc-ultimate117/SMT-Synchronicity-FR-PC",
-    "status": "green",
+    "status": "yellow",
     "folder_name": "shin-megami-tensei-synchronicity-prologue-pc-fr",
     "coverUrl": "covers/shin-megami-tensei-synchronicity-prologue-pc-fr.webp",
     "stores": [
@@ -872,7 +906,7 @@ const megatenData = [
     ],
     "developer": "Team Ladybug & Den-faminico Gamer",
     "publisher": "Atlus (Projet Célébration SMT)",
-    "localization": "gc_ultimate & chenetulipe"
+    "localization": "gc_ultimate & chenetulipe (fan-traduction, patch v1)"
   },
   {
     "series": "Devil Summoner",
@@ -1018,10 +1052,10 @@ const megatenData = [
     "subcategory": "Romans Digital Devil Story",
     "title": "Digital Devil Story: Megami Tensei",
     "platform": "Roman",
-    "notes": "Publié en 1986 par Aya Nishitani avec les illustrations de Hiroyuki Kitazume chez Tokuma Shoten, ce roman de science-fiction occulte est l'œuvre fondatrice ayant donné naissance à toute la saga Megami Tensei. L'intrigue suit Akemi Nakajima, lycéen surdoué en informatique qui conçoit un programme d'invocation démoniaque pour se venger de ses persécuteurs, avant de devoir s'allier à Yumiko Shirasagi (la réincarnation de la déesse Izanami) face à la menace de Loki. Une traduction française amateur bénévole a été réalisée en 2010 sur Blogspot, couvrant l'intégralité du Tome 1 (Megami Tensei) ainsi que le premier chapitre du Tome 2 (Mato no Senshi).",
-    "traduction": "Traduction FR amateur (ddsfrtrad)",
+    "notes": "Le roman d'Aya Nishitani, publié en 1986 chez Tokuma Shoten, où le lycéen Akemi Nakajima invoque des démons avec un programme informatique : c'est l'origine de toute la saga Megami Tensei. Deux traductions françaises existent. La première, publiée en 2010 sur le blog ddsfrtrad, couvre le tome 1 et le premier chapitre du tome 2 ; elle n'a plus bougé depuis et son texte a vieilli. Depuis octobre 2026, Arsenetheiv en fait une nouvelle sur le blog Digital Devil Story : Trad fr, pour les tomes 1 (Megami Tensei) et 2 (Le Guerrier de la cité démoniaque), au rythme d'environ un chapitre par mois.",
+    "traduction": "Arsenetheiv (nouvelle traduction, 2026) ; ddsfrtrad (première traduction, 2010)",
     "wiki": "https://megamitensei.fandom.com/wiki/Digital_Devil_Story:_Megami_Tensei_(Novel)",
-    "links": "https://ddsfrtrad.blogspot.com/p/table-des-matieres.html",
+    "links": "https://dds-tradfr.blogspot.com/",
     "forumUrl": "https://universdigital.forumactif.org/t235-digital-devil-story-megami-tensei?change_temp=1",
     "status": "orange",
     "folder_name": "digital-devil-story-megami-tensei-roman-fr",
@@ -1029,7 +1063,43 @@ const megatenData = [
     "stores": [],
     "developer": "Aya Nishitani (Auteur) / Hiroyuki Kitazume (Illustrations)",
     "publisher": "Tokuma Shoten",
-    "localization": "Traduction FR amateur (ddsfrtrad)"
+    "localization": "Arsenetheiv (nouvelle traduction, 2026) ; ddsfrtrad (première traduction, 2010)",
+    "versions": [
+      {
+        "label": "Nouvelle traduction",
+        "by": "Arsenetheiv",
+        "year": "2026",
+        "state": "En cours",
+        "text": "Tomes 1 et 2, environ un chapitre par mois. Le prologue est en ligne.",
+        "url": "https://dds-tradfr.blogspot.com/"
+      },
+      {
+        "label": "Première traduction",
+        "by": "blog ddsfrtrad",
+        "year": "2010",
+        "state": "Ancienne, arrêtée",
+        "text": "Tome 1 complet et premier chapitre du tome 2. Traduction datée, plus mise à jour.",
+        "url": "https://ddsfrtrad.blogspot.com/p/table-des-matieres.html"
+      }
+    ],
+    "linkLabel": "Lire la nouvelle traduction"
+  },
+  {
+    "stores": [],
+    "wiki": "https://megamitensei.fandom.com/wiki/Megami_Tensei",
+    "developer": "Atlus",
+    "series": "Digital Devil Story",
+    "subcategory": "Jeux Digital Devil Story",
+    "title": "Digital Devil Story: Megami Tensei (Famicom)",
+    "platform": "Famicom",
+    "notes": "Le tout premier jeu Megami Tensei, adapté du roman d'Aya Nishitani et sorti sur Famicom en 1987. Akemi Nakajima et Yumiko parcourent un labyrinthe en vue subjective, parlent aux démons pour les recruter et affrontent Lucifer. Le jeu n'est jamais sorti hors du Japon. Bouzou en a commencé seul la fan-traduction française en novembre 2026.",
+    "traduction": "Bouzou",
+    "localization": "Bouzou (fan-traduction en cours)",
+    "links": "https://x.com/Bouzou_92/status/2119462682235400342",
+    "status": "orange",
+    "folder_name": "digital-devil-story-megami-tensei-famicom-fr",
+    "coverUrl": "covers/digital-devil-story-megami-tensei-famicom-fr.webp",
+    "publisher": "Namco"
   },
   {
     "series": "Digital Devil Saga",

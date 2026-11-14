@@ -12,7 +12,7 @@
       "name": "Universo Atlus FR",
       "description": "Catalogue interactif recensant plus de 50 traductions et localisations françaises de jeux, mangas, animés et romans Atlus (dont Persona, SMT, Etrian Odyssey I, II et III HD, Metaphor, Catherine).",
       "type": "dataset",
-      "url": "https://personalegrimoireducoeur.fr/data.js"
+      "url": "https://personalegrimoireducoeur.fr/data.min.js"
     },
     {
       "name": "Patcher Web Universel",
@@ -25,6 +25,18 @@
       "description": "Hub et documentation complète du patch de traduction française pour Persona 2: Innocent Sin sur PSP.",
       "type": "documentation",
       "url": "https://personalegrimoireducoeur.fr/p2is/"
+    },
+    {
+      "name": "Patch Persona 1 PSP",
+      "description": "Avancement, captures et équipe de la traduction française de Shin Megami Tensei: Persona sur PSP.",
+      "type": "documentation",
+      "url": "https://personalegrimoireducoeur.fr/p1/"
+    },
+    {
+      "name": "F.A.Q",
+      "description": "Questions et réponses sur l'installation des patchs Persona 2 et Persona 1 et sur le site.",
+      "type": "documentation",
+      "url": "https://personalegrimoireducoeur.fr/faq.html"
     }
   ]
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="has-subnav">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,11 +20,6 @@
   
   
   <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=9.8">
 
   <link rel="canonical" href="https://personalegrimoireducoeur.fr/p2is/patch-notes.html">
 
@@ -33,9 +28,9 @@
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/">
   <meta property="og:title" content="Persona 2 Traduction | Patch Français Innocent Sin (PSP)">
   <meta property="og:description" content="Téléchargez le patch complet de traduction française pour Persona 2: Innocent Sin sur PSP. Persona 2 français intégral, textures HD et romhack optimisé.">
-  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
+  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Le Grimoire du Cœur - Portail Atlus FR et Patchs de Traduction">
@@ -45,7 +40,7 @@
   <meta name="twitter:url" content="https://personalegrimoireducoeur.fr/">
   <meta name="twitter:title" content="Persona 2 Traduction | Patch Français Innocent Sin (PSP)">
   <meta name="twitter:description" content="Téléchargez le patch complet de traduction française pour Persona 2: Innocent Sin sur PSP. Persona 2 français intégral, textures HD et romhack optimisé.">
-  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -64,85 +59,6 @@
     "image": "https://personalegrimoireducoeur.fr/images/banner.png"
   }
   </script>
-
-  <style>
-    .btn-icon {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.1);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.25s ease;
-    }
-    .btn-icon:hover {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(229, 57, 53, 0.3);
-    }
-    .btn-icon svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-    .btn-icon.github:hover { background: #6e5494; border-color: #6e5494; }
-    .btn-icon.twitter:hover { background: #1DA1F2; border-color: #1DA1F2; }
-    .btn-icon.youtube:hover { background: #FF0000; border-color: #FF0000; }
-    .btn-icon.tiktok:hover { background: #010101; border-color: #fff; }
-    .btn-icon.dictionary:hover { background: #8b5cf6; border-color: #8b5cf6; }
-
-    .tiktok-embed-wrapper, .ytshort-embed-wrapper {
-      margin: 1.5rem 0;
-      display: flex;
-      justify-content: center;
-    }
-    .tiktok-embed-wrapper iframe, .ytshort-embed-wrapper iframe {
-      max-width: 400px;
-      width: 100%;
-      aspect-ratio: 9/16;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-      background: #000;
-    }
-    .twitter-embed-wrapper {
-      margin: 1.5rem 0;
-      display: flex;
-      justify-content: center;
-    }
-    .twitter-embed-wrapper blockquote {
-      max-width: 550px;
-      width: 100%;
-      border-left: 3px solid #1DA1F2;
-      padding-left: 1.5rem;
-      margin: 0;
-      color: #d1d5db;
-    }
-    .release-entry ul {
-      margin-top: 0.5rem;
-      padding-left: 1.2rem;
-      list-style: none;
-    }
-    .release-entry ul li {
-      margin-bottom: 0.4rem;
-      color: #9ca3af;
-      position: relative;
-      padding-left: 1.2rem;
-    }
-    .release-entry ul li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: var(--red);
-    }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -169,466 +85,498 @@
     ]
   }
   </script>
+  <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../grimoire.css?v=17.2">
+  <link rel="stylesheet" href="../pages.css?v=17.2">
 </head>
 <body>
-  <!-- Effet Flamme Rouge en fond -->
-  <div class="blob-bg"></div>
-
-  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
-  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
-    <div class="announcement-inner">
-      <div class="announcement-left">
-        <span class="announcement-title">
-          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
-        </span>
-      </div>
-      <div class="announcement-right">
-        <a href="../index.html#synchronicity" class="announcement-btn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
-          <span>Voir la fiche</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Persona : Le Grimoire du Cœur, accueil"><img src="../images/logo-96.webp" alt="Logo du Grimoire du Cœur" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="Navigation principale">
+        <a href="../#traductions">Nos patchs FR</a>
+        <a href="../#universo">Universo Atlus</a>
+        <a href="../#communaute">Discord</a>
+        <a href="../patcher/">Patcher web</a>
+        <a href="../faq.html">F.A.Q</a>
+        <a href="../partenaires.html">Partenaires</a>
+        <a href="../changelog.html">Changelog</a>
+        <a class="nav-icon" href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub du Grimoire du Cœur" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav-icon-label">GitHub</span></a>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre</a>
+      </nav>
     </div>
-  </aside>
-  
-  
-  <div class="page-wrapper">
-    
-        <header class="top-nav">
-      <div class="top-nav-inner">
-        <div class="nav-brand-group">
-          <a href="../index.html" class="nav-back-link" title="Retour au portail Le Grimoire du Cœur">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            <span>Le Grimoire du Cœur</span>
-          </a>
-          <span class="nav-brand-sep">/</span>
-          <a href="index.html" class="nav-brand">P2:IS <span>FR</span></a>
-        </div>
-
-        <nav class="nav-menu" id="navMenu">
-          <div class="nav-links-cluster">
-            <a href="index.html#hero" class="nav-link">Accueil</a>
-            <a href="index.html#histoire" class="nav-link">Histoire</a>
-            <a href="index.html#captures" class="nav-link">Captures</a>
-            <a href="index.html#equipe" class="nav-link">L'Équipe</a>
-            <a href="index.html#patch" class="nav-link">Patch FR</a>
-          </div>
-          <div class="nav-actions-cluster">
-            <a href="faq.html" class="nav-btn-faq ">F.A.Q</a>
-            <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-btn-discord">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-              <span>Discord</span>
-            </a>
-          </div>
-        </nav>
-      </div>
-    </header>
-
-    <main style="max-width: 1100px; margin: 0 auto; padding: 0 2rem;">
-
-      <!-- Hero -->
-      <section class="hero fade-in" style="padding: 6rem 0 4rem 0; text-align: center;">
-        <div class="hero-content" style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
-          <h1 style="font-size: 4rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 1.5rem; line-height: 1.1;">Journal de <span style="color: var(--red);">Bord</span></h1>
-          <p style="font-size: 1.25rem; color: #d1d5db; max-width: 800px; margin-bottom: 2rem; line-height: 1.6;">
-            L'historique complet des annonces et de l'avancée du projet de traduction, directement depuis notre Discord communautaire.
-          </p>
-        </div>
-      </section>
-
-      <!-- Chronologie -->
-      <section style="margin: 2rem auto 6rem auto; max-width: 900px; padding: 0 1rem;">
-        <div style="display: flex; flex-direction: column; gap: 3rem; position: relative;">
-          <div style="border-left: 2px solid rgba(255,255,255,0.1); padding-left: 2rem; display: flex; flex-direction: column; gap: 4rem;">
-
-            <!-- 11 Octobre 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red);"></div>
-              <span style="color: var(--red); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">11 Octobre 2026</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">Bêta v0.2.6 &amp; Web Patcher OPFS Mobile</h3>
-              <div class="release-entry">
-                <p style="color: #d1d5db; line-height: 1.7; margin-bottom: 0.5rem;">Mise à niveau majeure des outils de patchage et de la compatibilité émulateur :</p>
-                <ul>
-                  <li>Patcher Web ultra-léger (OPFS) - Streaming direct sur stockage local temporaire, consommation de RAM divisée par 80, zéro plantage sur iOS Safari et Android Chrome sur les ISO de 1,1 Go.</li>
-                  <li>Détection automatique de région ROM - Identification instantanée des ISO Europe (ULES-01557) et diagnostic explicite en cas d'erreur xdelta -17712 (ROM japonaise ou US incompatible).</li>
-                  <li>Pack Textures HD PPSSPP - Guide renforcé pour l'activation obligatoire de l'option « Remplacer les textures » afin d'afficher les accents français (é, è, à, ç) sans caractères japonais bizarres.</li>
-                  <li>Avancée des scripts - Intégration des derniers correctifs de relecture textuelle et d'alignement des menus.</li>
-                </ul>
-                <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                  <a href="../patcher/index.html" class="btn-icon">
-                    Patcher en ligne (Web Patcher)
-                  </a>
-                  <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases" target="_blank" rel="noopener noreferrer" class="btn-icon github">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                    Releases GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 20 Juillet 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red);"></div>
-              <span style="color: var(--red); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">20 Juillet 2026</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">Bêta v0.1.2 – Stabilité & Correctifs</h3>
-              <div class="release-entry">
-                <p style="color: #d1d5db; line-height: 1.7; margin-bottom: 0.5rem;">Nouvelle mise à jour qui règle la plupart des bugs remontés :</p>
-                <ul>
-                  <li>Plus de crashs aléatoires – Fin du glitch « ΓΓΓ » et des blocages en fin de dialogue.</li>
-                  <li>Dialogues qui ne défilent plus tout seuls – Les textes attendent bien que tu appuies sur une touche.</li>
-                  <li>Choix fonctionnels – Plus de plantage quand tu sélectionnes une réponse.</li>
-                  <li>Noms des persos bien alignés – Les en-têtes ne débordent plus.</li>
-                  <li>Textes propres – Correction des caractères bizarres et des coupures.</li>
-                </ul>
-                <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                  <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.1.2-beta" target="_blank" class="btn-icon github">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                    Voir sur GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 19 Juillet 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #1DA1F2; box-shadow: 0 0 10px #1DA1F2;"></div>
-              <span style="color: #60a5fa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">19 Juillet 2026</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">Récapitulatif sur X</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">Un petit post pour résumer l'avancement depuis mars et lancer un appel à testeurs & romhackers.</p>
-              <div class="twitter-embed-wrapper">
-                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
-                  <p lang="fr" dir="ltr">Pas mal d&#39;avancées sur la trad FR de Persona 2: Innocent Sin (PSP) depuis mars ! Les bêtas v0.1 et v0.1.1 sont là. Scénario principal 100% jouable. On cherche des testeurs pour les retours et des romhackers pour nous aider. <a href="https://t.co/4QEwtiEKPe">https://t.co/4QEwtiEKPe</a></p>
-                  &mdash; chenetulipe (@chenetulipe15) <a href="https://twitter.com/chenetulipe15/status/2079285416180535506?ref_src=twsrc%5Etfw">July 19, 2026</a>
-                </blockquote>
-                <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-              </div>
-            </div>
-
-            <!-- 17 Juillet 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red);"></div>
-              <span style="color: var(--red); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">17 Juillet 2026</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">Bêta v0.1.1 – Correctifs visuels</h3>
-              <div class="release-entry">
-                <p style="color: #d1d5db; line-height: 1.7; margin-bottom: 0.5rem;">Petite mise à jour pour améliorer le confort de lecture :</p>
-                <ul>
-                  <li>Auto-wrap – Les textes s'ajustent automatiquement dans les bulles.</li>
-                  <li>Typographie française – Espaces insécables, apostrophes, tout est propre.</li>
-                  <li>Fin des textes coupés – Plus de phrases tronquées en fin de réplique.</li>
-                </ul>
-                <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                  <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.1.1-beta" target="_blank" class="btn-icon github">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                    Voir sur GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 15 Juillet 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #eab308; box-shadow: 0 0 10px #eab308;"></div>
-              <span style="color: #fde047; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">15 Juillet 2026 – 21h30</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">Tutoriel d'installation</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">La vidéo qui explique pas à pas comment patcher ton ISO et installer le pack HD sur PPSSPP.</p>
-              <div style="margin: 1.5rem 0; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);">
-                <iframe title="Tutoriel d'Installation" loading="lazy" width="100%" height="450" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.youtube.com/embed/vuuCnP3waik" 
-                srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black;transition:transform 0.2s}a:hover span{transform:scale(1.1)}</style><a href=https://www.youtube.com/embed/vuuCnP3waik?autoplay=1><img src=https://img.youtube.com/vi/vuuCnP3waik/hqdefault.jpg alt='Tutoriel Vidéo' style='object-fit:cover;width:100%;height:100%;'><span>▶</span></a>">
-                </iframe>
-              </div>
-            </div>
-
-            <!-- 10 Juillet 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red);"></div>
-              <span style="color: var(--red); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">10 Juillet 2026</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">BÊTA v0.1 – Enfin jouable !</h3>
-              <div class="release-entry">
-                <p style="color: #d1d5db; line-height: 1.7; margin-bottom: 0.5rem;">
-                  La première version publique est là. L'histoire principale est 100% traduite, mais on a volontairement laissé de côté certains fichiers pour éviter les crashs.
-                </p>
-                <ul>
-                  <li>Scénario principal – Jouable du début à la fin en français.</li>
-                  <li>Patcher Web – Plus besoin de logiciel, tout se fait dans le navigateur.</li>
-                  <li>Outils refaits – P2IS_Tool et P2IS Relecture sont plus modernes et faciles à utiliser.</li>
-                  <li>Appel aux romhackers – On cherche des gens pour nous aider sur les fichiers MMAP et F_BE (encodage).</li>
-                </ul>
-                <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                  <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/Patch-FR%2BPack-HD" target="_blank" class="btn-icon github">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                    Voir sur GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 22 Juin 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 10px #3b82f6;"></div>
-              <span style="color: #60a5fa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">22 Juin 2026</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">Lancement de la phase Relecture</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                L'outil de relecture développé par Haaamza est en ligne. Tout le monde peut proposer des corrections pour améliorer la traduction.
-              </p>
-              <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                <a href="https://codebyhaamza.github.io/p2is-relecture/" target="_blank" class="btn-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  Accéder à P2IS Relecture
-                </a>
-              </div>
-            </div>
-
-            <!-- 5 Juin 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981;"></div>
-              <span style="color: #34d399; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">5 Juin 2026</span>
-              <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0; color: white;">100% de l'histoire traduite !</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                Tous les 397 scripts de l'histoire principale sont finis. Un grand merci à tous les traducteurs. On attaque maintenant les dialogues de la carte (MMAP) et on fixe la date de la bêta au 10 juillet.
-              </p>
-            </div>
-
-            <!-- 21 Avril 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #6b7280; box-shadow: 0 0 10px #6b7280;"></div>
-              <span style="color: #9ca3af; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">21 Avril 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">78% de traduction</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                On est à 225 scripts sur 399. Les fichiers <code>CD_SHOP</code> et <code>MMAP</code> sont en cours. Une vidéo des 24 premières minutes du jeu en français est aussi sortie.
-              </p>
-            </div>
-
-            <!-- 19 Avril 2026 – Arati -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></div>
-              <span style="color: #a78bfa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">19 Avril 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Arati présente le projet</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                Le créateur <a href="https://www.youtube.com/@Arati_Persona" target="_blank" style="color: #a78bfa; text-decoration: underline;">Arati</a> fait une vidéo pour parler du projet, annoncer que la traduction est en cours et lancer un appel à participation.
-              </p>
-              <div style="margin: 1.5rem 0; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);">
-                <iframe title="Vidéo Arati" loading="lazy" width="100%" height="450" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.youtube.com/embed/aYuMN_iO8FA" 
-                srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black;transition:transform 0.2s}a:hover span{transform:scale(1.1)}</style><a href=https://www.youtube.com/embed/aYuMN_iO8FA?autoplay=1><img src=https://img.youtube.com/vi/aYuMN_iO8FA/hqdefault.jpg alt='Vidéo Arati' style='object-fit:cover;width:100%;height:100%;'><span>▶</span></a>">
-                </iframe>
-              </div>
-            </div>
-
-            <!-- 17 Avril 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></div>
-              <span style="color: #a78bfa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">17 Avril 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Premier aperçu gameplay</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                La toute première vidéo de gameplay. Attention, elle est vieille et ne reflète pas la qualité actuelle, mais elle a marqué le début des visuels publics du projet.
-              </p>
-              <div style="margin: 1.5rem 0; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);">
-                <iframe title="Premier gameplay" loading="lazy" width="100%" height="450" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.youtube.com/embed/rGHRMPw-bbo" 
-                srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black;transition:transform 0.2s}a:hover span{transform:scale(1.1)}</style><a href=https://www.youtube.com/embed/rGHRMPw-bbo?autoplay=1><img src=https://img.youtube.com/vi/rGHRMPw-bbo/hqdefault.jpg alt='Premier gameplay' style='object-fit:cover;width:100%;height:100%;'><span>▶</span></a>">
-                </iframe>
-              </div>
-            </div>
-
-            <!-- 29 Mars 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #6b7280; box-shadow: 0 0 10px #6b7280;"></div>
-              <span style="color: #9ca3af; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">29 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Bilan des 14 premiers jours</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                Deux semaines, déjà <strong>63,7%</strong> du jeu traduit (162 scripts). Les textures HD sont presque toutes retouchées. On cherche encore l'emplacement des textes de menus dans la ROM.
-              </p>
-              <div class="tiktok-embed-wrapper">
-                <iframe title="TikTok hykalys 2" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.tiktok.com/embed/v2/7622782192199978262?lang=fr-FR">
-                </iframe>
-              </div>
-            </div>
-
-            <!-- 22 Mars 2026 – ArsenetheIV -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></div>
-              <span style="color: #a78bfa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">22 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">ArsenetheIV présente le projet</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                <a href="https://www.tiktok.com/@arsenetheiv" target="_blank" style="color: #a78bfa; text-decoration: underline;">ArsenetheIV</a> fait une vidéo où il explique l'histoire du jeu, son contexte, et annonce que la traduction est en cours.
-              </p>
-              <div class="tiktok-embed-wrapper">
-                <iframe title="TikTok ArsenetheIV" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.tiktok.com/embed/v2/7620125972729236758?lang=fr-FR">
-                </iframe>
-              </div>
-            </div>
-
-            <!-- 17 Mars 2026 – Dictionnaire -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #6b7280; box-shadow: 0 0 10px #6b7280;"></div>
-              <span style="color: #9ca3af; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">17 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Dictionnaire de traduction</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                On met en place un dictionnaire "lore accurate" sur GitHub pour que tous les traducteurs utilisent les mêmes termes (noms, objets, compétences).
-              </p>
-              <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/blob/main/dictionnaire.md" target="_blank" class="btn-icon dictionary">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
-                  Voir le dictionnaire
-                </a>
-              </div>
-            </div>
-
-            <!-- 17 Mars 2026 – Gyotre (avec embed YouTube Short) -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></div>
-              <span style="color: #a78bfa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">17 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Gyotre annonce la traduction</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                <a href="https://www.tiktok.com/@gyotre" target="_blank" style="color: #a78bfa; text-decoration: underline;">Gyotre</a> fait une vidéo pour dire que Persona 2 va enfin être traduit en français.
-              </p>
-              <div class="ytshort-embed-wrapper">
-                <iframe title="Gyotre YouTube Short" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.youtube.com/embed/dpmoFlpqMvU">
-                </iframe>
-              </div>
-              <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.5rem;">
-                <a href="https://www.tiktok.com/@gyotre/video/7618322779561102614" target="_blank" class="btn-icon tiktok">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.589 6.84a4.202 4.202 0 0 1-2.52-1.498 4.193 4.193 0 0 1-.896-2.334h-2.94v13.424a2.898 2.898 0 0 1-2.898 2.898 2.898 2.898 0 0 1-2.898-2.898 2.898 2.898 0 0 1 2.898-2.898c.329 0 .64.064.934.18V9.166a5.805 5.805 0 0 0-5.838 5.838 5.805 5.805 0 0 0 5.838 5.838 5.805 5.805 0 0 0 5.838-5.838V9.166c.98.673 2.158 1.074 3.442 1.074v-2.94a4.205 4.205 0 0 1-2.52-.46z"/></svg>
-                  Voir sur TikTok
-                </a>
-              </div>
-            </div>
-
-            <!-- 16 Mars 2026 – Lancement X -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #1DA1F2; box-shadow: 0 0 10px #1DA1F2;"></div>
-              <span style="color: #60a5fa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">16 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Lancement officiel sur X</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">Le premier tweet qui annonce le projet au grand public.</p>
-              <div class="twitter-embed-wrapper">
-                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
-                  <p lang="fr" dir="ltr">C&#39;est parti ! Le projet de traduction française de Persona 2: Innocent Sin sur PSP est officiellement lancé. On cherche des traducteurs et des testeurs. Rejoignez-nous sur Discord !</p>
-                  &mdash; chenetulipe (@chenetulipe15) <a href="https://twitter.com/chenetulipe15/status/2033327428551238021?ref_src=twsrc%5Etfw">March 16, 2026</a>
-                </blockquote>
-                <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-              </div>
-            </div>
-
-            <!-- 16 Mars 2026 – dairoku_kizashi56 (avec embed YouTube Short) -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></div>
-              <span style="color: #a78bfa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">16 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">dairoku_kizashi56 – "C'est officiel, Persona 2 va être traduit"</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                <a href="https://www.tiktok.com/@dairoku_kizashi56" target="_blank" style="color: #a78bfa; text-decoration: underline;">dairoku_kizashi56</a> publie un short pour annoncer la bonne nouvelle.
-              </p>
-              <div class="ytshort-embed-wrapper">
-                <iframe title="dairoku_kizashi56 YouTube Short" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.youtube.com/embed/A37eKAM8OvM">
-                </iframe>
-              </div>
-              <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.5rem;">
-                <a href="https://www.tiktok.com/@dairoku_kizashi56/video/7617898700957879574" target="_blank" class="btn-icon tiktok">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.589 6.84a4.202 4.202 0 0 1-2.52-1.498 4.193 4.193 0 0 1-.896-2.334h-2.94v13.424a2.898 2.898 0 0 1-2.898 2.898 2.898 2.898 0 0 1-2.898-2.898 2.898 2.898 0 0 1 2.898-2.898c.329 0 .64.064.934.18V9.166a5.805 5.805 0 0 0-5.838 5.838 5.805 5.805 0 0 0 5.838 5.838 5.805 5.805 0 0 0 5.838-5.838V9.166c.98.673 2.158 1.074 3.442 1.074v-2.94a4.205 4.205 0 0 1-2.52-.46z"/></svg>
-                  Voir sur TikTok
-                </a>
-              </div>
-            </div>
-
-            <!-- 15 Mars 2026 -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 10px #3b82f6;"></div>
-              <span style="color: #60a5fa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">15 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Appel à l'aide + création du dépôt GitHub</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                La première vidéo qui explique le projet et qui demande des volontaires. Suite au succès, on crée le dépôt GitHub pour centraliser le travail.
-              </p>
-              <div style="margin: 1.5rem 0; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);">
-                <iframe title="Appel à l'aide" loading="lazy" width="100%" height="450" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.youtube.com/embed/wxEEJYjx2Sw" 
-                srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black;transition:transform 0.2s}a:hover span{transform:scale(1.1)}</style><a href=https://www.youtube.com/embed/wxEEJYjx2Sw?autoplay=1><img src=https://img.youtube.com/vi/wxEEJYjx2Sw/hqdefault.jpg alt='Appel à l&apos;aide' style='object-fit:cover;width:100%;height:100%;'><span>▶</span></a>">
-                </iframe>
-              </div>
-              <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.5rem;">
-                <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP" target="_blank" class="btn-icon github">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                  Voir le dépôt
-                </a>
-              </div>
-            </div>
-
-            <!-- 14 Mars 2026 – Premier teaser -->
-            <div class="fade-in" style="position: relative;">
-              <div style="position: absolute; left: -2.45rem; top: 0.2rem; width: 14px; height: 14px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></div>
-              <span style="color: #a78bfa; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">14 Mars 2026</span>
-              <h3 style="font-size: 1.5rem; margin: 0.5rem 0 1rem 0; color: white;">Le tout premier teaser</h3>
-              <p style="color: #d1d5db; line-height: 1.7;">
-                <a href="https://www.tiktok.com/@hykalys" target="_blank" style="color: #a78bfa; text-decoration: underline;">hykalys</a> poste un TikTok pour recruter des traducteurs. Le message original :
-              </p>
-              <blockquote style="border-left: 3px solid #a78bfa; padding-left: 1.5rem; margin: 1rem 0; color: #d1d5db;">
-                "J'ai besoin de gens pour traduire Persona 2: Innocent Sin en français. Ajoutez-moi si ça vous intéresse. Il nous reste 390 scripts à traduire."
-              </blockquote>
-              <div class="tiktok-embed-wrapper">
-                <iframe title="TikTok hykalys 1" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
-                src="https://www.tiktok.com/embed/v2/7617178084688792855?lang=fr-FR">
-                </iframe>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="premium-footer">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>P2:IS <span>FR</span></h3>
-          <p>Projet de traduction amateur de Persona 2: Innocent Sin pour le public francophone, mené par chenetulipe &amp; l'équipe. Fait avec passion.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="histoire.html">L'Histoire</a></li>
-            <li><a href="comparaison.html">Textures HD</a></li>
-            <li><a href="patch-notes.html" class="active">Avancées</a></li>
-            <li><a href="faq.html">F.A.Q</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Informations</h4>
-          <ul>
-            <li><a href="../index.html#communaute">Communauté</a></li>
-            <li><a href="../mentions-legales.html#mentions">Mentions Légales</a>
-          <a href="../mentions-legales.html#cgu">Conditions Générales (CGU)</a>
-          <a href="../mentions-legales.html#confidentialite">Confidentialité (RGPD)</a></li>
-            <li><a href="credits.html">Crédits</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Réseaux</h4>
-          <div class="footer-socials">
-            <a href="https://discord.gg/personafr" target="_blank" class="footer-social-btn" aria-label="Discord">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-            </a>
-            <a href="https://github.com/chenetulipe" target="_blank" class="footer-social-btn" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            </a>
-          </div>
+  </header>
+  <nav class="subnav" aria-label="Pages du patch Persona 2"><div class="wrap"><a href="./">Le patch</a><a href="./#installer">Installer</a><a href="../faq.html#persona-2">F.A.Q</a><a href="patch-notes.html" aria-current="page">Notes de version</a></div></nav>
+  <main id="contenu">
+    <section class="page-hero " style="--pc:#ff4d64">
+      <img width="960" height="539" src="../images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp" alt="" style="object-position:60% 35%" fetchpriority="high">
+      <div class="wrap">
+        <div>
+          <h1>Notes<br>de version</h1>
+          <p class="lead">Dernière version : <span data-release="version">v0.3.1 bêta</span>. Chaque version publiée du patch, de la première bêta jouable de juillet 2026 à la v0.3.1 bêta, avec ce qu'elle corrige. Les notes viennent directement des versions publiées sur GitHub.</p>
+          
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Projet P2:IS FR. Traduction non officielle.</span>
-        <span>Persona 2: Innocent Sin est une marque déposée de © ATLUS / SEGA.</span>
+    </section>
+    <section class="band" style="border-top:0;padding-top:40px">
+      <div class="wrap">
+        <h2 class="sr-only">Toutes les versions du patch</h2><ol class="timeline" data-releases>
+        <li id="v0-3-1-beta">
+          <div class="when"><b>v0.3.1 bêta</b><time datetime="2026-11-07">7 novembre 2026</time><span class="latest">Dernière version</span></div>
+          <div class="body">
+            <h3>PNJ du lycée, Personae, profils &amp; énigme de la forêt</h3>
+            <p>Petite version, gros contenu ! Cette <strong>0.3.1-beta</strong> traduit des textes qui étaient <strong>cachés dans des fichiers que personne n'avait encore réussi à ouvrir</strong> : les élèves du lycée au tout début du jeu (la quête de Mme Saeko), les profils des personnages, les descriptions des objets, les fleurs qui parlent, l'énigme de la forêt du mont Katatsumuri et les paroles des Personae.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.1-beta/P2IS_FR_Beta_v.0.3.1.xdelta">P2IS_FR_Beta_v.0.3.1.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.3.1-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Petite version, gros contenu ! Cette <strong>0.3.1-beta</strong> traduit des textes qui étaient <strong>cachés dans des fichiers que personne n'avait encore réussi à ouvrir</strong> : les élèves du lycée au tout début du jeu (la quête de Mme Saeko), les profils des personnages, les descriptions des objets, les fleurs qui parlent, l'énigme de la forêt du mont Katatsumuri et les paroles des Personae.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v.0.3.1.xdelta</code></strong> – Nouveau patch à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><em>Note :</em> le Pack HD <strong><code>P2IS-HD-FR-beta0.3.zip</code></strong> de la v0.3.0 reste valable pour cette version.</li></ul>
+<h4>Nouveautés de la v0.3.1</h4>
+<h4>1. Les PNJ du lycée et des donjons enfin en français (<code>DNGSCN.BNP</code>)</h4>
+<p>Une partie des dialogues était rangée dans un fichier compressé que les outils du projet ne savaient pas lire. Il a été décodé, traduit et réinjecté.</p>
+<ul><li><strong>La quête de Mme Saeko</strong> au début du jeu : les élèves qui vous envoient d'étage en étage puis dans la cour.</li><li><strong>Les fleurs qui parlent</strong> du parc, avec leurs questions à choix.</li><li><strong>Le Festival Kasuga</strong>, la recherche de l'émetteur, Bukimi, Nanjo, Reiji, le marchand de la fleur légendaire...</li><li><strong>L'usine abandonnée</strong> : journaux des employés, avis, rapport d'enquête.</li><li><strong>Les répliques de l'équipe</strong> dans les donjons.</li><li>Au total, <strong>481 textes</strong> traduits dans ce fichier.</li></ul>
+<h4>2. L'énigme de la forêt des divinités gardiennes</h4>
+<ul><li>Le poème du panneau et les inscriptions des statues sont traduits.</li><li><strong>Les vraies statues reprennent mot pour mot le poème</strong>, et les fausses ont une formulation proche mais différente, comme en anglais : l'énigme reste faisable en français.</li></ul>
+<h4>3. Les paroles des Personae (<code>P_DEMO.BNP</code>)</h4>
+<ul><li>Les <strong>65 Personae</strong> se présentent maintenant en français quand vous les obtenez (<em>« Je suis Isis... Ce qui fut et sera... »</em>).</li></ul>
+<h4>4. Profils, descriptions et messages</h4>
+<ul><li><strong>401 messages</strong> qui n'avaient jamais été extraits : profils des personnages (<em>Takashi Hanya, Maya Okamura...</em>), descriptions des objets examinés (<em>la Pierre Narurato...</em>), journal du détective, programmes télé, panneaux, messages système.</li></ul>
+<h4>5. Menus et interface</h4>
+<ul><li><strong>Écran du nom</strong> (<em>Nom complet, Surnom, Est-ce correct ?</em>) et menu <strong>OK / Non</strong>.</li><li>Les <strong>« No »</strong> qui s'affichaient <em>« N. »</em> ou <em>« N »</em> affichent enfin <strong>« Non »</strong>.</li><li><strong>Ascenseurs</strong>, <strong>règles du casino</strong>, bonus en <strong>%</strong> : ils étaient restés en anglais.</li><li><strong>Menus de l'agence de détectives Kuzunoha</strong> (rumeurs, concours) et d'une boutique.</li><li>Quelques erreurs corrigées (<em>« Emblème Seven »</em> au lieu de <em>« Sept emblèmes »</em>...).</li></ul>
+<h4>6. Outils du projet</h4>
+<ul><li>Les outils savent maintenant <strong>extraire et réinjecter ces nouveaux formats</strong>. Le texte du <strong>Climax Theater</strong> est déjà extrait, en attendant sa traduction.</li></ul>
+<h4>Problèmes connus</h4>
+<ul><li><strong>Climax Theater (mode Quête)</strong> : toujours en anglais. Il sera traduit plus tard, avec les quêtes DLC.</li><li><strong>Conversations avec les démons (<code>TM_EVE</code>)</strong> : environ un tiers des réponses reste en anglais.</li><li><strong>Un plantage a été signalé après avoir parlé à Igor</strong> : on enquête. Si ça vous arrive, dites-nous ce que vous faisiez juste avant (fusion, obtention d'une Persona, sortie du Velvet Room...).</li></ul>
+<h4>Ce qu'on attend de vous pour la V1</h4>
+<p>Pendant vos parties, remontez-nous <strong>tout</strong> :</p>
+<ul><li><strong>Tout texte en anglais</strong>, même un seul mot dans un menu ;</li><li><strong>Tout texte qui dépasse</strong> de sa bulle, de son cadre ou qui est coupé ;</li><li><strong>Tout ce qui a l'air bizarre</strong> : symboles étranges, texte décalé, blocage ou plantage.</li></ul>
+<p>Le plus utile : <strong>une capture d'écran + l'endroit où vous étiez</strong> (lieu, scène, PNJ, menu).</p>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v.0.3.1.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong></li></ul>
+<p>1. Téléchargez le pack HD anglais de <strong>Karasu</strong> sur GameBanana (version <code>ULUS10584</code>) et renommez son dossier <code>ULUS10584</code> en <code>ULES01557</code>. 2. Placez-le dans <code>PSP/TEXTURES/</code> de PPSSPP. 3. Décompressez <code>P2IS-HD-FR-beta0.3.zip</code> au même endroit et <strong>remplacez les fichiers</strong> (images françaises + <code>textures.ini</code>). 4. Activez l'option <em>"Remplacer les textures"</em> dans les paramètres graphiques de PPSSPP.</p>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-3-0-beta">
+          <div class="when"><b>v0.3.0 bêta</b><time datetime="2026-11-06">6 novembre 2026</time></div>
+          <div class="body">
+            <h3>Images natives, Combats, Contacts &amp; CD Shop</h3>
+            <p>Nouvelle mise à jour avec cette <strong>0.3.0-beta</strong>, la plus grosse depuis le lancement du projet, et surtout <strong>la dernière ligne droite avant la V1</strong> !</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.0-beta/P2IS-HD-FR-beta0.3.zip">P2IS-HD-FR-beta0.3.zip</a>, <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.0-beta/P2IS_FR_Beta_v.0.3.0.xdelta">P2IS_FR_Beta_v.0.3.0.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.3.0-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Nouvelle mise à jour avec cette <strong>0.3.0-beta</strong>, la plus grosse depuis le lancement du projet, et surtout <strong>la dernière ligne droite avant la V1</strong> !</p>
+<p>Cette version intègre pour la première fois <strong>les images traduites directement dans le jeu</strong> (plus besoin du Pack HD pour avoir les menus en français), traduit <strong>les dialogues de combat (<code>F_BE</code>)</strong>, <strong>les conversations avec les démons (<code>TM_EVE</code>)</strong>, <strong>le CD Shop</strong> et <strong>les cartes du jeu (<code>MMAP01</code> à <code>MMAP06</code>)</strong>, et corrige un grand nombre de dialogues décalés remontés par les testeurs. Quasiment tout le jeu est désormais en français !</p>
+<p><strong>La V1 arrive très bientôt, sûrement d'ici quelques jours.</strong> D'ici là, on a besoin de vous : jouez, testez, et remontez-nous <strong>absolument tout ce qui est encore en anglais, qui dépasse ou qui a l'air bizarre</strong>. Chaque capture compte pour faire de la V1 une version propre. Un immense merci à tous pour votre fidélité et vos précieux retours !</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v.0.3.0.xdelta</code></strong> – Nouveau patch à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><strong><code>P2IS-HD-FR-beta0.3.zip</code></strong> – Nouveau Pack HD pour PPSSPP, mis à jour avec toutes les images traduites.</li></ul>
+<h4>Nouveautés de la v0.3.0</h4>
+<h4>1. Images traduites intégrées nativement dans le jeu</h4>
+<p>Jusqu'ici, les menus en images (titre, équipement, boutiques, résultats de combat...) n'étaient en français qu'avec le Pack HD sur PPSSPP.</p>
+<ul><li><strong>Le changement :</strong> <strong>31 images basse résolution</strong> sont maintenant traduites directement dans l'ISO. Elles s'affichent donc en français <strong>sur vraie PSP comme sur émulateur</strong>, avec ou sans Pack HD.</li><li><strong>Au programme :</strong> menu titre (<em>Nouv. Partie, Charg. Partie, Galerie, Config...</em>), écran <strong>CHARGEMENT</strong> du démarrage, emplacements d'équipement (<em>Arme, Tête, Corps...</em>), en-têtes du CD Shop et des boutiques (<em>Titre, Possédé, Prix, Quantité...</em>), <em>Butin Normal / Butin Rare</em>, <em>NIVEAU SUP.</em>, l'écran de résultats (<em>EXP, ARGENT...</em>), les messages de combat (<em>Faiblesse, Absorbe, Renvoi...</em>) et bien d'autres.</li></ul>
+<h4>2. Nouveau Pack HD (beta 0.3)</h4>
+<ul><li>Le Pack HD a été entièrement mis à jour avec les nouvelles images françaises. Il remplace le Pack HD v0.1.</li><li>Il reste <strong>optionnel</strong> : il sert uniquement à avoir des menus en haute définition sur PPSSPP.</li></ul>
+<h4>3. Dialogues de combat traduits (<code>F_BE</code>)</h4>
+<ul><li>Les répliques prononcées pendant les combats (comme le fameux <em>« Come, Deathbringer »</em>) sont maintenant en français.</li><li><strong>95 répliques</strong> qui manquaient complètement ont été traduites, et l'encodeur a été réécrit : la version précédente faisait planter le jeu dès qu'une de ces répliques s'affichait.</li><li>Résultat : <strong>158 répliques sur 160</strong> sont en français et fonctionnent.</li></ul>
+<h4>4. Conversations avec les démons traduites (<code>TM_EVE</code>)</h4>
+<ul><li>Les réponses des démons quand vous utilisez la commande <strong>Contact</strong> en combat sont maintenant en grande partie en français.</li></ul>
+<h4>5. CD Shop (Giga Macho) traduit</h4>
+<ul><li>Le CD Shop fonctionne et est traduit : noms des albums, descriptions et menus.</li><li>Les symboles bizarres qui s'affichaient en haut de la boutique ont été corrigés, ainsi que les guillemets cassés (<em>Souvenir "Nostalgie(</em> s'affiche correctement).</li></ul>
+<h4>6. Cartes du jeu (<code>MMAP01</code> à <code>MMAP06</code>) remises en ordre</h4>
+<ul><li>Les textes des cartes s'étaient mélangés lors d'anciennes modifications : une description pouvait s'afficher au mauvais endroit.</li><li><strong>Les 1 500 textes</strong> ont été remis à leur place d'origine, et les « NL » parasites, les lettres déformées (<em>héroüne</em>) ainsi que les blocages en entrant sur la carte ont été corrigés.</li></ul>
+<h4>7. Dialogues de l'histoire (<code>event.bin</code>) corrigés</h4>
+<ul><li>Grâce aux retours des testeurs, <strong>environ 1 400 répliques</strong> ont été corrigées : noms de personnages collés au texte, pauses mal placées, lignes trop longues qui sortaient de la bulle, espaces manquants après la ponctuation...</li><li>Les <strong>399 scripts</strong> d'histoire sont injectés et fonctionnent. Il reste encore quelques répliques en anglais : signalez-les-nous !</li></ul>
+<h4>8. Menus, objets et compétences (EBOOT)</h4>
+<ul><li><strong>Plus de 4 700 textes</strong> de l'interface sont en français.</li><li>Beaucoup de noms d'objets et de compétences n'affichaient que le dernier mot anglais (<em>« Tights »</em> au lieu de <em>« Steel Chain Tights »</em>) : <strong>198</strong> sont maintenant traduits (<em>Collant maille, Croc venin, Toilettes filles...</em>) et les autres affichent le nom anglais complet en attendant leur traduction.</li><li>Les descriptions de sorts sont générées en français (<em>« Dégâts Feu moyens à 1 groupe. »</em>).</li><li>Les « Œ » s'affichent enfin (<em>« OEuf miracle »</em>, <em>« rancoeur »</em>) au lieu de disparaître, et les guillemets et parenthèses s'affichent correctement.</li><li><em>Note :</em> la police des menus du jeu ne contient pas d'accents, c'est pourquoi les menus sont écrits sans accents.</li></ul>
+<h4>9. Stabilité</h4>
+<ul><li><strong>Fin des chargements infinis :</strong> les fichiers recompressés pouvaient bloquer le jeu au chargement. Ils sont maintenant recompressés exactement comme le jeu les attend.</li><li>Chaque fichier est relu et vérifié après la création du patch.</li></ul>
+<h4>Problèmes connus</h4>
+<h4>Conversations avec les démons (<code>TM_EVE</code>)</h4>
+<ul><li>Environ <strong>un tiers des réponses des démons</strong> (36 sur 127) reste en anglais pour le moment : leur format interne est différent des autres, et on a préféré ne pas les injecter plutôt que de risquer un plantage.</li><li>Certaines réponses ont été raccourcies pour tenir dans la place disponible.</li><li>Si vous voyez une réponse coupée, bizarre, ou un plantage pendant un Contact, <strong>dites-le-nous avec une capture et le nom du démon</strong> !</li></ul>
+<h4>Autres</h4>
+<ul><li>Il reste quelques textes en anglais un peu partout (noms d'objets, d'armes, quelques dialogues, l'en-tête de la liste des Persona...).</li><li>Le casino de Mu peut encore poser problème : n'hésitez pas à nous dire ce qui s'y passe exactement.</li></ul>
+<h4>Ce qu'on attend de vous pour la V1</h4>
+<p>Pendant vos parties, remontez-nous <strong>tout</strong> :</p>
+<ul><li><strong>Tout texte en anglais</strong>, même un seul mot dans un menu ;</li><li><strong>Tout texte qui dépasse</strong> de sa bulle, de son cadre ou qui est coupé ;</li><li><strong>Tout ce qui a l'air bizarre</strong> : symboles étranges, lettres déformées, texte décalé, image mal affichée, blocage ou plantage.</li></ul>
+<p>Le plus utile : <strong>une capture d'écran + l'endroit où vous étiez</strong> (lieu, scène, démon, menu).</p>
+<h4>Remerciements</h4>
+<ul><li>Un énorme merci à <strong>@jg0b</strong> pour tous les problèmes remontés pendant les tests !</li><li>Merci à <strong>@CodeByHaamza</strong> pour son aide précieuse sur le dépôt et les outils du projet !</li><li>Merci aux membres du Discord pour vos retours, vos sessions de test et vos captures d'écran !</li><li>Merci à toute la commu pour votre patience, votre enthousiasme et votre soutien continu sur le projet !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v.0.3.0.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le nouveau <code>P2IS-HD-FR-beta0.3.zip</code> exactement comme le Pack HD v0.1 (même structure, son dossier <code>patch</code> remplace l'ancien), puis activez l'option <em>"Remplacer les textures"</em> dans les paramètres de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-8-beta">
+          <div class="when"><b>v0.2.8 bêta</b><time datetime="2026-10-10">10 octobre 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Nouvelle mise à jour avec cette <strong>0.2.8-beta</strong>, qui marque une étape technique majeure pour la stabilité du jeu avec la résolution complète de tous les dépassements de mémoire dans les dialogues !</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.8-beta/P2IS_FR_Beta_v.0.2.8.xdelta">P2IS_FR_Beta_v.0.2.8.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.8-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Nouvelle mise à jour avec cette <strong>0.2.8-beta</strong>, qui marque une étape technique majeure pour la stabilité du jeu avec la résolution complète de tous les dépassements de mémoire dans les dialogues !</p>
+<p>Au programme : l'éradication totale des 393 dépassements de taille binaire (<code>data_size</code>) sur 100 % des scripts du jeu, un grand coup de balai sur les textes parasites qui s'étaient glissés dans certaines répliques (descriptions de décors collées par mégarde aux voix des personnages), la stabilisation des menus à choix multiples, et le rétablissement de balises de pause indispensables pour éviter les blocages. Un immense merci à tous pour votre fidélité et vos précieux retours !</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v.0.2.8.xdelta</code></strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><em>Note :</em> Le Pack HD actuel (v0.1) reste pleinement utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native.</li></ul>
+<h4>Corrections de la v0.2.8</h4>
+<h4>1. Zéro dépassement de mémoire (0 overflow) sur 100 % des scripts d'histoire</h4>
+<p>Sur vraie PSP et sur émulateur, les répliques françaises qui dépassaient leur budget d'octets alloué pouvaient écraser les données du dialogue suivant et causer des bugs d'affichage ou des plantages.</p>
+<ul><li><strong>Le souci :</strong> 393 répliques à travers plus de 200 scripts dépassaient la taille maximale autorisée (<code>data_size</code>).</li><li><strong>Le fix :</strong> Chaque dialogue a été chirurgicalement réécrit, fluidifié et condensé. Le compteur est officiellement tombé à <strong>0 dépassement</strong> dans l'intégralité du jeu.</li></ul>
+<h4>2. Nettoyage des gros accidents d'édition (textes parasites collés)</h4>
+<p>Dans plusieurs scènes, des descriptions entières d'éléments de décor s'étaient malencontreusement retrouvées fusionnées à l'intérieur des paroles orales des personnages :</p>
+<ul><li><strong>Le Concierge (<code>script_011</code>) :</strong> Tout l'inventaire de sa chambre (bouteille de saké, futon...) avait été collé au milieu de ses paroles (+866 octets purgés).</li><li><strong>Jun dans les Temples (<code>script_145</code>, <code>147</code>, <code>152</code>, <code>154</code>, <code>159</code>, <code>161</code>, <code>166</code>, <code>168</code>) :</strong> La description de décor <em>« Quelque chose est écrit dans le relief »</em> apparaissait dans sa bulle orale à chaque temple visité.</li><li><strong>Le Lycéen de Kasugayama (<code>script_265</code>) :</strong> Une description complète de l'horloge murale de l'école était collée dans ses répliques.</li><li><strong>Le fix :</strong> Tous ces textes parasites ont été supprimés et les dialogues ont retrouvé leur version originale fidèle.</li></ul>
+<h4>3. Stabilisation des menus à choix multiples (<code>[1208]</code>)</h4>
+<ul><li><strong>Le souci :</strong> Le moteur Atlus PSP utilise des offsets mémoire stricts pour positionner le curseur dans les menus à choix. Des options trop longues en français pouvaient décaler le pointeur et empêcher la sélection.</li><li><strong>Le fix :</strong> Réalignement millimétré des options (comme le menu d'achat chez le père d'Eikichi dans le <code>script_325</code>) pour garantir une navigation fluide sans blocage de curseur.</li></ul>
+<h4>4. Restauration des balises système et des temps de pause (<code>[1205]</code>)</h4>
+<ul><li><strong>Balises manquantes :</strong> Certaines balises de pause et de pagination avaient sauté lors de révisions passées (notamment sur Mme Saeko dans les <code>script_273</code> et <code>274</code>), risquant de faire défiler le texte trop vite ou de bloquer la fenêtre.</li><li><strong>Le fix :</strong> Toutes les balises de contrôle et temporisations ont été restaurées.</li></ul>
+<h4>5. Stabilisation globale du patch</h4>
+<ul><li><code>event.bin</code> a été reconstruit et réinjecté proprement avec une intégrité parfaite des 400 scripts d'événements.</li></ul>
+<h4>Remerciements</h4>
+<ul><li>Un énorme merci aux membres du Discord pour vos retours, vos sessions de test et vos captures d'écran !</li><li>Merci à toute la commu pour votre patience, votre enthousiasme et votre soutien continu sur le projet !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v.0.2.8.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option <em>"Remplacer les textures"</em> dans les paramètres de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez encore une faute, une phrase coupée ou un bug d'affichage, n'hésitez pas à nous le signaler sur le Discord ou à ouvrir une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-7-beta">
+          <div class="when"><b>v0.2.7 bêta</b><time datetime="2026-09-27">27 septembre 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Nouvelle mise à jour avec cette <strong>0.2.7-beta</strong>, qui vient corriger pas mal de petits soucis visuels et de bugs de texte repérés récemment en jeu !</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.7-beta/P2IS_FR_Beta_v.0.2.7.xdelta">P2IS_FR_Beta_v.0.2.7.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.7-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Nouvelle mise à jour avec cette <strong>0.2.7-beta</strong>, qui vient corriger pas mal de petits soucis visuels et de bugs de texte repérés récemment en jeu !</p>
+<p>Au programme : la fin définitive des caractères bizarres (<code>LL"</code>, <code>ΓΓ"</code>) qui apparaissaient parfois quand deux personnages parlaient dans la même boîte, un gros coup de propre sur la boutique de Tony, le retour du nom du joueur dans certains dialogues où il avait disparu, et la correction de plein de coupures de phrases qui débordaient de l'écran. Un grand merci à tous ceux qui prennent le temps de nous remonter les bugs !</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_v0.2.7.xdelta</code></strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note :</em> Le Pack HD actuel (v0.1) reste pleinement utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native.</li></ul>
+<h4>Corrections de la v0.2.7</h4>
+<h4>1. Fin des caractères glitchés entre les dialogues (<code>LL"</code>, <code>ΓΓ"</code>)</h4>
+<p>Vous l'aviez sûrement croisé dans certaines scènes : quand deux répliques s'enchaînaient dans la même boîte de dialogue, des lettres corrompues comme <code>LL"</code> ou <code>ΓΓ"</code> s'invitaient au milieu du texte.</p>
+<ul><li><strong>Le souci :</strong> Un petit décalage d'un octet dans la gestion des transitions de dialogue faisait lire un espace vide comme un caractère corrompu par la PSP.</li><li><strong>Le fix :</strong> Le système d'alignement a été corrigé pour placer les balises au bon endroit. Plus aucun symbole parasite lors des transitions de répliques !</li></ul>
+<h4>2. Nettoyage complet de la boutique de Tony (Tony's Shop)</h4>
+<ul><li><strong>Les guillemets parasites et options coupées :</strong> En ouvrant le menu de Tony, les choix s'affichaient bizarrement avec des guillemets et du texte tronqué (<em>""Acheter acc"</em>, <em>"Vendre objet"</em>, <em>"Parler à Ton"</em>). C'était dû à un mauvais formatage du menu qui forçait le jeu à couper les mots.</li><li><strong>Options en anglais et symbole <code>@</code> :</strong> Certains sous-menus de la boutique étaient encore en anglais (<em>Buy weapons</em>, etc.) et un <code>@</code> traînait sur l'option de sortie.</li><li><strong>Le fix :</strong> Tout le menu a été remis d'équerre, intégralement traduit en français et nettoyé.</li></ul>
+<h4>3. Corrections des coupures de dialogue et des débordements d'écran (<code>event.bin</code>)</h4>
+<ul><li><strong>Débordements hors cadre :</strong> Dans le jeu, après une petite pause de dialogue (quand on appuie sur la touche pour continuer), le moteur n'allait pas toujours à la ligne automatiquement. Plusieurs phrases continuaient tout droit et sortaient de l'écran à droite. C'est maintenant corrigé sur les scènes concernées (au Mont Katatsumuri, dans plusieurs cinématiques et discussions d'équipe).</li><li><strong>Boîtes de dialogue qui débordaient en bas :</strong> Certaines répliques un peu trop longues étaient coupées sur 4 lignes alors que la boîte du jeu n'en affiche que 3 (la dernière ligne se retrouvait cachée sous le cadre). Tout a été repaginé proprement sur 3 lignes.</li></ul>
+<h4>4. Rétablissement du nom du joueur et des espaces manquants</h4>
+<ul><li><strong>Le prénom qui disparaît :</strong> Dans une réplique avec Maya, le prénom de Tatsuya n'apparaissait plus du tout et affichait juste <em>"-kun"</em>. C'est réglé, le nom s'affiche à nouveau normalement.</li><li><strong>Espaces manquants :</strong> Correction d'une dizaine de dialogues où le nom du héros était collé au mot d'après sans espace (par exemple <em>"Tatsuyaa raison"</em> ou <em>"pas Tatsuyavrai"</em>).</li></ul>
+<h4>5. Stabilisation de l'EBOOT et d'event.bin</h4>
+<ul><li>Les fichiers clés du patch (<code>EBOOT</code> avec ses menus traduits et <code>event.bin</code> avec l'ensemble des scripts d'histoire) ont été réencodés proprement avec 0 dépassement mémoire.</li></ul>
+<h4>Remerciements</h4>
+<ul><li>Un énorme merci aux membres du Discord pour leurs retours et leurs captures d'écran (notamment @jg0b pour ses captures) !</li><li>Merci à toute la commu pour votre soutien et vos encouragements sur le projet !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v0.2.7.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option <em>"Remplacer les textures"</em> dans les paramètres de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez encore une faute, une phrase coupée ou un bug d'affichage, n'hésitez pas à nous le signaler sur le Discord ou à ouvrir une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-6-beta">
+          <div class="when"><b>v0.2.6 bêta</b><time datetime="2026-09-19">19 septembre 2026</time></div>
+          <div class="body">
+            <h3>Traduction des Menus Système, Nettoyage Global des Boutiques &amp; Fixes Dialogues</h3>
+            <p>Cette mise à jour <strong>0.2.6-beta</strong> apporte une immense vague de finitions, d'ajustements ergonomiques et de correctifs visuels attendus de longue date ! Elle comble enfin l'absence de traduction sur l'ensemble des menus de base du jeu (menu de camp, inventaires détaillés et écran complet des paramètres), éradique définitivement les caractères parasites corrompus qui infestaient les sorties de boutiques à travers toute la ville de Sumaru, et corrige plus d'une vingtaine de coupures de texte et de bugs d'affichage remontés par la communauté.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.6-beta/P2IS_FR_Beta_v.0.2.6.xdelta">P2IS_FR_Beta_v.0.2.6.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.6-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Cette mise à jour <strong>0.2.6-beta</strong> apporte une immense vague de finitions, d'ajustements ergonomiques et de correctifs visuels attendus de longue date ! Elle comble enfin l'absence de traduction sur l'ensemble des menus de base du jeu (menu de camp, inventaires détaillés et écran complet des paramètres), éradique définitivement les caractères parasites corrompus qui infestaient les sorties de boutiques à travers toute la ville de Sumaru, et corrige plus d'une vingtaine de coupures de texte et de bugs d'affichage remontés par la communauté.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_v0.2.6.xdelta</code></strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note :</em> Le Pack HD actuel (v0.1) reste pleinement utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native.</li></ul>
+<h4>Corrections de la v0.2.6</h4>
+<h4>1. Traduction intégrale des menus de base et des réglages (EBOOT)</h4>
+<p>C'était l'un des manques les plus visibles : une grande partie de l'interface quotidienne du joueur était encore affichée en anglais. C'est désormais du passé !</p>
+<ul><li><strong>Menu de camp &amp; Sous-menus :</strong> Traduction complète des catégories principales (<code>Sorts</code>, <code>Obj.</code>, <code>Equip</code>, <code>Persona</code>, <code>Statut</code>, <code>Analyse</code>, <code>Options combat</code>, <code>Syst.</code>), du tri d'inventaire (<code>Consommables</code>, <code>Obj. clés</code>, <code>Cartes</code>) et de l'analyse (<code>Démon</code>, <code>Persona</code>).</li><li><strong>Écran complet des Réglages :</strong> Tous les paramètres sont désormais disponibles en français sans dépassement mémoire (<code>Vitesse texte</code>, options audio <code>Original</code> / <code>Remix</code>, curseur, <code>Cut-ins</code>, <code>Affichage 16:9</code>, sélection de <code>Difficulté</code>, <code>Installation</code>, etc.).</li><li><strong>Bandeaux supérieurs de magasins :</strong> Les en-têtes rouges d'achat, de vente et d'échange (<code>EBOOT_Part7</code>) ont été intégralement francisés.</li><li><strong>Écran titre :</strong> Correction de la troncature disgracieuse de l'écran d'accueil : le texte affiche désormais fièrement <strong>"Nouvelle partie"</strong> au lieu de <em>"Nouvelle part.."</em>.</li></ul>
+<h4>2. Éradication des caractères parasites sur 62 menus de boutiques</h4>
+<p>En visitant les commerces de Sumaru, l'option pour quitter le menu était souvent affublée de glyphes corrompus (<code>@</code>, <code>び</code>, <code>@ V</code>, <code>@@@@</code>), causés par d'anciennes balises conditionnelles de script Atlus non interprétées en fin de bloc.</p>
+<ul><li><strong>Le correctif :</strong> Une passe de nettoyage chirurgicale automatisée a été menée sur l'ensemble des <strong>62 boutiques du jeu</strong> (Jolly Roger, Satomi Tadashi Kounan, Tony's Shop, Clair de Lune, Velvet Room, etc.). Les options de sortie sont enfin nettes et irréprochables (<code>Quitter</code>, <code>Filer</code>, <code>Partir</code>).</li></ul>
+<h4>3. Sauvetage du menu fantôme de Rosa Candida</h4>
+<ul><li><strong>Le bug :</strong> En entrant dans la boutique Rosa Candida, le jeu ouvrait une boîte de sélection vide (<code>""</code>) et basculait les répliques en anglais.</li><li><strong>Le correctif :</strong> 23 balises d'espaces superflues insérées par mégarde dépassaient le slot binaire alloué, forçant l'encodeur à déclencher un repli de secours. Les options et questions ont été réalignées et réencodées avec succès.</li></ul>
+<h4>4. Boîtes de combat et déblocage des dialogues</h4>
+<ul><li><strong>Confirmation de début de combat :</strong> Correction de la formulation bizarre bilingue <em>"Debut combat. Suivre ? Oui / N"</em>. Elle est désormais traduite harmonieusement par <em>"Début du combat. / Valider ? / Oui / Non"</em>, avec le mot <em>"Non"</em> affiché au complet.</li><li><strong>Débordements de texte &amp; Coupures horizontales :</strong></li><li>Correction du dialogue d'Eikichi au Giga Macho qui débordait sur 77 caractères hors de l'écran par absence de retour à la ligne après une pause dramatique (<code>script_030</code>).</li><li>Rééquilibrage du dialogue de Maya qui coupait la fin de sa réplique lors de la concaténation avec le nom du joueur.</li><li>Reformatage strict en 3 lignes des dialogues dépassant le cadre au Musée aérospatial et lors de diverses répliques narratives.</li><li><strong>Police PSP et typographie :</strong></li><li>Suppression des espacements dédoublés anormaux causés par les lettres à accent circonflexe non gérées par la police (<code>û</code>, <code>î</code> comme dans <code>s  ûr</code>, <code>d  û</code> ou <code>para  ît</code>).</li><li>Disparition du caractère japonais intempestif <code>と</code> au lycée Kasugayama (provoqué par un trait d'union conditionnel <code>\xad</code>).</li><li>Nettoyage du tag interne corrompu et des espaces manquants du Génie de Sumaru.</li><li>Traduction des sous-menus médicaux chez le Dr. Reiko (<em>"Bavarder"</em>, <em>"Parler des soins"</em>).</li><li>Correction de plusieurs fautes et coquilles (<em>"Sicilienne"</em>, <em>"refoulé"</em>).</li></ul>
+<h4>Remerciements</h4>
+<ul><li>Un grand merci à tous les contributeurs ayant participé aux commits récents ainsi qu'à ceux qui continuent d'œuvrer sur la traduction des textes de l'EBOOT.</li><li>Merci à toute la communauté Discord pour votre enthousiasme et votre fidélité au projet !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v0.2.6.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option <em>"Remplacer les textures"</em> dans les paramètres de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous constatez d'autres coquilles, des textes restés en anglais ou le moindre comportement anormal, n'hésitez pas à ouvrir une issue sur ce dépôt ou à partager vos captures directement sur le serveur Discord !</p></div></details>
+          </div>
+        </li>
+        <li id="v-0-2-5-beta">
+          <div class="when"><b>v0.2.5 bêta</b><time datetime="2026-09-15">15 septembre 2026</time></div>
+          <div class="body">
+            <h3>Déblocage de l&#x27;Histoire, Fixes Crashs &amp; Menus</h3>
+            <p>Cette mise à jour <strong>0.2.5-beta</strong> est un patch correctif <strong>majeur</strong> qui vient débloquer des points bloquants critiques de la progression dans l'histoire principale (notamment les crashs au Musée Aérospatial) signalés par [@jg0b](https://github.com/jg0b). Elle intègre également de nouvelles avancées significatives sur la traduction dans l'EBOOT, ainsi qu'une refonte chirurgicale du retour à la ligne pour éradiquer les débordements d'écran sans casser la mémoire PSP.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v.0.2.5-beta/P2IS_FR_Beta_v.0.2.5.xdelta">P2IS_FR_Beta_v.0.2.5.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v.0.2.5-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Cette mise à jour <strong>0.2.5-beta</strong> est un patch correctif <strong>majeur</strong> qui vient débloquer des points bloquants critiques de la progression dans l'histoire principale (notamment les crashs au Musée Aérospatial) signalés par <a href="https://github.com/jg0b" target="_blank" rel="noopener noreferrer">@jg0b</a>. Elle intègre également de nouvelles avancées significatives sur la traduction dans l'EBOOT, ainsi qu'une refonte chirurgicale du retour à la ligne pour éradiquer les débordements d'écran sans casser la mémoire PSP.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_v0.2.5.xdelta</code></strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note :</em> Le Pack HD actuel (v0.1) reste pleinement utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native.</li></ul>
+<h4>Corrections de la v0.2.5</h4>
+<h4>1. Résolution des crashs majeurs et déblocage de l'histoire (Musée &amp; Baofu)</h4>
+<p>C'était le gros point noir bloquant de ces derniers jours ! Plusieurs joueurs se retrouvaient complètement coincés dans leur progression (crash <code>Invalid Memory Access</code> ou menus d'options verts vides figeant le jeu) lors de dialogues clés du scénario (au Musée Aérospatial, et lors de rencontres avec Baofu).</p>
+<ul><li><strong>Le correctif :</strong> Des résidus de "faux menus" (<code>choix_fr: [""]</code>) et d'anciennes options parasites copiées-collées dans le texte (<code>Sauvegarder? OuiNon</code>) poussaient l'interpréteur binaire Atlus à insérer des opcodes de sélection inattendus dans des dialogues ordinaires. 8 occurrences critiques ont été assainies et restaurées, permettant enfin de continuer l'histoire sans aucun freeze !</li></ul>
+<h4>2. Smart Word-Wrap chirurgical (Limitation stricte à 3 lignes)</h4>
+<p>Sur console PSP, dépasser 3 lignes de dialogue ou créer une nouvelle page non prévue provoque des corruptions d'affichage ou des crashs immédiats.</p>
+<ul><li><strong>Le correctif :</strong> L'ensemble des 399 scripts d'histoire a fait l'objet d'un reformatage automatique et ciblé. Les dialogues trop longs ou sortant du cadre (&gt; 44 caractères par ligne) ont été intelligemment redistribués sur les 3 lignes autorisées tout en préservant scrupuleusement les balises d'animation et de pause dramatique (<code>[1205]</code>).</li></ul>
+<h4>3. Nettoyage typographique des choix et répliques</h4>
+<ul><li><strong>La virgule orpheline de Maya :</strong> Résolution du bug où Maya disait <code> , va chercher une corde!</code> au lieu de s'adresser au héros. La balise dynamique du protagoniste <code>[1113]</code> a été réinsérée.</li><li><strong>Espacement des guillemets :</strong> Élimination de l'espace parasite après la balise d'ouverture des dialogues (comme le <code>..." Battre le mal," non?</code> devenu proprement <code>..."Battre le mal," non?</code>).</li></ul>
+<h4>4. Avancées sur les textes système et démons (EBOOT)</h4>
+<ul><li>Intégration des dernières traductions communautaires sur l'EBOOT : plus de <strong>1 241 chaînes système</strong> sont désormais actives en jeu.</li></ul>
+<h4>Remerciements</h4>
+<p>Un immense merci à toutes les personnes qui font vivre et progresser le projet :</p>
+<ul><li>Un grand merci à <strong><a href="https://github.com/jg0b" target="_blank" rel="noopener noreferrer">@jg0b</a></strong> pour ses sessions de test intensives, ses remontées ultra précises avec captures d'écran et son aide indispensable pour identifier les crashs bloquants de l'histoire.</li><li>Merci chaleureux à <strong><a href="https://github.com/IovWLordWarth" target="_blank" rel="noopener noreferrer">@IovWLordWarth</a></strong> pour ses contributions régulières et son travail acharné sur la traduction des fichiers de l'EBOOT (<code>EBOOT_Part4</code> et <code>EBOOT_Part6</code>).</li><li>Merci à toute la communauté Discord pour votre patience, vos retours bienveillants et votre soutien !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v0.2.5.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option <em>"Remplacer les textures"</em> dans les paramètres de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous rencontrez de nouvelles erreurs de texte, un crash ou un comportement anormal, merci d'ouvrir une issue sur ce dépôt ou de poster vos retours dans nos salons Discord dédiés !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-4-beta">
+          <div class="when"><b>v0.2.4 bêta</b><time datetime="2026-08-30">30 août 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Cette mise à jour <strong>0.2.4-beta</strong> est un patch correctif qui vient résoudre une bonne quantité de bugs visuels signalés récemment par @jg0b (boutiques en anglais, noms corrompus, textes coupés ou qui débordent). Elle offre une expérience de jeu infiniment plus propre, stable et agréable à lire.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.4-beta/P2IS_FR_Beta_v.0.2.4.xdelta">P2IS_FR_Beta_v.0.2.4.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.4-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p># v0.2.4-beta – Patch FR (Bêta - Correctif des Boutiques et Menus)</p>
+<p>Cette mise à jour <strong>0.2.4-beta</strong> est un patch correctif qui vient résoudre une bonne quantité de bugs visuels signalés récemment par @jg0b (boutiques en anglais, noms corrompus, textes coupés ou qui débordent). Elle offre une expérience de jeu infiniment plus propre, stable et agréable à lire.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong>P2IS_FR_v0.2.4.xdelta</strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note : Le Pack HD actuel (v0.1) reste utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native.</em></li></ul>
+<h4>Corrections de la v0.2.4</h4>
+<p><strong>1. Résurrection des Boutiques et de la Velvet Room (Le bug 100% Anglais)</strong></p>
+<ul><li>C'était le bug le plus critique de ces derniers jours ! Les menus de la Velvet Room (Igor, Demon Painter), du Time Castle, de London Clothier et d'Anima Mundi s'affichaient complètement en anglais et vidaient le nom du PNJ.</li><li><strong>Le correctif :</strong> Le moteur du jeu plantait à cause de paramètres manquants sur les balises de choix de menu grisés (<code>[1210]</code>). Plus de <strong>303 menus de boutiques ont été réparés et restaurés en français</strong>, évitant au jeu de planter et de forcer l'affichage du texte de secours original.</li></ul>
+<p><strong>2. Résolution des bugs visuels des choix et menus</strong></p>
+<ul><li><strong>Le parasite <code>]Acheter</code> :</strong> Une ancienne erreur globale insérait accidentellement un crochet <code>]</code> devant le mot "Acheter" dans la quasi-totalité des boutiques d'objets et d'armes. Plus de <strong>103 apparitions de ce bug ont été supprimées</strong>.</li><li><strong>Le kanji mystère "Sœur nれ4" :</strong> Le symbole du degré "°" n'étant pas supporté par la police du jeu, l'affichage des noms des Sœurs de Satomi Tadashi était corrompu avec des kanjis aléatoires. Les noms ont été harmonisés en <code>Sœur #1</code>, <code>Sœur #2</code>, etc. (plus de 283 fichiers mis à jour). [Plus simple pour le moment puisque l'écart si le symbole est mappé ne sera pas agreable]</li></ul>
+<p><strong>3. Nettoyage des dialogues et dépassements d'écran</strong></p>
+<ul><li><strong>Textes qui débordent :</strong> Correction des longues lignes de dialogue qui sortaient du cadre de l'écran PSP. Le jeu ignorait les retours à la ligne après certaines "pauses dramatiques" (<code>[1205][001E]</code>). Des retours à la ligne ont été réinsérés pour de nombreux dialogues (Ginko, Eikichi, le Prince Taureau, le Roi Lion et Maya).</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v0.2.4.xdelta</code> sur votre ISO européenne originale sans mod préalable (ULES01557) via notre <a href="https://chenetulipe.github.io/P2-FR-IS-PSP/p2is_patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option "Remplacer les textures" dans les paramètres de PPSSPP.</li></ul>
+<p><strong>Remontée des retours :</strong> Si vous rencontrez de nouvelles erreurs de texte, un crash ou des comportements anormaux, merci d'ouvrir une <em>issue</em> sur ce dépôt ou de poster vos retours dans nos salons Discord dédiés !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-3-beta">
+          <div class="when"><b>v0.2.3 bêta</b><time datetime="2026-08-30">30 août 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Cette mise à jour <strong>0.2.3</strong> est un patch massif qui intègre de nouvelles avancées sur la traduction de l'EBOOT par la communauté, et vient corriger une gigantesque quantité de bugs visuels (menus coupés, noms qui débordent, ponctuation cassée) pour offrir une expérience de lecture infiniment plus propre et lisible.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.3-beta/P2IS_FR_Beta_v.0.2.3.xdelta">P2IS_FR_Beta_v.0.2.3.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.3-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p># v0.2.3 – Patch FR (Bêta - Méga-Mise à jour des dialogues et de l'EBOOT)</p>
+<p>Cette mise à jour <strong>0.2.3</strong> est un patch massif qui intègre de nouvelles avancées sur la traduction de l'EBOOT par la communauté, et vient corriger une gigantesque quantité de bugs visuels (menus coupés, noms qui débordent, ponctuation cassée) pour offrir une expérience de lecture infiniment plus propre et lisible.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong>P2IS_FR_v0.2.3.xdelta</strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note : Le Pack HD actuel (v0.1) reste utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native.</em></li></ul>
+<h4>Nouveautés et corrections de la v0.2.3</h4>
+<p><strong>1. Nouvelles Traductions de la Communauté (EBOOT &amp; Temples)</strong></p>
+<ul><li><strong>Un grand merci à @IovWLordWarth et @Acanoff</strong> pour leurs contributions ! Les noms des temples ont été traduits, et de nouvelles lignes françaises ont fait leur apparition dans les parties 2 et 7 de l'EBOOT (qui sont toujours en cours de traduction).</li><li><strong>Amélioration de l'encodeur :</strong> L'outil de compilation (p2is_tool) a été mis à jour pour gérer nativement le nouveau format <code>EBOOT_decoupe</code>. Plus de bidouillage manuel : l'outil fusionne et injecte désormais les 7 fichiers de traduction de l'EBOOT tout seul lors de la compilation.</li></ul>
+<p><strong>2. Résolution des bugs visuels des menus (Toku-san, Rumeurs, etc.)</strong></p>
+<ul><li><strong>Affichage des choix :</strong> L'encodeur a été réparé ! Les textes des menus (comme chez Toku-san l'informateur) ne sont plus brutalement amputés à cause des limites de caractères de la version anglaise (adieu les <em>"Autres rumeu"</em> ou <em>"Aucu"</em>).</li><li><strong>Optimisation de l'espace UI :</strong> Pour garantir un affichage lisible et éviter les dépassements dans les boîtes de dialogue dynamiques de la PSP, des dizaines de choix ont été intelligemment raccourcis (ex: <em>"Autres rumeurs"</em> devient <em>"Autres"</em>, <em>"Aucune"</em> devient <em>"Rien"</em>).</li><li><strong>Corrections structurelles :</strong> Réparation de 34 menus de choix dont la structure interne était corrompue et de 98 menus contenant des balises parasites (<code>[B_xx]</code>, <code>[5501]</code>, <code>ATTENTION</code>), ce qui faisait planter le jeu ou figeait l'affichage en anglais.</li></ul>
+<p><strong>3. Nettoyage extrême des dialogues et de la ponctuation</strong></p>
+<ul><li><strong>Le bug "Jeune femme" :</strong> Correction de 49 scènes où le nom du personnage "bavait" directement dans le texte du dialogue (à cause d'un saut de ligne manquant dans les scripts).</li><li><strong>Noms et balises :</strong> Standardisation des noms de personnages pour garder une cohérence à travers le jeu, en veillant à utiliser des raccourcis appropriés (ex: le retour de <code>&amp;</code> au lieu de <code>ET</code> pour éviter que les noms soient trop longs et débordent). Suppression définitive de 539 balises de couleurs orphelines (qui causaient les fameux bugs d'affichage avec le "È" majuscule).</li><li><strong>Ponctuation hachée :</strong> Plus de 922 cas où le jeu demandait de presser un bouton au beau milieu des points de suspension (ex: <code>..[pause].</code>) ont été harmonisés pour un défilement naturel (<code>...[pause]</code>).</li><li><strong>Troncature sécurisée :</strong> L'encodeur coupe désormais intelligemment le surplus de texte au lieu de faire déborder la mémoire de la PSP, garantissant l'absence de crashs liés à la longueur des phrases.</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v0.2.3.xdelta</code> sur votre ISO européenne originale sans mod préalable (ULES01557) via notre <a href="https://chenetulipe.github.io/P2-FR-IS-PSP/p2is_patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option "Remplacer les textures" dans les paramètres de PPSSPP.</li></ul>
+<p><strong>Remontée des retours :</strong> Si vous rencontrez de nouvelles erreurs de texte, un crash ou des comportements anormaux, merci d'ouvrir une <em>issue</em> sur ce dépôt ou de poster vos retours dans nos salons Discord dédiés !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-2-beta">
+          <div class="when"><b>v0.2.2 bêta</b><time datetime="2026-08-22">22 août 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Cette mise à jour <strong>0.2.2</strong> est un patch critique qui vient résoudre des blocages majeurs de l'histoire liés aux menus de rumeurs qui empêchaient la progression, ainsi que de nombreux nouveaux problèmes d'affichage (débordements, noms corrompus, balises apparentes).</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.2-beta/P2IS_FR_Beta_v.0.2.2.xdelta">P2IS_FR_Beta_v.0.2.2.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.2-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p># v0.2.2 – Patch FR (Hotfix Majeur de l'histoire et des menus)</p>
+<p>Cette mise à jour <strong>0.2.2</strong> est un patch critique qui vient résoudre des blocages majeurs de l'histoire liés aux menus de rumeurs qui empêchaient la progression, ainsi que de nombreux nouveaux problèmes d'affichage (débordements, noms corrompus, balises apparentes).</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong>P2IS_FR_v0.2.2.xdelta</strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note : Le Pack HD actuel (v0.1) reste utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native.</em></li></ul>
+<h4>Nouveautés et corrections de la v0.2.2</h4>
+<p><strong>1. Correction Critique : Le bug de Toro et Chikarin (Menus vides bloquants)</strong></p>
+<ul><li><strong>Le problème des pointeurs absolus :</strong> Une anomalie bloquait la progression de l'histoire : les menus de rumeurs de Toro l'informateur et Chikarin affichaient des boîtes vides (<code>” ”</code>), basculaient en anglais, ou tournaient en boucle. Le moteur du jeu utilise des pointeurs en mémoire <em>à l'octet près</em> pour afficher ces options. Les questions françaises étant parfois plus longues que l'anglais, le jeu décalait toute la mémoire et tentait de lire au mauvais endroit.</li><li><strong>La solution :</strong> Un script a scanné l'intégralité du jeu. Les 52 questions de menus qui causaient ce crash ont été raccourcies (ex: <em>"De quelle rumeur tu veux avoir les détails ?"</em> devient <em>"Laquelle ?"</em>). Les menus ont été entièrement réécrits et remplis de caractères invisibles pour correspondre exactement à l'alignement mémoire d'origine. Les menus de rumeurs fonctionnent de nouveau parfaitement à travers <strong>toutes les cartes du jeu</strong>.</li></ul>
+<p><strong>2. Pagination et Nettoyage des textes</strong></p>
+<ul><li><strong>Noms de personnages corrompus :</strong> Des caractères parasites (lettres "LL", symboles japonais ou lettres grecques comme "ΓΓ") s'étaient glissés au début du nom de certains PNJs (comme pour l'Intérimaire). Plus de 50 noms de personnages ont été nettoyés.</li><li><strong>Refonte de la pagination :</strong> De nombreuses phrases, comme celles du Père d'Eikichi, débordaient de l'écran vers le bas car la 3ème ligne était trop longue. Un script a redistribué dynamiquement le texte de plus de 1018 boîtes de dialogue pour que les phrases utilisent tout l'espace disponible en haut et soient plus agréables à lire.</li><li><strong>Doubles balises parasites :</strong> Plus de 1358 cas où des commandes internes invisibles s'étaient dédoublées (<code>[000F][000F]</code>), affichant des caractères aléatoires japonais comme "た" au milieu des mots, ont été corrigés.</li><li><strong>Personnages non nommés :</strong> Ajout de la traduction pour les PNJs dont le nom était resté vide (ex: <em>Membre timide du BDE</em>).</li></ul>
+<p><strong>3. Améliorations de l'interface et Boutiques</strong></p>
+<ul><li><strong>Menus d'achats :</strong> Les choix de sélection dans les boutiques qui étaient collés (ex: <code>OuiNon</code>) ont été correctement espacés avec un saut de ligne. Le symbole <code>]</code> parasite qui apparaissait parfois devant "Acheter" a été définitivement supprimé.</li><li><strong>Bugs de navigation (<code>rien@@@</code>) :</strong> Restauration des balises internes de saut de menu (<code>[04XX]</code>) qui avaient été effacées. Cela corrige les comportements anormaux qui empêchaient de quitter certaines discussions.</li><li><strong>Mise à jour du glossaire :</strong> Harmonisation de certains termes mal traduit (ex: <em>King Leo</em> en <em>Roi Lion</em>).</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v0.2.2.xdelta</code> sur votre ISO européenne originale sans mod préalable (ULES01557) via notre <a href="https://chenetulipe.github.io/P2-FR-IS-PSP/p2is_patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option "Remplacer les textures" dans les paramètres de PPSSPP.</li></ul>
+<p><strong>Remontée des retours :</strong> Si vous rencontrez de nouvelles erreurs de texte, un crash ou des comportements anormaux, merci d'ouvrir une <em>issue</em> sur ce dépôt ou de poster vos retours dans nos salons Discord dédiés !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-1-beta">
+          <div class="when"><b>v0.2.1 bêta</b><time datetime="2026-08-21">21 août 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Cette mise à jour <strong>0.2.1</strong> est un "hotfix" (correctif rapide) majeur qui vient corriger les nombreux bugs d'affichage de texte apparus lors du déploiement de la version 0.2. 
+Si vous aviez rencontré des caractères étranges (comme des "È", des "C" transformés, des "@" ou des textes illisibles), cette version résout définitivement ces problèmes techniques liés au moteur du jeu !</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.1-beta/P2IS_FR_Beta_v.0.2.1.xdelta">P2IS_FR_Beta_v.0.2.1.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.1-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p># v0.2.1-beta – Patch FR (Hotfix Bêta)</p>
+<p>Cette mise à jour <strong>0.2.1</strong> est un "hotfix" (correctif rapide) majeur qui vient corriger les nombreux bugs d'affichage de texte apparus lors du déploiement de la version 0.2. Si vous aviez rencontré des caractères étranges (comme des "È", des "C" transformés, des "@" ou des textes illisibles), cette version résout définitivement ces problèmes techniques liés au moteur du jeu !</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong>P2IS_FR_Beta_v0.2.1.xdelta</strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note : Le Pack HD actuel (v0.1) reste utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native (voir la section "À venir").</em></li></ul>
+<h4>Nouveautés et corrections de la v0.2.1</h4>
+<p><strong>1. Correction des caractères corrompus (Les fameux "È", "LL" et Kanjis aléatoires)</strong></p>
+<ul><li><strong>Le problème des balises inversées :</strong> Pour la v0.2, nous avions choisi de replacer massivement toutes les balises de mise en page manquantes dans le texte. Malheureusement, un de nos scripts a fait du zèle et a accidentellement inversé l'ordre de certaines balises système (ex: <code>[000F][1205]</code> au lieu de <code>[1205][000F]</code>). Le moteur du jeu prenant ces balises pour des commandes, il a littéralement "avalé" la première lettre des mots suivants pour s'en servir de paramètre, la remplaçant par des glyphes corrompus ou des "È" (ex: <em>Èiao!</em>, <em>Èe suis impatiente</em>). <strong>C'est désormais corrigé sur plus de 1800 lignes de dialogues !</strong></li><li><strong>Alignement de la mémoire :</strong> Une autre cause des bugs d'affichage était un décalage d'un seul octet lors de l'encodage du texte (le jeu lit la mémoire par blocs de 2 octets). L'outil a été mis à jour pour garantir un alignement parfait de la mémoire, ce qui empêche définitivement les crashs et les apparitions d'icônes Persona (comme les <code>@V</code>) en fin de phrase.</li></ul>
+<p><strong>2. Corrections d'interface (Menus et EBOOT)</strong></p>
+<ul><li><strong>Menus des boutiques ("Rien merci@") :</strong> Les icônes de curseur (<code>@</code>) qui apparaissaient à la fin des choix de menus dans les boutiques ont été remises à leur place originale, devant le texte.</li><li><strong>Correction des balises EBOOT :</strong> Restauration des balises <code>&lt;0004&gt;</code> de l'interface système qui avaient été malencontreusement altérées, provoquant des bugs dans les menus de sauvegarde et d'installation de données.</li><li><strong>Le retour du "É" majuscule :</strong> La police du jeu affichait mal le caractère <code>È</code> utilisé par les traducteurs. Nous avons modifié le mappage pour que tous les <code>È</code> tapés soient désormais proprement affichés sous forme de <code>É</code> majuscule aigu.</li></ul>
+<p><strong>3. Pagination et "Dialogues sautés"</strong></p>
+<ul><li><strong>Points de suspension automatiques :</strong> Parfois, la traduction française est beaucoup trop longue pour rentrer dans la petite case mémoire allouée à la boîte de dialogue d'origine, forçant l'outil à couper la phrase pour éviter de faire crasher votre PSP. Désormais, l'outil rajoutera automatiquement des points de suspension (<code>...</code>) à la fin des mots tronqués. Cela vous permettra de comprendre qu'une phrase a été raccourcie par manque d'espace, plutôt que de croire à un bug ou à un dialogue "sauté" !</li><li><strong>Nettoyage des scripts d'événements :</strong> Plus de 50 dialogues ont été nettoyés de "bruit" généré par les outils de traduction automatisés (descriptions de décors qui venaient polluer les dialogues des personnages).</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v0.2.1.xdelta</code> sur votre ISO originale sans mod préalable (ULES01557) via notre <a href="https://chenetulipe.github.io/P2-FR-IS-PSP/p2is_patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option "Remplacer les textures" dans les paramètres de PPSSPP.</li></ul>
+<p><strong>Remontée des retours :</strong> Si vous rencontrez de nouvelles erreurs de texte, un crash ou des comportements anormaux, merci d'ouvrir une <em>issue</em> sur ce dépôt ou de poster vos retours dans nos salons Discord dédiés !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-2-0-beta">
+          <div class="when"><b>v0.2.0 bêta</b><time datetime="2026-08-19">19 août 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Cette mise à jour marque une étape clé avec le passage officiel en version <strong>v0.2</strong> ! 
+<strong>Attention :</strong> Pour garantir la stabilité du jeu, cette version intègre uniquement le scénario principal (<code>event.bin</code>) et le début de l'interface système (<code>EBOOT.BIN</code>). Les fichiers annexes (notamment les dialogues de PNJ/combats via <code>F_BE</code>) ne sont pas encore inclus car nous sommes toujours en train d'isoler et de résoudre les crashs qu'ils provoquent.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.2.0-beta/P2IS_FR_Beta_v.0.2.0.xdelta">P2IS_FR_Beta_v.0.2.0.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.2.0-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p># v0.2-beta – Patch FR (Bêta)</p>
+<p>Cette mise à jour marque une étape clé avec le passage officiel en version <strong>v0.2</strong> ! <strong>Attention :</strong> Pour garantir la stabilité du jeu, cette version intègre <em>uniquement</em> le scénario principal (<code>event.bin</code>) et le début de l'interface système (<code>EBOOT.BIN</code>). Les fichiers annexes (notamment les dialogues de PNJ/combats via <code>F_BE</code>) ne sont pas encore inclus car nous sommes toujours en train d'isoler et de résoudre les crashs qu'ils provoquent.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong>P2IS_FR_Beta_v0.2.xdelta</strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li><li><em>Note : Le Pack HD actuel (v0.1) reste utilisable pour cette version si vous jouez sur PPSSPP, en attendant son intégration native (voir la section "À venir").</em></li></ul>
+<h4>Nouveautés et corrections de la v0.2</h4>
+<p><strong>1. Traduction de l'EBOOT (Interface et Menus)</strong></p>
+<ul><li><strong>Début de l'EBOOT (14%) :</strong> Les premiers textes codés en dur dans le jeu (menus de sauvegarde, interface système, options de combat de base) commencent à apparaître en français.</li><li><strong>Remerciements :</strong> Un immense merci à <strong>Acanoff</strong>, <strong>Overlowd</strong>, <strong>Seb180212</strong>, <strong>Muse-haut</strong> et à tous les contributeurs qui ont abattu un travail monstre sur la traduction et la validation des différentes parties de l'EBOOT !</li></ul>
+<p><strong>2. Scénario Principal (<code>event.bin</code>)</strong></p>
+<ul><li><strong>Traduction de dialogues manquants :</strong> Traduction de 243 entrées.</li><li><strong>Correction massive des balises (Tags) :</strong> Repositionnement de plus de 690 balises de mise en page mal placées à travers les scripts (TM_EVE, event_scripts), résolvant de nombreux bugs d'affichage In-Game.</li><li><strong>Menus de choix :</strong> Correction de l'alignement du texte dans les menus de choix de réponses.</li></ul>
+<p><strong>3. Corrections techniques et stabilité</strong></p>
+<ul><li><strong>Ponctuation des menus (EBOOT) :</strong> Fini les crochets (<code>[</code>) ou les guillemets qui apparaissaient de façon aléatoire à la place des tirets (<code>-</code>), des points et des apostrophes dans l'interface ! Le moteur de texte utilise désormais les codes binaires natifs du jeu pour un affichage parfait.</li><li><strong>Crashs des combats (<code>F_BE</code>) :</strong> Bien que ce fichier ne soit pas encore inclus dans le patch, nous avons réécrit son système d'encodage (ajout d'un "Smart Truncation") pour tenter d'endiguer l'erreur fatale (<em>CPU Jump / sndp thread</em>) qui fige le jeu en combat. La résolution finale de ces crashs est en cours.</li></ul>
+<p><strong>4. Amélioration des outils de développement (Sous le capot)</strong></p>
+<ul><li><strong>Zéro Dépendance :</strong> L'outil d'injection et de création d'ISO a été massivement optimisé. Nous avons supprimé le besoin d'utiliser les programmes externes Windows (<code>pspdecrypt.exe</code> et <code>CriFsLibGUI</code>). Tout est désormais géré nativement et automatiquement en Python.</li><li><strong>Image Lab V2 :</strong> Ajout d'un assistant d'initialisation automatisé pour l'ISO et correction de l'encodage des textures GIM INDEX8.</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v0.2.xdelta</code> sur votre ISO originale sans mod préalable (ULES01557) via notre <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/tree/main/p2is_patcher" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Installez le pack HD de la v0.1 si ce n'est pas déjà fait, puis activez l'option "Remplacer les textures" dans les paramètres de PPSSPP.</li></ul>
+<h4>À venir (Très prochainement)</h4>
+<ul><li><strong>Images natives dans l'ISO :</strong> Dans la prochaine version (prévue d'ici quelques jours), les images traduites de l'interface seront <strong>intégrées nativement</strong> directement dans l'ISO ! Cela signifie que vous n'aurez plus obligatoirement besoin du Pack HD pour en profiter.</li><li><strong>Résolution des crashs F_BE :</strong> Nous continuons de traquer les bugs liés à l'encodage des fichiers d'exploration pour pouvoir enfin les inclure dans le patch.</li></ul>
+<p><strong>Remontée des retours :</strong> Si vous rencontrez des erreurs de texte, un crash ou des comportements anormaux, merci d'ouvrir une <em>issue</em> sur ce dépôt ou de poster vos retours dans nos salons Discord dédiés !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-1-3-beta">
+          <div class="when"><b>v0.1.3 bêta</b><time datetime="2026-07-24">24 juillet 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Cette mise à jour (v0.1.3) se concentre sur l'optimisation technique, le lissage de la traduction et la correction des dialogues du scénario principal (<code>event.bin</code>). Elle marque également le lancement officiel des travaux sur le fichier <code>EBOOT.BIN</code>.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.1.3-beta/P2IS_FR_Beta_v.0.1.3.xdelta">P2IS_FR_Beta_v.0.1.3.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.1.3-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Cette mise à jour (v0.1.3) se concentre sur l'optimisation technique, le lissage de la traduction et la correction des dialogues du scénario principal (<code>event.bin</code>). Elle marque également le lancement officiel des travaux sur le fichier <code>EBOOT.BIN</code>.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v0.1.3.xdelta</code></strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><em>Note : Il n'y a pas de nouvelle version du Pack HD pour cette release. Si vous utilisez l'émulateur PPSSPP, continuez d'utiliser le pack de textures de la version v0.1 (<code>P2IS-HD-FR-beta0.1.zip</code>).</em></li></ul>
+<h4>Corrections et améliorations de la v0.1.3</h4>
+<ul><li><strong>Méga relecture :</strong> Révision globale et lissage d'une grande partie des textes du scénario principal grâce à l'énorme travail de Seb.</li><li><strong>Résolution des dépassements :</strong> Ajustement de la pagination pour corriger les répliques qui sortaient des boîtes de dialogue (problèmes identifiés lors des sessions de jeu récentes).</li><li><strong>Correction des sauts de ligne :</strong> Suppression des retours à la ligne injustifiés qui apparaissaient en plein milieu de certaines phrases.</li><li><strong>Ajustements de traduction :</strong> Correction des coquilles, fautes de frappe et termes franglais restants.</li><li><strong>Nettoyage technique de l'EBOOT :</strong> Extraction et allègement majeur du fichier <code>EBOOT_Translation.json</code> (suppression des champs superflus) pour préparer la traduction collaborative des menus et descriptions.</li><li><strong>Correctifs de bugs divers :</strong> Résolution de dysfonctionnements secondaires sur certains scripts (notamment sur les téléporteurs).</li></ul>
+<h4>Installation</h4>
+<p>1. <strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v0.1.3.xdelta</code> sur votre ISO originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/tree/main/p2is_patcher" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou DeltaPatcher. 2. <strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Si ce n'est pas déjà fait, installez le pack HD original de @racawr puis remplacez les textures par notre pack FR de la v0.1 dans le dossier <code>PSP/TEXTURES/ULES01557/</code>.</p>
+<h4>À venir : Traduction de l'EBOOT et Bêta V0.2</h4>
+<p>Le fichier <code>EBOOT.BIN</code> (interface système, menus, descriptions d'objets, compétences) est désormais prêt et disponible sur le dépôt GitHub. Nous faisons appel à la communauté pour nous aider à traduire ce bloc massif. Une fois l'EBOOT intégralement traduit et réinjecté, nous passerons officiellement à la Bêta v0.2 !</p>
+<h4>Remontée des retours</h4>
+<p>Si vous rencontrez des erreurs de texte ou des comportements anormaux, merci d'ouvrir une issue sur ce dépôt ou de poster vos retours dans les salons Discord dédiés.</p></div></details>
+          </div>
+        </li>
+        <li id="v0-1-2-beta">
+          <div class="when"><b>v0.1.2 bêta</b><time datetime="2026-07-21">21 juillet 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p>Cette mise à jour (v0.1.2) apporte une série de correctifs critiques concernant la stabilité, l'encodage et le rendu des dialogues du scénario principal (<code>event.bin</code>). Elle résout notamment les problèmes de crashs en fin de dialogue, le bug des caractères parasites ("ΓΓΓ") et les sauts automatiques de texte.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.1.2-beta/P2IS_FR_Beta_v.0.1.2.xdelta">P2IS_FR_Beta_v.0.1.2.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.1.2-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Cette mise à jour (v0.1.2) apporte une série de correctifs critiques concernant la stabilité, l'encodage et le rendu des dialogues du scénario principal (<code>event.bin</code>). Elle résout notamment les problèmes de crashs en fin de dialogue, le bug des caractères parasites ("ΓΓΓ") et les sauts automatiques de texte.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v0.1.2.xdelta</code></strong> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><em>Note : Aucun changement sur le Pack HD pour cette version. Continuez d'utiliser le pack de textures de la v0.1 (<code>P2IS-HD-FR-beta0.1.zip</code>).</em></li></ul>
+<h4>Corrections et améliorations de la v0.1.2</h4>
+<ul><li><strong>Correction des crashs mémoire &amp; du glitch « ΓΓΓ » :</strong> Refonte du <em>padding</em> de fin de dialogue. Le remplissage s'effectue désormais via des espaces invisibles avant le terminateur de texte au lieu d'octets nuls (<code>0x0000</code>), empêchant le moteur de script de lire du padding comme des opcodes invalides.</li><li><strong>Gestion du défilement des dialogues :</strong> Repositionnement systématique des balises d'attente de touche (<code>[E1][E2]</code>) en toute fin de bloc (<code>[E3]</code>) sur 35 fichiers, empêchant le jeu de sauter les boîtes de dialogue automatiquement.</li><li><strong>Stabilisation des boîtes de choix :</strong> Nettoyage des balises de mise en page injectées par erreur dans les listes de choix (<code>[1208]</code>), résolvant le crash/fermeture instantanée de la boîte de réponse (87 fichiers corrigés).</li><li><strong>Compatibilité typographique :</strong> Conversion de tous les caractères spéciaux (apostrophes courbes, tirets insécables, guillemets intelligents) vers leurs équivalents ASCII standard pour éviter la corruption de chaîne (26 fichiers corrigés).</li><li><strong>Mise en forme des noms (Nameplates) :</strong> Correction des retours à la ligne manquants après le nom des locuteurs dans les séquences <code>[E4]</code>, éliminant le débordement de la boîte de nom et les corruptions d'affichage (50 fichiers corrigés).</li><li><strong>Ajustement des longueurs de texte :</strong> Tronquage automatique et limitation à 3 lignes pour les dialogues dépassant du cadre.</li></ul>
+<h4>Installation</h4>
+<p>1. <strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v0.1.2.xdelta</code> sur votre ISO originale sans mod préalable (<code>ULES01557</code>) via le <a href="https://github.com/chenetulipe/P2-FR-IS-PSP/tree/main/p2is_patcher" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou un logiciel comme DeltaPatcher. 2. <strong>Étape 2 (Pack HD - PPSSPP) :</strong> Installez le pack HD de la v0.1 si vous ne l'avez pas déjà fait, puis activez l'option "Remplacer les textures" dans PPSSPP.</p>
+<h4>Remontée des retours</h4>
+<p>Si vous rencontrez des erreurs de texte ou des comportements anormaux, merci d'ouvrir une issue sur ce dépôt ou de poster vos retours dans les salons Discord dédiés.</p></div></details>
+          </div>
+        </li>
+        <li id="v0-1-1-beta">
+          <div class="when"><b>v0.1.1 bêta</b><time datetime="2026-07-17">17 juillet 2026</time></div>
+          <div class="body">
+            <h3>Patch FR</h3>
+            <p><strong>Description :</strong></p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.1.1-beta/P2IS_FR_Beta_v.0.1.1.xdelta">P2IS_FR_Beta_v.0.1.1.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.1.1-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p><strong>Description :</strong></p>
+<p>Cette mise à jour mineure (v0.1.1) se concentre sur l'optimisation technique et la correction des dialogues du scénario principal (<code>event.bin</code>).</p>
+<p><strong>Contenu de la release :</strong></p>
+<ul><li><code>P2IS_FR_Beta_v.0.1.1.xdelta</code> – Nouveau patch correctif à appliquer sur l'ISO européenne originale (ULES01557).</li></ul>
+<p><em>Note : Il n'y a pas de nouvelle version du Pack HD pour cette release. Si vous utilisez l'émulateur PPSSPP, continuez d'utiliser le pack de textures de la version v0.1 (<code>P2IS-HD-FR-beta0.1.zip</code>).</em></p>
+<p><strong>Corrections et améliorations de la v0.1.1 :</strong></p>
+<ul><li><strong>Système de retour à la ligne automatique (auto-wrap) :</strong> Les textes s'adaptent désormais correctement aux boîtes de dialogue afin d'éviter tout débordement de l'écran.</li><li><strong>Révision typographique :</strong> Correction des règles d'espacement pour la ponctuation française (notamment l'intégration des espaces insécables avant les points d'interrogation, d'exclamation, les deux-points et points-virgules) et ajustement des apostrophes.</li><li><strong>Résolution des troncatures :</strong> Correction des bugs visuels qui coupaient la fin de certaines répliques.</li></ul>
+<p><strong>Installation :</strong> 1. <strong>Étape 1 (Mise à jour du jeu) :</strong> Appliquez le nouveau fichier <code>P2IS_FR_Beta_v.0.1.1.xdelta</code> sur votre ISO originale (sans patch préalable) à l'aide de DeltaPatcher ou de notre Patcher Web. 2. <strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong> Si ce n'est pas déjà fait, installez le pack HD original de @racawr puis remplacez les textures par notre pack FR de la v0.1 dans le dossier <code>PSP/TEXTURES/ULES01557/</code>.</p>
+<p><strong>À venir dans les prochaines versions :</strong></p>
+<ul><li>Nous travaillons actuellement sur les contraintes techniques liées à l'encodage des fichiers de cartes (fichiers <code>MMAP</code>) qui provoquent des blocages au chargement. Une fois ce problème résolu, nous pourrons intégrer le reste des dialogues d'exploration (PNJ), actuellement encore en anglais.</li></ul>
+<p><strong>Appel à contributeurs techniques :</strong> Si vous avez des compétences en reverse-engineering, encodage ou romhacking, nous recherchons toujours de l'aide pour finaliser l'intégration des fichiers restants (MMAP, F_BE, etc.). N'hésitez pas à vous manifester sur Discord.</p></div></details>
+          </div>
+        </li>
+        <li id="v0-1-beta">
+          <div class="when"><b>v0.1 bêta</b><time datetime="2026-07-10">10 juillet 2026</time></div>
+          <div class="body">
+            <h3>Patch FR + Pack HD</h3>
+            <p>Premiere version beta publique du patch de traduction francaise pour Persona 2: Innocent Sin sur PSP (ULES01557).</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.1-beta/P2IS-HD-FR-beta0.1.zip">P2IS-HD-FR-beta0.1.zip</a>, <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.1-beta/P2IS_FR_Beta_v0.1.xdelta">P2IS_FR_Beta_v0.1.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.1-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p># Bêta v0.1 – Patch de traduction française + Pack HD</p>
+<p>Premiere version beta publique du patch de traduction francaise pour Persona 2: Innocent Sin sur PSP (ULES01557).</p>
+<p>Cette version est jouable du debut a la fin sur le scenario principal. L'objectif est de recueillir vos retours pour peaufiner la version finale.</p>
+<h4>Contenu de la release</h4>
+<ul><li>P2IS_FR_Beta_v0.1.xdelta – Patch a appliquer sur l'ISO europeenne (ULES01557)</li><li>P2IS-HD-FR-beta0.1.zip – Pack de textures HD pour l'interface en francaise (accentue)</li></ul>
+<h4>A savoir avant d'installer</h4>
+<ul><li>Le patch xdelta traduit uniquement le scenario principal (event.bin). Les autres textes (carte, combats) ne sont pas encore integres – leur reinjection est en cours.</li><li>Le pack HD est indispensable si vous voulez voir les textes de l'interface (menus, inventaire, etc.) en francais avec les accents. Sans lui, vous aurez des glyphes japonais a la place des caracteres accentues.</li><li>Le pack HD ne fonctionne pas sur console PSP car les textures ne sont pas mappees dans l'ISO. Il est reserve a l'emulateur PPSSPP.</li></ul>
+<h4>Installation – Etape 1 : Patcher l'ISO</h4>
+<h4>Methode recommandee : Patcher Web</h4>
+<p>1. Telechargez le dossier du patcher depuis notre depot : https://github.com/chenetulipe/P2-FR-IS-PSP/tree/main/p2is_patcher 2. Extrayez le dossier et lancez lancer_patcher.bat (Windows) ou le script adapte. 3. Dans l'interface web qui s'ouvre :</p>
+<ul><li>glissez votre ISO originale ULES01557</li><li>glissez le fichier P2IS_FR_Beta_v0.1.xdelta</li></ul>
+<p>4. Cliquez sur "Patcher" – l'ISO modifiee sera generee.</p>
+<h4>Methode manuelle</h4>
+<p>Utilisez un outil comme DeltaPatcher pour appliquer le .xdelta sur votre ISO.</p>
+<h4>Installation – Etape 2 (fortement conseillee) : Pack HD</h4>
+<p>1. Telechargez et installez le pack HD original de @racawr : https://gamebanana.com/mods/308752 2. Telechargez notre patch HD FR (P2IS-HD-FR-beta0.1.zip) depuis cette release. 3. Extrayez le contenu du zip : vous obtiendrez les dossiers Text et UI. 4. Placez ces dossiers dans le repertoire de textures custom de PPSSPP : PSP/TEXTURES/ULES01557/ (ecrasez les fichiers si demande) 5. Dans PPSSPP, activez l'option "Remplacer les textures" (Settings &gt; Tools &gt; Replace Textures). 6. Lancez le jeu avec l'ISO patchee.</p>
+<h4>Objectif de la beta et retours</h4>
+<p>Nous avons besoin de vos remontees pour ameliorer la version finale. Merci de signaler :</p>
+<ul><li>les crashs eventuels</li><li>les textes restes en anglais</li><li>les erreurs de traduction, debordements de texte, lignes manquantes</li></ul>
+<p>Vous pouvez :</p>
+<ul><li>ouvrir une issue sur ce depot</li><li>ou nous contacter sur Discord (salons dedies a venir)</li></ul>
+<h4>Liens utiles</h4>
+<ul><li>Depot GitHub : https://github.com/chenetulipe/P2-FR-IS-PSP/</li><li>Patcher Web (code source) : https://github.com/chenetulipe/P2-FR-IS-PSP/tree/main/p2is_patcher</li><li>Pack HD original : https://gamebanana.com/mods/308752</li></ul>
+<h4>Appel a contributeurs techniques</h4>
+<p>Si vous avez des competences en reverse‑engineering, encodage ou romhacking, nous recherchons activement de l'aide pour finaliser l'integration des fichiers restants (MMAP, F_BE, etc.). N'hesitez pas a vous manifester sur Discord ou via une issue.</p></div></details>
+          </div>
+        </li>
+        </ol>
       </div>
-    </footer>
-
-    <script src="script.js?v=4.2" defer></script>
+    </section>
+    <section class="band">
+      <div class="wrap">
+        <div class="band-head"><h2>Avant la bêta</h2><p>Les grandes étapes du projet, de l'annonce à la première version jouable.</p></div>
+        <ol class="milestones"><li><time datetime="2026-03-14">14 mars 2026</time><span>Premier teaser</span></li><li><time datetime="2026-03-15">15 mars 2026</time><span>Création du projet et du dépôt GitHub</span></li><li><time datetime="2026-03-17">17 mars 2026</time><span>Dictionnaire de lore</span></li><li><time datetime="2026-03-29">29 mars 2026</time><span>63,7 % du jeu traduit (162 scripts)</span></li><li><time datetime="2026-04-17">17 avril 2026</time><span>Premier aperçu de gameplay</span></li><li><time datetime="2026-04-21">21 avril 2026</time><span>78 % de traduction (225 scripts)</span></li><li><time datetime="2026-06-05">5 juin 2026</time><span>100 % de l&#x27;histoire principale traduite</span></li><li><time datetime="2026-06-22">22 juin 2026</time><span>Lancement de l&#x27;outil de relecture collaboratif</span></li><li><time datetime="2026-07-10">10 juillet 2026</time><span>Bêta v0.1 : le jeu est jouable de bout en bout</span></li><li><time datetime="2026-07-15">15 juillet 2026</time><span>Tutoriel d&#x27;installation en vidéo</span></li></ol>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img class="foot-logo" src="../images/logo-96.webp" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
+      </div>
+      <div>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="../p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="../p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="../#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="../faq.html">F.A.Q et installation</a></li>
+          <li><a href="../patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="../#universo">Universo Atlus FR</a></li>
+          <li><a href="../partenaires.html">Partenaires</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
+          <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
+        </ul>
+      </div>
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
+    </div>
+  </footer>
+  <script src="../pages.js?v=17.2" defer></script>
 </body>
 </html>

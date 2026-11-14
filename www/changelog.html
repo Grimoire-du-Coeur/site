@@ -17,7 +17,7 @@
   <meta property="og:title" content="Changelog &amp; Mises à Jour | Le Grimoire du Cœur">
   <meta property="og:description" content="Historique des versions et évolutions du site web Le Grimoire du Cœur et de ses outils.">
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/changelog.html">
-  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="fr_FR">
@@ -26,23 +26,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Changelog &amp; Mises à Jour | Le Grimoire du Cœur">
   <meta name="twitter:description" content="Historique des versions et évolutions du site web Le Grimoire du Cœur.">
-  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-
-  <!-- Polices -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-  </noscript>
-
-  <link rel="stylesheet" href="styles.css?v=11.6">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -65,923 +55,205 @@
     ]
   }
   </script>
-
-  <style>
-    /* Styles spécifiques à la page Changelog */
-    .changelog-container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 5rem 1.5rem;
-      position: relative;
-      z-index: 10;
-    }
-    .changelog-header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-    .changelog-kicker {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--atlus-red);
-      margin-bottom: 0.5rem;
-      display: inline-block;
-    }
-    .changelog-title {
-      font-family: var(--font-title);
-      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.9rem;
-      color: #fff;
-    }
-    .changelog-lead {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto 2rem;
-      line-height: 1.7;
-    }
-    .how-to-update-box {
-      background: linear-gradient(145deg, rgba(24, 27, 38, 0.6) 0%, rgba(13, 15, 23, 0.8) 100%);
-      border: 1px dashed rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      padding: 1.1rem 1.4rem;
-      margin-bottom: 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .how-to-update-text {
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-    .how-to-update-text strong {
-      color: #fff;
-    }
-    .changelog-jump-bar {
-      background: rgba(18, 20, 29, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 0.85rem 1.25rem;
-      margin-bottom: 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .jump-bar-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-    .jump-pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-    }
-    .jump-pill {
-      font-family: var(--font-title);
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 0.35rem 0.8rem;
-      border-radius: 9999px;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.2s ease;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-    }
-    .jump-pill:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-1px);
-    }
-    .jump-pill.current {
-      background: rgba(255, 56, 77, 0.15);
-      color: #ff384d;
-      border-color: rgba(255, 56, 77, 0.4);
-    }
-    .jump-pill.current:hover {
-      background: #ff384d;
-      color: #fff;
-    }
-    .timeline-wrapper {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 2.2rem;
-    }
-    .timeline-wrapper::before {
-      content: "";
-      position: absolute;
-      top: 20px;
-      bottom: 20px;
-      left: 140px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--atlus-red) 0%, rgba(255,255,255,0.1) 80%, transparent 100%);
-      display: block;
-    }
-    .changelog-entry {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 2.5rem;
-      position: relative;
-      scroll-margin-top: 100px;
-    }
-    .entry-meta-side {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-      padding-top: 0.4rem;
-      position: relative;
-    }
-    .version-badge-pill {
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 0.28rem 0.75rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-bottom: 0.45rem;
-    }
-    .version-badge-pill.current {
-      background: rgba(229, 0, 18, 0.16);
-      border-color: rgba(229, 0, 18, 0.4);
-      color: #ff8591;
-    }
-    .entry-date {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-    .entry-author {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-    }
-    .entry-content-box {
-      background: linear-gradient(145deg, rgba(24, 27, 38, 0.8) 0%, rgba(13, 15, 23, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 1.8rem;
-      position: relative;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .entry-content-box:hover {
-      border-color: rgba(255, 255, 255, 0.16);
-      transform: translateY(-2px);
-    }
-    .entry-content-box::before {
-      content: "";
-      position: absolute;
-      top: 18px;
-      left: -2.5rem;
-      margin-left: -7px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #090a0f;
-      border: 3px solid var(--atlus-red);
-      box-shadow: 0 0 10px rgba(229, 0, 18, 0.6);
-      z-index: 2;
-    }
-    .entry-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.1rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .entry-title {
-      font-family: var(--font-title);
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #fff;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-    .entry-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .tag-pill {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 0.2rem 0.6rem;
-      border-radius: 9999px;
-      border: 1px solid transparent;
-    }
-    .tag-feat {
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-    .tag-perf {
-      background: rgba(74, 222, 128, 0.12);
-      color: #86efac;
-      border: 1px solid rgba(74, 222, 128, 0.25);
-    }
-    .tag-fix {
-      background: rgba(251, 146, 60, 0.12);
-      color: #fdba74;
-      border: 1px solid rgba(251, 146, 60, 0.25);
-    }
-    .tag-sec {
-      background: rgba(168, 85, 247, 0.12);
-      color: #d8b4fe;
-      border: 1px solid rgba(168, 85, 247, 0.25);
-    }
-    .entry-section-h4 {
-      font-size: 0.86rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #94a3b8;
-      margin: 1.1rem 0 0.5rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .entry-section-h4:first-of-type {
-      margin-top: 0;
-    }
-    .entry-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 0.8rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .entry-list li {
-      position: relative;
-      padding-left: 1.25rem;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      line-height: 1.6;
-    }
-    .entry-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0.2rem;
-      color: var(--atlus-red);
-      font-weight: 800;
-      font-size: 1.1rem;
-      line-height: 1.4;
-    }
-    .entry-list li strong {
-      color: #fff;
-    }
-    .entry-list li code {
-      background: rgba(0, 0, 0, 0.45);
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      color: #ff7885;
-      font-family: monospace;
-    }
-
-    @media (max-width: 768px) {
-      .changelog-container {
-        padding: 2rem 1.1rem 4rem 1.1rem;
-      }
-      .timeline-wrapper::before {
-        display: none;
-      }
-      .changelog-entry {
-        grid-template-columns: 1fr;
-        gap: 0.8rem;
-      }
-      .entry-meta-side {
-        align-items: flex-start;
-        text-align: left;
-        flex-direction: row;
-        gap: 0.75rem;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-      .entry-content-box::before {
-        display: none;
-      }
-      .entry-content-box {
-        padding: 1.35rem 1.2rem;
-      }
-    }
-  </style>
+  <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="grimoire.css?v=17.2">
+  <link rel="stylesheet" href="pages.css?v=17.2">
 </head>
 <body>
-
-
-  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
-  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
-    <div class="announcement-inner">
-      <div class="announcement-left">
-        <span class="announcement-title">
-          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
-        </span>
-      </div>
-      <div class="announcement-right">
-        <a href="index.html#synchronicity" class="announcement-btn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
-          <span>Voir la fiche</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Barre de Navigation Globale -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a href="index.html#accueil" class="nav-brand">
-        <span class="brand-kicker">COMMUNAUTÉ ATLUS FR</span>
-        <span class="brand-name">LE GRIMOIRE <span>DU CŒUR</span></span>
-      </a>
-
-      <!-- Bouton Menu Mobile -->
-      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Persona : Le Grimoire du Cœur, accueil"><img src="images/logo-96.webp" alt="Logo du Grimoire du Cœur" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-
-      <nav class="nav-menu" id="siteNavMenu">
-        <a href="index.html#accueil" class="nav-item">Accueil</a>
-        <a href="index.html#communaute" class="nav-item">Communauté</a>
-        <a href="index.html#universo" class="nav-item">Universo Atlus</a>
-        <a href="p2is/index.html" class="nav-item nav-tag-p2">Patch P2IS</a>
-        <a href="patcher/index.html" class="nav-item">Patcher Web</a>
-        <a href="partenaires.html" class="nav-item">Partenaires</a>
-        <a href="changelog.html" class="nav-item active">Changelog</a>
-        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-discord-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          <span>Discord</span>
-        </a>
+      <nav class="nav" id="siteNav" aria-label="Navigation principale">
+        <a href="./#traductions" data-sec="traductions">Nos patchs FR</a>
+        <a href="./#universo" data-sec="universo">Universo Atlus</a>
+        <a href="./#communaute" data-sec="communaute">Discord</a>
+        <a href="patcher/">Patcher web</a>
+        <a href="faq.html">F.A.Q</a>
+        <a href="partenaires.html">Partenaires</a>
+        <a href="changelog.html" class="on" aria-current="page">Changelog</a>
+        <a class="nav-icon" href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub du Grimoire du Cœur" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav-icon-label">GitHub</span></a>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre</a>
       </nav>
     </div>
   </header>
 
-  <main class="changelog-container">
-    
-    <header class="changelog-header">
-      <span class="changelog-kicker">HISTORIQUE TECHNIQUE &amp; FONCTIONNEL</span>
-      <h1 class="changelog-title">Changelog du Site</h1>
-      <p class="changelog-lead">
-        Suivez en direct les nouveautés, correctifs, optimisations de performance et ajouts au catalogue Universo Atlus du <strong>Grimoire du Cœur</strong>.
-      </p>
-
-      <!-- Encadré mémo pour les futures mises à jour -->
-      <div class="how-to-update-box">
-        <div class="how-to-update-text">
-          <strong>Gestion des versions :</strong> Pour chaque mise à jour, un bloc de version est inséré ci-dessous avec ses nouveautés, ses optimisations et la date exacte du déploiement.
+  <main id="contenu">
+    <section class="page-hero " style="--pc:#33c7b0">
+      <img width="1920" height="620" src="images/series/metaphor.webp" alt="" style="object-position:70% 30%" fetchpriority="high">
+      <div class="wrap">
+        <div>
+          <h1>Changelog</h1>
+          <p class="lead">Ce qui a changé sur le site, version par version : nouveautés, corrections, ajouts au catalogue et coulisses techniques.</p>
+          
         </div>
-        <a href="index.html#universo" class="btn btn-surface" style="font-size: 0.8rem; padding: 0.4rem 0.85rem;">Explorer le catalogue Universo</a>
       </div>
-      <!-- Navigation Rapide des Versions (Audit Ergonomie Slicer) -->
-      <nav class="changelog-jump-bar" aria-label="Saut rapide vers une version">
-        <span class="jump-bar-label">Accès direct :</span>
-        <div class="jump-pills-row">
-          <a href="#v10-7" class="jump-pill current">v10.7 (Actuelle)</a>
-          <a href="#v10-6" class="jump-pill">v10.6</a>
-          <a href="#v10-5" class="jump-pill">v10.5</a>
-          <a href="#v10-4" class="jump-pill">v10.4</a>
-          <a href="#v10-3" class="jump-pill">v10.3</a>
-          <a href="#v10-2" class="jump-pill">v10.2</a>
-          <a href="#v10-1" class="jump-pill">v10.1</a>
-          <a href="#v10-0" class="jump-pill">v10.0</a>
-          <a href="#v9-7" class="jump-pill">v9.7</a>
-          <a href="#v9-5" class="jump-pill">v9.5</a>
-          <a href="#v9-4" class="jump-pill">v9.4</a>
-          <a href="#v9-3" class="jump-pill">v9.3</a>
-          <a href="#v9-2" class="jump-pill">v9.2</a>
-          <a href="#v9-1" class="jump-pill">v9.1</a>
-          <a href="#v9-0" class="jump-pill">v9.0</a>
-        </div>
-      </nav>
-    </header>
-
-    <div class="timeline-wrapper" id="changelog-timeline">
-
-      <!-- ================================================================= -->
-      <!-- MODÈLE POUR NOUVELLE VERSION DU SITE :                            -->
-      <!-- Copiez-collez ce bloc au tout début de #changelog-timeline        -->
-      <!-- ================================================================= -->
-
-      <!-- VERSION 10.7 -->
-      <article class="changelog-entry" id="v10-7">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill current">v10.7</div>
-          <time class="entry-date" datetime="2026-10-12">12 Oct. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Sortie du patch FR v1 de SMT: Synchronicity Prologue, nettoyage des alertes DevTools &amp; stabilité visuelle CLS</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Synchronicity v1</span>
-              <span class="tag-pill tag-fix">Audit DevTools F12</span>
-              <span class="tag-pill tag-perf">Zéro Layout Shift</span>
-              <span class="tag-pill tag-perf">Optimisation Polices</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong>Sortie officielle de la v1 de Shin Megami Tensei: Synchronicity Prologue en français :</strong> Le patch complet pour PC (réalisé par <strong>gc_ultimate &amp; chenetulipe</strong>) est désormais disponible au téléchargement. Déploiement de la nouvelle bannière générale d'annonces sur l'ensemble du site avec lien direct vers la fiche de l'œuvre et le dépôt officiel GitHub.</li>
-            <li><strong>Élimination des 8 avertissements de préchargement de polices (Console F12) :</strong> Retrait des liens <code>&lt;link rel="preload"&gt;</code> ciblant d'anciennes versions statiques de fichiers <code>.woff2</code> de Google Fonts (Outfit et Plus Jakarta Sans) qui n'étaient plus réutilisées par le navigateur. Maintien des directives prioritaires de préconnexion (<code>preconnect</code> et <code>crossorigin</code>) pour un rendu rapide sans requêtes réseau gaspillées.</li>
-            <li><strong>Stabilité visuelle et correction des images en chargement différé (Audit Chrome Issues) :</strong> Résolution définitive de l'avertissement <em>« Lazy-loaded images should have explicit dimensions »</em>. Définition d'attributs stricts de dimensions (<code>width</code> et <code>height</code>) et d'un ratio d'aspect CSS fixe (<code>aspect-ratio: 48 / 18</code> et <code>48 / 15</code>) sur l'ensemble des icônes de plateformes de jeu. Attribution d'un ratio 2/3 (<code>aspect-ratio: 2 / 3</code>) et passage en chargement direct sur la jaquette de la modale de jeu (<code>#modalCover</code>) pour prévenir tout risque de décalage de mise en page (CLS = 0).</li>
-            <li><strong>Nouvelle version de la feuille de styles minifiée :</strong> Compilation et déploiement de <code>styles.min.css?v=14.7</code> pour une diffusion immédiate et un cache navigateur optimal.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 10.6 -->
-      <article class="changelog-entry" id="v10-6">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v10.6</div>
-          <time class="entry-date" datetime="2026-10-11">11 Oct. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Moteur Web Patcher OPFS ultra-léger (zéro crash mobile), détection automatique de région ROM &amp; pack textures HD PPSSPP</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-perf">Web Patcher OPFS</span>
-              <span class="tag-pill tag-fix">Fix Crash Mobile</span>
-              <span class="tag-pill tag-feat">Détection ROM</span>
-              <span class="tag-pill tag-feat">PPSSPP Textures</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong>Moteur Web Patcher en streaming direct OPFS (<a href="patcher/index.html" style="color: #ff384d; text-decoration: underline;">Patcher Web Universel</a>) :</strong> Réécriture complète de la gestion mémoire dans le Web Worker (<code>xdelta3.worker.js</code>) et le contrôleur principal (<code>patcher.js</code>). Intégration de l'API moderne Origin Private File System (OPFS) avec <code>createSyncAccessHandle()</code> : les blocs binaires générés par WebAssembly sont désormais écrits au fur et à mesure directement sur le stockage local temporaire au lieu de s'accumuler dans la mémoire vive JavaScript. La consommation de RAM passe de <strong>plus de 2,5 Go à moins de 30 Mo</strong> lors du traitement des images ISO de Persona 2 (~1,1 Go).</li>
-            <li><strong>Élimination définitive des crashs et rechargements sur smartphone et tablette :</strong> Résolution des fermetures d'onglets intempestives sur iOS / iPadOS Safari (plafond Jetsam WebKit de ~1,4 Go) et des erreurs <em>« Aïe aïe aïe »</em> d'épuisement de mémoire vive sur Android Chrome. Libération anticipée du moteur WebAssembly (<code>worker.terminate()</code>) avant tout assemblage ou téléchargement.</li>
-            <li><strong>Détection automatique instantanée de l'identifiant ROM (Game ID) :</strong> Scan binaire dès la sélection du fichier de jeu sur les premiers mégaoctets de l'image disque. Reconnaissance automatique des codes de région PSP (<code>ULES-01557</code> Europe, <code>ULJM-05807</code> Japon, <code>ULUS-10565</code> USA).</li>
-            <li><strong>Alerte préventive et traduction claire du code d'erreur xdelta3 <code>-17712</code> :</strong> Affichage immédiat d'un encart d'avertissement si une ROM japonaise ou américaine est sélectionnée, rappelant que le patch français de Persona 2 Innocent Sin requiert impérativement l'édition <strong>Europe (ULES-01557)</strong>. En cas d'échec xdelta, le code cryptique <code>-17712</code> (<code>XD3_INVALID_INPUT</code>) est traduit en un message explicite guidant l'utilisateur vers un dump propre (Redump / No-Intro).</li>
-            <li><strong>Intégration du Pack de Textures HD et résolution des accents sur PPSSPP (<a href="p2is/index.html#patch" style="color: #ff384d; text-decoration: underline;">Hub Persona 2</a>) :</strong> Ajout d'un bouton d'action dédié au Pack de Textures HD dans le panneau de téléchargement. Mise en place d'un encart d'avertissement et de rappels techniques expliquant que pour afficher les caractères accentués français (<code>é</code>, <code>è</code>, <code>à</code>, <code>ç</code>) et éviter les glyphes japonais ou symboles corrompus (<code>𝄀linquant</code> au lieu de <code>Délinquant</code>, <code>oぢ comme ぱa</code>), l'option <strong>« Remplacer les textures »</strong> doit être cochée dans PPSSPP (<em>Paramètres &gt; Outils &gt; Outils de développement</em>) avec le dossier extrait dans <code>PSP/TEXTURES/ULES01557/</code>.</li>
-            <li><strong>Enrichissement de la F.A.Q P2IS (<a href="p2is/faq.html" style="color: #ff384d; text-decoration: underline;">Guide &amp; F.A.Q</a>) :</strong> Ajout des solutions complètes pas-à-pas pour les cas réels rencontrés par les joueurs sur Discord (erreur -17712, textures manquantes et comportement des navigateurs mobiles).</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 10.5 -->
-      <article class="changelog-entry" id="v10-5">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v10.5</div>
-          <time class="entry-date" datetime="2026-09-30">30 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Refonte du catalogue Universo Atlus, filtres avancés, modal sans flou &amp; audit Lighthouse 100/100</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-perf">Lighthouse 100%</span>
-              <span class="tag-pill tag-feat">Filtres Catalogue</span>
-              <span class="tag-pill tag-fix">Modal sans Flou</span>
-              <span class="tag-pill tag-feat">Navigation Agentique</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong>Audit PageSpeed &amp; Google Lighthouse 100/100 :</strong> Obtention de scores d'excellence sur l'ensemble des métriques : 100 en Accessibilité, 100 en Bonnes Pratiques, 100 en SEO, 3/3 en Navigation Agentique (conformité WebMCP et <code>llms.txt</code> standardisé) et plus de 94 en Performance mobile avec Cumulative Layout Shift (CLS) ramené à 0.</li>
-            <li><strong>Conformité d'accessibilité ARIA pour agents et lecteurs d'écran :</strong> Correction de l'arborescence sémantique de la barre de filtres avec intégration rigoureuse des rôles <code>role="tablist"</code>, <code>role="tab"</code> et des attributs <code>aria-selected</code> synchronisés dynamiquement.</li>
-            <li><strong>Actualisation du nom canonique de Persona 5 Strikers :</strong> Remplacement de l'appellation temporaire japonaise <em>Persona 5 Scramble: The Phantom Strikers</em> par le titre officiel occidental <strong>Persona 5 Strikers</strong> dans tout le catalogue, les modales et la base de données.</li>
-            <li><strong>Refonte moderne de la barre de filtres par plateforme :</strong> Remplacement des anciens sélecteurs par des boutons ergonomiques distincts (Toutes les plateformes, PlayStation, Nintendo, PC Steam / Windows, Médias &amp; Mangas) avec indication visuelle claire du filtre actif.</li>
-            <li><strong>Restructuration du système de favoris :</strong> Élimination du bouton cœur isolé sur la barre de filtres du catalogue, repositionnement exclusif du bouton favori à l'intérieur de la fiche descriptive détaillée de chaque projet avec sauvegarde automatique dans le stockage local (localStorage).</li>
-            <li><strong>Suppression définitive du flou (blur) à l'affichage des fiches :</strong> Élimination du filtre CSS <code>blur</code> qui provoquait un flou désagréable sur le texte et les éléments interactifs lors de l'ouverture et de la fermeture des modales de jeux. Rendu net et instantané garanti sur tous les écrans.</li>
-            <li><strong>Deep-linking automatique des modales par URL :</strong> Possibilité de partager directement la fiche d'un projet via un hash URL (ex: <code>#p5s</code>, <code>#p4g</code>), ouvrant instantanément la fenêtre modale correspondante au chargement de la page.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 10.4 -->
-      <article class="changelog-entry" id="v10-4">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v10.4</div>
-          <time class="entry-date" datetime="2026-09-24">24 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Refonte de la vitrine des Créations, intégration Discord PersonaDLE &amp; uniformisation des badges et métadonnées</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Créations</span>
-              <span class="tag-pill tag-feat">Interface</span>
-              <span class="tag-pill tag-fix">Harmonisation UI</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong><a href="index.html#projets-en-cours" style="color: #ff384d; text-decoration: underline;">Vitrine des Créations</a> en grille symétrique 2x2 :</strong> Organisation claire et aérée des quatre projets de traduction phares du Grimoire (<a href="p2is/index.html" style="color: #ff384d; text-decoration: underline;">Persona 2 Innocent Sin</a>, <a href="https://github.com/CodeByHaamza/P1-FR-PSP" target="_blank" rel="noopener noreferrer" style="color: #ff384d; text-decoration: underline;">Shin Megami Tensei: Persona PSP</a>, <a href="https://github.com/Grimoire-du-Coeur/JackBros-FR-VB" target="_blank" rel="noopener noreferrer" style="color: #ff384d; text-decoration: underline;">Jack Bros.</a>, <a href="https://github.com/gc-ultimate117/SMT-Synchronicity-FR-PC" target="_blank" rel="noopener noreferrer" style="color: #ff384d; text-decoration: underline;">SMT: Synchronicity Prologue</a>). Suppression de l'effet de zoom d'image au survol pour une lecture stable, et agrandissement proportionné des logos de support (notamment PSP et Virtual Boy).</li>
-            <li><strong>Intégration <a href="https://www.personadle.net/" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">PersonaDLE</a> au format Bannière Discord :</strong> Refonte complète du bloc PersonaDLE en bandeau horizontal inspiré du format communautaire Discord. Présentation épurée avec lien direct vers <code>personadle.net</code>, avatar de Jack Frost, bio synthétique, indicateur des 6 modes de quiz et crédit du concepteur Hamza.</li>
-            <li><strong>Uniformisation visuelle des pilules de support :</strong> Remplacement des fonds de couleurs disparates par une capsule sombre translucide partagée entre toutes les plateformes (PlayStation, PSP, PS Vita, Nintendo Switch, Xbox, PC, Super Nintendo, Game Boy). Le rendu visuel gagne en élégance et en sobriété.</li>
-            <li><strong>Contraste et lisibilité des badges de statut :</strong> Révision des badges de jaquettes et de modales (Traduction Officielle, Fan-Traduction, Projet en cours) avec micro-points lumineux et typographie à haut contraste, éliminant les teintes délavées.</li>
-            <li><strong>Bandeau de métadonnées unifié dans les fiches :</strong> Remplacement des blocs carrés morcelés par un ruban horizontal fluide regroupant Développement, Édition et Traduction.</li>
-            <li><strong>Logos vectoriels dédiés pour les éditeurs :</strong> Intégration de tracés SVG spécifiques pour Éditions Mana Books et MangaCollec dans les boutons d'accès officiel, modernisant les icônes de lecture.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 10.3 -->
-      <article class="changelog-entry" id="v10-3">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v10.3</div>
-          <time class="entry-date" datetime="2026-09-24">24 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Harmonisation des Créations du Grimoire, intégration PersonaDLE &amp; Persona 1 PSP, déploiement global du bandeau</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Créations</span>
-              <span class="tag-pill tag-feat">Persona 1 PSP</span>
-              <span class="tag-pill tag-fix">Harmonisation UI</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong><a href="index.html#projets-en-cours" style="color: #ff384d; text-decoration: underline;">Vitrine des Créations</a> du Grimoire du Cœur :</strong> Refonte complète de la section en grille symétrique à 2 colonnes. Intégration de <a href="https://github.com/CodeByHaamza/P1-FR-PSP" target="_blank" rel="noopener noreferrer" style="color: #ff384d; text-decoration: underline;">Shin Megami Tensei: Persona (PSP)</a> par Hamza comme projet communautaire officiel avec accès direct à sa fiche et son dépôt. Intégration harmonieuse de <a href="https://www.personadle.net/" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">PersonaDLE</a> au même format premium que les autres projets, éliminant la disposition en L et l'encadré style Discord.</li>
-            <li><strong>Correction <a href="https://github.com/Grimoire-du-Coeur/JackBros-FR-VB" target="_blank" rel="noopener noreferrer" style="color: #ff384d; text-decoration: underline;">Jack Bros.</a> :</strong> Précision exacte du format de patch en <em>patch xdelta</em> (et non IPS) dans la vitrine et l'annuaire.</li>
-            <li><strong>Synopsis authentique de Persona 1 :</strong> Réécriture complète de la fiche de <em>Shin Megami Tensei: Persona</em> pour présenter fidèlement l'intrigue du jeu (lycée Saint Hermelin, Mikage-cho, le système Deva de SEBEC, la Reine des Neiges et Philémon).</li>
-            <li><strong>Bandeau supérieur Persona 1 PSP sur tout le site :</strong> Présence unifiée du bandeau d'annonce sur l'accueil, les pages annexes (<a href="partenaires.html" style="color: #ff384d; text-decoration: underline;">partenaires</a>, changelog, mentions légales, <a href="patcher/index.html" style="color: #ff384d; text-decoration: underline;">patcher web</a>) et l'ensemble des pages <a href="p2is/index.html" style="color: #ff384d; text-decoration: underline;">Persona 2 Innocent Sin</a>.</li>
-            <li><strong>Correctifs CSS et recherche en direct FAQ P2IS :</strong> Résolution du bloc de keyframes corrompu dans la feuille de style P2IS, ajout des styles pour la barre de recherche et les puces thématiques, et activation de la recherche dynamique instantanée sur la <a href="p2is/faq.html" style="color: #ff384d; text-decoration: underline;">F.A.Q P2IS</a>.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 10.2 -->
-      <article class="changelog-entry" id="v10-2">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v10.2</div>
-          <time class="entry-date" datetime="2026-09-19">19 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Ajout Persona 5 Day Breakers, plateformes streaming &amp; JustWatch, refonte Partenaires &amp; centrage audio</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Animations</span>
-              <span class="tag-pill tag-feat">Partenaires</span>
-              <span class="tag-pill tag-fix">Audio SVG</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong>Ajout de Persona 5 The Animation : The Day Breakers :</strong> Intégration complète de l'OAV prologue spécial de 24 minutes avec sa jaquette officielle haute définition, support OAV/Épisode Spécial et lien direct Crunchyroll VOSTFR.</li>
-            <li><strong>Mise à jour des catalogues streaming anime (Crunchyroll, Prime Video &amp; JustWatch) :</strong> Actualisation des fiches d'animation dans Universo Atlus. Ajout des liens Prime Video et JustWatch pour <em>Persona 4 The Golden Animation</em> et <em>Persona 5 The Animation</em>. Clarification sur <em>Persona 4 The Animation</em> (indisponible actuellement sur les plateformes SVOD selon JustWatch, accessible en fandub VF intégral sur Anime-Sama et YouTube).</li>
-            <li><strong>Refonte visuelle et éditoriale de la <a href="partenaires.html" style="color: #ff384d; text-decoration: underline;">page Partenaires</a> :</strong> Refonte complète de la page sans code générique. Cartes glassmorphism inspirées de l'esthétique Persona, badges personnalisés par rôle (Lead Dev, Fondateur Discord, Vidéaste, Fandub), boutons avec logos vectoriels SVG officiels et réécriture authentique des bios de Gyotre, Arati et de toute l'équipe.</li>
-            <li><strong>Centrage optique des boutons du lecteur musical :</strong> Compensation géométrique du triangle de lecture (Play) pour un centrage parfait dans les boutons circulaires, refonte des icônes SVG (Playlist, Volume, Fermeture) et standardisation stricte en <code>inline-flex</code> sans décalage.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 10.1 -->
-      <article class="changelog-entry" id="v10-1">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v10.1</div>
-          <time class="entry-date" datetime="2026-09-18">18 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Bande-son communautaire locale, sortie physique Persona 3 The Movie &amp; correctifs</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Musique</span>
-              <span class="tag-pill tag-feat">Catalogue</span>
-              <span class="tag-pill tag-fix">Correctifs</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong>Lecteur audio communautaire discret (HTML5 autonome) :</strong> Intégration d'un lecteur musical flottant épuré et stable, diffusant 13 compositions originales fan-concepts d'<strong>axel837</strong> (Persona 6, Persona 4 Revival, Persona 3 Reload FEMC). Fichiers hébergés localement en streaming audio natif (zéro publicité, sans iframe YouTube intrusive), mode aléatoire actif dès le départ, volume discret et doux par défaut (25%), tiroir de sélection de pistes dépliable et liens directs vers la chaîne et les vidéos de l'artiste.</li>
-            <li><strong>Ajout au catalogue : Persona 3 The Movie :</strong> Ajout de la fiche dédiée à la quadrilogie de films d'animation <em>Persona 3 The Movie</em> (Spring of Birth, Midsummer Knight's Dream, Falling Down, Winter of Rebirth), éditée en France en Blu-ray et DVD VOSTFR par All the Anime.</li>
-            <li><strong>Stabilité des boutons de fermeture des fiches :</strong> Remplacement de la croix de fermeture des fiches de jeu par un tracé SVG vectoriel net, avec suppression de l'effet d'agrandissement au survol pour éliminer tout tressautement visuel.</li>
-            <li><strong>Optimisation des badges et supports :</strong> Ajustement du rendu des badges de formats longs (Film, Blu-ray) pour garantir un affichage fluide et harmonieux sans retour à la ligne indésirable.</li>
-            <li><strong>Mentions légales &amp; crédits audio :</strong> Actualisation de la page des mentions légales avec une section dédiée aux crédits musicaux d'axel837, incluant les détails de composition et la liste complète des morceaux.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 10.0 -->
-      <article class="changelog-entry" id="v10-0">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v10.0</div>
-          <time class="entry-date" datetime="2026-09-16">16 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Fiches de jeu, crédits détaillés et prochain projet</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Fiches</span>
-              <span class="tag-pill tag-feat">Catalogue</span>
-              <span class="tag-pill tag-fix">Correctifs</span>
-            </div>
-          </div>
-          
-          <ul class="entry-list">
-            <li><strong>Crédits détaillés :</strong> Séparation sur chaque fiche entre le studio de développement, l'éditeur / ayant droit et l'équipe de traduction française (officielle ou bénévole).</li>
-            <li><strong>Badges de statut :</strong> Harmonisation des libellés entre les vignettes du catalogue et la vue détaillée.</li>
-            <li><strong>Supports et plateformes :</strong> Séparation des sorties Steam des versions PC autonomes, mise à jour du logo Virtual Boy et simplification des libellés DS et 3DS.</li>
-            <li><strong>Compte à rebours du prochain projet :</strong> Intégration d'un compte à rebours d'annonce pour le 20 septembre à 18h00.</li>
-            <li><strong>Mise en avant de PersonaDLE :</strong> Intégration d'un encadré dédié au jeu web d'Hamza et à ses salons sur le Discord.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 9.7 -->
-      <article class="changelog-entry" id="v9-7">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v9.7</div>
-          <time class="entry-date" datetime="2026-09-15">15 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Harmonisation Visuelle : Badges, Typographie &amp; Ergonomie</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Interface</span>
-              <span class="tag-pill tag-perf">Interface</span>
-            </div>
-          </div>
-          
-          <h3 class="entry-section-h4">Interface &amp; Identité Visuelle</h3>
-          <ul class="entry-list">
-            <li><strong>Harmonisation des boutons :</strong> Typographie soignée, bordures contrastées et retours d'état nets sur l'ensemble des interactions.</li>
-            <li><strong>Badges de jaquettes :</strong> Pastilles de statut lisibles et contrastées sur les affiches du catalogue.</li>
-            <li><strong>Tags de plateformes :</strong> Identification claire des supports de jeu avec logos vectoriels et contrastes renforcés.</li>
-            <li><strong>Hub Discord &amp; Filtres :</strong> Cohérence graphique sur l'ensemble des sections d'accueil et des filtres de recherche.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 9.5 -->
-      <article class="changelog-entry" id="v9-5">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v9.5</div>
-          <time class="entry-date" datetime="2026-09-15">15 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Synchronisation Discord, Compteurs Auto &amp; Neutralité Patcher</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">API Live</span>
-              <span class="tag-pill tag-sec">Conformité</span>
-              <span class="tag-pill tag-perf">Optimisation</span>
-            </div>
-          </div>
-          
-          <h3 class="entry-section-h4">Nouveautés &amp; Automatisations</h3>
-          <ul class="entry-list">
-            <li><strong>Photo de profil Discord dynamique :</strong> Intégration en temps réel de l'icône actuelle du serveur Discord (Kotone Shiomi / P3P) via l'API publique Discord v10 avec mise en cache <code>sessionStorage</code> (10 min) pour un temps de chargement de 0 ms.</li>
-            <li><strong>Compteurs de traductions 100% automatiques :</strong> Le total des projets dans la phrase d'accueil (<code>49 traductions</code>) et les badges des filtres se calculent et s'actualisent automatiquement à partir du catalogue <code>megatenData</code> (36 officielles, 8 fan trads terminées, 5 en cours).</li>
-            <li><strong>Création de la page Changelog :</strong> Page dédiée au suivi chronologique des évolutions du site web, intégrée à la navigation et au sitemap.</li>
-            <li><strong>Logo officiel Windows pour PC :</strong> Remplacement du logo Steam par le logo officiel Microsoft Windows (<code>windows.webp</code>) pour les mentions « PC (Windows) » et les pastilles de plateforme PC.</li>
-          </ul>
-
-          <h3 class="entry-section-h4">Conformité &amp; Patcher Web</h3>
-          <ul class="entry-list">
-            <li><strong>Retrait complet des patchs pré-hébergés :</strong> Suppression du répertoire <code>patcher/patches/</code> et des boutons de préréglages. Le Patcher Web devient un outil technique universel et neutre où l'utilisateur fournit lui-même sa ROM et son patch <code>.xdelta</code> ou <code>.ips</code> téléchargé auprès des traducteurs officiels.</li>
-            <li><strong>Règle Apache revalidée :</strong> Exclusion de <code>discord_icon.webp</code> du cache immuable d'un an dans <code>.htaccess</code> pour une revalidation sous 1 heure.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 9.4 -->
-      <article class="changelog-entry" id="v9-4">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v9.4</div>
-          <time class="entry-date" datetime="2026-09-14">14 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Refonte Responsive Mobile-First &amp; Performances 100/100</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-fix">Mobile-First</span>
-              <span class="tag-pill tag-perf">Performances</span>
-            </div>
-          </div>
-
-          <h3 class="entry-section-h4">Ergonomie Mobile</h3>
-          <ul class="entry-list">
-            <li><strong>Correction des débordements d'écran :</strong> Résolution du bug où le site était plus large que l'écran sur mobile. Le conteneur de liens rapides du footer est désormais entièrement flexible (<code>flex-wrap: wrap</code>).</li>
-            <li><strong>Cibles tactiles ergonomiques :</strong> Agrandissement des boutons de navigation et des filtres au format minimum 44×44px pour une navigation au pouce naturelle.</li>
-            <li><strong>Protection anti-zoom iOS Safari :</strong> Forçage de la taille de police minimale à 16px sur les champs de saisie pour empêcher le zoom intempestif d'iOS.</li>
-            <li><strong>Bottom Sheet modale :</strong> La fiche détaillée d'un jeu s'ouvre sous forme de panneau coulissant ancré en bas d'écran sur smartphone.</li>
-          </ul>
-
-          <h3 class="entry-section-h4">Performance &amp; Vitesse</h3>
-          <ul class="entry-list">
-            <li><strong>Stabilité visuelle absolue (CLS = 0.00) :</strong> 100% des images du site possèdent des attributs explicites <code>width</code> et <code>height</code> et <code>decoding="async"</code>.</li>
-            <li><strong>Chargement rapide (LCP &lt; 1.2s) :</strong> Preload de haute priorité pour la bannière principale et polices chargées sans blocage de rendu.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 9.3 -->
-      <article class="changelog-entry" id="v9-3">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v9.3</div>
-          <time class="entry-date" datetime="2026-09-13">13 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Clarification E-E-A-T, Correction Logos &amp; Redirections</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Médiathèque</span>
-              <span class="tag-pill tag-fix">Direction Artistique</span>
-            </div>
-          </div>
-
-          <h3 class="entry-section-h4">Référencement &amp; Autorité (E-E-A-T)</h3>
-          <ul class="entry-list">
-            <li><strong>Paternité claire des projets :</strong> Clarification dans les métadonnées Schema.org JSON-LD et le contenu éditorial distinguant la fondation et le développement du site / patchs (<strong>chenetulipe</strong>) de la création du serveur Discord (<strong>@Vikmor</strong>), neutralisant les confusions de l'IA Google Search.</li>
-            <li><strong>Mise à jour des profils :</strong> Actualisation de l'ensemble des liens et crédits vers le nouveau pseudo de Hamza (<code>CodeByHaamza</code>) et mise à jour des URLs de relecture.</li>
-          </ul>
-
-          <h3 class="entry-section-h4">Direction Artistique</h3>
-          <ul class="entry-list">
-            <li><strong>Logos PlayStation et Steam non déformés :</strong> Application stricte de <code>object-fit: contain</code> et ratios naturels pour préserver la forme exacte des logos de plateformes sur toute la plateforme.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 9.2 -->
-      <article class="changelog-entry" id="v9-2">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v9.2</div>
-          <time class="entry-date" datetime="2026-09-10">10 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Recherche Instantanée Universo Atlus &amp; Carrousels Fluides</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Universo</span>
-              <span class="tag-pill tag-perf">Interface</span>
-            </div>
-          </div>
-
-          <ul class="entry-list">
-            <li><strong>Moteur de recherche instantané :</strong> Recherche fluide avec debounce pour filtrer parmi l'ensemble des 49 jeux et médias par titre, console ou traducteur.</li>
-            <li><strong>Carrousels fluides avec scroll-snap :</strong> Défilement horizontal optimisé au toucher façon application native sur mobile et tablette.</li>
-            <li><strong>Sauvegarde de session :</strong> Mémorisation de la recherche et du filtre actif dans <code>sessionStorage</code>.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 9.1 -->
-      <article class="changelog-entry" id="v9-1">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v9.1</div>
-          <time class="entry-date" datetime="2026-09-05">05 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Lancement du Web Patcher Universel</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Patcher Web</span>
-              <span class="tag-pill tag-sec">Local</span>
-            </div>
-          </div>
-
-          <ul class="entry-list">
-            <li><strong>Moteur binaire hybride :</strong> Intégration de xdelta3 compilé en Patcher Web pour les gros fichiers (ISO PSP/PS1) et d'un moteur JavaScript natif pour les patchs IPS (SNES, Game Boy, Game Gear).</li>
-            <li><strong>Confidentialité totale :</strong> Traitement 100% exécuté dans la mémoire vive du navigateur sans téléversement.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- VERSION 9.0 -->
-      <article class="changelog-entry" id="v9-0">
-        <div class="entry-meta-side">
-          <div class="version-badge-pill">v9.0</div>
-          <time class="entry-date" datetime="2026-09-01">01 Sept. 2026</time>
-          <div class="entry-author">Par <strong>chenetulipe</strong></div>
-        </div>
-        <div class="entry-content-box">
-          <div class="entry-header-row">
-            <h2 class="entry-title">Lancement Officiel de la Nouvelle Version du Grimoire du Cœur</h2>
-            <div class="entry-tags">
-              <span class="tag-pill tag-feat">Refonte Majeure</span>
-              <span class="tag-pill tag-sec">Atlus FR</span>
-            </div>
-          </div>
-
-          <ul class="entry-list">
-            <li><strong>Design Sombre &amp; Identité Persona :</strong> Nouvelle charte visuelle moderne, typographies stylisées Outfit et Plus Jakarta Sans, nuances de rouge Atlus.</li>
-            <li><strong>Hub Communautaire Discord :</strong> Intégration interactive du serveur fondé par @Vikmor avec compteurs réels et aperçus des salons de traduction.</li>
-            <li><strong>Centre de Documentation P2IS :</strong> Espace complet dédié au patch français de <em>Persona 2: Innocent Sin</em> (histoire, équipe, captures HD, patch-notes, F.A.Q).</li>
-          </ul>
-        </div>
-      </article>
-
-    </div>
-
+    </section>
+    <section class="band" style="border-top:0;padding-top:40px">
+      <div class="wrap"><h2 class="sr-only">Toutes les versions du site</h2><ol class="timeline">
+        <li id="v11-0">
+          <div class="when"><b>v11.0</b><time datetime="2026-11-14">14 nov. 2026</time><span class="by">Par chenetulipe</span><span class="latest">Version actuelle</span></div>
+          <div class="body"><h3>Refonte complète du site</h3><ul class="tags"><li>Design</li><li>Navigation</li><li>Performance</li><li>Référencement</li></ul><ul><li><strong>Nouvelle identité :</strong> fond noir, grande typographie, logo du Grimoire dans l'en-tête, une grande illustration et une couleur propres à chaque série dans l'Universo Atlus.</li><li><strong>Accueil :</strong> trois illustrations qui se relaient en haut de page (Persona 3, 4 et 5), un grand panneau par projet de l'équipe avec ses captures en français, Discord et PersonaDLE côte à côte, catalogue avec recherche, filtres, favoris et fiches en panneau latéral.</li><li><strong>Visionneuse :</strong> un clic sur une capture l'ouvre en grand dans la page, avec défilement au clavier ou au doigt et des raccourcis vers la fiche du jeu ou l'installation.</li><li><strong>Patch Persona 2 :</strong> page refaite avec installation en trois étapes, vidéos lisibles sur la page, 16 captures, équipe et remerciements réunis, et dernière version lue en direct sur GitHub.</li><li><strong>Nouvelle page Persona 1 (PSP) :</strong> avancement chiffré de la traduction, captures, version du jeu à utiliser, pack HD conseillé et équipe du projet.</li><li><strong>Une seule F.A.Q :</strong> 94 questions sur tous les projets (Persona 2, Persona 1, Jack Bros., SMT II, Synchronicity), les bases pour appliquer un patch et le site, avec recherche. Les anciennes adresses redirigent vers elle.</li><li><strong>Catalogue :</strong> séries rangées de la plus connue à la moins connue, nouvelles illustrations (SMT II, Synchronicity, Jack Bros., Persona PSP), fiches avec vignettes pour passer d'un jeu à l'autre. SMT: Synchronicity Prologue rangé dans les jeux annexes et marqué fan-trad terminée (patch v1).</li><li><strong>Nouveaux projets au catalogue :</strong> Shin Megami Tensei II sur PlayStation (avec l'équipe MegaTen [FR]), Persona Q2: New Cinema Labyrinth (par Tyron), Digital Devil Story: Megami Tensei sur Famicom (par Bouzou) et la nouvelle traduction des romans Digital Devil Story par Arsenetheiv, affichée dans la même fiche que la première traduction de 2010.</li><li><strong>Mentions légales :</strong> ajout d'un rappel clair : le site est un annuaire, il n'héberge aucun jeu et ne possède pas toutes les traductions listées ; chacun doit utiliser sa propre copie légale.</li><li><strong>Ménage :</strong> 80 fichiers inutilisés retirés (anciennes pages bêta, comparaison et crédits, anciennes feuilles de style, images orphelines), captures renommées selon leur contenu, favicon corrigé, polices hébergées sur le site.</li></ul></div>
+        </li>
+        <li id="v10-9">
+          <div class="when"><b>v10.9</b><time datetime="2026-10-31">31 oct. 2026</time><span class="by">Par Hamza</span></div>
+          <div class="body"><h3>Déploiement automatique sur OVH</h3><ul class="tags"><li>Déploiement</li><li>GitHub Actions</li></ul><ul><li><strong>Mise en ligne automatique :</strong> chaque merge sur la branche <code>main</code> du dépôt publie le site sur l'hébergement OVH grâce à un workflow GitHub Actions.</li><li><strong>Trois méthodes de transfert :</strong> rsync via SSH, SFTP (authentification par clé, sans mot de passe stocké) ou FTPS.</li><li><strong>Sécurité des mises en ligne :</strong> mode « essai à blanc » qui montre ce qui serait envoyé sans rien écrire, listing de l'arborescence distante, et suppression des fichiers absents débrayable pour un premier déploiement.</li><li><strong>Échecs visibles :</strong> une connexion ratée fait maintenant échouer le déploiement au lieu de passer en silence ; le site est vérifié après chaque envoi.</li></ul></div>
+        </li>
+        <li id="v10-8">
+          <div class="when"><b>v10.8</b><time datetime="2026-10-27">27 oct. 2026</time><span class="by">Par Hamza</span></div>
+          <div class="body"><h3>Le site passe sur GitHub, audit complet</h3><ul class="tags"><li>Dépôt GitHub</li><li>Audit</li><li>Correctifs</li></ul><ul><li><strong>Dépôt du site :</strong> le code est désormais versionné dans l'organisation Grimoire-du-Coeur, avec un audit détaillé de toutes les pages.</li><li><strong>Favicon réparé</strong> sur l'ensemble des pages : elles pointaient vers un fichier absent.</li><li><strong>« Voir la fiche » de Synchronicity</strong> fonctionne depuis toutes les pages, et plus seulement depuis l'accueil.</li><li><strong>Menus harmonisés :</strong> mêmes libellés partout (Universo Atlus, Patch FR, F.A.Q, Discord), en-têtes et pieds de page alignés.</li><li><strong>Une seule invitation Discord</strong> sur tout le site (discord.gg/personafr), qui n'expire pas.</li><li><strong>llms.txt :</strong> lien mort corrigé, nombre de membres mis à jour.</li><li><strong>Dépôts transférés :</strong> les liens de Persona 2 et de Jack Bros. suivent le passage des dépôts dans l'organisation Grimoire-du-Coeur.</li></ul></div>
+        </li>
+        <li id="v10-7">
+          <div class="when"><b>v10.7</b><time datetime="2026-10-12">12 Oct. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Sortie du patch FR v1 de SMT: Synchronicity Prologue, nettoyage des alertes DevTools &amp; stabilité visuelle CLS</h3><ul class="tags"><li>Synchronicity v1</li><li>Audit DevTools F12</li><li>Zéro Layout Shift</li><li>Optimisation Polices</li></ul><ul><li><strong>Sortie officielle de la v1 de Shin Megami Tensei: Synchronicity Prologue en français :</strong> Le patch complet pour PC (réalisé par <strong>gc_ultimate &amp; chenetulipe</strong>) est désormais disponible au téléchargement. Déploiement de la nouvelle bannière générale d'annonces sur l'ensemble du site avec lien direct vers la fiche de l'œuvre et le dépôt officiel GitHub.</li>
+<li><strong>Élimination des 8 avertissements de préchargement de polices (Console F12) :</strong> Retrait des liens <code>&lt;link rel="preload"&gt;</code> ciblant d'anciennes versions statiques de fichiers <code>.woff2</code> de Google Fonts (Outfit et Plus Jakarta Sans) qui n'étaient plus réutilisées par le navigateur. Maintien des directives prioritaires de préconnexion (<code>preconnect</code> et <code>crossorigin</code>) pour un rendu rapide sans requêtes réseau gaspillées.</li>
+<li><strong>Stabilité visuelle et correction des images en chargement différé (Audit Chrome Issues) :</strong> Résolution définitive de l'avertissement <em>« Lazy-loaded images should have explicit dimensions »</em>. Définition d'attributs stricts de dimensions (<code>width</code> et <code>height</code>) et d'un ratio d'aspect CSS fixe (<code>aspect-ratio: 48 / 18</code> et <code>48 / 15</code>) sur l'ensemble des icônes de plateformes de jeu. Attribution d'un ratio 2/3 (<code>aspect-ratio: 2 / 3</code>) et passage en chargement direct sur la jaquette de la modale de jeu (<code>#modalCover</code>) pour prévenir tout risque de décalage de mise en page (CLS = 0).</li>
+<li><strong>Nouvelle version de la feuille de styles minifiée :</strong> Compilation et déploiement de <code>styles.min.css?v=14.7</code> pour une diffusion immédiate et un cache navigateur optimal.</li></ul></div>
+        </li>
+        <li id="v10-6">
+          <div class="when"><b>v10.6</b><time datetime="2026-10-11">11 Oct. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Moteur Web Patcher OPFS ultra-léger (zéro crash mobile), détection automatique de région ROM &amp; pack textures HD PPSSPP</h3><ul class="tags"><li>Web Patcher OPFS</li><li>Fix Crash Mobile</li><li>Détection ROM</li><li>PPSSPP Textures</li></ul><ul><li><strong>Moteur Web Patcher en streaming direct OPFS (<a href="patcher/">Patcher Web Universel</a>) :</strong> Réécriture complète de la gestion mémoire dans le Web Worker (<code>xdelta3.worker.js</code>) et le contrôleur principal (<code>patcher.js</code>). Intégration de l'API moderne Origin Private File System (OPFS) avec <code>createSyncAccessHandle()</code> : les blocs binaires générés par WebAssembly sont désormais écrits au fur et à mesure directement sur le stockage local temporaire au lieu de s'accumuler dans la mémoire vive JavaScript. La consommation de RAM passe de <strong>plus de 2,5 Go à moins de 30 Mo</strong> lors du traitement des images ISO de Persona 2 (~1,1 Go).</li>
+<li><strong>Élimination définitive des crashs et rechargements sur smartphone et tablette :</strong> Résolution des fermetures d'onglets intempestives sur iOS / iPadOS Safari (plafond Jetsam WebKit de ~1,4 Go) et des erreurs <em>« Aïe aïe aïe »</em> d'épuisement de mémoire vive sur Android Chrome. Libération anticipée du moteur WebAssembly (<code>worker.terminate()</code>) avant tout assemblage ou téléchargement.</li>
+<li><strong>Détection automatique instantanée de l'identifiant ROM (Game ID) :</strong> Scan binaire dès la sélection du fichier de jeu sur les premiers mégaoctets de l'image disque. Reconnaissance automatique des codes de région PSP (<code>ULES-01557</code> Europe, <code>ULJM-05807</code> Japon, <code>ULUS-10565</code> USA).</li>
+<li><strong>Alerte préventive et traduction claire du code d'erreur xdelta3 <code>-17712</code> :</strong> Affichage immédiat d'un encart d'avertissement si une ROM japonaise ou américaine est sélectionnée, rappelant que le patch français de Persona 2 Innocent Sin requiert impérativement l'édition <strong>Europe (ULES-01557)</strong>. En cas d'échec xdelta, le code cryptique <code>-17712</code> (<code>XD3_INVALID_INPUT</code>) est traduit en un message explicite guidant l'utilisateur vers un dump propre (Redump / No-Intro).</li>
+<li><strong>Intégration du Pack de Textures HD et résolution des accents sur PPSSPP (<a href="p2is/#telecharger">Hub Persona 2</a>) :</strong> Ajout d'un bouton d'action dédié au Pack de Textures HD dans le panneau de téléchargement. Mise en place d'un encart d'avertissement et de rappels techniques expliquant que pour afficher les caractères accentués français (<code>é</code>, <code>è</code>, <code>à</code>, <code>ç</code>) et éviter les glyphes japonais ou symboles corrompus (<code>𝄀linquant</code> au lieu de <code>Délinquant</code>, <code>oぢ comme ぱa</code>), l'option <strong>« Remplacer les textures »</strong> doit être cochée dans PPSSPP (<em>Paramètres &gt; Outils &gt; Outils de développement</em>) avec le dossier extrait dans <code>PSP/TEXTURES/ULES01557/</code>.</li>
+<li><strong>Enrichissement de la F.A.Q P2IS (<a href="faq.html">Guide &amp; F.A.Q</a>) :</strong> Ajout des solutions complètes pas-à-pas pour les cas réels rencontrés par les joueurs sur Discord (erreur -17712, textures manquantes et comportement des navigateurs mobiles).</li></ul></div>
+        </li>
+        <li id="v10-5">
+          <div class="when"><b>v10.5</b><time datetime="2026-09-30">30 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Refonte du catalogue Universo Atlus, filtres avancés, modal sans flou &amp; audit Lighthouse 100/100</h3><ul class="tags"><li>Lighthouse 100%</li><li>Filtres Catalogue</li><li>Modal sans Flou</li><li>Navigation Agentique</li></ul><ul><li><strong>Audit PageSpeed &amp; Google Lighthouse 100/100 :</strong> Obtention de scores d'excellence sur l'ensemble des métriques : 100 en Accessibilité, 100 en Bonnes Pratiques, 100 en SEO, 3/3 en Navigation Agentique (conformité WebMCP et <code>llms.txt</code> standardisé) et plus de 94 en Performance mobile avec Cumulative Layout Shift (CLS) ramené à 0.</li>
+<li><strong>Conformité d'accessibilité ARIA pour agents et lecteurs d'écran :</strong> Correction de l'arborescence sémantique de la barre de filtres avec intégration rigoureuse des rôles <code>role="tablist"</code>, <code>role="tab"</code> et des attributs <code>aria-selected</code> synchronisés dynamiquement.</li>
+<li><strong>Actualisation du nom canonique de Persona 5 Strikers :</strong> Remplacement de l'appellation temporaire japonaise <em>Persona 5 Scramble: The Phantom Strikers</em> par le titre officiel occidental <strong>Persona 5 Strikers</strong> dans tout le catalogue, les modales et la base de données.</li>
+<li><strong>Refonte moderne de la barre de filtres par plateforme :</strong> Remplacement des anciens sélecteurs par des boutons ergonomiques distincts (Toutes les plateformes, PlayStation, Nintendo, PC Steam / Windows, Médias &amp; Mangas) avec indication visuelle claire du filtre actif.</li>
+<li><strong>Restructuration du système de favoris :</strong> Élimination du bouton cœur isolé sur la barre de filtres du catalogue, repositionnement exclusif du bouton favori à l'intérieur de la fiche descriptive détaillée de chaque projet avec sauvegarde automatique dans le stockage local (localStorage).</li>
+<li><strong>Suppression définitive du flou (blur) à l'affichage des fiches :</strong> Élimination du filtre CSS <code>blur</code> qui provoquait un flou désagréable sur le texte et les éléments interactifs lors de l'ouverture et de la fermeture des modales de jeux. Rendu net et instantané garanti sur tous les écrans.</li>
+<li><strong>Deep-linking automatique des modales par URL :</strong> Possibilité de partager directement la fiche d'un projet via un hash URL (ex: <code>#p5s</code>, <code>#p4g</code>), ouvrant instantanément la fenêtre modale correspondante au chargement de la page.</li></ul></div>
+        </li>
+        <li id="v10-4">
+          <div class="when"><b>v10.4</b><time datetime="2026-09-24">24 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Refonte de la vitrine des Créations, intégration Discord PersonaDLE &amp; uniformisation des badges et métadonnées</h3><ul class="tags"><li>Créations</li><li>Interface</li><li>Harmonisation UI</li></ul><ul><li><strong><a href="./#traductions">Vitrine des Créations</a> en grille symétrique 2x2 :</strong> Organisation claire et aérée des quatre projets de traduction phares du Grimoire (<a href="p2is/">Persona 2 Innocent Sin</a>, <a href="https://github.com/CodeByHaamza/P1-FR-PSP" rel="noopener noreferrer" target="_blank">Shin Megami Tensei: Persona PSP</a>, <a href="https://github.com/Grimoire-du-Coeur/JackBros-FR-VB" rel="noopener noreferrer" target="_blank">Jack Bros.</a>, <a href="https://github.com/gc-ultimate117/SMT-Synchronicity-FR-PC" rel="noopener noreferrer" target="_blank">SMT: Synchronicity Prologue</a>). Suppression de l'effet de zoom d'image au survol pour une lecture stable, et agrandissement proportionné des logos de support (notamment PSP et Virtual Boy).</li>
+<li><strong>Intégration <a href="https://www.personadle.net/" rel="noopener noreferrer" target="_blank">PersonaDLE</a> au format Bannière Discord :</strong> Refonte complète du bloc PersonaDLE en bandeau horizontal inspiré du format communautaire Discord. Présentation épurée avec lien direct vers <code>personadle.net</code>, avatar de Jack Frost, bio synthétique, indicateur des 6 modes de quiz et crédit du concepteur Hamza.</li>
+<li><strong>Uniformisation visuelle des pilules de support :</strong> Remplacement des fonds de couleurs disparates par une capsule sombre translucide partagée entre toutes les plateformes (PlayStation, PSP, PS Vita, Nintendo Switch, Xbox, PC, Super Nintendo, Game Boy). Le rendu visuel gagne en élégance et en sobriété.</li>
+<li><strong>Contraste et lisibilité des badges de statut :</strong> Révision des badges de jaquettes et de modales (Traduction Officielle, Fan-Traduction, Projet en cours) avec micro-points lumineux et typographie à haut contraste, éliminant les teintes délavées.</li>
+<li><strong>Bandeau de métadonnées unifié dans les fiches :</strong> Remplacement des blocs carrés morcelés par un ruban horizontal fluide regroupant Développement, Édition et Traduction.</li>
+<li><strong>Logos vectoriels dédiés pour les éditeurs :</strong> Intégration de tracés SVG spécifiques pour Éditions Mana Books et MangaCollec dans les boutons d'accès officiel, modernisant les icônes de lecture.</li></ul></div>
+        </li>
+        <li id="v10-3">
+          <div class="when"><b>v10.3</b><time datetime="2026-09-24">24 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Harmonisation des Créations du Grimoire, intégration PersonaDLE &amp; Persona 1 PSP, déploiement global du bandeau</h3><ul class="tags"><li>Créations</li><li>Persona 1 PSP</li><li>Harmonisation UI</li></ul><ul><li><strong><a href="./#traductions">Vitrine des Créations</a> du Grimoire du Cœur :</strong> Refonte complète de la section en grille symétrique à 2 colonnes. Intégration de <a href="https://github.com/CodeByHaamza/P1-FR-PSP" rel="noopener noreferrer" target="_blank">Shin Megami Tensei: Persona (PSP)</a> par Hamza comme projet communautaire officiel avec accès direct à sa fiche et son dépôt. Intégration harmonieuse de <a href="https://www.personadle.net/" rel="noopener noreferrer" target="_blank">PersonaDLE</a> au même format premium que les autres projets, éliminant la disposition en L et l'encadré style Discord.</li>
+<li><strong>Correction <a href="https://github.com/Grimoire-du-Coeur/JackBros-FR-VB" rel="noopener noreferrer" target="_blank">Jack Bros.</a> :</strong> Précision exacte du format de patch en <em>patch xdelta</em> (et non IPS) dans la vitrine et l'annuaire.</li>
+<li><strong>Synopsis authentique de Persona 1 :</strong> Réécriture complète de la fiche de <em>Shin Megami Tensei: Persona</em> pour présenter fidèlement l'intrigue du jeu (lycée Saint Hermelin, Mikage-cho, le système Deva de SEBEC, la Reine des Neiges et Philémon).</li>
+<li><strong>Bandeau supérieur Persona 1 PSP sur tout le site :</strong> Présence unifiée du bandeau d'annonce sur l'accueil, les pages annexes (<a href="partenaires.html">partenaires</a>, changelog, mentions légales, <a href="patcher/">patcher web</a>) et l'ensemble des pages <a href="p2is/">Persona 2 Innocent Sin</a>.</li>
+<li><strong>Correctifs CSS et recherche en direct FAQ P2IS :</strong> Résolution du bloc de keyframes corrompu dans la feuille de style P2IS, ajout des styles pour la barre de recherche et les puces thématiques, et activation de la recherche dynamique instantanée sur la <a href="faq.html">F.A.Q P2IS</a>.</li></ul></div>
+        </li>
+        <li id="v10-2">
+          <div class="when"><b>v10.2</b><time datetime="2026-09-19">19 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Ajout Persona 5 Day Breakers, plateformes streaming &amp; JustWatch, refonte Partenaires &amp; centrage audio</h3><ul class="tags"><li>Animations</li><li>Partenaires</li><li>Audio SVG</li></ul><ul><li><strong>Ajout de Persona 5 The Animation : The Day Breakers :</strong> Intégration complète de l'OAV prologue spécial de 24 minutes avec sa jaquette officielle haute définition, support OAV/Épisode Spécial et lien direct Crunchyroll VOSTFR.</li>
+<li><strong>Mise à jour des catalogues streaming anime (Crunchyroll, Prime Video &amp; JustWatch) :</strong> Actualisation des fiches d'animation dans Universo Atlus. Ajout des liens Prime Video et JustWatch pour <em>Persona 4 The Golden Animation</em> et <em>Persona 5 The Animation</em>. Clarification sur <em>Persona 4 The Animation</em> (indisponible actuellement sur les plateformes SVOD selon JustWatch, accessible en fandub VF intégral sur Anime-Sama et YouTube).</li>
+<li><strong>Refonte visuelle et éditoriale de la <a href="partenaires.html">page Partenaires</a> :</strong> Refonte complète de la page sans code générique. Cartes glassmorphism inspirées de l'esthétique Persona, badges personnalisés par rôle (Lead Dev, Fondateur Discord, Vidéaste, Fandub), boutons avec logos vectoriels SVG officiels et réécriture authentique des bios de Gyotre, Arati et de toute l'équipe.</li>
+<li><strong>Centrage optique des boutons du lecteur musical :</strong> Compensation géométrique du triangle de lecture (Play) pour un centrage parfait dans les boutons circulaires, refonte des icônes SVG (Playlist, Volume, Fermeture) et standardisation stricte en <code>inline-flex</code> sans décalage.</li></ul></div>
+        </li>
+        <li id="v10-1">
+          <div class="when"><b>v10.1</b><time datetime="2026-09-18">18 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Bande-son communautaire locale, sortie physique Persona 3 The Movie &amp; correctifs</h3><ul class="tags"><li>Musique</li><li>Catalogue</li><li>Correctifs</li></ul><ul><li><strong>Lecteur audio communautaire discret (HTML5 autonome) :</strong> Intégration d'un lecteur musical flottant épuré et stable, diffusant 13 compositions originales fan-concepts d'<strong>axel837</strong> (Persona 6, Persona 4 Revival, Persona 3 Reload FEMC). Fichiers hébergés localement en streaming audio natif (zéro publicité, sans iframe YouTube intrusive), mode aléatoire actif dès le départ, volume discret et doux par défaut (25%), tiroir de sélection de pistes dépliable et liens directs vers la chaîne et les vidéos de l'artiste.</li>
+<li><strong>Ajout au catalogue : Persona 3 The Movie :</strong> Ajout de la fiche dédiée à la quadrilogie de films d'animation <em>Persona 3 The Movie</em> (Spring of Birth, Midsummer Knight's Dream, Falling Down, Winter of Rebirth), éditée en France en Blu-ray et DVD VOSTFR par All the Anime.</li>
+<li><strong>Stabilité des boutons de fermeture des fiches :</strong> Remplacement de la croix de fermeture des fiches de jeu par un tracé SVG vectoriel net, avec suppression de l'effet d'agrandissement au survol pour éliminer tout tressautement visuel.</li>
+<li><strong>Optimisation des badges et supports :</strong> Ajustement du rendu des badges de formats longs (Film, Blu-ray) pour garantir un affichage fluide et harmonieux sans retour à la ligne indésirable.</li>
+<li><strong>Mentions légales &amp; crédits audio :</strong> Actualisation de la page des mentions légales avec une section dédiée aux crédits musicaux d'axel837, incluant les détails de composition et la liste complète des morceaux.</li></ul></div>
+        </li>
+        <li id="v10-0">
+          <div class="when"><b>v10.0</b><time datetime="2026-09-16">16 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Fiches de jeu, crédits détaillés et prochain projet</h3><ul class="tags"><li>Fiches</li><li>Catalogue</li><li>Correctifs</li></ul><ul><li><strong>Crédits détaillés :</strong> Séparation sur chaque fiche entre le studio de développement, l'éditeur / ayant droit et l'équipe de traduction française (officielle ou bénévole).</li>
+<li><strong>Badges de statut :</strong> Harmonisation des libellés entre les vignettes du catalogue et la vue détaillée.</li>
+<li><strong>Supports et plateformes :</strong> Séparation des sorties Steam des versions PC autonomes, mise à jour du logo Virtual Boy et simplification des libellés DS et 3DS.</li>
+<li><strong>Compte à rebours du prochain projet :</strong> Intégration d'un compte à rebours d'annonce pour le 20 septembre à 18h00.</li>
+<li><strong>Mise en avant de PersonaDLE :</strong> Intégration d'un encadré dédié au jeu web d'Hamza et à ses salons sur le Discord.</li></ul></div>
+        </li>
+        <li id="v9-7">
+          <div class="when"><b>v9.7</b><time datetime="2026-09-15">15 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Harmonisation Visuelle : Badges, Typographie &amp; Ergonomie</h3><ul class="tags"><li>Interface</li><li>Interface</li></ul><ul><li><strong>Harmonisation des boutons :</strong> Typographie soignée, bordures contrastées et retours d'état nets sur l'ensemble des interactions.</li>
+<li><strong>Badges de jaquettes :</strong> Pastilles de statut lisibles et contrastées sur les affiches du catalogue.</li>
+<li><strong>Tags de plateformes :</strong> Identification claire des supports de jeu avec logos vectoriels et contrastes renforcés.</li>
+<li><strong>Hub Discord &amp; Filtres :</strong> Cohérence graphique sur l'ensemble des sections d'accueil et des filtres de recherche.</li></ul></div>
+        </li>
+        <li id="v9-5">
+          <div class="when"><b>v9.5</b><time datetime="2026-09-15">15 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Synchronisation Discord, Compteurs Auto &amp; Neutralité Patcher</h3><ul class="tags"><li>API Live</li><li>Conformité</li><li>Optimisation</li></ul><ul><li><strong>Photo de profil Discord dynamique :</strong> Intégration en temps réel de l'icône actuelle du serveur Discord (Kotone Shiomi / P3P) via l'API publique Discord v10 avec mise en cache <code>sessionStorage</code> (10 min) pour un temps de chargement de 0 ms.</li>
+<li><strong>Compteurs de traductions 100% automatiques :</strong> Le total des projets dans la phrase d'accueil (<code>49 traductions</code>) et les badges des filtres se calculent et s'actualisent automatiquement à partir du catalogue <code>megatenData</code> (36 officielles, 8 fan trads terminées, 5 en cours).</li>
+<li><strong>Création de la page Changelog :</strong> Page dédiée au suivi chronologique des évolutions du site web, intégrée à la navigation et au sitemap.</li>
+<li><strong>Logo officiel Windows pour PC :</strong> Remplacement du logo Steam par le logo officiel Microsoft Windows (<code>windows.webp</code>) pour les mentions « PC (Windows) » et les pastilles de plateforme PC.</li></ul></div>
+        </li>
+        <li id="v9-4">
+          <div class="when"><b>v9.4</b><time datetime="2026-09-14">14 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Refonte Responsive Mobile-First &amp; Performances 100/100</h3><ul class="tags"><li>Mobile-First</li><li>Performances</li></ul><ul><li><strong>Correction des débordements d'écran :</strong> Résolution du bug où le site était plus large que l'écran sur mobile. Le conteneur de liens rapides du footer est désormais entièrement flexible (<code>flex-wrap: wrap</code>).</li>
+<li><strong>Cibles tactiles ergonomiques :</strong> Agrandissement des boutons de navigation et des filtres au format minimum 44×44px pour une navigation au pouce naturelle.</li>
+<li><strong>Protection anti-zoom iOS Safari :</strong> Forçage de la taille de police minimale à 16px sur les champs de saisie pour empêcher le zoom intempestif d'iOS.</li>
+<li><strong>Bottom Sheet modale :</strong> La fiche détaillée d'un jeu s'ouvre sous forme de panneau coulissant ancré en bas d'écran sur smartphone.</li></ul></div>
+        </li>
+        <li id="v9-3">
+          <div class="when"><b>v9.3</b><time datetime="2026-09-13">13 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Clarification E-E-A-T, Correction Logos &amp; Redirections</h3><ul class="tags"><li>Médiathèque</li><li>Direction Artistique</li></ul><ul><li><strong>Paternité claire des projets :</strong> Clarification dans les métadonnées Schema.org JSON-LD et le contenu éditorial distinguant la fondation et le développement du site / patchs (<strong>chenetulipe</strong>) de la création du serveur Discord (<strong>@Vikmor</strong>), neutralisant les confusions de l'IA Google Search.</li>
+<li><strong>Mise à jour des profils :</strong> Actualisation de l'ensemble des liens et crédits vers le nouveau pseudo de Hamza (<code>CodeByHaamza</code>) et mise à jour des URLs de relecture.</li></ul></div>
+        </li>
+        <li id="v9-2">
+          <div class="when"><b>v9.2</b><time datetime="2026-09-10">10 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Recherche Instantanée Universo Atlus &amp; Carrousels Fluides</h3><ul class="tags"><li>Universo</li><li>Interface</li></ul><ul><li><strong>Moteur de recherche instantané :</strong> Recherche fluide avec debounce pour filtrer parmi l'ensemble des 49 jeux et médias par titre, console ou traducteur.</li>
+<li><strong>Carrousels fluides avec scroll-snap :</strong> Défilement horizontal optimisé au toucher façon application native sur mobile et tablette.</li>
+<li><strong>Sauvegarde de session :</strong> Mémorisation de la recherche et du filtre actif dans <code>sessionStorage</code>.</li></ul></div>
+        </li>
+        <li id="v9-1">
+          <div class="when"><b>v9.1</b><time datetime="2026-09-05">05 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Lancement du Web Patcher Universel</h3><ul class="tags"><li>Patcher Web</li><li>Local</li></ul><ul><li><strong>Moteur binaire hybride :</strong> Intégration de xdelta3 compilé en Patcher Web pour les gros fichiers (ISO PSP/PS1) et d'un moteur JavaScript natif pour les patchs IPS (SNES, Game Boy, Game Gear).</li>
+<li><strong>Confidentialité totale :</strong> Traitement 100% exécuté dans la mémoire vive du navigateur sans téléversement.</li></ul></div>
+        </li>
+        <li id="v9-0">
+          <div class="when"><b>v9.0</b><time datetime="2026-09-01">01 Sept. 2026</time><span class="by">Par chenetulipe</span></div>
+          <div class="body"><h3>Lancement Officiel de la Nouvelle Version du Grimoire du Cœur</h3><ul class="tags"><li>Refonte Majeure</li><li>Atlus FR</li></ul><ul><li><strong>Design Sombre &amp; Identité Persona :</strong> Nouvelle charte visuelle moderne, typographies stylisées Outfit et Plus Jakarta Sans, nuances de rouge Atlus.</li>
+<li><strong>Hub Communautaire Discord :</strong> Intégration interactive du serveur fondé par @Vikmor avec compteurs réels et aperçus des salons de traduction.</li>
+<li><strong>Centre de Documentation P2IS :</strong> Espace complet dédié au patch français de <em>Persona 2: Innocent Sin</em> (histoire, équipe, captures HD, patch-notes, F.A.Q).</li></ul></div>
+        </li>
+      </ol></div>
+    </section>
   </main>
-
-  <!-- Pied de page unifié -->
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <footer class="foot">
+    <div class="wrap">
       <div>
-        <h3 class="footer-brand-h3">PERSONA : LE GRIMOIRE DU CŒUR</h3>
-        <p class="footer-brand-p">
-          Portail communautaire et centre d'archivage bénévole fondé, conçu et développé par chenetulipe pour les projets de traduction et les passionnés de Shin Megami Tensei et Persona en France.
-        </p>
-        <div class="footer-quick-links">
-          <a href="index.html#accueil">Accueil</a>
-          <a href="index.html#universo">Universo Atlus</a>
-          <a href="p2is/index.html">Patch P2IS</a>
-          <a href="patcher/index.html">Patcher Web</a>
-          <a href="partenaires.html">Partenaires</a>
-          <a href="changelog.html">Changelog</a>
-          <a href="mentions-legales.html#mentions">Mentions Légales</a>
-          <a href="mentions-legales.html#cgu">Conditions Générales (CGU)</a>
-          <a href="mentions-legales.html#confidentialite">Confidentialité (RGPD)</a>
-        </div>
+        <img class="foot-logo" src="images/logo-96.webp" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
       </div>
       <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-nav-list">
-          <li><a href="index.html#accueil">Le Grimoire</a></li>
-          <li><a href="index.html#communaute">Discord &amp; Projets</a></li>
-          <li><a href="index.html#universo">Universo Atlus FR</a></li>
-          <li><a href="patcher/index.html">Patcher Web (.xdelta / .ips)</a></li>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="./#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="faq.html">F.A.Q et installation</a></li>
+          <li><a href="patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="./#universo">Universo Atlus FR</a></li>
           <li><a href="partenaires.html">Partenaires</a></li>
-          <li><a href="changelog.html">Changelog du Site</a></li>
-          <li><a href="mentions-legales.html#mentions">Mentions Légales</a></li>
-          <li><a href="mentions-legales.html#cgu">Conditions Générales (CGU)</a></li>
-          <li><a href="mentions-legales.html#confidentialite">Politique de Confidentialité</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer-heading">Projets Notables</h4>
-        <ul class="footer-nav-list">
-          <li><a href="p2is/index.html">Persona 2 Innocent Sin (PSP)</a></li>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
           <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
-          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium (SMT IV)</a></li>
-          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad (P2 EP)</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
         </ul>
       </div>
-    </div>
-    <div class="footer-legalese">
-      Persona, Shin Megami Tensei et l'ensemble des titres, logos et personnages associés sont la propriété exclusive de © ATLUS / SEGA. Ce site bénévole a pour seule vocation de documenter les traductions francophones et d'animer la communauté de fans.
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-
-  <script>
-    const mobileToggleBtn = document.getElementById('mobileNavToggle');
-    const siteNavMenu = document.getElementById('siteNavMenu');
-    if (mobileToggleBtn && siteNavMenu) {
-      mobileToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = siteNavMenu.classList.toggle('open');
-        mobileToggleBtn.setAttribute('aria-expanded', isOpen);
-      });
-      document.addEventListener('click', (e) => {
-        if (!siteNavMenu.contains(e.target) && !mobileToggleBtn.contains(e.target)) {
-          siteNavMenu.classList.remove('open');
-          mobileToggleBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-  </script>
+  <script src="pages.js?v=17.2" defer></script>
 </body>
 </html>

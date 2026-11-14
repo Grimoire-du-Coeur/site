@@ -1,1347 +1,225 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="has-subnav">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Persona 2: Innocent Sin Patch FR PSP (ULES-01557) & Pack HD | Traduction Française</title>
-  
-  <!-- SEO & Méta-données Ciblées Google Search Console -->
-  <meta name="description" content="Téléchargez le patch complet de traduction française pour Persona 2: Innocent Sin sur PSP (ISO Europe ULES-01557 / ULES01557) et Pack Textures HD PPSSPP. Scénario 100% traduit en français, tutoriel xdelta et salon d'entraide Discord.">
-  <meta name="keywords" content="persona 2 patch fr, persona 2 trad fr, persona 2 fr, patch fr persona 2 psp, persona psp patch fr, ules01557, ules-01557, persona 2 innocent sin iso, persona 2 psp rom, persona 2 rom, persona 2 psp iso, persona 2 innocent sin psp, psp persona 2, rom persona 2, persona 2 iso, iso beta, p2is, p2 is, sur psp, persona 2 innocent sin patch francais, xdelta persona 2, romhack persona 2 fr, romhack psp fr, iso patchée psp, trad p2is, pack hd ppsspp persona 2, emul ppsspp persona 2 fr, textures hd persona 2, persona 2 francais integral, tatsuya suou, maya amano, le grimoire du coeur, atlus france">
-  <meta name="author" content="chenetulipe">
+  <title>Patch FR Persona 2: Innocent Sin (PSP) : traduction française complète | Le Grimoire du Cœur</title>
+  <meta name="description" content="Télécharger le patch de traduction française de Persona 2: Innocent Sin sur PSP (v0.3.1 bêta) : 100 % du texte traduit, installation en 3 étapes avec le patcher en ligne, pack HD pour PPSSPP, captures en français.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://personalegrimoireducoeur.fr/p2is/">
-
-  <!-- Open Graph / Réseaux Sociaux -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
+  <meta property="og:title" content="Patch FR Persona 2: Innocent Sin (PSP) : traduction française complète | Le Grimoire du Cœur">
+  <meta property="og:description" content="Télécharger le patch de traduction française de Persona 2: Innocent Sin sur PSP (v0.3.1 bêta) : 100 % du texte traduit, installation en 3 étapes avec le patcher en ligne, pack HD pour PPSSPP, captures en français.">
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/p2is/">
-  <meta property="og:title" content="Persona 2: Innocent Sin Patch FR PSP (ULES-01557) & Pack HD">
-  <meta property="og:description" content="Téléchargez le patch français pour Persona 2: Innocent Sin sur PSP (ULES-01557) et le Pack Textures HD pour PPSSPP. 100% scénario traduit.">
-  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:secure_url" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-  <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Le Grimoire du Cœur - Portail Atlus FR et Patchs de Traduction">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp">
   <meta property="og:locale" content="fr_FR">
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Persona 2: Innocent Sin Patch FR PSP (ULES-01557) & Pack HD">
-  <meta name="twitter:description" content="Téléchargez le patch français pour Persona 2: Innocent Sin sur PSP (ULES-01557) et le Pack Textures HD pour PPSSPP.">
-  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og-banner.webp">
-
-  <!-- Données Structurées Schema.org (JSON-LD) : Logiciel & FAQ Google Rich Snippets -->
-  <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Patch Français Persona 2: Innocent Sin (PSP ULES-01557)",
-      "operatingSystem": "PlayStation Portable, PPSSPP, PS Vita, PC, Android, Steam Deck",
-      "applicationCategory": "GameApplication",
-      "url": "https://personalegrimoireducoeur.fr/p2is/",
-      "downloadUrl": "https://personalegrimoireducoeur.fr/p2is/#patch",
-      "softwareVersion": "v0.2.6-beta",
-      "description": "Patch de traduction française amateur pour Persona 2: Innocent Sin sur PSP (version originale européenne ULES-01557 / ULES01557) et Pack Textures HD pour PPSSPP.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "EUR"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "chenetulipe"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Quelle version d'ISO de Persona 2 est requise pour le patch FR ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Le patch xdelta s'applique exclusivement sur la copie originale européenne de Persona 2: Innocent Sin PSP portant l'identifiant ULES-01557 (ULES01557)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Le scénario principal est-il entièrement traduit en français ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui, 100% de la trame narrative principale et des quêtes annexes sont intégralement jouables et traduites en français du début à la fin du jeu."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Peut-on jouer sur PC, Android, Steam Deck ou PS Vita ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Absolument. L'ISO patchée fonctionne sur console PSP officielle, PS Vita (via Adrenaline) ainsi que sur l'émulateur PPSSPP sur PC Windows, Mac, Linux, Steam Deck, Android et iOS."
-          }
-        }
-      ]
-    }
-  ]
-  </script>
-  
-  <!-- Favicon -->
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
-  
-  <link rel="stylesheet" href="styles.css?v=12.9">
-  <script src="script.js?v=13.0" defer></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Accueil",
-        "item": "https://personalegrimoireducoeur.fr/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Patch Persona 2: Innocent Sin (PSP)",
-        "item": "https://personalegrimoireducoeur.fr/p2is/"
-      }
-    ]
-  }
-  </script>
+  <link rel="manifest" href="../favicon/site.webmanifest">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Persona 2: Innocent Sin", "alternateName": "Persona 2: Innocent Sin FR", "gamePlatform": "PlayStation Portable", "inLanguage": "fr", "author": {"@type": "Organization", "name": "ATLUS"}, "url": "https://personalegrimoireducoeur.fr/p2is/", "image": ["https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp", "https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-19-igor-chambre-de-velours.webp", "https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp", "https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-32-philemon.webp", "https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-11-combat-menu-commandes.webp", "https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-21-belladonna.webp", "https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-03-ginko-lycee-seven-sisters.webp", "https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-24-yukino-mayuzumi.webp"], "description": "Patch de traduction française amateur du jeu PSP Persona 2: Innocent Sin."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Patch FR Persona 2: Innocent Sin", "applicationCategory": "GameApplication", "operatingSystem": "PSP, PPSSPP", "softwareVersion": "v0.3.1-beta", "datePublished": "2026-11-07", "downloadUrl": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.1-beta/P2IS_FR_Beta_v.0.3.1.xdelta", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "fr", "author": {"@type": "Organization", "name": "Le Grimoire du Cœur", "url": "https://personalegrimoireducoeur.fr/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Tutoriel d'installation du patch FR Persona 2: Innocent Sin", "description": "Installer le patch français de Persona 2: Innocent Sin sur PPSSPP avec le pack HD.", "thumbnailUrl": "https://personalegrimoireducoeur.fr/images/videos/vuuCnP3waik.webp", "uploadDate": "2026-07-15", "embedUrl": "https://www.youtube-nocookie.com/embed/vuuCnP3waik", "contentUrl": "https://youtu.be/vuuCnP3waik"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://personalegrimoireducoeur.fr/"}, {"@type": "ListItem", "position": 2, "name": "Patch FR Persona 2: Innocent Sin", "item": "https://personalegrimoireducoeur.fr/p2is/"}]}</script>
+  <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../images/series/persona-2-boxart.webp" as="image">
+  <link rel="stylesheet" href="../grimoire.css?v=17.2">
+  <link rel="stylesheet" href="../pages.css?v=17.2">
 </head>
 <body>
-
-
-  <!-- Top Announcement Bar : SMT Synchronicity Prologue FR v1 -->
-  <aside class="top-announcement-bar" id="topAnnouncementBar" role="region" aria-label="Annonce Shin Megami Tensei: Synchronicity Prologue FR v1">
-    <div class="announcement-inner">
-      <div class="announcement-left">
-        <span class="announcement-title">
-          <strong>Shin Megami Tensei: Synchronicity Prologue</strong> : La v1 du patch FR est disponible !
-        </span>
-      </div>
-      <div class="announcement-right">
-        <a href="../index.html#synchronicity" class="announcement-btn" aria-label="Voir la fiche de Shin Megami Tensei: Synchronicity Prologue">
-          <span>Voir la fiche</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Unified Site Navigation -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <div class="nav-brand-group" style="display: flex; align-items: center; gap: 0.85rem;">
-        <a href="../index.html" class="nav-brand">
-          <span class="brand-kicker">COMMUNAUTÉ ATLUS FR</span>
-          <span class="brand-name">LE GRIMOIRE <span>DU CŒUR</span></span>
-        </a>
-        <span style="color: rgba(255,255,255,0.2); font-weight: 800; font-size: 1.15rem;">/</span>
-        <a href="index.html" style="text-decoration: none; font-family: var(--font-title); font-size: 1.15rem; font-weight: 800; color: #ff384d; letter-spacing: 0.5px;">P2:IS <span style="color: #fff;">FR</span></a>
-      </div>
-
-      <!-- Mobile Menu Toggle Button (Touch 44x44px) -->
-      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Persona : Le Grimoire du Cœur, accueil"><img src="../images/logo-96.webp" alt="Logo du Grimoire du Cœur" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-
-            <nav class="nav-menu" id="siteNavMenu">
-        <a href="#hero" class="nav-item active">Accueil</a>
-        <a href="#histoire" class="nav-item">Histoire</a>
-        <a href="#captures" class="nav-item">Captures</a>
-        <a href="#equipe" class="nav-item">L'Équipe</a>
-        <a href="#patch" class="nav-item nav-tag-p2">Patch FR</a>
-        <a href="../patcher/index.html" class="nav-item">Patcher Web</a>
-        <a href="faq.html" class="nav-item">F.A.Q</a>
-        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="nav-discord-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          <span>Discord</span>
-        </a>
+      <nav class="nav" id="siteNav" aria-label="Navigation principale">
+        <a href="../#traductions">Nos patchs FR</a>
+        <a href="../#universo">Universo Atlus</a>
+        <a href="../#communaute">Discord</a>
+        <a href="../patcher/">Patcher web</a>
+        <a href="../faq.html">F.A.Q</a>
+        <a href="../partenaires.html">Partenaires</a>
+        <a href="../changelog.html">Changelog</a>
+        <a class="nav-icon" href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub du Grimoire du Cœur" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav-icon-label">GitHub</span></a>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre</a>
       </nav>
-  </div>
-</header>
-
-  <main class="page-container" style="padding-top: 2rem;">
-
-      <!-- ===================================================================== -->
-      <!-- HERO P2IS                                                             -->
-      <!-- ===================================================================== -->
-      <section class="p2-hero-section" id="hero">
-        <div class="p2-hero-content">
-          <div class="p2-hero-eyebrow">
-            <span class="p2-eyebrow-tag">PATCH DE TRADUCTION FRANÇAISE</span>
-            <span class="p2-eyebrow-sep">•</span>
-            <span class="p2-eyebrow-meta">PSP / PPSSPP</span>
-          </div>
-
-          <h1 class="p2-hero-title">
-            Persona 2 : <span class="text-crimson">Innocent Sin</span>
-          </h1>
-
-          <p class="p2-hero-subtitle">
-            Le JRPG culte d'ATLUS avec son scénario principal 100% traduit et jouable en français sur <strong>PlayStation Portable (PSP)</strong> et <strong>émulateur PPSSPP</strong>. Textures HD optimisées et quêtes principales complètes du début à la fin.
-          </p>
-
-          <div class="p2-cta-row">
-            <a href="#patch" class="btn btn-crimson-p2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Accéder au Patch (.xdelta)</span>
-            </a>
-            <a href="#captures" class="btn btn-surface-p2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              <span>Voir les Captures</span>
-            </a>
-            <a href="faq.html" class="btn btn-outline-p2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span>Guide d'Installation &amp; F.A.Q</span>
-            </a>
-          </div>
-
-          <div class="p2-hero-stats">
-            <div class="p2-stat">
-              <span class="p2-stat-num">100%</span>
-              <span class="p2-stat-lbl">Scénario traduit</span>
-            </div>
-            <div class="p2-stat-divider"></div>
-            <div class="p2-stat">
-              <span class="p2-stat-num" data-p2-hero-version>v0.2.6</span>
-              <span class="p2-stat-lbl" data-p2-hero-status>Bêta Jouable</span>
-            </div>
-            <div class="p2-stat-divider"></div>
-            <div class="p2-stat">
-              <span class="p2-stat-num">Pack HD</span>
-              <span class="p2-stat-lbl">Textures PPSSPP</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- ===================================================================== -->
-      <!-- SECTION 1 : L'HISTOIRE & LA MALÉDICTION DE SUMARU CITY                 -->
-      <!-- ===================================================================== -->
-            <!-- ===================================================================== -->
-      <!-- SECTION 1 : L'HISTOIRE & L'UNIVERS (SYNOPSIS & PILIERS CLÉS)         -->
-      <!-- ===================================================================== -->
-      <section class="p2-section p2-story-section" id="histoire">
-        <div class="p2-section-head">
-          <span class="p2-section-eyebrow">SYNOPSIS</span>
-          <h2 class="p2-section-title">La Malédiction de Sumaru City</h2>
-          <p class="p2-section-lead">
-            Bienvenue à Sumaru City, une métropole où la croyance populaire façonne la réalité et où chaque rumeur prend vie.
-          </p>
-        </div>
-
-        <div class="p2-story-narrative">
-          <p>
-            À Sumaru City, un phénomène étrange frappe la population : dès qu'une rumeur se propage parmi les habitants, elle se réalise. Qu'il s'agisse de légendes urbaines, de commerces clandestins ou de sectes occultes, la croyance collective altère le monde réel, laissant les démons envahir peu à peu les rues de la ville.
-          </p>
-          <p>
-            Au centre de cette folie grandissante se trouve le mystérieux <strong>Joker</strong>. La légende raconte que si l'on s'appelle soi-même sur son propre téléphone portable, le Joker apparaît pour exaucer un vœu. Mais s'il estime que la personne manque de conviction, il lui dérobe son Idéal, la laissant à l'état de coquille vide errant sans âme.
-          </p>
-          <p>
-            <strong>Tatsuya Suou</strong>, lycéen solitaire de Seven Sisters, se retrouve lié par un passé oublié à la journaliste <strong>Maya Amano</strong>, ainsi qu'à ses camarades Eikichi et Lisa. Pour percer le mystère des rumeurs et faire face aux machinations de Nyarlathotep, ils devront réveiller leurs <em>Personas</em>, manifestations physiques de leur psyché et de leurs traumatismes enfouis.
-          </p>
-        </div>
-      </section>
-
-
-            <!-- ===================================================================== -->
-      <!-- SECTION 2 : DÉFILEMENT DES CAPTURES D'ÉCRAN IN-GAME (MARQUEE SLIDER)  -->
-      <!-- ===================================================================== -->
-            <!-- ===================================================================== -->
-      <!-- SECTION 2 : DÉFILEMENT DES CAPTURES D'ÉCRAN IN-GAME (MARQUEE SLIDER)  -->
-      <!-- ===================================================================== -->
-      <section class="p2-section" id="captures">
-        <div class="p2-section-head">
-          <span class="p2-section-eyebrow">GALERIE EN JEU</span>
-          <h2 class="p2-section-title">Captures d'Écran du Patch</h2>
-          <p class="p2-section-lead">
-            Aperçu direct du patch français sur PSP et émulateur PPSSPP HD : scénario principal, combats, négociations, Chambre de Velours et menus. Touchez ou cliquez sur une capture pour l'agrandir.
-          </p>
-        </div>
-
-        <!-- Interactive Marquee Slider (Larger, Slower, Clean) -->
-        <div class="p2-marquee-wrapper" id="marqueeWrapper">
-          <div class="p2-marquee-track" id="marqueeTrack">
-            
-            <div class="p2-capture-slide" data-index="1">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_01.webp" alt="Persona 2 Innocent Sin PSP FR - Avertissement du système de sauvegarde automatique en français" title="Sauvegarde automatique - Persona 2 Innocent Sin Traduction Française" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="2">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_02.webp" alt="Persona 2 Innocent Sin PSP FR - Écran titre officiel avec Tatsuya Suou traduit en français" title="Écran titre - Persona 2 Innocent Sin Patch Français PSP" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="3">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_03.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue de Lisa Silverman sur le toit du lycée Seven Sisters" title="Dialogue Lisa Silverman - Lycée Seven Sisters en français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="4">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_04.webp" alt="Persona 2 Innocent Sin PSP FR - Discussion de Maya Amano avec Lisa et Tatsuya sur le toit" title="Dialogue Maya Amano - Persona 2 Innocent Sin Traduction VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="5">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_05.webp" alt="Persona 2 Innocent Sin PSP FR - Rencontre avec le délinquant de Kasugayama sur le toit du lycée" title="Délinquant Kasugayama - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="6">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_06.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue de la voix mystérieuse guidant Tatsuya Suou" title="Voix mystérieuse - Scénario Persona 2 Innocent Sin en français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="7">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_07.webp" alt="Persona 2 Innocent Sin PSP FR - Discours du Proviseur Hanya au lycée Seven Sisters" title="Proviseur Hanya - Lycée Seven Sisters Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="8">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_08.webp" alt="Persona 2 Innocent Sin PSP FR - Discussion de classe avec Lisa Silverman sur la malédiction de l'emblème" title="Malédiction de l'emblème - Persona 2 Innocent Sin Traduction" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="9">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_09.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue avec un lycéen blessé dans les couloirs du lycée" title="Couloirs du lycée - Persona 2 Innocent Sin Patch Français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="10">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_10.webp" alt="Persona 2 Innocent Sin PSP FR - Exploration avec Eikichi Mishina et Tatsuya Suou au lycée" title="Exploration Eikichi et Tatsuya - Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="11">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_11.webp" alt="Persona 2 Innocent Sin PSP FR - Interface des ordres de combat au tour par tour sur PSP" title="Système de combat au tour par tour - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="12">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_12.webp" alt="Persona 2 Innocent Sin PSP FR - Combat tactique contre l'ennemi Poltergeist traduit en français" title="Combat contre Poltergeist - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="13">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_13.webp" alt="Persona 2 Innocent Sin PSP FR - Écran de victoire de combat avec points d'expérience et butin" title="Victoire de combat et EXP - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="14">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_14.webp" alt="Persona 2 Innocent Sin PSP FR - Rencontre et dialogue avec Toro l'informateur de Sumaru" title="Toro l'informateur - Persona 2 Innocent Sin Traduction Française" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="15">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_15.webp" alt="Persona 2 Innocent Sin PSP FR - Système de propagation des rumeurs avec la commère Chikarin" title="Système de rumeurs avec Chikarin - Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="16">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_16.webp" alt="Persona 2 Innocent Sin PSP FR - Sélection des rumeurs d'armurerie chez la commère Chikarin" title="Propagation de rumeurs d'armurerie - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="17">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_17.webp" alt="Persona 2 Innocent Sin PSP FR - Discussion avec Kazuya sur la rumeur de la boutique de Tony" title="Rumeur boutique de Tony - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="18">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_18.webp" alt="Persona 2 Innocent Sin PSP FR - Chambre de Velours et dialogue avec le Demon Painter sur les cartes de Tarot" title="Demon Painter en Chambre de Velours - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="19">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_19.webp" alt="Persona 2 Innocent Sin PSP FR - Igor dans la Chambre de Velours expliquant l'invocation de Persona" title="Igor en Chambre de Velours - Persona 2 Innocent Sin Patch Français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="20">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_20.webp" alt="Persona 2 Innocent Sin PSP FR - Nameless au piano dans la Chambre de Velours" title="Nameless au piano - Velvet Room Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="21">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_21.webp" alt="Persona 2 Innocent Sin PSP FR - Belladonna au chant lyrique dans la Chambre de Velours" title="Belladonna au chant - Velvet Room Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="22">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_22.webp" alt="Persona 2 Innocent Sin PSP FR - Rumeurs au sanctuaire de Sumaru avec le génie de la cloche" title="Sanctuaire de Sumaru et rumeurs - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="23">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_23.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue avec la Fan d'astrologie dans la supérette de Sumaru" title="Fan d'astrologie - Persona 2 Innocent Sin Traduction Française" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="24">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_24.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue en boutique avec Yukino Mayuzumi" title="Yukino Mayuzumi en boutique - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="25">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_25.webp" alt="Persona 2 Innocent Sin PSP FR - Maya Amano discutant d'investigation journalistique pour le magazine Kismet" title="Maya Amano et magazine Kismet - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="26">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_26.webp" alt="Persona 2 Innocent Sin PSP FR - Choix de dialogue de Tatsuya Suou face à Mme Saeko" title="Choix de dialogue face à Mme Saeko - Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="27">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_27.webp" alt="Persona 2 Innocent Sin PSP FR - Entretien d'orientation scolaire avec la professeure Mme Saeko" title="Entretien avec Mme Saeko - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="28">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_28.webp" alt="Persona 2 Innocent Sin PSP FR - Lisa Silverman intervenant auprès de Mme Saeko pour Tatsuya" title="Lisa Silverman et Mme Saeko - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="29">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_29.webp" alt="Persona 2 Innocent Sin PSP FR - Eikichi Mishina apostrophant Tatsuya au lycée Seven Sisters" title="Eikichi Mishina interpellant Tatsuya - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="30">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_30.webp" alt="Persona 2 Innocent Sin PSP FR - Présentation théâtrale d'Eikichi se proclamant le génial artiste Michel" title="Eikichi Mishina alias Michel - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="31">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_31.webp" alt="Persona 2 Innocent Sin PSP FR - Lisa Silverman surprise par le surnom de Boss des Calbutes" title="Réplique culte de Lisa Silverman - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="32">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_32.webp" alt="Persona 2 Innocent Sin PSP FR - Rencontre avec Philemon dans le sanctuaire entre conscience et inconscience" title="Rencontre avec Philemon - Persona 2 Innocent Sin Patch Français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="33">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_33.webp" alt="Persona 2 Innocent Sin PSP FR - Philemon enseignant l'éveil du potentiel Persona et des divinités intérieures" title="Enseignement de Philemon - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="34">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_34.webp" alt="Persona 2 Innocent Sin PSP FR - Philemon révélant le pouvoir des masques et de l'inconscient collectif" title="Les masques de l'inconscient collectif - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="35">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_35.webp" alt="Persona 2 Innocent Sin PSP FR - Apparition du Joker et révélation de sa malédiction sur Sumaru" title="Apparition du Joker - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="36">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_36.webp" alt="Persona 2 Innocent Sin PSP FR - Confrontation dramatique du Joker face aux lycéens de Seven Sisters" title="Confrontation contre le Joker - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="37">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_37.webp" alt="Persona 2 Innocent Sin PSP FR - Eikichi Mishina consterné face à la promesse d'enfance oubliée" title="Eikichi Mishina et promesse oubliée - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <!-- Cloned loop for seamless infinite scrolling -->
-            
-            <div class="p2-capture-slide" data-index="1">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_01.webp" alt="Persona 2 Innocent Sin PSP FR - Avertissement du système de sauvegarde automatique en français" title="Sauvegarde automatique - Persona 2 Innocent Sin Traduction Française" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="2">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_02.webp" alt="Persona 2 Innocent Sin PSP FR - Écran titre officiel avec Tatsuya Suou traduit en français" title="Écran titre - Persona 2 Innocent Sin Patch Français PSP" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="3">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_03.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue de Lisa Silverman sur le toit du lycée Seven Sisters" title="Dialogue Lisa Silverman - Lycée Seven Sisters en français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="4">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_04.webp" alt="Persona 2 Innocent Sin PSP FR - Discussion de Maya Amano avec Lisa et Tatsuya sur le toit" title="Dialogue Maya Amano - Persona 2 Innocent Sin Traduction VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="5">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_05.webp" alt="Persona 2 Innocent Sin PSP FR - Rencontre avec le délinquant de Kasugayama sur le toit du lycée" title="Délinquant Kasugayama - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="6">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_06.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue de la voix mystérieuse guidant Tatsuya Suou" title="Voix mystérieuse - Scénario Persona 2 Innocent Sin en français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="7">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_07.webp" alt="Persona 2 Innocent Sin PSP FR - Discours du Proviseur Hanya au lycée Seven Sisters" title="Proviseur Hanya - Lycée Seven Sisters Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="8">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_08.webp" alt="Persona 2 Innocent Sin PSP FR - Discussion de classe avec Lisa Silverman sur la malédiction de l'emblème" title="Malédiction de l'emblème - Persona 2 Innocent Sin Traduction" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="9">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_09.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue avec un lycéen blessé dans les couloirs du lycée" title="Couloirs du lycée - Persona 2 Innocent Sin Patch Français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="10">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_10.webp" alt="Persona 2 Innocent Sin PSP FR - Exploration avec Eikichi Mishina et Tatsuya Suou au lycée" title="Exploration Eikichi et Tatsuya - Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="11">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_11.webp" alt="Persona 2 Innocent Sin PSP FR - Interface des ordres de combat au tour par tour sur PSP" title="Système de combat au tour par tour - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="12">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_12.webp" alt="Persona 2 Innocent Sin PSP FR - Combat tactique contre l'ennemi Poltergeist traduit en français" title="Combat contre Poltergeist - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="13">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_13.webp" alt="Persona 2 Innocent Sin PSP FR - Écran de victoire de combat avec points d'expérience et butin" title="Victoire de combat et EXP - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="14">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_14.webp" alt="Persona 2 Innocent Sin PSP FR - Rencontre et dialogue avec Toro l'informateur de Sumaru" title="Toro l'informateur - Persona 2 Innocent Sin Traduction Française" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="15">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_15.webp" alt="Persona 2 Innocent Sin PSP FR - Système de propagation des rumeurs avec la commère Chikarin" title="Système de rumeurs avec Chikarin - Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="16">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_16.webp" alt="Persona 2 Innocent Sin PSP FR - Sélection des rumeurs d'armurerie chez la commère Chikarin" title="Propagation de rumeurs d'armurerie - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="17">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_17.webp" alt="Persona 2 Innocent Sin PSP FR - Discussion avec Kazuya sur la rumeur de la boutique de Tony" title="Rumeur boutique de Tony - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="18">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_18.webp" alt="Persona 2 Innocent Sin PSP FR - Chambre de Velours et dialogue avec le Demon Painter sur les cartes de Tarot" title="Demon Painter en Chambre de Velours - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="19">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_19.webp" alt="Persona 2 Innocent Sin PSP FR - Igor dans la Chambre de Velours expliquant l'invocation de Persona" title="Igor en Chambre de Velours - Persona 2 Innocent Sin Patch Français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="20">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_20.webp" alt="Persona 2 Innocent Sin PSP FR - Nameless au piano dans la Chambre de Velours" title="Nameless au piano - Velvet Room Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="21">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_21.webp" alt="Persona 2 Innocent Sin PSP FR - Belladonna au chant lyrique dans la Chambre de Velours" title="Belladonna au chant - Velvet Room Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="22">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_22.webp" alt="Persona 2 Innocent Sin PSP FR - Rumeurs au sanctuaire de Sumaru avec le génie de la cloche" title="Sanctuaire de Sumaru et rumeurs - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="23">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_23.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue avec la Fan d'astrologie dans la supérette de Sumaru" title="Fan d'astrologie - Persona 2 Innocent Sin Traduction Française" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="24">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_24.webp" alt="Persona 2 Innocent Sin PSP FR - Dialogue en boutique avec Yukino Mayuzumi" title="Yukino Mayuzumi en boutique - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="25">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_25.webp" alt="Persona 2 Innocent Sin PSP FR - Maya Amano discutant d'investigation journalistique pour le magazine Kismet" title="Maya Amano et magazine Kismet - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="26">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_26.webp" alt="Persona 2 Innocent Sin PSP FR - Choix de dialogue de Tatsuya Suou face à Mme Saeko" title="Choix de dialogue face à Mme Saeko - Persona 2 PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="27">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_27.webp" alt="Persona 2 Innocent Sin PSP FR - Entretien d'orientation scolaire avec la professeure Mme Saeko" title="Entretien avec Mme Saeko - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="28">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_28.webp" alt="Persona 2 Innocent Sin PSP FR - Lisa Silverman intervenant auprès de Mme Saeko pour Tatsuya" title="Lisa Silverman et Mme Saeko - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="29">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_29.webp" alt="Persona 2 Innocent Sin PSP FR - Eikichi Mishina apostrophant Tatsuya au lycée Seven Sisters" title="Eikichi Mishina interpellant Tatsuya - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="30">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_30.webp" alt="Persona 2 Innocent Sin PSP FR - Présentation théâtrale d'Eikichi se proclamant le génial artiste Michel" title="Eikichi Mishina alias Michel - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="31">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_31.webp" alt="Persona 2 Innocent Sin PSP FR - Lisa Silverman surprise par le surnom de Boss des Calbutes" title="Réplique culte de Lisa Silverman - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="32">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_32.webp" alt="Persona 2 Innocent Sin PSP FR - Rencontre avec Philemon dans le sanctuaire entre conscience et inconscience" title="Rencontre avec Philemon - Persona 2 Innocent Sin Patch Français" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="33">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_33.webp" alt="Persona 2 Innocent Sin PSP FR - Philemon enseignant l'éveil du potentiel Persona et des divinités intérieures" title="Enseignement de Philemon - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="34">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_34.webp" alt="Persona 2 Innocent Sin PSP FR - Philemon révélant le pouvoir des masques et de l'inconscient collectif" title="Les masques de l'inconscient collectif - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="35">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_35.webp" alt="Persona 2 Innocent Sin PSP FR - Apparition du Joker et révélation de sa malédiction sur Sumaru" title="Apparition du Joker - Persona 2 Innocent Sin PSP FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="36">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_36.webp" alt="Persona 2 Innocent Sin PSP FR - Confrontation dramatique du Joker face aux lycéens de Seven Sisters" title="Confrontation contre le Joker - Persona 2 Innocent Sin VF" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-            <div class="p2-capture-slide" data-index="37">
-              <div class="slide-img-wrap">
-                <img src="images/captures/capture_37.webp" alt="Persona 2 Innocent Sin PSP FR - Eikichi Mishina consterné face à la promesse d'enfance oubliée" title="Eikichi Mishina et promesse oubliée - Persona 2 Innocent Sin FR" width="460" height="260" loading="lazy" decoding="async">
-                <div class="slide-zoom-badge">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6 6m-11-4a7 7 0 110-14 7 7 0 010 14zM10 7v6m-3-3h6"/></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ===================================================================== -->
-      <!-- SECTION 3 : L'ÉQUIPE DU PROJET & CONTRIBUTEURS                         -->
-      <!-- ===================================================================== -->
-            <!-- ===================================================================== -->
-      <!-- SECTION 3 : L'ÉQUIPE DU PROJET (DESIGN ÉLÉGANT & COMPACT)             -->
-      <!-- ===================================================================== -->
-      <section class="p2-section" id="equipe">
-        <div class="p2-section-head">
-          <span class="p2-section-eyebrow">CRÉDITS DU PROJET</span>
-          <h2 class="p2-section-title">L'Équipe du Patch</h2>
-          <p class="p2-section-lead">
-            Projet bénévole mené par des passionnés de la franchise Shin Megami Tensei / Persona pour offrir une version française intégrale sur PlayStation Portable.
-          </p>
-        </div>
-
-        <div class="p2-modern-team-grid">
-          
-          <!-- CHENETULIPE -->
-          <div class="p2-team-card card-chenetulipe">
-            <div class="team-card-body">
-              <div class="team-avatar-wrap">
-                <img src="https://avatars.githubusercontent.com/u/121494822?v=4" alt="chenetulipe" class="team-avatar" width="64" height="64" loading="lazy" decoding="async">
-              </div>
-              <div class="team-meta">
-                <div class="team-name-row">
-                  <h3 class="team-name">chenetulipe</h3>
-                  <span class="team-role-badge role-crimson">Chef de Projet</span>
-                </div>
-                <span class="team-subrole">Reverse-Engineering &amp; Romhack PSP</span>
-              </div>
-              <p class="team-bio">
-                Extraction et réinjection des scripts PSP (MIK, TMD), reverse-engineering de l'EBOOT, intégration des polices accentuées et textures HD, direction technique globale du patch.
-              </p>
-              <div class="team-card-footer">
-                <a href="https://github.com/chenetulipe" target="_blank" rel="noopener noreferrer" class="btn-github-link">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.415.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Profil GitHub</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- HAMZA (CodeByHaamza) -->
-          <div class="p2-team-card card-hamza">
-            <div class="team-card-body">
-              <div class="team-avatar-wrap">
-                <img src="https://avatars.githubusercontent.com/u/208399741?v=4" alt="Hamza" class="team-avatar" width="64" height="64" loading="lazy" decoding="async">
-              </div>
-              <div class="team-meta">
-                <div class="team-name-row">
-                  <h3 class="team-name">Hamza</h3>
-                  <span class="team-role-badge role-crimson">Traducteur Principal</span>
-                </div>
-                <span class="team-subrole">Traduction &amp; Outils Web</span>
-              </div>
-              <p class="team-bio">
-                Traduction et adaptation intégrale des dialogues et quêtes du scénario, harmonisation du lore Atlus et développement de la plateforme collaborative de relecture.
-              </p>
-              <div class="team-card-footer">
-                <a href="https://github.com/CodeByHaamza" target="_blank" rel="noopener noreferrer" class="btn-github-link">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.415.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Profil GitHub</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- GARLOULOU -->
-          <div class="p2-team-card card-garloulou">
-            <div class="team-card-body">
-              <div class="team-avatar-wrap">
-                <img src="https://avatars.githubusercontent.com/u/149112908?v=4" alt="Garloulou" class="team-avatar" width="64" height="64" loading="lazy" decoding="async">
-              </div>
-              <div class="team-meta">
-                <div class="team-name-row">
-                  <h3 class="team-name">Garloulou</h3>
-                  <span class="team-role-badge role-crimson">Support &amp; Intégration</span>
-                </div>
-                <span class="team-subrole">Gestion Git &amp; Validation</span>
-              </div>
-              <p class="team-bio">
-                Structuration initiale du flux de travail Git, gestion des pull requests, validation des premiers scripts et support au lancement du projet.
-              </p>
-              <div class="team-card-footer">
-                <a href="https://github.com/Garloulou" target="_blank" rel="noopener noreferrer" class="btn-github-link">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.415.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Profil GitHub</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="p2-credits-note">
-          <strong>Remerciements &amp; Contributions :</strong> Merci à l'ensemble des relecteurs, bêta-testeurs et membres du Discord <em>Le Grimoire du Cœur</em> pour leurs signalements de coquilles et leurs retours sur les versions de test.
-        </div>
-      </section>
-
-
-      <!-- ===================================================================== -->
-      <!-- SECTION 4 : PROGRESSION, TÉLÉCHARGEMENT & INSTRUCTIONS                -->
-      <!-- ===================================================================== -->
-            <!-- ===================================================================== -->
-      <!-- SECTION 4 : TÉLÉCHARGEMENT & ÉTAT D'AVANCEMENT TECHNIQUE              -->
-      <!-- ===================================================================== -->
-            <!-- ===================================================================== -->
-      <!-- SECTION 4 : TÉLÉCHARGEMENT & ÉTAT D'AVANCEMENT TECHNIQUE              -->
-      <!-- ===================================================================== -->
-      <section class="p2-section" id="patch">
-        <div class="p2-section-head">
-          <span class="p2-section-eyebrow">TÉLÉCHARGEMENT &amp; FICHIERS</span>
-          <h2 class="p2-section-title">Obtenir le Patch Français</h2>
-          <p class="p2-section-lead">
-            Patch différentiel légal au format <code>.xdelta</code>. Compatible console PlayStation Portable (PSP), PS Vita (via Adrenaline) et émulateur PPSSPP (PC, Mac, Linux, Android, iOS et Steam Deck).
-          </p>
-        </div>
-
-        <div class="p2-release-console">
-          <!-- En-tête de version -->
-          <div class="p2-release-header">
-            <div class="release-header-left">
-              <span class="release-target-badge">PSP • ISO Europe (ULES-01557)</span>
-              <h3 class="release-name">Persona 2: Innocent Sin FR</h3>
-            </div>
-            <div class="release-header-right">
-              <span class="release-version-tag" data-p2-release-tag>Bêta v0.2.6</span>
-            </div>
-          </div>
-
-          <!-- Actions principales -->
-          <div class="p2-release-actions-panel">
-            <div class="release-action-item">
-              <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases" target="_blank" rel="noopener noreferrer" class="btn btn-crimson-p2" data-p2-release-download>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-                <span>Télécharger le Patch (.xdelta)</span>
-              </a>
-              <span class="action-caption">Patch manuel via xdelta UI sur PC / Mac</span>
-            </div>
-
-            <div class="release-action-item">
-              <a href="../patcher/index.html" class="btn btn-crimson-p2" style="background: linear-gradient(135deg, #e51b24 0%, #a11118 100%);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
-                <span>Patcher en ligne (Web Patcher)</span>
-              </a>
-              <span class="action-caption">Application directe dans votre navigateur, sans logiciel</span>
-            </div>
-
-            <div class="release-action-item">
-              <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases" target="_blank" rel="noopener noreferrer" class="btn btn-surface-p2" style="border: 1px solid rgba(255, 77, 97, 0.45); background: rgba(255, 77, 97, 0.08);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <span>Pack Textures HD PPSSPP</span>
-              </a>
-              <span class="action-caption">Indispensable pour les accents (é, è, à...) sur émulateur</span>
-            </div>
-
-            <div class="release-action-item">
-              <a href="https://discord.com/channels/1400909421609095323/1482873239146467378" target="_blank" rel="noopener noreferrer" class="btn btn-surface-p2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.0777.0777 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-                <span>Salon Annonces Discord</span>
-              </a>
-              <span class="action-caption">Suivi en direct des mises à jour du patch</span>
-            </div>
-          </div>
-
-          <!-- Bannière explicative essentielle PPSSPP & Version Europe -->
-          <div class="p2-critical-notice" style="background: rgba(255, 184, 0, 0.06); border: 1px solid rgba(255, 184, 0, 0.28); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start;">
-            <div style="flex-shrink: 0; color: #fbbf24; margin-top: 3px;">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-            </div>
-            <div style="font-size: 0.9rem; color: #e2e8f0; line-height: 1.65;">
-              <strong style="color: #fbbf24; font-size: 1rem; display: block; margin-bottom: 0.35rem;">
-                Deux consignes essentielles avant de lancer votre partie :
-              </strong>
-              <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.4rem;">
-                <div>
-                  <strong>1. Image ISO requise : Europe (ULES-01557)</strong><br>
-                  Le patch a été conçu exclusivement pour la version européenne. L'utilisation d'une ISO Japonaise (<code>ULJM-05807</code>) ou USA (<code>ULUS-10565</code>) provoquera une <strong>erreur -17712</strong> lors du patchage.
-                </div>
-                <div>
-                  <strong>2. Accents français sur PPSSPP (PC, Android, iOS, Steam Deck) :</strong><br>
-                  Pour que les accents français (<strong>é, è, à, ç, etc.</strong>) s'affichent correctement et non sous forme de caractères japonais ou de symboles étranges, vous devez extraire l'archive du pack dans <code>PSP/TEXTURES/ULES01557/</code> et activer l'option <strong>« Remplacer les textures »</strong> dans PPSSPP (<em>Paramètres &gt; Outils &gt; Outils de développement</em>). Consultez notre <a href="faq.html#textures" style="color: #38bdf8; text-decoration: underline; font-weight: 600;">tutoriel F.A.Q</a> pour la configuration détaillée.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Spécifications et État d'Avancement -->
-          <div class="p2-release-specs-grid">
-            <div class="specs-column">
-              <h4 class="specs-col-title">Spécifications Techniques</h4>
-              <ul class="specs-list">
-                <li><span class="spec-label">Jeu Cible :</span> <span class="spec-value">Persona 2: Innocent Sin (PSP)</span></li>
-                <li><span class="spec-label">Version ISO :</span> <span class="spec-value">Europe (Identifiant ULES-01557)</span></li>
-                <li><span class="spec-label">Format du Patch :</span> <span class="spec-value">Différentiel légal <code>.xdelta</code></span></li>
-                <li><span class="spec-label">Plateformes :</span> <span class="spec-value">PSP, PS Vita (Adrenaline), PPSSPP (PC, Mac, Linux, Android, iOS, Steam Deck)</span></li>
-              </ul>
-            </div>
-
-            <div class="specs-column">
-              <h4 class="specs-col-title">Avancement de la Traduction</h4>
-              <ul class="specs-list">
-                <li><span class="spec-label">Scénario Principal :</span> <span class="spec-value text-green">100% traduit et jouable jusqu'à la fin</span></li>
-                <li><span class="spec-label">Menus &amp; Interface :</span> <span class="spec-value">Menus principaux traduits, finitions secondaires en cours</span></li>
-                <li><span class="spec-label">Pack Graphique HD :</span> <span class="spec-value">Polices accentuées &amp; textures optimisées pour PPSSPP incluses</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Footer du module avec liens d'aide -->
-          <div class="p2-release-footer">
-            <a href="faq.html" class="release-footer-link">
-              <span>Guide d'Installation &amp; F.A.Q</span>
-            </a>
-            <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="release-footer-link">
-              <span>Signaler une Coquille / Bug</span>
-            </a>
-            <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP" target="_blank" rel="noopener noreferrer" class="release-footer-link">
-              <span>Dépôt GitHub du Projet</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- ===================================================================== -->
-      <!-- SECTION 5 : TEASER F.A.Q & DISCORD D'ENTRAIDE                         -->
-      <!-- ===================================================================== -->
-      <section class="p2-section">
-        <div class="p2-faq-banner">
-          <div class="faq-banner-text">
-            <h3>Une Question sur l'Installation ou le Patch ?</h3>
-            <p>
-              Comment patcher votre ISO ? Comment installer le Pack HD sur PPSSPP, Android ou Steam Deck ? Toutes les réponses détaillées vous attendent sur notre page dédiée.
-            </p>
-          </div>
-          <div class="faq-banner-actions">
-            <a href="faq.html" class="btn btn-crimson-p2">
-              <span>Consulter la F.A.Q Complète</span>
-            </a>
-            <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
-              <span>Salon #p2is-avancement</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-      <!-- Harmonized Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <h3 class="footer-brand-h3">PERSONA 2: INNOCENT SIN FR</h3>
-        <p class="footer-brand-p">
-          Projet bénévole de traduction amateur francophone sur PSP (ULES-01557) mené par chenetulipe &amp; l'équipe. Pack Textures HD PPSSPP développé pour la communauté francophone ATLUS.
-        </p>
-        <div class="footer-quick-links">
-          <a href="../index.html">Le Grimoire du Cœur</a>
-          <a href="../index.html#universo">Catalogue Megaten</a>
-          <a href="../changelog.html">Changelog du Site</a>
-          <a href="faq.html">F.A.Q</a>
-          <a href="../partenaires.html">Partenaires</a>
-        </div>
-      </div>
-      <div>
-        <h4 class="footer-heading">Documentation &amp; Patch</h4>
-        <ul class="footer-nav-list">
-          <li><a href="#patch">Télécharger le Patch xdelta</a></li>
-          <li><a href="faq.html">Tutoriel d'installation PSP / PPSSPP</a></li>
-          <li><a href="patch-notes.html">Notes de Version &amp; Changelog</a></li>
-          <li><a href="credits.html">Crédits de l'Équipe</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-heading">Communauté &amp; Liens</h4>
-        <ul class="footer-nav-list">
-          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord Officiel</a></li>
-          <li><a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP" target="_blank" rel="noopener noreferrer">Dépôt GitHub du Patch</a></li>
-          <li><a href="https://www.personadle.net/" target="_blank" rel="noopener noreferrer">Jouer à PersonaDLE</a></li>
-          <li><a href="../mentions-legales.html">Mentions Légales &amp; Copyright</a></li>
-        </ul>
-      </div>
     </div>
-    <div class="footer-legalese">
-      <p>Persona 2: Innocent Sin est une marque déposée de ATLUS / SEGA. Ce projet amateur bénévole n'est pas affilié à ATLUS ou SEGA. Aucun fichier protégé par le droit d'auteur (ROM ou ISO) n'est hébergé sur ce site.</p>
+  </header>
+  <nav class="subnav" aria-label="Pages du patch Persona 2"><div class="wrap"><a href="./" aria-current="page">Le patch</a><a href="./#installer">Installer</a><a href="../faq.html#persona-2">F.A.Q</a><a href="patch-notes.html">Notes de version</a></div></nav>
+  <main id="contenu">
+    <section class="page-hero tall" style="--pc:#ff4d64">
+      <img width="1920" height="1764" src="../images/series/persona-2-boxart.webp" alt="" style="object-position:72% 30%" fetchpriority="high">
+      <div class="wrap">
+        <div>
+          <h1>Persona 2:<br>Innocent Sin<br>en français</h1>
+          <p class="lead">Le patch de traduction française du jeu PSP. <strong>Tout le texte du jeu est traduit</strong> : scénario, menus, objets, combats, conversations avec les démons. Le patch est en bêta : l'équipe relit en jeu et corrige ce que les joueurs signalent.</p>
+          <div class="actions" id="telecharger">
+            <a class="btn btn-heart" data-release="link" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.1-beta/P2IS_FR_Beta_v.0.3.1.xdelta"><span>Télécharger le patch (<span data-release="size">32 Mo</span>)</span></a>
+            <a class="btn btn-line" href="../patcher/">Patcher mon ISO en ligne</a>
+            <a class="btn btn-line" href="#installer">Comment l'installer</a>
+          </div>
+          <p class="facts"><span><b data-release="version">v0.3.1 bêta</b>sortie le <span data-release="date">7 novembre 2026</span></span><span><b>100 %</b>du texte traduit</span><span><b>ULES01557</b>version européenne</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="installer">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Installer le patch</h2>
+          <p>Le patch ne contient aucun fichier du jeu : il modifie votre propre copie. Comptez cinq minutes, sans rien installer sur votre ordinateur.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Votre ISO européenne</h3>
+            <p>Le patch fonctionne uniquement sur la version européenne du jeu PSP, identifiant <code>ULES01557</code>, en <code>.iso</code> non compressé, extraite de votre propre UMD.</p>
+            <p>Les versions japonaise et américaine ne marchent pas : le patcher affiche alors l'erreur <code>-17712</code>.</p>
+          </li>
+          <li>
+            <h3>Appliquer le patch</h3>
+            <p>Téléchargez le fichier <code>.xdelta</code> de la dernière version, puis ouvrez le <a href="../patcher/">patcher en ligne</a> : déposez l'ISO et le patch, et récupérez l'ISO traduite. Tout se passe dans votre navigateur, même sur téléphone.</p>
+            <p><a class="btn btn-heart" data-release="link" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.1-beta/P2IS_FR_Beta_v.0.3.1.xdelta">Télécharger le .xdelta</a></p>
+          </li>
+          <li>
+            <h3>Jouer sur PPSSPP</h3>
+            <p>Pour que les accents s'affichent bien, installez les textures HD :</p>
+            <ul>
+              <li>le pack de base <a href="https://gamebanana.com/mods/308752" target="_blank" rel="noopener noreferrer">HD UI for Persona 2</a> dans <code>TEXTURES/ULES01557/</code> ;</li>
+              <li>par-dessus, le <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.0-beta/P2IS-HD-FR-beta0.3.zip">pack de textures FR</a> du projet ;</li>
+              <li>puis cochez <em>Remplacer les textures</em> dans les réglages de PPSSPP.</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="warn"><strong>Sur une vraie PSP</strong>, le pack de textures HD ne peut pas être installé : les accents s'affichent alors comme des caractères japonais. C'est une limite de la console, pas un bug du patch. Évitez aussi l'option <em>Install Data</em> du jeu, qui remet les fichiers d'origine en anglais.</p>
+        <div class="videos">
+          <a href="https://youtu.be/vuuCnP3waik" data-yt="vuuCnP3waik" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/vuuCnP3waik.webp" alt="Tutoriel d'installation du patch FR Persona 2: Innocent Sin" loading="lazy" width="480" height="360"></div><span>Tutoriel d'installation en vidéo</span></a>
+          <a href="https://youtu.be/rGHRMPw-bbo" data-yt="rGHRMPw-bbo" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/rGHRMPw-bbo.webp" alt="Aperçu de Persona 2: Innocent Sin traduit en français" loading="lazy" width="480" height="360"></div><span>Aperçu du jeu en français</span></a>
+        </div>
+        <p style="margin-top:28px"><a class="btn btn-line" href="../faq.html#persona-2">Un problème ? Toutes les questions dans la F.A.Q</a></p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap story">
+        <div>
+          <div class="band-head" style="grid-template-columns:1fr;margin-bottom:24px"><h2>Sumaru City</h2></div>
+          <p>Dans la ville de Sumaru, les rumeurs deviennent réalité. Une marque de bijoux porte malheur, un magasin d'armes se cache derrière une boutique de jouets, et l'on raconte que le <strong>Joker</strong> exauce les vœux de ceux qui composent leur propre numéro de téléphone, en échange de leurs rêves.</p>
+          <p><strong>Tatsuya Suou</strong>, lycéen taciturne de Seven Sisters, réveille sa Persona avec ses amis Lisa et Eikichi. Ensemble, ils remontent la piste du Joker et d'un passé qu'ils ont oublié.</p>
+          <p>Sorti en 1999 sur PlayStation au Japon, puis refait sur PSP en 2011, <em>Innocent Sin</em> n'a jamais eu de version française officielle. Ce patch est la première.</p>
+        </div>
+        <img src="../images/series/persona-2-promo.webp" alt="Illustration officielle de Persona 2: Innocent Sin par Kazuma Kaneko" loading="lazy" width="1400" height="2274">
+      </div>
+    </section>
+
+    <section class="band" id="captures">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>En jeu</h2>
+          <p>Captures du patch sur PPSSPP. Cliquez pour agrandir, puis passez de l'une à l'autre avec les flèches ou en glissant le doigt.</p>
+        </div>
+        <div class="gallery" data-lb-actions="&lt;a class=&quot;btn btn-heart&quot; href=&quot;#telecharger&quot;&gt;Télécharger le patch&lt;/a&gt;&lt;a class=&quot;btn btn-line&quot; href=&quot;#installer&quot;&gt;Comment l&#x27;installer&lt;/a&gt;">
+          <a href="../images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-02-ecran-titre.webp" alt="Écran titre de Persona 2: Innocent Sin en français" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-19-igor-chambre-de-velours.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-19-igor-chambre-de-velours.webp" alt="Igor dans la Chambre de Velours (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-35-joker-apparition.webp" alt="Le Joker : « Je suis le Joker… » (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-32-philemon.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-32-philemon.webp" alt="Philémon : « Bienvenue dans l&#x27;abîme entre conscience et inconscience » (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-11-combat-menu-commandes.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-11-combat-menu-commandes.webp" alt="Combat : menu des commandes en français (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-21-belladonna.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-21-belladonna.webp" alt="Belladonna chante dans la Chambre de Velours (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-03-ginko-lycee-seven-sisters.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-03-ginko-lycee-seven-sisters.webp" alt="Ginko dans la cour du lycée Seven Sisters (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-24-yukino-mayuzumi.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-24-yukino-mayuzumi.webp" alt="Yukino Mayuzumi (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-13-combat-resultats.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-13-combat-resultats.webp" alt="Résultats de combat : expérience et argent (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-15-rumeurs-commere-chikarin.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-15-rumeurs-commere-chikarin.webp" alt="Parler des rumeurs avec la commère de Chikarin (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-26-mme-saeko-choix.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-26-mme-saeko-choix.webp" alt="Mme Saeko : choisir entre l&#x27;université et un job (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-29-eikichi-delire.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-29-eikichi-delire.webp" alt="Eikichi : « Hé… C&#x27;est quoi ce délire ? » (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-04-maya-amano.webp" alt="Maya Amano parle à Tatsuya (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-10-eikichi-mishina.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-10-eikichi-mishina.webp" alt="Eikichi Mishina (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-08-lisa-silverman.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-08-lisa-silverman.webp" alt="Lisa Silverman (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+          <a href="../images/captures/persona-2-innocent-sin-fr-33-philemon-pouvoir-persona.webp" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-33-philemon-pouvoir-persona.webp" alt="Philémon explique le pouvoir de la Persona (Persona 2: Innocent Sin, patch FR)" loading="lazy" decoding="async" width="960" height="539"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="avancement">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Où en est le patch</h2>
+          <p>La traduction est terminée. La bêta sert maintenant à relire en jeu : tout ce qui reste en anglais, qui dépasse d'une boîte ou qui sonne faux peut être signalé.</p>
+        </div>
+        <div class="progress-line">
+          <div><b>19 772</b><span>répliques traduites sur 19 772</span></div>
+          <div><b>399</b><span>scripts d'évènement traduits et réinjectés</span></div>
+          <div><b>15</b><span>versions publiées depuis juillet 2026</span></div>
+        </div>
+        <ol class="releases">
+          <li><time datetime="2026-11-07">7 novembre 2026</time><a href="patch-notes.html#v0-3-1-beta">v0.3.1 bêta</a><p>PNJ du lycée, Personae, profils &amp; énigme de la forêt</p></li>
+          <li><time datetime="2026-11-06">6 novembre 2026</time><a href="patch-notes.html#v0-3-0-beta">v0.3.0 bêta</a><p>Images natives, Combats, Contacts &amp; CD Shop</p></li>
+          <li><time datetime="2026-10-10">10 octobre 2026</time><a href="patch-notes.html#v0-2-8-beta">v0.2.8 bêta</a><p>Patch FR</p></li>
+          <li><time datetime="2026-09-27">27 septembre 2026</time><a href="patch-notes.html#v0-2-7-beta">v0.2.7 bêta</a><p>Patch FR</p></li>
+        </ol>
+        <div class="actions">
+          <a class="btn btn-heart" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/issues/new/choose" target="_blank" rel="noopener noreferrer">Signaler une erreur de traduction</a>
+          <a class="btn btn-line" href="patch-notes.html">Toutes les notes de version</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="equipe">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>L'équipe</h2>
+          <p>Trois personnes au cœur du projet, et 26 autres contributeurs sur GitHub pour la traduction, la relecture et les tests.</p>
+        </div>
+        <div class="people">
+          <article class="person"><img src="../images/avatars/chenetulipe.webp" alt="Avatar de chenetulipe" loading="lazy" width="64" height="64"><div><h3>chenetulipe</h3><p class="role">Chef de projet</p><p>Créateur du projet : reverse-engineering du moteur Atlus, outils d'extraction et de réinjection (texte, images, audio), patcher et coordination.</p><p class="links"><a href="https://github.com/chenetulipe" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
+          <article class="person"><img src="../images/avatars/codebyhaamza.webp" alt="Avatar de Hamza" loading="lazy" width="64" height="64"><div><h3>Hamza</h3><p class="role">Développeur et traducteur principal</p><p>A mené la traduction des scripts jusqu'à 100 % de l'histoire et harmonisé la terminologie de tout le jeu.</p><p class="links"><a href="https://github.com/CodeByHaamza" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
+          <article class="person"><img src="../images/avatars/garloulou.webp" alt="Avatar de Garloulou" loading="lazy" width="64" height="64"><div><h3>Garloulou</h3><p class="role">Support et intégration</p><p>A intégré les contributions de la communauté pendant les premières semaines du projet.</p><p class="links"><a href="https://github.com/Garloulou" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
+        </div>
+        <h3 class="sub-title">Contributeurs GitHub</h3>
+        <ul class="contributors"><li><a href="https://github.com/chenetulipe" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/chenetulipe.webp" alt="" loading="lazy" width="36" height="36"><span>chenetulipe<small>713 contributions</small></span></a></li><li><a href="https://github.com/CodeByHaamza" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/codebyhaamza.webp" alt="" loading="lazy" width="36" height="36"><span>CodeByHaamza<small>449 contributions</small></span></a></li><li><a href="https://github.com/Garloulou" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/garloulou.webp" alt="" loading="lazy" width="36" height="36"><span>Garloulou<small>242 contributions</small></span></a></li><li><a href="https://github.com/Bicyclarv" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/bicyclarv.webp" alt="" loading="lazy" width="36" height="36"><span>Bicyclarv<small>46 contributions</small></span></a></li><li><a href="https://github.com/gc-ultimate117" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/gc-ultimate117.webp" alt="" loading="lazy" width="36" height="36"><span>gc-ultimate117<small>26 contributions</small></span></a></li><li><a href="https://github.com/Fan2Shrek" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/fan2shrek.webp" alt="" loading="lazy" width="36" height="36"><span>Fan2Shrek<small>22 contributions</small></span></a></li><li><a href="https://github.com/ZePhyrOmZy" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/zephyromzy.webp" alt="" loading="lazy" width="36" height="36"><span>ZePhyrOmZy<small>19 contributions</small></span></a></li><li><a href="https://github.com/megidooo" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/megidooo.webp" alt="" loading="lazy" width="36" height="36"><span>megidooo<small>18 contributions</small></span></a></li><li><a href="https://github.com/Gyotre" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/gyotre.webp" alt="" loading="lazy" width="36" height="36"><span>Gyotre<small>17 contributions</small></span></a></li><li><a href="https://github.com/LeSoupeur" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/lesoupeur.webp" alt="" loading="lazy" width="36" height="36"><span>LeSoupeur<small>15 contributions</small></span></a></li><li><a href="https://github.com/ArsenetheIV" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/arsenetheiv.webp" alt="" loading="lazy" width="36" height="36"><span>ArsenetheIV<small>14 contributions</small></span></a></li><li><a href="https://github.com/Tausc0" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/tausc0.webp" alt="" loading="lazy" width="36" height="36"><span>Tausc0<small>12 contributions</small></span></a></li><li><a href="https://github.com/Seb180212" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/seb180212.webp" alt="" loading="lazy" width="36" height="36"><span>Seb180212<small>10 contributions</small></span></a></li><li><a href="https://github.com/FrankoPaulo" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/frankopaulo.webp" alt="" loading="lazy" width="36" height="36"><span>FrankoPaulo<small>9 contributions</small></span></a></li><li><a href="https://github.com/vkt2rii" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/vkt2rii.webp" alt="" loading="lazy" width="36" height="36"><span>vkt2rii<small>9 contributions</small></span></a></li><li><a href="https://github.com/IssaPagi" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/issapagi.webp" alt="" loading="lazy" width="36" height="36"><span>IssaPagi<small>9 contributions</small></span></a></li><li><a href="https://github.com/Ethan-LDS" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/ethan-lds.webp" alt="" loading="lazy" width="36" height="36"><span>Ethan-LDS<small>7 contributions</small></span></a></li><li><a href="https://github.com/Overlowd" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/overlowd.webp" alt="" loading="lazy" width="36" height="36"><span>Overlowd<small>7 contributions</small></span></a></li><li><a href="https://github.com/All4nRL" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/all4nrl.webp" alt="" loading="lazy" width="36" height="36"><span>All4nRL<small>6 contributions</small></span></a></li><li><a href="https://github.com/IovWLordWarth" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/iovwlordwarth.webp" alt="" loading="lazy" width="36" height="36"><span>IovWLordWarth<small>5 contributions</small></span></a></li><li><a href="https://github.com/chaytheninja" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/chaytheninja.webp" alt="" loading="lazy" width="36" height="36"><span>chaytheninja<small>5 contributions</small></span></a></li><li><a href="https://github.com/aurelien30" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/aurelien30.webp" alt="" loading="lazy" width="36" height="36"><span>aurelien30<small>4 contributions</small></span></a></li><li><a href="https://github.com/MBG-May" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/mbg-may.webp" alt="" loading="lazy" width="36" height="36"><span>MBG-May<small>4 contributions</small></span></a></li><li><a href="https://github.com/Kain-Highwind" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/kain-highwind.webp" alt="" loading="lazy" width="36" height="36"><span>Kain-Highwind<small>4 contributions</small></span></a></li><li><a href="https://github.com/Desseday" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/desseday.webp" alt="" loading="lazy" width="36" height="36"><span>Desseday<small>4 contributions</small></span></a></li><li><a href="https://github.com/Acanoff" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/acanoff.webp" alt="" loading="lazy" width="36" height="36"><span>Acanoff<small>4 contributions</small></span></a></li><li><a href="https://github.com/Astakoune" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/astakoune.webp" alt="" loading="lazy" width="36" height="36"><span>Astakoune<small>3 contributions</small></span></a></li><li><a href="https://github.com/Shrenpai" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/shrenpai.webp" alt="" loading="lazy" width="36" height="36"><span>Shrenpai<small>3 contributions</small></span></a></li><li><a href="https://github.com/ZeldarioGitHub" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/zeldariogithub.webp" alt="" loading="lazy" width="36" height="36"><span>ZeldarioGitHub<small>3 contributions</small></span></a></li></ul>
+        <p class="thanks">Merci aussi à @racawr pour le pack HD d'origine, à John-K pour le déchiffrement de l'EBOOT, à clalancette (pycdlib) et à XyLe-GBP (ATRACTool-Reloaded).</p>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img class="foot-logo" src="../images/logo-96.webp" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
+      </div>
+      <div>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="../p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="../p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="../#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="../faq.html">F.A.Q et installation</a></li>
+          <li><a href="../patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="../#universo">Universo Atlus FR</a></li>
+          <li><a href="../partenaires.html">Partenaires</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
+          <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
+        </ul>
+      </div>
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-
-  </div>
-
-
-    <!-- Lightbox Modal for Captures -->
-    <div class="p2-lightbox-layer" id="p2Lightbox">
-      <div class="lightbox-dialog">
-        <button class="lightbox-close" id="lightboxClose">&times;</button>
-        <div class="lightbox-img-wrap">
-          <img src="" alt="Capture plein écran" id="lightboxImg" width="960" height="544" loading="lazy" decoding="async">
-        </div>
-        <div class="lightbox-footer">
-          <span class="lightbox-caption" id="lightboxCaption"></span>
-          <div class="lightbox-nav">
-            <button class="btn-lightbox-nav" id="lightboxPrev">Précédente</button>
-            <button class="btn-lightbox-nav" id="lightboxNext">Suivante</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-        
-    <script>
-      // Scrolling Marquee & Lightbox Controls
-      (function() {
-        const track = document.getElementById("marqueeTrack");
-        let isPaused = false;
-
-        // IntersectionObserver: Pause marquee animation when off-screen to save GPU/CPU
-        if ('IntersectionObserver' in window && track) {
-          const marqueeSection = document.getElementById('captures');
-          if (marqueeSection) {
-            const observer = new IntersectionObserver((entries) => {
-              entries.forEach(entry => {
-                if (!isPaused) {
-                  if (entry.isIntersecting) {
-                    track.classList.remove('paused');
-                  } else {
-                    track.classList.add('paused');
-                  }
-                }
-              });
-            }, { rootMargin: '120px 0px' });
-            observer.observe(marqueeSection);
-          }
-        }
-
-        // Lightbox logic
-        const lightbox = document.getElementById("p2Lightbox");
-        const lightboxImg = document.getElementById("lightboxImg");
-        const lightboxCaption = document.getElementById("lightboxCaption");
-        const lightboxClose = document.getElementById("lightboxClose");
-        const lightboxPrev = document.getElementById("lightboxPrev");
-        const lightboxNext = document.getElementById("lightboxNext");
-
-        const slides = document.querySelectorAll(".p2-capture-slide");
-        let currentLightboxIndex = 1;
-        const totalCaptures = 37;
-
-        function openLightbox(index) {
-          if (index < 1) index = totalCaptures;
-          if (index > totalCaptures) index = 1;
-          currentLightboxIndex = index;
-
-          const num = String(index).padStart(2, '0');
-          const slideImg = document.querySelector(`.p2-capture-slide[data-index="${index}"] img`);
-          const captionText = slideImg ? (slideImg.getAttribute("title") || slideImg.alt) : `Capture Persona 2 Innocent Sin FR #${num}`;
-          if (lightboxImg) {
-            lightboxImg.src = `images/captures/capture_${num}.webp`;
-            lightboxImg.alt = slideImg ? slideImg.alt : `Capture in-game P2IS FR #${num}`;
-          }
-          if (lightboxCaption) {
-            lightboxCaption.textContent = `${captionText} • ${index}/37`;
-          }
-
-          if (lightbox) {
-            lightbox.classList.add("active");
-            document.body.style.overflow = "hidden";
-          }
-        }
-
-        function closeLightbox() {
-          if (lightbox) {
-            lightbox.classList.remove("active");
-            document.body.style.overflow = "";
-          }
-        }
-
-        slides.forEach(s => {
-          s.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const idx = parseInt(s.getAttribute("data-index"), 10);
-            if (!isNaN(idx)) openLightbox(idx);
-          });
-        });
-
-        if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-        if (lightbox) {
-          lightbox.addEventListener("click", (e) => {
-            if (e.target === lightbox || e.target.classList.contains("lightbox-dialog")) {
-              closeLightbox();
-            }
-          });
-        }
-        if (lightboxPrev) {
-          lightboxPrev.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            openLightbox(currentLightboxIndex - 1);
-          });
-        }
-        if (lightboxNext) {
-          lightboxNext.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            openLightbox(currentLightboxIndex + 1);
-          });
-        }
-        document.addEventListener("keydown", (e) => {
-          if (!lightbox || !lightbox.classList.contains("active")) return;
-          if (e.key === "Escape") closeLightbox();
-          if (e.key === "ArrowLeft") openLightbox(currentLightboxIndex - 1);
-          if (e.key === "ArrowRight") openLightbox(currentLightboxIndex + 1);
-        });
-
-        // Mobile Nav Toggle Logic
-        const navToggle = document.getElementById("mobileNavToggle");
-        const navMenu = document.getElementById("siteNavMenu");
-        if (navToggle && navMenu) {
-          navToggle.addEventListener("click", () => {
-            const isOpen = navMenu.classList.toggle("open");
-            navToggle.setAttribute("aria-expanded", isOpen);
-          });
-          navMenu.querySelectorAll(".nav-item, .nav-discord-btn").forEach(item => {
-            item.addEventListener("click", () => {
-              navMenu.classList.remove("open");
-              navToggle.setAttribute("aria-expanded", "false");
-            });
-          });
-        }
-
-        // Progress Dashboard Tabs Logic
-        const tabBtns = document.querySelectorAll('.prog-tab-btn');
-        const panels = document.querySelectorAll('.tab-panel');
-
-        tabBtns.forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const target = btn.dataset.tab;
-            tabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            panels.forEach(p => {
-              if (p.id === `panel-${target}`) {
-                p.style.display = 'block';
-                p.classList.add('active');
-              } else {
-                p.style.display = 'none';
-                p.classList.remove('active');
-              }
-            });
-          });
-        });
-      })();
-    </script>
+  <script src="../pages.js?v=17.2" defer></script>
 </body>
 </html>

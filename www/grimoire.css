@@ -392,16 +392,21 @@ html { scrollbar-color: #3a3940 #000; }
 
 /* bandeau des nouveautés */
 
-/* accueil : les trois Persona se relaient en fondu */
+/* accueil : huit illustrations Persona se relaient en fondu, 7 s chacune */
 .hero-media { overflow: hidden; }
 .hero-media > img:not(:first-child) { position: absolute; inset: 0; height: 100%; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   /* la première image reste toujours affichée dessous : rien ne clignote au chargement */
-  .hero-media > img:not(:first-child) { animation: heroCycle 21s infinite both; }
+  .hero-media > img:not(:first-child) { animation: heroCycle 56s infinite both; }
   .hero-media img:nth-child(2) { animation-delay: 7s; }
   .hero-media img:nth-child(3) { animation-delay: 14s; }
+  .hero-media img:nth-child(4) { animation-delay: 21s; }
+  .hero-media img:nth-child(5) { animation-delay: 28s; }
+  .hero-media img:nth-child(6) { animation-delay: 35s; }
+  .hero-media img:nth-child(7) { animation-delay: 42s; }
+  .hero-media img:nth-child(8) { animation-delay: 49s; }
 }
-@keyframes heroCycle { 0% { opacity: 0; } 5% { opacity: 1; } 33% { opacity: 1; } 38% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes heroCycle { 0% { opacity: 0; } 1.8% { opacity: 1; } 12.5% { opacity: 1; } 14.3% { opacity: 0; } 100% { opacity: 0; } }
 .hero-media::after { z-index: 1; }
 /* lisibilité : texte secondaire plus clair (contraste AA) */
 :root { --faint: #8f8c86; }
@@ -464,3 +469,19 @@ html { scrollbar-color: #3a3940 #000; }
 }
 @supports not (grid-template-rows: subgrid) { .entry .status { margin-top: auto; } }
 .entry .status { align-self: start; }
+
+/* v17.3 : téléphone, moins de vide entre l'accueil et « Nos patchs FR » */
+@media (max-width: 760px) {
+  .hero .wrap { padding-bottom: 28px; }
+  #traductions .section-head { padding-top: 44px; }
+}
+
+/* v17.4 : sur téléphone, chaque illustration de l'accueil est cadrée sur ses personnages */
+@media (max-width: 760px) {
+  .hero-media img[data-src*="persona-2-innocent-sin-hero"] { object-position: 58% 30%; }
+  .hero-media img[data-src*="persona-5-hero"] { object-position: 50% 60%; }
+  .hero-media img[data-src*="persona-2-eternal-punishment-hero"] { object-position: 66% 40%; }
+  .hero-media img[data-src*="persona-3-fes-hero"] { object-position: 50% 30%; }
+  .hero-media img[data-src*="persona-4-golden-hero"] { object-position: 28% 50%; }
+  .hero-media img[data-src*="persona-p5r"] { object-position: 62% 30%; }
+}

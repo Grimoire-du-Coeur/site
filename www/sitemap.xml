@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://personalegrimoireducoeur.fr/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp</image:loc></image:image>
@@ -18,7 +18,7 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-2-promo.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-2-innocent-sin-psp-fr.webp</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-1-psp.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-1-main.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-1-psp-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/smt-ii-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/shin-megami-tensei-ii-psx-fr.webp</image:loc></image:image>
@@ -27,6 +27,7 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/jack-bros-virtual-boy-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/discord_icon.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/personadle_icon.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/catherine-classic-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/catherine-full-body-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/digital-devil-saga-thats-catch-22-roman-fr.webp</image:loc></image:image>
@@ -81,7 +82,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/p2is/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.95</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-19-igor-chambre-de-velours.webp</image:loc></image:image>
@@ -103,39 +104,44 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/vuuCnP3waik.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/rGHRMPw-bbo.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-2-promo.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-fr.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/p1/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.9</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/shin-megami-tensei-persona-psp-fr-menu-titre.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/shin-megami-tensei-persona-psp-fr-dialogue-eleve-arrogant.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/shin-megami-tensei-persona-psp-fr-citation-papillon.webp</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-1-psp.webp</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/shin-megami-tensei-persona-psp-fr-accents.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-1-main.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/shin-megami-tensei-persona-psp-fr-accents.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-1-psp.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-1-psp-fr.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/faq.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.85</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-2-promo.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/p2is/patch-notes.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-fr.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/patcher/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/smt-nocturne.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/partenaires.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-p4g.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/partners/chenetulipe.webp</image:loc></image:image>
@@ -146,16 +152,19 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/partners/freezyweakba.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/partners/arsenetheiv.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/partners/kana_likes.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/changelog.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.5</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/metaphor.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/mentions-legales.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <priority>0.3</priority>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
   </url>
 </urlset>

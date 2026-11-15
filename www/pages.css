@@ -244,3 +244,21 @@
 .notfound h1{font-family:var(--serif,"Zen Old Mincho","Mincho repli",serif);font-size:clamp(2rem,6vw,4rem);line-height:1.05;max-width:16ch;margin:.2em 0}
 .notfound-links{list-style:none;display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:28px 0 0}
 .notfound .eyebrow{color:var(--heart);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:0}
+
+/* v17.3 : Persona 1, l'illustration de Kaneko occupe la moitié droite (le titre ne la recouvre plus) */
+@media (min-width: 761px) {
+  .page-hero > img[src*="persona-1-main"] { left: auto; width: 58%; }
+}
+/* v17.3 : sur téléphone, l'illustration des pages de patch passe au-dessus du titre au lieu d'être cachée derrière le texte */
+@media (max-width: 760px) {
+  .page-hero.tall { display: block; min-height: 0; }
+  .page-hero.tall > img { position: relative; inset: auto; z-index: 0; display: block; height: 52svh; min-height: 300px; }
+  .page-hero.tall::before { bottom: auto; height: 52svh; min-height: 300px; z-index: 1; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.45) 30%, transparent 60%); }
+  .page-hero.tall .wrap { position: relative; z-index: 2; margin-top: -84px; padding-top: 0; }
+  .page-hero > img[src*="persona-2-boxart"] { object-position: 68% 35% !important; }
+  .page-hero > img[src*="persona-1-main"] { object-position: 50% 52% !important; }
+}
+@media (max-width: 760px) {
+  .page-hero:not(.tall):not(.short) { min-height: 0; }
+  .page-hero:not(.tall):not(.short) .wrap { padding-top: 30svh; }
+}

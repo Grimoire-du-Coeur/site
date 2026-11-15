@@ -7,7 +7,7 @@
 - [Patcher Web Universel](https://personalegrimoireducoeur.fr/patcher/): Outil de patch en ligne dans le navigateur (xdelta3/IPS WebAssembly, 100% local et confidentiel).
 - [Documentation Persona 2 Innocent Sin](https://personalegrimoireducoeur.fr/p2is/): Hub officiel du patch français pour Persona 2: Innocent Sin sur PSP.
 - [Patch Persona 1 (PSP)](https://personalegrimoireducoeur.fr/p1/): Avancement, captures et équipe de la traduction française de Shin Megami Tensei: Persona sur PSP.
-- [F.A.Q](https://personalegrimoireducoeur.fr/faq.html): 94 questions et réponses : appliquer un patch, Persona 2, Persona 1, Jack Bros., Shin Megami Tensei II, Synchronicity Prologue et le site.
+- [F.A.Q](https://personalegrimoireducoeur.fr/faq.html): 92 questions et réponses : appliquer un patch, Persona 2, Persona 1, Jack Bros., Shin Megami Tensei II, Synchronicity Prologue et le site.
 - [Partenaires & Vidéastes](https://personalegrimoireducoeur.fr/partenaires.html): Créateurs de contenu, chaînes YouTube et contributeurs partenaires.
 - [Changelog & Mises à Jour](https://personalegrimoireducoeur.fr/changelog.html): Historique détaillé des versions et évolutions du portail.
 - [Mentions Légales & Crédits](https://personalegrimoireducoeur.fr/mentions-legales.html): Propriété intellectuelle Atlus/SEGA, charte et politique de confidentialité.

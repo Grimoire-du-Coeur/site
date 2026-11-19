@@ -90,8 +90,8 @@
     return [...new Set(out)].join(", ");
   }
   const ICONS = {
-    steam: "images/platforms/steam.webp", playstation: "images/platforms/playstation.webp", xbox: "images/platforms/xbox.webp",
-    switch: "images/platforms/switch.webp", manabooks: "images/platforms/manabooks-icon.webp", mangacollec: "images/platforms/mangacollec.svg"
+    steam: "images/platforms/steam.webp?v=0cdf3cc4", playstation: "images/platforms/playstation.webp?v=ff1b9de3", xbox: "images/platforms/xbox.webp?v=b98b50c3",
+    switch: "images/platforms/switch.webp?v=723c24a1", manabooks: "images/platforms/manabooks-icon.webp?v=190c5706", mangacollec: "images/platforms/mangacollec.svg?v=2732ab0e"
   };
   function mainLink(it) {
     if (fold(it.title).includes("innocent sin")) return { url: "p2is/", label: "Page du patch P2IS FR", local: true };
@@ -135,29 +135,29 @@
 
   /* ---------- Les séries : couleur, nom japonais, grande image, texte ---------- */
   const SERIES = {
-    "Persona": { color: "#ff2b45", img: "images/series/persona-p5r.webp", pos: "62% 30%",
+    "Persona": { color: "#ff2b45", img: "images/series/persona-p5r.webp?v=fdf2fc18", pos: "62% 30%",
       text: "Née en 1996 comme spin-off de Shin Megami Tensei, la série de lycéens qui invoquent leur Persona est devenue le plus grand succès d'Atlus. Persona 3 Reload, Persona 4 Golden et Persona 5 Royal sont traduits officiellement en français ; les deux premiers épisodes, sur PSP, passent par des fan-traductions, dont celles du Grimoire. Les mangas et les animés sont listés ici aussi." },
-    "Shin Megami Tensei": { color: "#5fd4e6", img: "images/series/smt-v.webp", pos: "80% 40%",
+    "Shin Megami Tensei": { color: "#5fd4e6", img: "images/series/smt-v.webp?v=e9bf24ef", pos: "80% 40%",
       text: "La série mère, depuis 1992 : un Tokyo dévasté, des démons à négocier et à fusionner, et des choix entre Loi et Chaos. Nocturne HD Remaster et Shin Megami Tensei V: Vengeance sont sortis en français ; les épisodes plus anciens existent grâce aux fan-traductions de Terminus et d'Horologium, et le Grimoire prépare celle de Shin Megami Tensei II." },
-    "Devil Summoner": { color: "#e0a73e", img: "images/series/devil-summoner-raidou.webp", pos: "65% 35%",
+    "Devil Summoner": { color: "#e0a73e", img: "images/series/devil-summoner-raidou.webp?v=74f01b0e", pos: "65% 35%",
       text: "Des enquêtes surnaturelles menées par des invocateurs de démons : Raidou Kuzunoha dans le Tokyo de l'ère Taishō, puis les hackers de Soul Hackers 2." },
-    "Majin Tensei": { color: "#ff6a2b", img: "images/series/majin-tensei.webp", pos: "50% 62%",
+    "Majin Tensei": { color: "#ff6a2b", img: "images/series/majin-tensei.webp?v=d3889ce2", pos: "50% 62%",
       text: "Le premier Megami Tensei tactique, sorti sur Super Famicom en 1994 : on déplace ses démons sur une carte au lieu de les envoyer dans des couloirs." },
-    "Last Bible": { color: "#b5d33d", img: "images/series/last-bible-illustration.webp", pos: "50% 30%",
+    "Last Bible": { color: "#b5d33d", img: "images/series/last-bible-illustration.webp?v=7eacc395", pos: "50% 30%",
       text: "Megami Tensei Gaiden, la branche fantasy de la licence, née sur Game Boy en 1992. Pas de Tokyo en ruines ici : un monde médiéval où le héros, El, apprend la magie Gaia et recrute des monstres en négociant avec eux, comme dans Megami Tensei. La série a continué avec Last Bible II et Last Bible Special sur Game Gear." },
-    "Digital Devil Story": { color: "#5b84ff", img: "images/series/digital-devil-story.webp", pos: "25% 40%",
+    "Digital Devil Story": { color: "#5b84ff", img: "images/series/digital-devil-story.webp?v=f038dbae", pos: "25% 40%",
       text: "Le roman d'Aya Nishitani paru en 1986, où un lycéen invoque des démons par ordinateur. Toute la saga Megami Tensei vient de là, à commencer par le jeu Famicom de 1987. Les deux sont en cours de traduction en français." },
-    "Digital Devil Saga": { color: "#c9ced8", img: "images/series/digital-devil-saga.webp", pos: "50% 25%",
+    "Digital Devil Saga": { color: "#c9ced8", img: "images/series/digital-devil-saga.webp?v=126a9785", pos: "50% 25%",
       text: "Le diptyque Avatar Tuner, sur PS2 et en roman : des guerriers de la Junkyard qui se transforment en démons et doivent dévorer leurs ennemis pour survivre." },
-    "Jack Bros.": { color: "#ff9f1c", img: "images/series/jack-bros.webp", pos: "50% 0%", pixel: true,
+    "Jack Bros.": { color: "#ff9f1c", img: "images/series/jack-bros.webp?v=3401713f", pos: "50% 0%", pixel: true,
       text: "Jack Frost, Pyro Jack et Jack Skelton dans un labyrinthe en rouge et noir, sur Virtual Boy, en 1995." },
-    "Metaphor: ReFantazio": { color: "#33c7b0", img: "images/series/metaphor.webp", pos: "70% 30%",
+    "Metaphor: ReFantazio": { color: "#33c7b0", img: "images/series/metaphor.webp?v=55d66e57", pos: "70% 30%",
       text: "Le RPG de fantasy du Studio Zero, l'équipe de Persona, sorti en 2024 avec des textes en français." },
-    "Catherine": { color: "#ff3f9c", img: "images/series/catherine.webp", pos: "60% 30%",
+    "Catherine": { color: "#ff3f9c", img: "images/series/catherine.webp?v=3e563fd8", pos: "60% 30%",
       text: "Un puzzle-game d'amour et de cauchemars : Vincent escalade des murs de blocs chaque nuit pour ne pas mourir dans son sommeil." },
-    "Etrian Odyssey": { color: "#59b56b", img: "images/series/etrian-odyssey.webp", pos: "60% 30%",
+    "Etrian Odyssey": { color: "#59b56b", img: "images/series/etrian-odyssey.webp?v=4ac807cd", pos: "60% 30%",
       text: "Le dungeon crawler où l'on dessine soi-même la carte du labyrinthe. La trilogie HD est sortie en français." },
-    "Trauma Center": { color: "#7fe0c0", img: "images/series/trauma-team.webp", pos: "75% 30%",
+    "Trauma Center": { color: "#7fe0c0", img: "images/series/trauma-team.webp?v=ff8f5db9", pos: "75% 30%",
       text: "Les jeux de chirurgie d'Atlus sur DS et Wii, au stylet et à la Wiimote, sortis en français à l'époque." }
   };
   const seriesOf = name => SERIES[name] || { color: "#ffffff", text: "" };

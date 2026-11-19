@@ -485,3 +485,19 @@ html { scrollbar-color: #3a3940 #000; }
   .hero-media img[data-src*="persona-4-golden-hero"] { object-position: 28% 50%; }
   .hero-media img[data-src*="persona-p5r"] { object-position: 62% 30%; }
 }
+
+/* v17.5 : téléphone, l'illustration de chaque patch passe en bandeau au-dessus du texte,
+   cadrée sur les personnages, au lieu d'être cachée derrière le texte */
+@media (max-width: 760px) {
+  .feature { display: block; }
+  .feature > .bg { position: relative; inset: auto; z-index: 0; display: block; height: 58vw; min-height: 240px; max-height: 420px; }
+  .feature > .bg.soft { transform: none; }
+  .feature::before { bottom: auto; height: max(240px, min(58vw, 420px)); z-index: 1; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.4) 28%, transparent 60%); }
+  .feature .wrap { position: relative; z-index: 2; margin-top: -48px; padding-top: 0; }
+  .feature > .bg[src*="persona-2-promo"] { object-position: 50% 22% !important; }
+  .feature > .bg[src*="persona-1-main"] { object-position: 50% 50% !important; }
+  .feature > .bg[src*="smt-ii-hero"] { object-position: 70% 40% !important; }
+  .feature > .bg[src*="synchronicity-jeu"] { object-position: 50% 50% !important; }
+  .feature > .bg[src*="jack-bros"] { object-position: 50% 10% !important; }
+  .feature:has(> .bg.pixel) .wrap { margin-top: 0; }
+}

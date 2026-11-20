@@ -4,7 +4,7 @@
  * Le Grimoire du Cœur (https://personalegrimoireducoeur.fr)
  *
  * Ce script interroge l'API officielle publique de Discord pour récupérer
- * la dernière photo de profil du serveur Discord et mettre à jour images/discord_icon.webp
+ * la dernière photo de profil du serveur Discord et mettre à jour images/grimoire-du-coeur-icone-discord.webp
  *
  * Utilisation :
  * 1. Manuelle : Ouvrir https://personalegrimoireducoeur.fr/sync_discord_icon.php dans un navigateur.
@@ -16,7 +16,7 @@ header('Content-Type: application/json; charset=utf-8');
 // Configuration
 $inviteCode = 'personafr';
 $apiUrl = "https://discord.com/api/v10/invites/{$inviteCode}?with_counts=true";
-$localImagePath = __DIR__ . '/images/discord_icon.webp';
+$localImagePath = __DIR__ . '/images/grimoire-du-coeur-icone-discord.webp';
 $hashLogPath = __DIR__ . '/images/.discord_icon_hash';
 
 // Fonction helper HTTP compatible cURL et stream context
@@ -103,13 +103,13 @@ if (!$imgBytes || strlen($imgBytes) < 100) {
     exit;
 }
 
-// 4. Écrire le fichier local images/discord_icon.webp
+// 4. Écrire le fichier local images/grimoire-du-coeur-icone-discord.webp
 $saved = @file_put_contents($localImagePath, $imgBytes);
 if ($saved === false) {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => "Impossible d'écrire dans images/discord_icon.webp. Vérifiez les permissions CHMOD (755/644)."
+        'message' => "Impossible d'écrire dans images/grimoire-du-coeur-icone-discord.webp. Vérifiez les permissions CHMOD (755/644)."
     ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     exit;
 }

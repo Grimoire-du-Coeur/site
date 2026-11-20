@@ -169,14 +169,38 @@
   });
 
   /* ---------- Catalogue ---------- */
-  let filter = "all", query = "";
+  let filter = "all", query = "", sortMode = "series", consoleF = "";
   const catalog = $("#universo-catalog");
   const feedback = $("#searchFeedback");
-  const jump = $("#seriesJump");
+  const jump = $("#seriesList");
+  // supports d'une œuvre, sous un nom court et stable (« PC (Steam) » -> « PC », « Manga / MangaDex » -> « Manga »)
+  const plats = it => platformText(it.platform, it.stores).split(", ").map(p => {
+    const l = p.toLowerCase();
+    if (l.includes("manga") || l.includes("comic")) return "Manga";
+    if (l.includes("roman")) return "Roman";
+    if (l.includes("film") || l.includes("blu-ray")) return "Film";
+    if (l.includes("anim") || l.includes("oav") || l.includes("épisode")) return "Série animée";
+    return p.replace(/ \(Steam\)$/, "");
+  });
+  const ST_ORDER = { green: 0, yellow: 1, orange: 2 };
+  // « Nouveau » : œuvre ajoutée au catalogue il y a moins de 60 jours (champ « added » de data.js)
+  const isNew = it => !!it.added && (Date.now() - Date.parse(it.added)) < 60 * 864e5;
+  // par où commencer chaque série (affiché dans son bandeau)
+  const START = {
+    "Persona": "Persona 3 Reload, Persona 4 Golden et Persona 5 Royal se jouent chacun seul : commencez par celui qui vous tente. Pour les origines, Persona 1 puis Persona 2.",
+    "Shin Megami Tensei": "Shin Megami Tensei V: Vengeance est la porte d'entrée la plus simple, en français sur toutes les consoles récentes. Nocturne HD Remaster ensuite.",
+    "Catherine": "Catherine: Full Body reprend Catherine Classic en l'enrichissant : un seul des deux suffit.",
+    "Devil Summoner": "Raidou Remastered et Soul Hackers 2 racontent deux histoires séparées : l'ordre n'a pas d'importance.",
+    "Etrian Odyssey": "Dans l'ordre de sortie : Etrian Odyssey HD, puis II HD, puis III HD.",
+    "Trauma Center": "Under the Knife d'abord (ou Second Opinion, sa nouvelle version sur Wii), puis New Blood et Trauma Team.",
+    "Last Bible": "Dans l'ordre : Last Bible, Last Bible II, puis Last Bible Special.",
+    "Digital Devil Story": "Le roman d'abord, puis le jeu Famicom de 1987 qui l'adapte.",
+  };
   let shown = []; // ordre affiché, pour précédent / suivant
 
   function matches(it) {
     if (filter === "favorites" ? !isFav(slugOf(it)) : (filter !== "all" && it.status !== filter)) return false;
+    if (consoleF && !plats(it).includes(consoleF)) return false;
     if (!query) return true;
     const hay = fold([it.title, it.originalTitle, it.series, it.subcategory, it.platform, platformText(it.platform, it.stores), it.author, it.developer, it.publisher, it.traduction, it.localization, it.notes, ...(it.versions || []).map(v => v.by)].join(" "));
     return query.split(/\s+/).every(w => hay.includes(w));
@@ -186,12 +210,14 @@
 
   function renderCatalog() {
     const list = ITEMS.filter(matches);
-    const narrowed = !!query || filter !== "all";
+    const narrowed = !!query || filter !== "all" || !!consoleF;
+    const dot = $("#optsPick .pick-dot");
+    if (dot) dot.hidden = sortMode === "series" && !consoleF;
     catalog.classList.toggle("compact", narrowed);
     if (feedback) feedback.textContent = query ? (list.length ? `${list.length} résultat${list.length > 1 ? "s" : ""} pour « ${input.value.trim()} »` : "") : "";
     if (!list.length) {
       shown = [];
-      jump.innerHTML = `<option value="">Aller à une série</option>`;
+      jump.innerHTML = `<li class="pick-empty">Aucune série dans cette sélection.</li>`;
       catalog.innerHTML = `<div class="wrap">` + (filter === "favorites" && !query
         ? `<div class="empty"><h3>Aucun favori pour l'instant</h3><p>Ouvrez la fiche d'une œuvre et choisissez « Ajouter aux favoris » pour la retrouver ici. Les favoris restent enregistrés dans ce navigateur.</p><button class="btn btn-line" type="button" data-filter-to="all">Voir toutes les œuvres</button></div>`
         : `<div class="empty"><h3>Rien trouvé</h3><p>Aucune œuvre ne correspond${query ? ` à « ${esc(input.value.trim())} »` : ""}. Essayez un titre, une console (PSP, SNES, Switch) ou le nom d'un traducteur.</p><button class="btn btn-line" type="button" data-filter-to="reset">Effacer la recherche et les filtres</button></div>`) + `</div>`;
@@ -209,11 +235,29 @@
     const rank = s => { const i = ORDER.indexOf(s); return i < 0 ? ORDER.length - 1 : i; };
     const sorted = new Map([...groups.entries()].sort((a, b) => rank(a[0]) - rank(b[0])));
     groups.clear(); sorted.forEach((v, k) => groups.set(k, v));
-    let html = "", opts = `<option value="">Aller à une série</option>`;
+    let html = "", opts = "";
+    const entry = it => {
+      const s = STATUS[it.status] || STATUS.green, slug = slugOf(it);
+      return `<button type="button" class="entry" data-open="${slug}" data-slug="${slug}">
+            <span class="pic">${coverImg(it, "", false)}${isFav(slug) ? heart : heart.replace("<svg", "<svg hidden")}${isNew(it) ? '<span class="new-badge">Nouveau</span>' : ""}</span>
+            <span class="t">${esc(it.title)}</span>
+            <span class="p">${esc(platformText(it.platform, it.stores))}</span>
+            <span class="status ${s.cls}">${s.short}</span>
+          </button>`;
+    };
+    // tri A à Z ou par statut : une seule grille, sans les bandeaux de série
+    if (sortMode !== "series") {
+      const flat = [...list].sort(sortMode === "az" ? (a, b) => a.title.localeCompare(b.title, "fr")
+        : (a, b) => (ST_ORDER[a.status] - ST_ORDER[b.status]) || a.title.localeCompare(b.title, "fr"));
+      catalog.innerHTML = `<section class="series series-flat"><div class="wrap series-body"><div class="sub"><h4>${list.length} œuvre${list.length > 1 ? "s" : ""}, ${sortMode === "az" ? "de A à Z" : "par statut"}</h4><div class="grid">${flat.map(entry).join("")}</div></div></div></section>`;
+      shown = flat;
+      jump.innerHTML = `<li class="pick-empty">Le tri ${sortMode === "az" ? "de A à Z" : "par statut"} est actif. Choisissez « Par série » dans « Trier » pour retrouver les séries.</li>`;
+      return;
+    }
     groups.forEach((subs, series) => {
       const m = seriesOf(series), id = sid(series);
       const count = [...subs.values()].reduce((a, b) => a + b.length, 0);
-      opts += `<option value="${id}">${esc(series)} (${count})</option>`;
+      opts += `<li><button type="button" data-jump="${id}" style="--sc:${m.color}"><span>${esc(series)}</span><span class="n">${count}</span></button></li>`;
       html += `<section class="series" id="${id}" style="--sc:${m.color}" aria-labelledby="${id}-t">
         <div class="series-banner">
           ${m.img ? `<img src="${m.img}" alt="" loading="lazy" decoding="async"${m.pixel ? ' class="pixel"' : ""} style="object-position:${m.pos || "50% 50%"}">` : ""}
@@ -221,6 +265,7 @@
             <div>
               <h3 id="${id}-t">${esc(series)}</h3>
               ${m.text ? `<p>${esc(m.text)}</p>` : ""}
+              ${START[series] && !narrowed ? `<p class="start"><b>Par où commencer ?</b> ${esc(START[series])}</p>` : ""}
               <span class="count">${count} œuvre${count > 1 ? "s" : ""} en français${narrowed ? " dans cette sélection" : ""}</span>
             </div>
           </div>
@@ -228,15 +273,7 @@
         <div class="wrap series-body">`;
       subs.forEach((items, sub) => {
         html += `<div class="sub">${subs.size > 1 ? `<h4>${esc(sub)}</h4>` : ""}<div class="grid">`;
-        items.forEach(it => {
-          const s = STATUS[it.status] || STATUS.green, slug = slugOf(it);
-          html += `<button type="button" class="entry" data-open="${slug}" data-slug="${slug}">
-            <span class="pic">${coverImg(it, "", false)}${isFav(slug) ? heart : heart.replace("<svg", "<svg hidden")}</span>
-            <span class="t">${esc(it.title)}</span>
-            <span class="p">${esc(platformText(it.platform, it.stores))}</span>
-            <span class="status ${s.cls}">${s.short}</span>
-          </button>`;
-        });
+        items.forEach(it => { html += entry(it); });
         html += `</div></div>`;
       });
       html += `</div></section>`;
@@ -246,10 +283,71 @@
     catalog.innerHTML = html;
     jump.innerHTML = opts;
   }
-  jump.addEventListener("change", () => {
-    const el = jump.value && document.getElementById(jump.value);
+  /* ---------- Menus « Séries » et « Trier » : faits maison, aux couleurs du site ---------- */
+  // sur téléphone ils s'ouvrent en panneau depuis le bas de l'écran (CSS), sur PC en liste déroulante
+  const pickScrim = document.createElement("div");
+  pickScrim.className = "pick-scrim"; pickScrim.hidden = true;
+  document.body.appendChild(pickScrim);
+  const pickers = [];
+  function picker(id) {
+    const root = $("#" + id), btn = $(".pick-btn", root), pop = $(".pick-pop", root);
+    const items = () => $$("button", pop).filter(b => b.offsetParent !== null);
+    const close = (focus) => {
+      if (pop.hidden) return;
+      pop.hidden = true; pickScrim.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      if (focus) btn.focus();
+    };
+    const open = () => {
+      pickers.forEach(p => p.close());
+      // sur téléphone, le panneau sort de la barre collante (son flou piège les éléments fixes) pour monter du bas de l'écran
+      if (matchMedia("(max-width: 760px)").matches) document.body.appendChild(pop); else root.appendChild(pop);
+      pop.hidden = false; pickScrim.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      const first = $("[aria-pressed=true]", pop) || items()[0];
+      if (first) first.focus({ preventScroll: true });
+    };
+    btn.addEventListener("click", () => pop.hidden ? open() : close());
+    pop.addEventListener("keydown", e => {
+      if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const list = items(), i = list.indexOf(document.activeElement);
+      e.preventDefault();
+      list[(i + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus();
+    });
+    const p = { close, pop };
+    pickers.push(p);
+    return p;
+  }
+  const seriesPick = picker("seriesPick"), optsPick = picker("optsPick");
+  pickScrim.addEventListener("click", () => pickers.forEach(p => p.close()));
+  document.addEventListener("click", e => { if (!e.target.closest(".pick, .pick-pop")) pickers.forEach(p => p.close()); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") pickers.forEach(p => p.close(true)); });
+  jump.addEventListener("click", e => {
+    const b = e.target.closest("[data-jump]");
+    if (!b) return;
+    seriesPick.close();
+    const el = document.getElementById(b.dataset.jump);
     if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    jump.value = "";
+  });
+  // consoles et supports, du plus courant au plus rare
+  const consoleCounts = new Map();
+  ITEMS.forEach(it => new Set(plats(it)).forEach(p => consoleCounts.set(p, (consoleCounts.get(p) || 0) + 1)));
+  const consoleList = $("#consoleList");
+  consoleList.innerHTML = `<li><button type="button" data-console="" aria-pressed="true"><span>Tous les supports</span><span class="n">${ITEMS.length}</span></button></li>` +
+    [...consoleCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"))
+      .map(([c, n]) => `<li><button type="button" data-console="${esc(c)}" aria-pressed="false"><span>${esc(c)}</span><span class="n">${n}</span></button></li>`).join("");
+  function setOpts({ sort = sortMode, cons = consoleF } = {}) {
+    sortMode = sort; consoleF = cons;
+    $$("[data-sort]", optsPick.pop).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === sortMode)));
+    $$("[data-console]", consoleList).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.console === consoleF)));
+    renderCatalog(); toCatalogTop();
+  }
+  optsPick.pop.addEventListener("click", e => {
+    const s = e.target.closest("[data-sort]"), c = e.target.closest("[data-console]");
+    if (s) setOpts({ sort: s.dataset.sort });
+    if (c) { setOpts({ cons: c.dataset.console }); optsPick.close(true); }
+    if (e.target.closest("[data-opts-reset]")) { setOpts({ sort: "series", cons: "" }); optsPick.close(true); }
   });
 
   // après un filtre ou une recherche, on revient au début du catalogue si on l'avait dépassé
@@ -322,7 +420,8 @@
             <p class="status ${s.cls}">${s.label}</p>
             <dl class="specs">${specs.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
           <p class="notes">${esc(it.notes || "Pas encore de description pour cette œuvre.")}</p>
-          ${(it.versions || []).length ? `<p class="links-label">Traductions disponibles</p><ul class="versions">${it.versions.map(v => `<li><a href="${esc(v.url)}" ${ext}><span class="v-top"><b>${esc(v.label)}</b><span>${esc(v.year)} · ${esc(v.state)}</span></span><span class="v-by">par ${esc(v.by)}</span><span class="v-txt">${esc(v.text)}</span></a></li>`).join("")}</ul>` : ""}
+          <a class="btn btn-line sheet-page" href="jeux/${slug}/${location.protocol === "file:" ? "index.html" : ""}">Page complète de ${esc(it.title)}</a>
+          ${(it.versions || []).length ? `<p class="links-label">Traductions disponibles</p><ul class="versions">${it.versions.map(v => `<li><a href="${esc(v.url)}" ${ext}><b>${esc(v.label)}</b><span class="v-meta">${esc(v.by)}, ${esc(v.year)}. ${esc(v.state)}.</span><span class="v-txt">${esc(v.text)}</span></a></li>`).join("")}</ul>` : ""}
           ${ml || it.readOnlineUrl || it.forumUrl || wiki ? `<div class="link-row">
             ${ml ? `<a class="btn btn-heart" href="${esc(ml.url)}" ${ml.local ? "" : ext}>${esc(ml.label)}</a>` : ""}
             ${it.readOnlineUrl ? `<a class="btn btn-line" href="${esc(it.readOnlineUrl)}" ${ext}>Lire sur le blog</a>` : ""}
@@ -330,10 +429,11 @@
             ${wiki ? `<a class="btn btn-line" href="${esc(wiki)}" ${ext}>${wikiLabel}</a>` : ""}
           </div>` : ""}
           ${stores.length ? `<p class="links-label">${streaming ? "Où le regarder" : "Où l'acheter"}</p><div class="link-row">${stores.map(st => `<a class="btn btn-line" href="${esc(st.url)}" ${ext}>${ICONS[st.icon] ? `<img src="${ICONS[st.icon]}" alt="" width="18" height="18">` : ""}${esc(st.name)}</a>`).join("")}</div>` : ""}
-          <div class="link-row">
+          <div class="link-row sheet-tools">
             <button class="btn btn-line ${isFav(slug) ? "is-on" : ""}" type="button" data-fav aria-pressed="${isFav(slug)}">${isFav(slug) ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
             <button class="btn btn-quiet" type="button" data-share>Copier le lien de la fiche</button>
           </div>
+          <p class="sheet-report">Une erreur dans cette fiche, un lien mort ? <a href="https://discord.gg/personafr" ${ext}>Signalez-la sur le Discord</a>.</p>
         </div>
       </div>
       <nav class="sheet-nav" aria-label="Autres fiches">
@@ -401,7 +501,16 @@
 
   function fromHash() {
     const it = findByHash(location.hash);
-    if (it) openSheet(it, { updateHash: false });
+    if (it) { openSheet(it, { updateHash: false }); return; }
+    // lien vers une série (#serie-…) alors qu'un filtre ou un tri la cache : on remet tout à zéro, puis on y va
+    const h = location.hash.slice(1);
+    if (!/^serie-/.test(h) || document.getElementById(h)) return;
+    closeSheet();
+    clearSearch(); filter = "all";
+    $$("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
+    setOpts({ sort: "series", cons: "" });
+    const el = document.getElementById(h);
+    if (el) el.scrollIntoView();
   }
   addEventListener("hashchange", fromHash);
 
@@ -470,6 +579,14 @@
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); firstRender(); } }, { rootMargin: "1500px 0px" });
     io.observe($("#universo"));
     addEventListener("load", () => setTimeout(firstRender, 2000));
+  }
+  // recherche arrivée par l'adresse (?q=…), par exemple depuis la page 404 : on cherche tout de suite
+  const askedQ = new URLSearchParams(location.search).get("q");
+  if (askedQ) {
+    firstRender();
+    input.value = askedQ.slice(0, 80);
+    input.dispatchEvent(new Event("input"));
+    $("#universo").scrollIntoView();
   }
   // chiffres Discord en direct : la page affiche d'abord ceux écrits dans le HTML
   addEventListener("load", () => setTimeout(discordLive, 1000));

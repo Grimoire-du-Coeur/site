@@ -55,7 +55,7 @@ const megatenData = [
     "subcategory": "Jeux Principaux Persona",
     "title": "Persona 4: Golden",
     "platform": "PS Vita, PC, PS4, NS, XB1, XSX",
-    "notes": "Le RPG culte d'Atlus bénéficie d'une histoire singulière en France : d'abord localisé bénévolement sur PlayStation Vita par l'équipe communautaire du Projet Golden via un patch français, le titre a ensuite bénéficié d'une localisation française officielle par SEGA / Atlus lors de sa réédition sur PC (Steam) et consoles modernes (PS4, Switch, Xbox).",
+    "notes": "À Inaba, petite ville de campagne, des meurtres inexpliqués coïncident avec la « Midnight Channel », une émission qui n'apparaît que les nuits de pluie, à minuit. Le héros, arrivé pour un an chez son oncle policier, découvre avec ses amis qu'on peut entrer dans les télévisions, et part sauver les victimes.",
     "traduction": "SEGA (Officielle) • Projet Golden (Patch PS Vita)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_Golden",
     "links": "https://traf.romhack.org/?p=patchs&pid=1334",
@@ -205,7 +205,7 @@ const megatenData = [
     "notes": "Un tintement de cloche sinistre transporte soudainement les équipes de Persona 3 et Persona 4 dans une réplique labyrinthique du lycée Yasogami en plein festival culturel. Un dungeon crawler crossover à la première personne plein de malice et de mystères, mêlant le système de cartographie d'Etrian Odyssey et la mythologie Persona.",
     "traduction": "yo_2ds",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_Q%3A_Shadow_of_the_Labyrinth",
-    "links": "https://yo-3ds.github.io/project-persona-q.html",
+    "links": "https://yo-3ds.github.io/fr/projets/persona-q/",
     "status": "orange",
     "folder_name": "persona-q-shadow-of-the-labyrinth-fr",
     "coverUrl": "covers/persona-q-shadow-of-the-labyrinth-fr.webp",
@@ -226,6 +226,7 @@ const megatenData = [
     "traduction": "Tyron",
     "localization": "Tyron (fan-traduction en cours)",
     "links": "https://github.com/tyron2611",
+    "added": "2026-11-14",
     "status": "orange",
     "folder_name": "persona-q2-new-cinema-labyrinth-fr",
     "coverUrl": "covers/persona-q2-new-cinema-labyrinth-fr.webp",
@@ -386,7 +387,7 @@ const megatenData = [
     "subcategory": "Mangas & Comics Persona",
     "title": "Persona: Crime et Châtiment",
     "platform": "Manga",
-    "notes": "Dans la ville de Mikage-cho, les lycéens Kazumi et Naoya se retrouvent confrontés à la manifestation physique de leurs démons intérieurs à la suite d'un rituel interdit. Une adaptation manga sombre et captivante dessinée par Shiro Amano, explorant la psyché humaine et les fondations mythologiques de l'univers Persona. Retrouvez un dossier complet de présentation sur <a href=\"https://personafrance.fr/persona-crime-et-chatiment/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #ff4d5a; text-decoration: underline;\">Persona France</a>.",
+    "notes": "Dans la ville de Mikage-cho, les lycéens Kazumi et Naoya voient leurs démons intérieurs prendre forme après un rituel interdit. Un manga dessiné par Shiro Amano, publié en français par Delcourt. Persona France lui consacre un dossier complet.",
     "traduction": "Éditions Delcourt",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona:_Tsumi_to_Batsu",
     "links": "",
@@ -684,6 +685,7 @@ const megatenData = [
     "traduction": "Le Grimoire du Cœur",
     "localization": "Le Grimoire du Cœur (d'après la traduction anglaise de Roman215)",
     "links": "https://github.com/Grimoire-du-Coeur/SMT-II-FR-PSX",
+    "added": "2026-11-14",
     "status": "orange",
     "folder_name": "shin-megami-tensei-ii-psx-fr",
     "coverUrl": "covers/shin-megami-tensei-ii-psx-fr.webp",
@@ -853,8 +855,8 @@ const megatenData = [
         "icon": "mangacollec"
       }
     ],
-    "developer": "Artiste / Mangaka",
-    "publisher": "Éditeur Officiel",
+    "developer": "Kazuaki Yanagisawa",
+    "publisher": "Ki-oon",
     "localization": "Éditions Ki-oon"
   },
   {
@@ -881,8 +883,8 @@ const megatenData = [
         "icon": "mangacollec"
       }
     ],
-    "developer": "Artiste / Mangaka",
-    "publisher": "Éditeur Officiel",
+    "developer": "Kazuaki Yanagisawa",
+    "publisher": "Ki-oon",
     "localization": "Éditions Ki-oon"
   },
   {
@@ -1052,7 +1054,7 @@ const megatenData = [
     "subcategory": "Romans Digital Devil Story",
     "title": "Digital Devil Story: Megami Tensei",
     "platform": "Roman",
-    "notes": "Le roman d'Aya Nishitani, publié en 1986 chez Tokuma Shoten, où le lycéen Akemi Nakajima invoque des démons avec un programme informatique : c'est l'origine de toute la saga Megami Tensei. Deux traductions françaises existent. La première, publiée en 2010 sur le blog ddsfrtrad, couvre le tome 1 et le premier chapitre du tome 2 ; elle n'a plus bougé depuis et son texte a vieilli. Depuis octobre 2026, Arsenetheiv en fait une nouvelle sur le blog Digital Devil Story : Trad fr, pour les tomes 1 (Megami Tensei) et 2 (Le Guerrier de la cité démoniaque), au rythme d'environ un chapitre par mois.",
+    "notes": "Le roman d'Aya Nishitani, publié en 1986 chez Tokuma Shoten : le lycéen Akemi Nakajima invoque des démons avec un programme informatique. C'est l'origine de toute la saga Megami Tensei.",
     "traduction": "Arsenetheiv (nouvelle traduction, 2026) ; ddsfrtrad (première traduction, 2010)",
     "wiki": "https://megamitensei.fandom.com/wiki/Digital_Devil_Story:_Megami_Tensei_(Novel)",
     "links": "https://dds-tradfr.blogspot.com/",
@@ -1096,6 +1098,7 @@ const megatenData = [
     "traduction": "Bouzou",
     "localization": "Bouzou (fan-traduction en cours)",
     "links": "https://x.com/Bouzou_92/status/2119462682235400342",
+    "added": "2026-11-14",
     "status": "orange",
     "folder_name": "digital-devil-story-megami-tensei-famicom-fr",
     "coverUrl": "covers/digital-devil-story-megami-tensei-famicom-fr.webp",

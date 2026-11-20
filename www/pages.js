@@ -7,14 +7,21 @@
   /* site ouvert directement depuis le disque (file://) : un lien vers un dossier (« p2is/ », « ./ »)
      afficherait la liste des fichiers ; on vise son index.html. En ligne, rien ne change. */
   if (location.protocol === "file:") {
-    document.addEventListener("click", e => {
-      const a = e.target.closest("a[href]");
-      if (!a) return;
-      const href = a.getAttribute("href");
-      if (/^[a-z]+:|^\/\//i.test(href) || href.startsWith("#")) return;
+    const fix = a => {
+      const href = a && a.getAttribute("href");
+      if (!href || /^[a-z]+:|^\/\//i.test(href) || href.startsWith("#")) return;
       const [path, hash] = href.split("#");
       if (path === "" || path.endsWith("/")) a.setAttribute("href", path + "index.html" + (hash !== undefined ? "#" + hash : ""));
-    }, true);
+    };
+    // tous les liens dès le chargement (clic du milieu, « ouvrir dans un nouvel onglet ») ;
+    // puis ceux ajoutés plus tard (fiches du catalogue) au moment où on les vise
+    $$("a[href]").forEach(fix);
+    ["click", "auxclick", "contextmenu", "mousedown"].forEach(t => document.addEventListener(t, e => fix(e.target.closest("a[href]")), true));
+  }
+
+  /* site installable : le service worker garde les pages vues et le patcher pour le hors-ligne */
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
 
   /* menu mobile */
@@ -94,10 +101,85 @@
     });
   }
 
+  /* « copier » : data-copy="id" copie le texte de l'élément visé */
+  $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const el = document.getElementById(b.dataset.copy), label = b.textContent;
+    const done = () => { b.textContent = "Copié"; setTimeout(() => b.textContent = label, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(el.textContent.trim()).then(done, () => {});
+  }));
+
+  /* retour en haut : sur téléphone, après un long défilement ; caché quand une fiche ou la visionneuse est ouverte */
+  if (matchMedia("(max-width: 760px)").matches) {
+    const up = document.createElement("button");
+    up.className = "to-top"; up.type = "button"; up.hidden = true;
+    up.setAttribute("aria-label", "Revenir en haut de la page");
+    up.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(up);
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => { up.hidden = scrollY < innerHeight * 2.5; ticking = false; });
+    }, { passive: true });
+    up.addEventListener("click", () => {
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      (document.querySelector(".top a, a") || document.body).focus({ preventScroll: true });
+    });
+  }
+
+  /* avancement des traductions (Persona 1, SMT II) : relu en direct dans SUIVI.md, généré à chaque fusion
+     dans le dépôt du projet. Toute ligne ajoutée au tableau apparaît toute seule ; sans réseau, la page garde
+     les chiffres écrits au moment de sa génération. */
+  const lps = $$("[data-suivi]");
+  if (lps.length) addEventListener("load", () => setTimeout(() => {
+    const fmt = n => n.toLocaleString("fr-FR");
+    const pc = x => (Number.isInteger(x) ? String(x) : x.toFixed(1).replace(".", ",")) + "\u202f%";
+    const esc2 = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const parse = {
+      md: src => {
+        const nb = s => s.replace(/\D/g, "") * 1;
+        return (src.split("```text")[1] || "").split("```")[0].split("\n")
+          .map(l => l.trim().match(/^(\S.*?)\s{2,}[█░]+\s+(\d+)\s*%\s+([\d\s\u202f\u00a0]+?)\s*\/\s*([\d\s\u202f\u00a0]+?)\s+(\S.*)$/))
+          .filter(Boolean).map(m => ({ name: m[1].trim(), pct: +m[2], txt: `${fmt(nb(m[3]))} / ${fmt(nb(m[4]))} ${m[5].trim()}` }));
+      },
+      svg: src => {
+        const doc = new DOMParser().parseFromString(src, "image/svg+xml");
+        const t = [...doc.querySelectorAll("text")].map(e => e.textContent.trim());
+        const rows = [];
+        for (let i = 2; i + 2 < t.length; i += 3) {
+          let name = t[i].split("·")[0].split("—").pop().trim();
+          rows.push({ name: name.charAt(0).toUpperCase() + name.slice(1), pct: parseFloat(t[i + 2].replace(",", ".")), txt: `${fmt(t[i + 1].replace(/\D/g, "") * 1)} entrées` });
+        }
+        const m = (doc.documentElement.getAttribute("aria-label") || "").match(/(\d+) entr\S+ sur (\d+)/);
+        if (m) rows.push({ name: "Total", pct: Math.floor(m[1] * 1000 / m[2]) / 10, txt: `${fmt(+m[1])} / ${fmt(+m[2])} entrées` });
+        return rows;
+      }
+    };
+    const FILE = { md: "SUIVI.md", svg: "docs/assets/progression-sombre.svg" };
+    [...new Set(lps.map(el => el.dataset.suivi + "|" + el.dataset.kind))].forEach(k => {
+      const [repo, kind] = k.split("|");
+      fetch(`https://raw.githubusercontent.com/${repo}/main/${FILE[kind]}`).then(r => r.ok ? r.text() : "").then(src => {
+        const rows = src ? parse[kind](src) : [];
+        if (!rows.length) return;
+        const total = rows.find(r => r.name.toLowerCase() === "total"), parts = rows.filter(r => r !== total);
+        lps.filter(el => el.dataset.suivi === repo).forEach(el => {
+          if (el.classList.contains("compact")) {
+            const r = total || parts[0];
+            el.querySelector(".lp-head").innerHTML = `<b>Avancement : ${pc(r.pct)}</b><span>${esc2(r.txt)}</span>`;
+            el.querySelector(".lp-bar i").style.width = r.pct + "%";
+            return;
+          }
+          el.querySelector("ul").innerHTML = parts.map(r => `<li><span class="lp-name">${esc2(r.name)}</span><span class="lp-bar"><i style="width:${r.pct}%"></i></span><span class="lp-pct">${pc(r.pct)}</span><span class="lp-n">${esc2(r.txt)}</span></li>`).join("");
+          const tl = el.querySelector(".lp-total");
+          if (tl && total) tl.innerHTML = `Total : <b>${pc(total.pct)}</b>, ${esc2(total.txt)}`;
+        });
+      }).catch(() => {});
+    });
+  }, 800));
+
   /* dernière version du patch : lue sur GitHub, la page garde ses valeurs si l'appel échoue */
   const rel = $$("[data-release]");
   if (rel.length) {
-    const KEY = "p2is_latest_release_v1";
+    const KEY = "p2is_latest_release_v2";
     const apply = r => {
       if (!r || !r.tag) return;
       const date = new Date(r.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
@@ -107,16 +189,19 @@
         if (k === "date") el.textContent = date;
         if (k === "size" && r.size) el.textContent = Math.round(r.size / 1048576) + " Mo";
         if (k === "link" && r.asset) el.href = r.asset;
+        if (k === "downloads" && r.dl) el.textContent = r.dl.toLocaleString("fr-FR");
       });
     };
     try { const c = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (c) apply(c); } catch (e) {}
-    fetch("https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP/releases?per_page=1")
+    fetch("https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP/releases?per_page=100")
       .then(r => r.ok ? r.json() : null)
       .then(list => {
         const r = list && list[0];
         if (!r) return;
         const x = (r.assets || []).find(a => /\.xdelta$/i.test(a.name));
-        const data = { tag: r.tag_name, date: r.published_at, asset: x ? x.browser_download_url : r.html_url, size: x ? x.size : 0 };
+        // téléchargements : les fichiers .xdelta de toutes les versions publiées
+        const dl = list.reduce((n, v) => n + (v.assets || []).filter(a => /\.xdelta$/i.test(a.name)).reduce((m, a) => m + a.download_count, 0), 0);
+        const data = { tag: r.tag_name, date: r.published_at, asset: x ? x.browser_download_url : r.html_url, size: x ? x.size : 0, dl };
         apply(data);
         try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
         // notes de version : une version sortie après la génération de la page est ajoutée en tête

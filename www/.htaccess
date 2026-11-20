@@ -38,7 +38,7 @@ AddDefaultCharset UTF-8
     # --------------------------------------------------------------------------
     # /index.html et /dossier/index.html -> adresse propre (une seule URL par page pour Google)
     RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
-    RewriteRule ^ /%1 [L,R=301]
+    RewriteRule ^ https://personalegrimoireducoeur.fr/%1 [L,R=301]
     RewriteRule ^discord(\.html)?$ /#communaute [NE,L,R=301]
     RewriteRule ^p2is/discord(\.html)?$ /#communaute [NE,L,R=301]
     # F.A.Q unique a la racine (v17)
@@ -153,7 +153,7 @@ AddDefaultCharset UTF-8
     </FilesMatch>
 
     # Exclure l'icône Discord du cache 1 an (revalidation après 1h pour prise en compte des changements de PP)
-    <Files "discord_icon.webp">
+    <Files "grimoire-du-coeur-icone-discord.webp">
         Header set Cache-Control "max-age=3600, public, must-revalidate"
     </Files>
 

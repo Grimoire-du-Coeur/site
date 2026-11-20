@@ -385,3 +385,6 @@ a.entry:hover .t { text-decoration: underline; }
 .press-vis a { cursor: zoom-in; }
 /* V12 : plus d'encadré avec bande de couleur (jugé « très IA ») : texte simple entre deux filets */
 .press-text p { padding: 14px 0; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: none; }
+/* V13 : flou « verre dépoli » gardé seulement sur l'en-tête ; ailleurs, fond noir plein, plus net */
+.tools, .subnav { background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.to-top { background: #0c0c0d; -webkit-backdrop-filter: none; backdrop-filter: none; }

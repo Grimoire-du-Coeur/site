@@ -4,7 +4,7 @@ Script de synchronisation de la photo de profil Discord
 Le Grimoire du Cœur (personalegrimoireducoeur.fr)
 
 Télécharge la photo de profil actuelle du serveur Discord (personafr)
-et met à jour directement images/discord_icon.webp
+et met à jour directement images/grimoire-du-coeur-icone-discord.webp
 """
 
 import json
@@ -17,7 +17,7 @@ INVITE_CODE = "personafr"
 API_URL = f"https://discord.com/api/v10/invites/{INVITE_CODE}?with_counts=true"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-TARGET_IMAGE = os.path.join(BASE_DIR, "images", "discord_icon.webp")
+TARGET_IMAGE = os.path.join(BASE_DIR, "images", "grimoire-du-coeur-icone-discord.webp")
 HASH_FILE = os.path.join(BASE_DIR, "images", ".discord_icon_hash")
 
 def sync():

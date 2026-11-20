@@ -13,7 +13,7 @@ sync_discord_icon.py
 
 # Ecrits par la tache cron SUR le serveur : la version du depot est toujours
 # plus vieille, on ne doit pas l'ecraser a chaque deploiement.
-images/discord_icon.webp
+images/grimoire-du-coeur-icone-discord.webp
 images/.discord_icon_hash
 
 # Televersees a la main sur le serveur, absentes du depot : sans cette exception,

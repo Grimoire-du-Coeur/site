@@ -420,8 +420,8 @@
             <p class="status ${s.cls}">${s.label}</p>
             <dl class="specs">${specs.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
           <p class="notes">${esc(it.notes || "Pas encore de description pour cette œuvre.")}</p>
-          <a class="sheet-page" href="jeux/${slug}/${location.protocol === "file:" ? "index.html" : ""}"><b>Voir la page complète</b><span>La version française en détail, où la trouver, et les autres œuvres de la série.</span></a>
-          ${(it.versions || []).length ? `<p class="links-label">Traductions disponibles</p><ul class="versions">${it.versions.map(v => `<li><a href="${esc(v.url)}" ${ext}><span class="v-top"><b>${esc(v.label)}</b><span>${esc(v.year)} · ${esc(v.state)}</span></span><span class="v-by">par ${esc(v.by)}</span><span class="v-txt">${esc(v.text)}</span></a></li>`).join("")}</ul>` : ""}
+          <a class="btn btn-line sheet-page" href="jeux/${slug}/${location.protocol === "file:" ? "index.html" : ""}">Page complète de ${esc(it.title)}</a>
+          ${(it.versions || []).length ? `<p class="links-label">Traductions disponibles</p><ul class="versions">${it.versions.map(v => `<li><a href="${esc(v.url)}" ${ext}><b>${esc(v.label)}</b><span class="v-meta">${esc(v.by)}, ${esc(v.year)}. ${esc(v.state)}.</span><span class="v-txt">${esc(v.text)}</span></a></li>`).join("")}</ul>` : ""}
           ${ml || it.readOnlineUrl || it.forumUrl || wiki ? `<div class="link-row">
             ${ml ? `<a class="btn btn-heart" href="${esc(ml.url)}" ${ml.local ? "" : ext}>${esc(ml.label)}</a>` : ""}
             ${it.readOnlineUrl ? `<a class="btn btn-line" href="${esc(it.readOnlineUrl)}" ${ext}>Lire sur le blog</a>` : ""}

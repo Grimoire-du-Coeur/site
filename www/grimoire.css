@@ -607,3 +607,18 @@ html { scrollbar-color: #3a3940 #000; }
   .start-here li + li { border-left: 0; border-top: 1px solid var(--rule); }
   .start-here a, .start-here li + li a { padding: 16px 0; }
 }
+
+/* V12 : traductions en liste simple (sans encadré ni bande de couleur), « page complète » en bouton du site */
+.versions { list-style: none; padding: 0; margin: 0 0 22px; display: block; border-top: 1px solid var(--rule); }
+.versions li { border-bottom: 1px solid var(--rule); }
+.versions a { display: grid; gap: 2px; padding: 14px 0; border: 0; background: none; color: var(--text); text-decoration: none; }
+.versions li + li a { border: 0; }
+.versions a:hover { background: none; }
+.versions a b { color: var(--white); font-size: 16px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .15s; }
+.versions a:hover b { text-decoration-color: currentColor; }
+.versions .v-meta { color: var(--dim); font-size: 14px; }
+.versions .v-txt { color: var(--text); font-size: 15px; }
+.sheet-page.btn { display: flex; width: 100%; justify-content: center; margin: 0 0 24px; padding: 14px 18px; font-size: 15.5px; border: 1px solid #3a3940; border-left: 1px solid #3a3940; background: none; }
+.sheet-page.btn:hover { border-color: rgba(255,255,255,.6); background: none; }
+.sheet-page.btn::after, .sheet-page b::after { content: none; }
+.series-banner .start { padding-left: 0; border-left: 0; }

@@ -383,3 +383,5 @@ a.entry:hover .t { text-decoration: underline; }
 .press-cta h2 { font: 900 clamp(26px, 3vw, 36px)/1.1 var(--display); color: var(--white); margin: 0 0 10px; }
 .press-cta p { margin: 0; font-size: 17px; }
 .press-vis a { cursor: zoom-in; }
+/* V12 : plus d'encadré avec bande de couleur (jugé « très IA ») : texte simple entre deux filets */
+.press-text p { padding: 14px 0; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: none; }

@@ -31,8 +31,8 @@
   <link rel="manifest" href="favicon/site.webmanifest?v=c8781862">
   <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="grimoire.css?v=f30608c6">
-  <link rel="stylesheet" href="pages.css?v=0089eef0">
+  <link rel="stylesheet" href="grimoire.css?v=b374c664">
+  <link rel="stylesheet" href="pages.css?v=1818f7c3">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -59,7 +59,12 @@
   <main id="contenu">
     <section class="wrap notfound">
       <h1>Cette page s'est perdue dans la Mer des Âmes</h1>
-      <p class="lead">Erreur 404 : cette adresse n'existe pas, ou elle a changé pendant la refonte du site. Les pages principales sont toujours là.</p>
+      <p class="lead">Erreur 404 : cette adresse n'existe pas, ou elle a changé pendant la refonte du site. Vous cherchiez un jeu ? Tapez son nom, le catalogue s'ouvre sur les résultats.</p>
+      <form class="notfound-search" action="./" method="get" role="search">
+        <label class="sr-only" for="q404">Chercher un jeu dans le catalogue</label>
+        <input type="search" id="q404" name="q" placeholder="Persona 3, Last Bible, Switch…" autocomplete="off" required>
+        <button class="btn btn-heart" type="submit">Chercher</button>
+      </form>
       <ul class="notfound-links">
         <li><a class="btn btn-heart" href="./">Accueil</a></li>
         <li><a class="btn btn-line" href="p2is/">Patch Persona 2</a></li>
@@ -85,7 +90,10 @@
           <li><a href="faq.html">F.A.Q et installation</a></li>
           <li><a href="patcher/">Patcher web (.xdelta, .ips)</a></li>
           <li><a href="./#universo">Universo Atlus FR</a></li>
+          <li><a href="jeux/">Toutes les œuvres</a></li>
+          <li><a href="videos.html">Vidéos</a></li>
           <li><a href="partenaires.html">Partenaires</a></li>
+          <li><a href="kit-presse.html">Kit presse</a></li>
           <li><a href="changelog.html">Changelog</a></li>
         </ul>
       </div>
@@ -104,6 +112,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="pages.js?v=0f66fef4" defer></script>
+  <script src="pages.js?v=6345a7cf" defer></script>
 </body>
 </html>

@@ -508,4 +508,27 @@
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-team-wii-fr.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/videos.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-2-innocent-sin-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/vuuCnP3waik.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/rGHRMPw-bbo.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/0wa2-KVE9Sg.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/wxEEJYjx2Sw.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/dpmoFlpqMvU.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/aYuMN_iO8FA.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/A37eKAM8OvM.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/59wM1R9OCJE.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/kit-presse.html</loc>
+    <lastmod>2026-11-20</lastmod>
+    <priority>0.4</priority>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-fr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-1-psp-fr.jpg</image:loc></image:image>
+  </url>
 </urlset>

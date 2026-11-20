@@ -94,10 +94,65 @@
     });
   }
 
+  /* « copier » : data-copy="id" copie le texte de l'élément visé */
+  $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const el = document.getElementById(b.dataset.copy), label = b.textContent;
+    const done = () => { b.textContent = "Copié"; setTimeout(() => b.textContent = label, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(el.textContent.trim()).then(done, () => {});
+  }));
+
+  /* retour en haut : sur téléphone, après un long défilement ; caché quand une fiche ou la visionneuse est ouverte */
+  if (matchMedia("(max-width: 760px)").matches) {
+    const up = document.createElement("button");
+    up.className = "to-top"; up.type = "button"; up.hidden = true;
+    up.setAttribute("aria-label", "Revenir en haut de la page");
+    up.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(up);
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => { up.hidden = scrollY < innerHeight * 2.5; ticking = false; });
+    }, { passive: true });
+    up.addEventListener("click", () => {
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      (document.querySelector(".top a, a") || document.body).focus({ preventScroll: true });
+    });
+  }
+
+  /* avancement des traductions (Persona 1, SMT II) : relu en direct dans SUIVI.md, généré à chaque fusion
+     dans le dépôt du projet. Toute ligne ajoutée au tableau apparaît toute seule ; sans réseau, la page garde
+     les chiffres écrits au moment de sa génération. */
+  const lps = $$("[data-suivi]");
+  if (lps.length) addEventListener("load", () => setTimeout(() => {
+    const nb = s => s.replace(/\D/g, "") * 1;
+    const fmt = n => n.toLocaleString("fr-FR");
+    const esc2 = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    [...new Set(lps.map(el => el.dataset.suivi))].forEach(repo => {
+      fetch(`https://raw.githubusercontent.com/${repo}/main/SUIVI.md`).then(r => r.ok ? r.text() : "").then(md => {
+        const block = (md.split("```text")[1] || "").split("```")[0];
+        const rows = block.split("\n").map(l => l.trim().match(/^(\S.*?)\s{2,}[█░]+\s+(\d+)\s*%\s+([\d\s\u202f\u00a0]+?)\s*\/\s*([\d\s\u202f\u00a0]+?)\s+(\S.*)$/))
+          .filter(Boolean).map(m => ({ name: m[1].trim(), pct: +m[2], done: nb(m[3]), total: nb(m[4]), unit: m[5].trim() }));
+        if (!rows.length) return;
+        const total = rows.find(r => r.name.toLowerCase() === "total"), parts = rows.filter(r => r !== total);
+        lps.filter(el => el.dataset.suivi === repo).forEach(el => {
+          if (el.classList.contains("compact")) {
+            const r = total || parts[0];
+            el.querySelector(".lp-head").innerHTML = `<b>Avancement : ${r.pct} %</b><span>${fmt(r.done)} / ${fmt(r.total)} ${esc2(r.unit)}</span>`;
+            el.querySelector(".lp-bar i").style.width = r.pct + "%";
+            return;
+          }
+          el.querySelector("ul").innerHTML = parts.map(r => `<li><span class="lp-name">${esc2(r.name)}</span><span class="lp-bar"><i style="width:${r.pct}%"></i></span><span class="lp-pct">${r.pct} %</span><span class="lp-n">${fmt(r.done)} / ${fmt(r.total)} ${esc2(r.unit)}</span></li>`).join("");
+          const t = el.querySelector(".lp-total");
+          if (t && total) t.innerHTML = `Total : <b>${total.pct} %</b>, ${fmt(total.done)} / ${fmt(total.total)} ${esc2(total.unit)}`;
+        });
+      }).catch(() => {});
+    });
+  }, 800));
+
   /* dernière version du patch : lue sur GitHub, la page garde ses valeurs si l'appel échoue */
   const rel = $$("[data-release]");
   if (rel.length) {
-    const KEY = "p2is_latest_release_v1";
+    const KEY = "p2is_latest_release_v2";
     const apply = r => {
       if (!r || !r.tag) return;
       const date = new Date(r.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
@@ -107,16 +162,19 @@
         if (k === "date") el.textContent = date;
         if (k === "size" && r.size) el.textContent = Math.round(r.size / 1048576) + " Mo";
         if (k === "link" && r.asset) el.href = r.asset;
+        if (k === "downloads" && r.dl) el.textContent = r.dl.toLocaleString("fr-FR");
       });
     };
     try { const c = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (c) apply(c); } catch (e) {}
-    fetch("https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP/releases?per_page=1")
+    fetch("https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP/releases?per_page=100")
       .then(r => r.ok ? r.json() : null)
       .then(list => {
         const r = list && list[0];
         if (!r) return;
         const x = (r.assets || []).find(a => /\.xdelta$/i.test(a.name));
-        const data = { tag: r.tag_name, date: r.published_at, asset: x ? x.browser_download_url : r.html_url, size: x ? x.size : 0 };
+        // téléchargements : les fichiers .xdelta de toutes les versions publiées
+        const dl = list.reduce((n, v) => n + (v.assets || []).filter(a => /\.xdelta$/i.test(a.name)).reduce((m, a) => m + a.download_count, 0), 0);
+        const data = { tag: r.tag_name, date: r.published_at, asset: x ? x.browser_download_url : r.html_url, size: x ? x.size : 0, dl };
         apply(data);
         try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
         // notes de version : une version sortie après la génération de la page est ajoutée en tête

@@ -414,7 +414,7 @@ html { scrollbar-color: #3a3940 #000; }
 @media (max-width: 700px) { .lb-stage img { max-width: calc(100vw - 16px); max-height: calc(100dvh - 240px); } }
 
 /* v17 : le navigateur ne met en page les blocs hors écran qu'au moment où on s'en approche */
-#traductions > .feature, #communaute, #universo, .foot { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+#traductions > .feature, #communaute, #universo-catalog .series, .foot { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 #communaute, .foot { contain-intrinsic-size: auto 600px; }
 
 /* v17 : sur téléphone, l'illustration du haut est une version recadrée plus légère */
@@ -513,3 +513,74 @@ html { scrollbar-color: #3a3940 #000; }
   .filters { order: 3; flex: 1 1 100%; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 28px; }
   .feedback { order: 4; }
 }
+
+/* ---------- V12 ---------- */
+/* recherche du catalogue : Chrome ajoutait sa croix bleue à côté de celle du site */
+#universoSearchInput::-webkit-search-cancel-button, #universoSearchInput::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+/* « Questions sur ce jeu » sous les boutons de chaque patch */
+.feature-faq { margin: -14px 0 18px; font-size: 15px; }
+.feature-faq a { display: inline-block; padding: 8px 0; }
+.feature-faq a { color: var(--dim); text-underline-offset: 3px; }
+.feature-faq a:hover { color: var(--white); }
+/* fiche : signaler une erreur */
+.sheet-report { margin: 18px 0 0; color: var(--faint); font-size: 14px; }
+.sheet-report a { color: var(--dim); }
+.sheet-report a:hover { color: var(--white); }
+
+/* ---------- V12 : menus « Trier » et « Séries » faits maison ---------- */
+.jump { display: none; }
+.pick { position: relative; flex: none; }
+.pick-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 14px; background: var(--ink); border: 1px solid #3a3940; border-radius: 2px; color: var(--white); font-size: 14px; cursor: pointer; white-space: nowrap; }
+.pick-btn:hover, .pick-btn[aria-expanded="true"] { border-color: rgba(255,255,255,.55); }
+.pick-series { width: 190px; justify-content: space-between; }
+.pick-series::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim); transform: translateY(-2px) rotate(45deg); flex: none; }
+.pick-series .sm { display: none; }
+/* le point « tri ou filtre actif » se pose sur le bouton sans l'élargir : la barre ne bouge pas */
+.pick-opts { position: relative; }
+.pick-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--heart); }
+.pick-pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 61; width: 300px; max-height: min(70vh, 540px); overflow: auto; overscroll-behavior: contain; background: var(--ink); border: 1px solid #3a3940; box-shadow: 0 24px 60px rgba(0,0,0,.65); padding: 6px 6px 10px; }
+#optsPop { left: 0; right: auto; }
+.pick-pop[hidden] { display: none; }
+.pick-title { margin: 10px 10px 6px; font-size: 13px; color: var(--faint); }
+.pick-list { list-style: none; margin: 0; padding: 0; }
+.pick-list button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; background: none; border: 0; border-left: 3px solid var(--sc, transparent); color: var(--text); font-size: 15px; text-align: left; cursor: pointer; }
+.pick-list button:hover, .pick-list button:focus-visible { background: rgba(255,255,255,.07); color: var(--white); outline: none; }
+.pick-list button[aria-pressed="true"] { color: var(--white); font-weight: 700; background: rgba(255,255,255,.05); }
+.pick-list .n { color: var(--faint); font-variant-numeric: tabular-nums; font-weight: 400; }
+.pick-empty { padding: 10px 12px; color: var(--dim); font-size: 14px; }
+.pick-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 6px 6px; }
+.pick-seg button { padding: 9px 6px; border: 1px solid #3a3940; border-radius: 2px; background: none; color: var(--dim); font-size: 14px; cursor: pointer; }
+.pick-seg button:hover { color: var(--white); }
+.pick-seg button[aria-pressed="true"] { color: var(--white); border-color: rgba(255,255,255,.6); }
+.pick-reset { margin: 8px 12px 0; padding: 4px 0; background: none; border: 0; color: var(--dim); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pick-reset:hover { color: var(--white); }
+/* sous la barre d'outils (z-index 30) : le menu ouvert reste au-dessus du voile */
+.pick-scrim { position: fixed; inset: 0; z-index: 29; background: rgba(0,0,0,.55); }
+.pick-scrim[hidden] { display: none; }
+@media (min-width: 761px) { .pick-scrim { background: transparent; } }
+.series-flat .sub h4 { margin-top: 36px; }
+/* ordre dans la barre : Trier, recherche, filtres, Séries */
+#optsPick { order: -1; }
+#seriesPick { margin-left: auto; }
+@media (max-width: 1400px) and (min-width: 761px) { #optsPick { order: 0; } #seriesPick { order: 2; } }
+@media (max-width: 760px) {
+  #optsPick { order: -1; }
+  #seriesPick { order: 2; margin-left: 0; }
+  .pick-opts { width: 42px; padding: 0; }
+  .pick-opts .pick-lbl { display: none; }
+  .pick-opts .pick-dot { position: absolute; top: 7px; right: 7px; }
+  .pick-series { width: 104px; }
+  .pick-series .lg { display: none; }
+  .pick-series .sm { display: inline; }
+  /* panneau qui monte du bas de l'écran */
+  .pick-pop, #optsPop { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 78vh; border-width: 1px 0 0; border-radius: 14px 14px 0 0; padding: 22px 12px calc(16px + env(safe-area-inset-bottom)); }
+  .pick-pop::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #3a3940; }
+  .pick-list button { padding: 14px 12px; font-size: 16px; }
+  .pick-scrim { z-index: 60; }
+}
+
+/* V12 : badge « Nouveau » sur les jaquettes, ordre conseillé dans le bandeau des séries */
+.entry .pic { position: relative; }
+.new-badge { position: absolute; left: 8px; top: 8px; padding: 3px 8px; background: var(--heart); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; border-radius: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
+.series-banner .start { max-width: 60ch; margin: 12px 0 0; padding-left: 12px; border-left: 2px solid var(--sc, var(--heart)); color: var(--text); font-size: 15.5px; }
+.series-banner .start b { color: var(--white); }

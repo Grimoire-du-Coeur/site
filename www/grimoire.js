@@ -239,8 +239,8 @@
     const entry = it => {
       const s = STATUS[it.status] || STATUS.green, slug = slugOf(it);
       return `<button type="button" class="entry" data-open="${slug}" data-slug="${slug}">
-            <span class="pic">${coverImg(it, "", false)}${isFav(slug) ? heart : heart.replace("<svg", "<svg hidden")}${isNew(it) ? '<span class="new-badge">Nouveau</span>' : ""}</span>
-            <span class="t">${esc(it.title)}</span>
+            <span class="pic">${coverImg(it, "", false)}${isFav(slug) ? heart : heart.replace("<svg", "<svg hidden")}</span>
+            <span class="t">${esc(it.title)}${isNew(it) ? ' <span class="new-tag">Nouveau</span>' : ""}</span>
             <span class="p">${esc(platformText(it.platform, it.stores))}</span>
             <span class="status ${s.cls}">${s.short}</span>
           </button>`;

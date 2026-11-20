@@ -636,3 +636,6 @@ html { scrollbar-color: #3a3940 #000; }
   .news-text { white-space: normal; }
 }
 .feature-faq { display: flex; flex-wrap: wrap; gap: 0 22px; }
+/* V13 : « Nouveau » en simple mot après le titre (la pastille rouge sur la jaquette faisait « IA ») */
+.new-badge { display: none; }
+.new-tag { margin-left: 4px; color: var(--heart); font-size: 12.5px; font-weight: 700; white-space: nowrap; }

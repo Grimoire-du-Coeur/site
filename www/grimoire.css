@@ -518,7 +518,7 @@ html { scrollbar-color: #3a3940 #000; }
 /* recherche du catalogue : Chrome ajoutait sa croix bleue à côté de celle du site */
 #universoSearchInput::-webkit-search-cancel-button, #universoSearchInput::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
 /* « Questions sur ce jeu » sous les boutons de chaque patch */
-.feature-faq { margin: -14px 0 18px; font-size: 15px; }
+.feature-faq { margin: 4px 0 20px; font-size: 15px; }
 .feature-faq a { display: inline-block; padding: 8px 0; }
 .feature-faq a { color: var(--dim); text-underline-offset: 3px; }
 .feature-faq a:hover { color: var(--white); }
@@ -584,3 +584,26 @@ html { scrollbar-color: #3a3940 #000; }
 .new-badge { position: absolute; left: 8px; top: 8px; padding: 3px 8px; background: var(--heart); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; border-radius: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
 .series-banner .start { max-width: 60ch; margin: 12px 0 0; padding-left: 12px; border-left: 2px solid var(--sc, var(--heart)); color: var(--text); font-size: 15.5px; }
 .series-banner .start b { color: var(--white); }
+/* V12 : fiche, « page complète » mise en avant ; favoris et lien séparés des boutiques */
+.sheet-page { display: grid; gap: 4px; margin: 0 0 24px; padding: 14px 18px; border: 1px solid #3a3940; border-left: 3px solid var(--sc, var(--heart)); background: rgba(255,255,255,.03); color: var(--text); text-decoration: none; transition: background-color .15s; }
+.sheet-page b { color: var(--white); font-size: 17px; }
+.sheet-page b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.sheet-page span { color: var(--dim); font-size: 14.5px; }
+.sheet-page:hover { background: rgba(255,255,255,.07); }
+.sheet-tools { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
+
+/* V12 : « Par où commencer ? » sur l'accueil */
+.start-here { border-top: 1px solid var(--rule); padding: clamp(36px, 6vh, 64px) 0; }
+.start-here h2 { font: 900 clamp(28px, 3.2vw, 44px)/1.05 var(--display); color: var(--white); margin: 0 0 22px; }
+.start-here ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.start-here li + li { border-left: 1px solid var(--rule); }
+.start-here a { display: grid; gap: 8px; height: 100%; padding: 6px 28px 6px 0; color: var(--text); text-decoration: none; }
+.start-here li + li a { padding-left: 28px; }
+.start-here b { font: 700 19px/1.25 var(--ui); color: var(--white); }
+.start-here a:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--heart); }
+.start-here span { color: var(--dim); font-size: 15.5px; }
+@media (max-width: 760px) {
+  .start-here ul { grid-template-columns: minmax(0, 1fr); }
+  .start-here li + li { border-left: 0; border-top: 1px solid var(--rule); }
+  .start-here a, .start-here li + li a { padding: 16px 0; }
+}

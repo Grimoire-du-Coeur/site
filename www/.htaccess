@@ -148,7 +148,7 @@ AddDefaultCharset UTF-8
     # Pages HTML : revérifiées à chaque visite (réponse 304 légère si rien n'a changé).
     # Les images, CSS et JS ont une empreinte ?v=… dans leur adresse : quand un fichier change,
     # son adresse change, donc le cache d'un an de Cloudflare et des navigateurs ne bloque jamais une mise à jour.
-    <FilesMatch "\.(html|xml|txt|webmanifest)$">
+    <FilesMatch "\.(html|xml|txt|webmanifest)$|^sw\.js$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
 

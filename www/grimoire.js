@@ -420,6 +420,7 @@
             <p class="status ${s.cls}">${s.label}</p>
             <dl class="specs">${specs.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
           <p class="notes">${esc(it.notes || "Pas encore de description pour cette œuvre.")}</p>
+          <a class="sheet-page" href="jeux/${slug}/${location.protocol === "file:" ? "index.html" : ""}"><b>Voir la page complète</b><span>La version française en détail, où la trouver, et les autres œuvres de la série.</span></a>
           ${(it.versions || []).length ? `<p class="links-label">Traductions disponibles</p><ul class="versions">${it.versions.map(v => `<li><a href="${esc(v.url)}" ${ext}><span class="v-top"><b>${esc(v.label)}</b><span>${esc(v.year)} · ${esc(v.state)}</span></span><span class="v-by">par ${esc(v.by)}</span><span class="v-txt">${esc(v.text)}</span></a></li>`).join("")}</ul>` : ""}
           ${ml || it.readOnlineUrl || it.forumUrl || wiki ? `<div class="link-row">
             ${ml ? `<a class="btn btn-heart" href="${esc(ml.url)}" ${ml.local ? "" : ext}>${esc(ml.label)}</a>` : ""}
@@ -428,8 +429,7 @@
             ${wiki ? `<a class="btn btn-line" href="${esc(wiki)}" ${ext}>${wikiLabel}</a>` : ""}
           </div>` : ""}
           ${stores.length ? `<p class="links-label">${streaming ? "Où le regarder" : "Où l'acheter"}</p><div class="link-row">${stores.map(st => `<a class="btn btn-line" href="${esc(st.url)}" ${ext}>${ICONS[st.icon] ? `<img src="${ICONS[st.icon]}" alt="" width="18" height="18">` : ""}${esc(st.name)}</a>`).join("")}</div>` : ""}
-          <div class="link-row">
-            <a class="btn btn-line" href="jeux/${slug}/">Page complète</a>
+          <div class="link-row sheet-tools">
             <button class="btn btn-line ${isFav(slug) ? "is-on" : ""}" type="button" data-fav aria-pressed="${isFav(slug)}">${isFav(slug) ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
             <button class="btn btn-quiet" type="button" data-share>Copier le lien de la fiche</button>
           </div>

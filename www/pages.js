@@ -7,14 +7,21 @@
   /* site ouvert directement depuis le disque (file://) : un lien vers un dossier (« p2is/ », « ./ »)
      afficherait la liste des fichiers ; on vise son index.html. En ligne, rien ne change. */
   if (location.protocol === "file:") {
-    document.addEventListener("click", e => {
-      const a = e.target.closest("a[href]");
-      if (!a) return;
-      const href = a.getAttribute("href");
-      if (/^[a-z]+:|^\/\//i.test(href) || href.startsWith("#")) return;
+    const fix = a => {
+      const href = a && a.getAttribute("href");
+      if (!href || /^[a-z]+:|^\/\//i.test(href) || href.startsWith("#")) return;
       const [path, hash] = href.split("#");
       if (path === "" || path.endsWith("/")) a.setAttribute("href", path + "index.html" + (hash !== undefined ? "#" + hash : ""));
-    }, true);
+    };
+    // tous les liens dès le chargement (clic du milieu, « ouvrir dans un nouvel onglet ») ;
+    // puis ceux ajoutés plus tard (fiches du catalogue) au moment où on les vise
+    $$("a[href]").forEach(fix);
+    ["click", "auxclick", "contextmenu", "mousedown"].forEach(t => document.addEventListener(t, e => fix(e.target.closest("a[href]")), true));
+  }
+
+  /* site installable : le service worker garde les pages vues et le patcher pour le hors-ligne */
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
 
   /* menu mobile */
@@ -124,26 +131,46 @@
      les chiffres écrits au moment de sa génération. */
   const lps = $$("[data-suivi]");
   if (lps.length) addEventListener("load", () => setTimeout(() => {
-    const nb = s => s.replace(/\D/g, "") * 1;
     const fmt = n => n.toLocaleString("fr-FR");
+    const pc = x => (Number.isInteger(x) ? String(x) : x.toFixed(1).replace(".", ",")) + "\u202f%";
     const esc2 = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    [...new Set(lps.map(el => el.dataset.suivi))].forEach(repo => {
-      fetch(`https://raw.githubusercontent.com/${repo}/main/SUIVI.md`).then(r => r.ok ? r.text() : "").then(md => {
-        const block = (md.split("```text")[1] || "").split("```")[0];
-        const rows = block.split("\n").map(l => l.trim().match(/^(\S.*?)\s{2,}[█░]+\s+(\d+)\s*%\s+([\d\s\u202f\u00a0]+?)\s*\/\s*([\d\s\u202f\u00a0]+?)\s+(\S.*)$/))
-          .filter(Boolean).map(m => ({ name: m[1].trim(), pct: +m[2], done: nb(m[3]), total: nb(m[4]), unit: m[5].trim() }));
+    const parse = {
+      md: src => {
+        const nb = s => s.replace(/\D/g, "") * 1;
+        return (src.split("```text")[1] || "").split("```")[0].split("\n")
+          .map(l => l.trim().match(/^(\S.*?)\s{2,}[█░]+\s+(\d+)\s*%\s+([\d\s\u202f\u00a0]+?)\s*\/\s*([\d\s\u202f\u00a0]+?)\s+(\S.*)$/))
+          .filter(Boolean).map(m => ({ name: m[1].trim(), pct: +m[2], txt: `${fmt(nb(m[3]))} / ${fmt(nb(m[4]))} ${m[5].trim()}` }));
+      },
+      svg: src => {
+        const doc = new DOMParser().parseFromString(src, "image/svg+xml");
+        const t = [...doc.querySelectorAll("text")].map(e => e.textContent.trim());
+        const rows = [];
+        for (let i = 2; i + 2 < t.length; i += 3) {
+          let name = t[i].split("·")[0].split("—").pop().trim();
+          rows.push({ name: name.charAt(0).toUpperCase() + name.slice(1), pct: parseFloat(t[i + 2].replace(",", ".")), txt: `${fmt(t[i + 1].replace(/\D/g, "") * 1)} entrées` });
+        }
+        const m = (doc.documentElement.getAttribute("aria-label") || "").match(/(\d+) entr\S+ sur (\d+)/);
+        if (m) rows.push({ name: "Total", pct: Math.floor(m[1] * 1000 / m[2]) / 10, txt: `${fmt(+m[1])} / ${fmt(+m[2])} entrées` });
+        return rows;
+      }
+    };
+    const FILE = { md: "SUIVI.md", svg: "docs/assets/progression-sombre.svg" };
+    [...new Set(lps.map(el => el.dataset.suivi + "|" + el.dataset.kind))].forEach(k => {
+      const [repo, kind] = k.split("|");
+      fetch(`https://raw.githubusercontent.com/${repo}/main/${FILE[kind]}`).then(r => r.ok ? r.text() : "").then(src => {
+        const rows = src ? parse[kind](src) : [];
         if (!rows.length) return;
         const total = rows.find(r => r.name.toLowerCase() === "total"), parts = rows.filter(r => r !== total);
         lps.filter(el => el.dataset.suivi === repo).forEach(el => {
           if (el.classList.contains("compact")) {
             const r = total || parts[0];
-            el.querySelector(".lp-head").innerHTML = `<b>Avancement : ${r.pct} %</b><span>${fmt(r.done)} / ${fmt(r.total)} ${esc2(r.unit)}</span>`;
+            el.querySelector(".lp-head").innerHTML = `<b>Avancement : ${pc(r.pct)}</b><span>${esc2(r.txt)}</span>`;
             el.querySelector(".lp-bar i").style.width = r.pct + "%";
             return;
           }
-          el.querySelector("ul").innerHTML = parts.map(r => `<li><span class="lp-name">${esc2(r.name)}</span><span class="lp-bar"><i style="width:${r.pct}%"></i></span><span class="lp-pct">${r.pct} %</span><span class="lp-n">${fmt(r.done)} / ${fmt(r.total)} ${esc2(r.unit)}</span></li>`).join("");
-          const t = el.querySelector(".lp-total");
-          if (t && total) t.innerHTML = `Total : <b>${total.pct} %</b>, ${fmt(total.done)} / ${fmt(total.total)} ${esc2(total.unit)}`;
+          el.querySelector("ul").innerHTML = parts.map(r => `<li><span class="lp-name">${esc2(r.name)}</span><span class="lp-bar"><i style="width:${r.pct}%"></i></span><span class="lp-pct">${pc(r.pct)}</span><span class="lp-n">${esc2(r.txt)}</span></li>`).join("");
+          const tl = el.querySelector(".lp-total");
+          if (tl && total) tl.innerHTML = `Total : <b>${pc(total.pct)}</b>, ${esc2(total.txt)}`;
         });
       }).catch(() => {});
     });

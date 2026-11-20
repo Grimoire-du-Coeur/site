@@ -55,7 +55,7 @@ const megatenData = [
     "subcategory": "Jeux Principaux Persona",
     "title": "Persona 4: Golden",
     "platform": "PS Vita, PC, PS4, NS, XB1, XSX",
-    "notes": "Le RPG culte d'Atlus bénéficie d'une histoire singulière en France : d'abord localisé bénévolement sur PlayStation Vita par l'équipe communautaire du Projet Golden via un patch français, le titre a ensuite bénéficié d'une localisation française officielle par SEGA / Atlus lors de sa réédition sur PC (Steam) et consoles modernes (PS4, Switch, Xbox).",
+    "notes": "À Inaba, petite ville de campagne, des meurtres inexpliqués coïncident avec la « Midnight Channel », une émission qui n'apparaît que les nuits de pluie, à minuit. Le héros, arrivé pour un an chez son oncle policier, découvre avec ses amis qu'on peut entrer dans les télévisions, et part sauver les victimes.",
     "traduction": "SEGA (Officielle) • Projet Golden (Patch PS Vita)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_Golden",
     "links": "https://traf.romhack.org/?p=patchs&pid=1334",
@@ -855,8 +855,8 @@ const megatenData = [
         "icon": "mangacollec"
       }
     ],
-    "developer": "Artiste / Mangaka",
-    "publisher": "Éditeur Officiel",
+    "developer": "Kazuaki Yanagisawa",
+    "publisher": "Ki-oon",
     "localization": "Éditions Ki-oon"
   },
   {
@@ -883,8 +883,8 @@ const megatenData = [
         "icon": "mangacollec"
       }
     ],
-    "developer": "Artiste / Mangaka",
-    "publisher": "Éditeur Officiel",
+    "developer": "Kazuaki Yanagisawa",
+    "publisher": "Ki-oon",
     "localization": "Éditions Ki-oon"
   },
   {

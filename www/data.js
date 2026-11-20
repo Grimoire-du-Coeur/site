@@ -386,7 +386,7 @@ const megatenData = [
     "subcategory": "Mangas & Comics Persona",
     "title": "Persona: Crime et Châtiment",
     "platform": "Manga",
-    "notes": "Dans la ville de Mikage-cho, les lycéens Kazumi et Naoya se retrouvent confrontés à la manifestation physique de leurs démons intérieurs à la suite d'un rituel interdit. Une adaptation manga sombre et captivante dessinée par Shiro Amano, explorant la psyché humaine et les fondations mythologiques de l'univers Persona. Retrouvez un dossier complet de présentation sur <a href=\"https://personafrance.fr/persona-crime-et-chatiment/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #ff4d5a; text-decoration: underline;\">Persona France</a>.",
+    "notes": "Dans la ville de Mikage-cho, les lycéens Kazumi et Naoya voient leurs démons intérieurs prendre forme après un rituel interdit. Un manga dessiné par Shiro Amano, publié en français par Delcourt. Persona France lui consacre un dossier complet.",
     "traduction": "Éditions Delcourt",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona:_Tsumi_to_Batsu",
     "links": "",

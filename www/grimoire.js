@@ -331,6 +331,7 @@
           </div>` : ""}
           ${stores.length ? `<p class="links-label">${streaming ? "Où le regarder" : "Où l'acheter"}</p><div class="link-row">${stores.map(st => `<a class="btn btn-line" href="${esc(st.url)}" ${ext}>${ICONS[st.icon] ? `<img src="${ICONS[st.icon]}" alt="" width="18" height="18">` : ""}${esc(st.name)}</a>`).join("")}</div>` : ""}
           <div class="link-row">
+            <a class="btn btn-line" href="jeux/${slug}/">Page complète</a>
             <button class="btn btn-line ${isFav(slug) ? "is-on" : ""}" type="button" data-fav aria-pressed="${isFav(slug)}">${isFav(slug) ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
             <button class="btn btn-quiet" type="button" data-share>Copier le lien de la fiche</button>
           </div>

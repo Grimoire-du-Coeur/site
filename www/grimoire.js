@@ -43,7 +43,7 @@
     smt5: "shin-megami-tensei-v-vengeance-fr", smtv: "shin-megami-tensei-v-vengeance-fr",
     "last-bible": "megami-tensei-gaiden-last-bible-fr", "soul-hackers-2": "soul-hackers-2-fr",
     metaphor: "metaphor-refantazio-fr", synchronicity: "shin-megami-tensei-synchronicity-prologue-pc-fr",
-    "smt-synchronicity": "shin-megami-tensei-synchronicity-prologue-pc-fr"
+    "smt-synchronicity": "shin-megami-tensei-synchronicity-prologue-pc-fr", p5x: "persona-5-the-phantom-x-fr"
   };
   function findByHash(h) {
     const k = fold(decodeURIComponent(String(h || "").replace(/^#/, ""))).trim();
@@ -198,12 +198,25 @@
   };
   let shown = []; // ordre affiché, pour précédent / suivant
 
+  const SEARCH_ALIASES = {
+    smt: "shin megami tensei", p2is: "persona 2 innocent sin", p2ep: "persona 2 eternal punishment",
+    p3p: "persona 3 portable", p3r: "persona 3 reload", p4g: "persona 4 golden",
+    p5r: "persona 5 royal", p5s: "persona 5 strikers", p5t: "persona 5 tactica",
+    p5x: "persona 5 the phantom x", pq: "persona q", pq2: "persona q2", dds: "digital devil"
+  };
   function matches(it) {
     if (filter === "favorites" ? !isFav(slugOf(it)) : (filter !== "all" && it.status !== filter)) return false;
     if (consoleF && !plats(it).includes(consoleF)) return false;
     if (!query) return true;
-    const hay = fold([it.title, it.originalTitle, it.series, it.subcategory, it.platform, platformText(it.platform, it.stores), it.author, it.developer, it.publisher, it.traduction, it.localization, it.notes, ...(it.versions || []).map(v => v.by)].join(" "));
-    return query.split(/\s+/).every(w => hay.includes(w));
+    const core = fold([it.title, it.originalTitle, it.series, it.subcategory, it.platform, platformText(it.platform, it.stores), it.author, it.developer, it.publisher, it.traduction, it.localization, ...(it.versions || []).map(v => v.by)].join(" "));
+    const coreWords = core.split(/[^a-z0-9]+/).filter(Boolean);
+    const noteWords = fold(it.notes || "").split(/[^a-z0-9]+/).filter(Boolean);
+    const tokens = query.split(/\s+/).flatMap(w => (SEARCH_ALIASES[w] || w).split(/\s+/)).map(w => w.replace(/[^a-z0-9]+/g, "")).filter(Boolean);
+    return tokens.every(w => {
+      if (w.length === 1) return coreWords.includes(w);
+      if (w.length === 2) return coreWords.some(cw => cw.startsWith(w));
+      return core.includes(w) || noteWords.some(nw => nw.startsWith(w));
+    });
   }
   const sid = name => "serie-" + fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const heart = '<svg class="fav" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-label="Dans vos favoris"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';

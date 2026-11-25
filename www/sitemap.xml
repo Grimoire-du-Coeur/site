@@ -59,6 +59,7 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-royal-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-scramble-the-phantom-strikers-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-tactica-fr.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-the-phantom-x-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-the-animation-the-day-breakers-vostfr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-the-animation-vostfr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-crime-et-chatiment-manga-fr.webp</image:loc></image:image>
@@ -182,6 +183,7 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-q2-new-cinema-labyrinth-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-scramble-the-phantom-strikers-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-tactica-fr.webp</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-the-phantom-x-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-4-arena-ultimax-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-3-dancing-moon-night-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-dancing-star-night-fr.webp</image:loc></image:image>
@@ -293,6 +295,12 @@
     <lastmod>2026-11-20</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-tactica-fr.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/jeux/persona-5-the-phantom-x-fr/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-5-the-phantom-x-fr.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/persona-4-arena-ultimax-fr/</loc>

@@ -588,6 +588,12 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://personalegrimoireducoeur.fr/iqc-covers/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-p5r.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://personalegrimoireducoeur.fr/kit-presse.html</loc>
     <lastmod>2026-11-20</lastmod>
     <priority>0.4</priority>

@@ -71,14 +71,19 @@
   <link rel="stylesheet" href="../site.min.css?v=5cf835f9">
   <style>
     .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
-    .guide-shot { display: block; border: 1px solid var(--rule); background: var(--ink); }
+    .guide-grid.modal-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+    .guide-shot { display: block; border: 1px solid var(--rule); background: var(--ink); cursor: zoom-in; }
     .guide-shot img { width: 100%; height: auto; display: block; }
     .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
     .guide-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
     .guide-num { width: 28px; height: 28px; border-radius: 50%; background: var(--heart); color: #fff; font: 700 14px/28px var(--ui); text-align: center; }
     .guide-list strong { color: var(--white); }
     .guide-list code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #17161a; padding: 1px 6px; border-radius: 2px; color: var(--white); }
-    @media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
+    .cover-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+    .cover-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .cover-list strong { color: var(--white); }
+    .cover-list span { color: var(--dim); font-size: 14.5px; }
+    @media (max-width: 860px) { .guide-grid, .guide-grid.modal-grid { grid-template-columns: minmax(0, 1fr); } .guide-grid.modal-grid .guide-shot { max-width: 420px; } }
   </style>
 </head>
 <body>
@@ -169,7 +174,7 @@
           <h2>Connecter Reloaded-II</h2>
           <p>Comment vérifier que l'outil est bien relié à Reloaded-II et que les dépendances sont prêtes.</p>
         </div>
-        <div class="guide-grid">
+        <div class="guide-grid modal-grid">
           <a class="guide-shot" href="../images/iqc-covers/ui-reloaded.webp" data-lb="iqc"><img src="../images/iqc-covers/ui-reloaded.webp" alt="Fenêtre Réglages du Covers Lab montrant l'état de Reloaded-II" loading="lazy" width="517" height="696"></a>
           <ol class="guide-list">
             <li><span class="guide-num">1</span><div><strong>Lien actif :</strong> les deux coches vertes <em>Reloaded-II trouvé</em> et <em>Mod relié à Reloaded-II</em> confirment que le mod est lié au dossier <code>Mods</code> de Reloaded-II (aucune copie manuelle à faire).</div></li>
@@ -186,7 +191,7 @@
           <h2>Configurer une cover &amp; exporter</h2>
           <p>Associer plusieurs jeux, remplacer la bande-son des openings et créer l'archive du mod.</p>
         </div>
-        <div class="guide-grid">
+        <div class="guide-grid modal-grid">
           <a class="guide-shot" href="../images/iqc-covers/ui-cover.webp" data-lb="iqc"><img src="../images/iqc-covers/ui-cover.webp" alt="Fenêtre Modifier une cover dans le Covers Lab" loading="lazy" width="517" height="696"></a>
           <ol class="guide-list">
             <li><span class="guide-num">1</span><div><strong>Multi-jeux :</strong> une même cover peut être liée à plusieurs jeux via les onglets du haut (recherche des musiques par nom ou ID).</div></li>
@@ -194,12 +199,31 @@
             <li><span class="guide-num">3</span><div><strong>Boucle audio :</strong> détectée automatiquement par l'outil, ou réglable à la main (ex. <code>0:12-2:45</code> ou <code>non</code>).</div></li>
           </ol>
         </div>
-        <div class="guide-grid" style="margin-top:48px">
+        <div class="guide-grid modal-grid" style="margin-top:48px">
           <a class="guide-shot" href="../images/iqc-covers/ui-export.webp" data-lb="iqc"><img src="../images/iqc-covers/ui-export.webp" alt="Fenêtre Exporter le mod dans le Covers Lab" loading="lazy" width="517" height="696"></a>
           <ol class="guide-list">
             <li><span class="guide-num">1</span><div><strong>Créer le zip :</strong> vérifiez le nom, la version et les crédits, puis cliquez sur <strong>Créer le zip</strong>. L'archive générée dans <code>data/publish/</code> contient les métadonnées Reloaded-II et ses dépendances.</div></li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <section class="band" id="covers">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Covers configurées</h2>
+          <p>Les 8 covers déclarées dans <code>covers.json</code> sur le dépôt, avec les vidéos YouTube correspondantes.</p>
+        </div>
+        <ul class="cover-list">
+          <li><div><strong>Life Will Change</strong> <span>— P5R (Life Will Change)</span></div><a href="https://www.youtube.com/watch?v=Z-zVLCdBzZA" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+          <li><div><strong>Your Affection</strong> <span>— P4G (Your Affection)</span></div><a href="https://www.youtube.com/watch?v=-Hx-kpe9po4" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+          <li><div><strong>Your Affection (Métal)</strong> <span>— P4G (Your Affection)</span></div><a href="https://www.youtube.com/watch?v=Fi5-e67IbnE" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+          <li><div><strong>Signs of Love</strong> <span>— P4G (Signs of Love)</span></div><a href="https://www.youtube.com/watch?v=MMhQiuX1hTs" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+          <li><div><strong>It's Going Down Now</strong> <span>— P3R (It's Going Down Now)</span></div><a href="https://www.youtube.com/watch?v=IiZ_qvOOE_4" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+          <li><div><strong>Aria of the Soul</strong> <span>— P3R, P3P, P5T (Aria of the Soul)</span></div><a href="https://www.youtube.com/watch?v=iONwHNysP48" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+          <li><div><strong>Burn My Dread -Last Battle-</strong> <span>— P3R, P3P (Burn My Dread -Last Battle-)</span></div><a href="https://www.youtube.com/watch?v=_-cKeDwmpm8" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+          <li><div><strong>Full Moon Full Life</strong> <span>— P3R</span></div><a href="https://www.youtube.com/watch?v=INKaq1IixY4" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
+        </ul>
       </div>
     </section>
 

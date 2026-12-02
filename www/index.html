@@ -666,14 +666,12 @@
 
     <section class="hero" id="accueil">
       <div class="hero-media">
-        <picture><source media="(max-width: 760px)" srcset="images/series/persona-p3r-mobile.webp?v=4bf3eef9" width="860" height="620"><img src="images/series/persona-p3r.webp?v=e8a8cbfd" srcset="images/series/m/persona-p3r-800.webp?v=541355a9 800w, images/series/persona-p3r.webp?v=e8a8cbfd 1920w" sizes="100vw" alt="Persona 3 Reload, illustration officielle" width="1920" height="620" fetchpriority="high"></picture>
-        <img data-src="images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125" alt="Persona 2: Innocent Sin, Maya Amano derrière des barbelés" width="1920" height="620" loading="lazy" decoding="async">
+        <picture><source media="(max-width: 760px)" srcset="images/series/m/persona-2-innocent-sin-hero-800.webp?v=e40f2d1b" width="800" height="533"><img src="images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125" srcset="images/series/m/persona-2-innocent-sin-hero-800.webp?v=e40f2d1b 800w, images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125 1920w" sizes="100vw" alt="Persona 2: Innocent Sin, Maya Amano derrière des barbelés" width="1920" height="620" fetchpriority="high"></picture>
+        <img data-src="images/series/persona-p3r.webp?v=e8a8cbfd" alt="Persona 3 Reload, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
         <img data-src="images/series/persona-p4g.webp?v=8ec045c2" alt="Persona 4 Golden, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
-        <img data-src="images/series/persona-5-hero.webp?v=1e64595c" alt="Persona 5, les Voleurs Fantômes devant Tokyo" width="1920" height="620" loading="lazy" decoding="async">
+        <img data-src="images/series/persona-p5r.webp?v=fdf2fc18" alt="Persona 5 Royal, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
         <img data-src="images/series/persona-2-eternal-punishment-hero.webp?v=71f7eb8d" alt="Persona 2: Eternal Punishment, illustration" width="1920" height="620" loading="lazy" decoding="async">
         <img data-src="images/series/persona-3-fes-hero.webp?v=bf1782ba" alt="Persona 3 FES, le héros et Yukari" width="1920" height="620" loading="lazy" decoding="async">
-        <img data-src="images/series/persona-4-golden-hero.webp?v=b27f65b5" alt="Persona 4 Golden, l'équipe d'enquête" width="1920" height="620" loading="lazy" decoding="async">
-        <img data-src="images/series/persona-p5r.webp?v=fdf2fc18" alt="Persona 5 Royal, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
       </div>
       <div class="wrap">
         <div>
@@ -825,7 +823,14 @@
       </article>
 
       <article class="feature">
-        <img class="bg" src="images/iqc-covers/thumbs/Z-zVLCdBzZA.webp" alt="" loading="lazy" decoding="async" width="1280" height="720" style="object-position:50% 35%">
+        <img class="bg" id="iqcCardBg" src="images/iqc-covers/thumbs/Z-zVLCdBzZA.webp" alt="" loading="lazy" decoding="async" width="1280" height="720" style="object-position:50% 35%">
+        <script>
+          (function () {
+            var ids = ["_xmnZBOSqXQ","d0rxFaeGnQQ","_-cKeDwmpm8","INKaq1IixY4","Z-zVLCdBzZA","iONwHNysP48","IiZ_qvOOE_4","Fi5-e67IbnE","MMhQiuX1hTs","-Hx-kpe9po4"];
+            var el = document.getElementById("iqcCardBg");
+            if (el) el.src = "images/iqc-covers/thumbs/" + ids[Math.floor(Math.random() * ids.length)] + ".webp";
+          })();
+        </script>
         <div class="wrap">
           <div>
             <h3>Covers FR dans Persona</h3>

@@ -43,6 +43,8 @@
   <!-- Polices et origines optimisées (Lighthouse Performance & Core Web Vitals) -->
   <link rel="preconnect" href="https://discord.com" crossorigin>
   <link rel="dns-prefetch" href="https://discord.com">
+  <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.min.css?v=5cf835f9">
 
     <!-- Données Structurées Schema.org pour Référencement Google Rich Snippets & Navigation Agentique -->
@@ -664,19 +666,17 @@
 
     <section class="hero" id="accueil">
       <div class="hero-media">
-        <picture><source media="(max-width: 760px)" srcset="images/series/persona-p3r-mobile.webp?v=4bf3eef9" width="860" height="620"><img src="images/series/persona-p3r.webp?v=e8a8cbfd" srcset="images/series/m/persona-p3r-800.webp?v=541355a9 800w, images/series/persona-p3r.webp?v=e8a8cbfd 1920w" sizes="100vw" alt="Persona 3 Reload, illustration officielle" width="1920" height="620" fetchpriority="high"></picture>
-        <img data-src="images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125" alt="Persona 2: Innocent Sin, Maya Amano derrière des barbelés" width="1920" height="620" loading="lazy" decoding="async">
+        <picture><source media="(max-width: 760px)" srcset="images/series/m/persona-2-innocent-sin-hero-800.webp?v=e40f2d1b" width="800" height="533"><img src="images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125" srcset="images/series/m/persona-2-innocent-sin-hero-800.webp?v=e40f2d1b 800w, images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125 1920w" sizes="100vw" alt="Persona 2: Innocent Sin, Maya Amano derrière des barbelés" width="1920" height="620" fetchpriority="high"></picture>
+        <img data-src="images/series/persona-p3r.webp?v=e8a8cbfd" alt="Persona 3 Reload, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
         <img data-src="images/series/persona-p4g.webp?v=8ec045c2" alt="Persona 4 Golden, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
-        <img data-src="images/series/persona-5-hero.webp?v=1e64595c" alt="Persona 5, les Voleurs Fantômes devant Tokyo" width="1920" height="620" loading="lazy" decoding="async">
+        <img data-src="images/series/persona-p5r.webp?v=fdf2fc18" alt="Persona 5 Royal, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
         <img data-src="images/series/persona-2-eternal-punishment-hero.webp?v=71f7eb8d" alt="Persona 2: Eternal Punishment, illustration" width="1920" height="620" loading="lazy" decoding="async">
         <img data-src="images/series/persona-3-fes-hero.webp?v=bf1782ba" alt="Persona 3 FES, le héros et Yukari" width="1920" height="620" loading="lazy" decoding="async">
-        <img data-src="images/series/persona-4-golden-hero.webp?v=b27f65b5" alt="Persona 4 Golden, l'équipe d'enquête" width="1920" height="620" loading="lazy" decoding="async">
-        <img data-src="images/series/persona-p5r.webp?v=fdf2fc18" alt="Persona 5 Royal, illustration officielle" width="1920" height="620" loading="lazy" decoding="async">
       </div>
       <div class="wrap">
         <div>
-          <h1 class="cut">Le Grimoire <br>du Cœur</h1>
-          <p class="lead"><strong>Persona et Shin Megami Tensei en français.</strong> Nos patchs de traduction FR (Persona 2: Innocent Sin, Persona 1 PSP, Jack Bros., SMT Synchronicity, Shin Megami Tensei II), et la liste complète des jeux, mangas, romans et animés Atlus que l'on peut lire ou jouer en français, officiels ou traduits par des fans.</p>
+          <h1>Le Grimoire <br>du Cœur</h1>
+          <p class="lead"><strong>Persona et Shin Megami Tensei en français.</strong> Nos patchs de traduction FR (Persona 2: Innocent Sin, Persona 1 PSP, Persona Q2, Jack Bros., SMT Synchronicity, Shin Megami Tensei II), et la liste complète des jeux, mangas, romans et animés Atlus que l'on peut lire ou jouer en français, officiels ou traduits par des fans.</p>
           <div class="actions">
             <a class="btn btn-heart" href="p2is/">Patch FR Persona 2: Innocent Sin</a>
             <a class="btn btn-line" href="#universo">Quels jeux Atlus existent en français ?</a>
@@ -767,6 +767,24 @@
       </article>
 
       <article class="feature">
+        <img class="bg soft" src="covers/persona-q2-new-cinema-labyrinth-fr.webp" alt="" loading="lazy" decoding="async" width="200" height="300">
+        <div class="wrap">
+          <div>
+            <h3>Persona Q2: New Cinema Labyrinth</h3>
+            <p class="meta"><span>Nintendo 3DS</span><span class="status" data-status-of="persona-q2-new-cinema-labyrinth-fr"></span></p>
+            <p class="credit">Traduit par <b>Tyron, Hamza &amp; Le Grimoire du Cœur</b></p>
+            <p class="syn">Les héros de Persona 3, 4 et 5 se retrouvent piégés dans un mystérieux cinéma. Chaque salle projette un film qui devient un labyrinthe à explorer, à cartographier soi-même au stylet comme dans Etrian Odyssey. Sorti en 2018 au Japon et en 2019 en Europe, uniquement en anglais : une fan-traduction française est en cours.</p>
+            <div class="actions">
+              <a class="btn btn-heart" href="https://github.com/Grimoire-du-Coeur/PQ2-FR-3DS" target="_blank" rel="noopener noreferrer">Suivre le projet sur GitHub</a>
+              <button class="btn btn-line" type="button" data-open="persona-q2-new-cinema-labyrinth-fr">Fiche du jeu</button>
+            </div>
+            <p class="feature-faq"><a href="jeux/persona-q2-new-cinema-labyrinth-fr/">Tout sur le jeu</a></p>
+          </div>
+          <button class="cover" type="button" data-open="persona-q2-new-cinema-labyrinth-fr" aria-label="Fiche de Persona Q2: New Cinema Labyrinth"><img src="covers/persona-q2-new-cinema-labyrinth-fr.webp" alt="Jaquette de Persona Q2: New Cinema Labyrinth" loading="lazy" width="200" height="300"></button>
+        </div>
+      </article>
+
+      <article class="feature">
         <img class="bg" src="images/series/synchronicity-jeu.webp?v=a3dd531d" srcset="images/series/m/synchronicity-jeu-800.webp?v=c432bc9d 800w, images/series/synchronicity-jeu.webp?v=a3dd531d 1280w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1280" height="720" style="object-position:60% 50%">
         <div class="wrap">
           <div>
@@ -805,17 +823,24 @@
       </article>
 
       <article class="feature">
-        <img class="bg" src="images/series/persona-p5r.webp?v=fdf2fc18" srcset="images/series/m/persona-p5r-800.webp?v=dede6a1e 800w, images/series/persona-p5r.webp?v=fdf2fc18 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1920" height="620" style="object-position:60% 30%">
+        <img class="bg" id="iqcCardBg" src="images/iqc-covers/thumbs/Z-zVLCdBzZA.webp" alt="" loading="lazy" decoding="async" width="1280" height="720" style="object-position:50% 35%">
+        <script>
+          (function () {
+            var ids = ["_xmnZBOSqXQ","d0rxFaeGnQQ","_-cKeDwmpm8","INKaq1IixY4","Z-zVLCdBzZA","iONwHNysP48","IiZ_qvOOE_4","Fi5-e67IbnE","MMhQiuX1hTs","-Hx-kpe9po4"];
+            var el = document.getElementById("iqcCardBg");
+            if (el) el.src = "images/iqc-covers/thumbs/" + ids[Math.floor(Math.random() * ids.length)] + ".webp";
+          })();
+        </script>
         <div class="wrap">
           <div>
-            <h3>IQC Covers - Persona</h3>
+            <h3>Covers FR dans Persona</h3>
             <p class="meta"><span>PC Windows (Reloaded-II)</span><span>P5R, P4G, P3R, P3P, P4AU, P5T, P5S</span></p>
             <p class="credit">Covers françaises d'<b>IQC</b> et <b>MegaTraducteur FR</b></p>
-            <p class="syn">Un mod PC pour Reloaded-II permettant de jouer avec les covers françaises d'IQC (dont MegaTraducteur FR fait partie) directement dans les jeux Persona, avec choix par musique, boucle audio et remplacement de la bande-son des openings.</p>
+            <p class="syn">Le mod Reloaded-II et l'outil Covers Lab pour jouer avec les covers françaises d'IQC et MegaTraducteur FR dans sept jeux Persona sur PC, connecter Reloaded-II en un clic, régler chaque piste et exporter le mod.</p>
             <div class="actions">
-              <a class="btn btn-heart" href="iqc-covers/">Page du projet</a>
+              <a class="btn btn-heart" href="iqc-covers/">Tutoriel &amp; téléchargement</a>
               <a class="btn btn-line" href="https://github.com/chenetulipe/megatraducteur-covers-persona" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a>
-              <a class="btn btn-line" href="partenaires.html">Partenaires IQC</a>
+              <a class="btn btn-line" href="partenaires.html">IQC &amp; MegaTraducteur FR</a>
             </div>
           </div>
         </div>

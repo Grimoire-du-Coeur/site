@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IQC Covers - Persona : mod PC Reloaded-II | Grimoire du Cœur</title>
-  <meta name="description" content="IQC Covers - Persona : un mod PC (Reloaded-II) permettant de jouer avec les covers françaises d'IQC et MegaTraducteur FR dans P5R, P4G, P3R, P3P, P4AU, P5T et P5S.">
+  <title>Covers FR dans Persona — IQC &amp; MegaTraducteur FR | Grimoire du Cœur</title>
+  <meta name="description" content="Mod PC Reloaded-II et outil Covers Lab pour jouer avec les covers françaises d'IQC et de MegaTraducteur FR dans P5R, P4G, P3R, P3P, P4AU, P5T et P5S.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://personalegrimoireducoeur.fr/iqc-covers/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
-  <meta property="og:title" content="IQC Covers - Persona : mod PC Reloaded-II | Grimoire du Cœur">
-  <meta property="og:description" content="Un mod PC (Reloaded-II) permettant de jouer avec les covers françaises d'IQC (dont MegaTraducteur FR fait partie) directement dans les jeux Persona.">
+  <meta property="og:title" content="Covers FR dans Persona — IQC &amp; MegaTraducteur FR | Grimoire du Cœur">
+  <meta property="og:description" content="Mod PC Reloaded-II et outil Covers Lab pour jouer avec les covers françaises d'IQC et de MegaTraducteur FR dans les jeux Persona.">
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/iqc-covers/">
-  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Le Grimoire du Cœur : Persona et Shin Megami Tensei en français">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/iqc-covers/thumbs/Z-zVLCdBzZA.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="IQC Covers - Persona : mod PC Reloaded-II | Grimoire du Cœur">
-  <meta name="twitter:description" content="Un mod PC (Reloaded-II) permettant de jouer avec les covers françaises d'IQC (dont MegaTraducteur FR fait partie) directement dans les jeux Persona.">
-  <meta name="twitter:image:alt" content="Le Grimoire du Cœur : Persona et Shin Megami Tensei en français">
-  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
+  <meta name="twitter:title" content="Covers FR dans Persona — IQC &amp; MegaTraducteur FR | Grimoire du Cœur">
+  <meta name="twitter:description" content="Mod PC Reloaded-II et outil Covers Lab pour jouer avec les covers françaises d'IQC et de MegaTraducteur FR dans les jeux Persona.">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/iqc-covers/thumbs/Z-zVLCdBzZA.webp">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg?v=b2542802">
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=a067cbff">
@@ -34,12 +32,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "IQC Covers - Persona",
+    "name": "IQC Covers - Persona (Covers Lab)",
     "operatingSystem": "PC Windows (Reloaded-II)",
     "applicationCategory": "GameApplication",
     "url": "https://personalegrimoireducoeur.fr/iqc-covers/",
     "codeRepository": "https://github.com/chenetulipe/megatraducteur-covers-persona",
-    "description": "Mod PC (Reloaded-II) permettant de jouer avec les covers françaises d'IQC (dont MegaTraducteur FR fait partie) directement dans les jeux Persona.",
+    "downloadUrl": "https://github.com/chenetulipe/megatraducteur-covers-persona/archive/refs/heads/main.zip",
+    "description": "Mod PC Reloaded-II et outil Covers Lab pour intégrer les covers françaises d'IQC et de MegaTraducteur FR dans Persona 5 Royal, Persona 4 Golden, Persona 3 Reload, Persona 3 Portable, Persona 4 Arena Ultimax, Persona 5 Tactica et Persona 5 Strikers.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -61,7 +60,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "IQC Covers - Persona",
+        "name": "Covers FR dans Persona",
         "item": "https://personalegrimoireducoeur.fr/iqc-covers/"
       }
     ]
@@ -70,6 +69,17 @@
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.min.css?v=5cf835f9">
+  <style>
+    .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+    .guide-shot { display: block; border: 1px solid var(--rule); background: var(--ink); }
+    .guide-shot img { width: 100%; height: auto; display: block; }
+    .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    .guide-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .guide-num { width: 28px; height: 28px; border-radius: 50%; background: var(--heart); color: #fff; font: 700 14px/28px var(--ui); text-align: center; }
+    .guide-list strong { color: var(--white); }
+    .guide-list code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #17161a; padding: 1px 6px; border-radius: 2px; color: var(--white); }
+    @media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -93,19 +103,102 @@
     </div>
   </header>
 
-  <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">IQC Covers - Persona</li></ol></div></nav>
+  <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Covers FR dans Persona</li></ol></div></nav>
   <main id="contenu">
     <section class="page-hero" style="--pc:#ff4d6d">
-      <img width="1920" height="620" src="../images/series/persona-p5r.webp?v=fdf2fc18" srcset="../images/series/m/persona-p5r-800.webp?v=dede6a1e 800w, ../images/series/persona-p5r.webp?v=fdf2fc18 1920w" sizes="100vw" alt="" style="object-position:60% 30%" fetchpriority="high">
+      <img id="iqcHeroBg" width="1280" height="720" src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp" alt="" style="object-position:50% 35%" fetchpriority="high">
+      <script>
+        (function () {
+          var ids = ["_xmnZBOSqXQ","d0rxFaeGnQQ","_-cKeDwmpm8","INKaq1IixY4","Z-zVLCdBzZA","iONwHNysP48","IiZ_qvOOE_4","Fi5-e67IbnE","MMhQiuX1hTs","-Hx-kpe9po4"];
+          var pick = ids[Math.floor(Math.random() * ids.length)];
+          var img = document.getElementById("iqcHeroBg");
+          if (img) img.src = "../images/iqc-covers/thumbs/" + pick + ".webp";
+        })();
+      </script>
       <div class="wrap">
         <div>
-          <h1>IQC Covers <br>- Persona</h1>
-          <p class="lead">Un mod PC pour <strong>Reloaded-II</strong> permettant de jouer avec les covers françaises d'<strong>IQC</strong> (dont <strong>MegaTraducteur FR</strong> fait partie) directement dans les jeux Persona.</p>
+          <h1>Covers FR <br>dans Persona</h1>
+          <p class="lead">Le mod PC <strong>Reloaded-II</strong> et l'outil <strong>Covers Lab</strong> pour intégrer les covers françaises d'<strong>IQC</strong> (dont <strong>MegaTraducteur FR</strong> fait partie) directement dans sept jeux Persona sur PC.</p>
           <div class="actions">
-            <a class="btn btn-heart" href="https://github.com/chenetulipe/megatraducteur-covers-persona" target="_blank" rel="noopener noreferrer">Dépôt du projet sur GitHub</a>
-            <a class="btn btn-line" href="../partenaires.html">Voir IQC et MegaTraducteur FR</a>
+            <a class="btn btn-heart" href="https://github.com/chenetulipe/megatraducteur-covers-persona/archive/refs/heads/main.zip">Télécharger le projet (.zip)</a>
+            <a class="btn btn-line" href="https://github.com/chenetulipe/megatraducteur-covers-persona" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a>
           </div>
-          <p class="facts"><span><b>7</b>jeux Persona compatibles</span><span><b>Reloaded-II</b>mod PC</span><span><b>3 modes</b>par musique / cover</span></p>
+          <p class="facts"><span><b>7</b>jeux Persona sur PC</span><span><b>Reloaded-II</b>dépendances auto</span><span><b>Covers Lab</b>interface locale</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="joueurs">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Installer le mod (joueurs)</h2>
+          <p>Pour jouer avec les covers dans Persona sans toucher à l'outil de création.</p>
+        </div>
+        <div class="prose">
+          <p>Glissez le <code>.zip</code> du mod directement dans la fenêtre de <strong>Reloaded-II</strong> : les dépendances nécessaires (<strong>BGME Framework</strong>, <strong>BGME Framework P3R</strong>, <strong>Universal Redirector</strong>, <strong>Ryo</strong>) sont téléchargées automatiquement par Reloaded-II. Activez ensuite le mod pour votre jeu.</p>
+          <p>Pour régler chaque cover, faites <strong>clic droit sur le mod → Configurer le mod</strong> et choisissez : <strong>Remplace l'originale</strong>, <strong>Aléatoire avec l'originale</strong> ou <strong>Désactivée</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="outil">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Utiliser le Covers Lab</h2>
+          <p>L'interface web locale pour ajouter des covers, convertir l'audio et fabriquer le mod. Cliquez sur une capture pour l'agrandir.</p>
+        </div>
+        <div class="prose" style="margin-bottom:28px">
+          <p>Téléchargez l'archive du dépôt, dézippez-la puis lancez <code>start.bat</code>. Au premier démarrage, tout s'installe tout seul dans <code>tools/</code> sans droits administrateur (Python si besoin, ffmpeg, VGAudio, vgmstream et le SDK .NET 8), puis l'interface s'ouvre dans le navigateur sur <code>http://127.0.0.1:8006</code>. Gardez la fenêtre noire ouverte pendant l'utilisation.</p>
+        </div>
+        <div class="guide-grid">
+          <a class="guide-shot" href="../images/iqc-covers/ui-accueil.webp" data-lb="iqc"><img src="../images/iqc-covers/ui-accueil.webp" alt="Interface principale du Covers Lab avec repères numérotés" loading="lazy" width="1024" height="640"></a>
+          <ol class="guide-list">
+            <li><span class="guide-num">1</span><div><strong>Liste des jeux :</strong> sélectionnez l'un des 7 jeux Persona pour voir ses covers et en ajouter avec <strong>+ Ajouter une cover</strong>.</div></li>
+            <li><span class="guide-num">2</span><div><strong>Fichier source :</strong> glissez un audio (<code>WAV</code>, <code>MP3</code>, <code>FLAC</code>…) sur la ligne. L'outil coupe les silences, cale le volume et convertit au format du jeu.</div></li>
+            <li><span class="guide-num">3</span><div><strong>Dans le jeu :</strong> choisissez <strong>Remplace</strong>, <strong>Aléatoire</strong> ou <strong>Désactivée</strong>. Le réglage est appliqué tout de suite dans Reloaded-II, même jeu lancé.</div></li>
+            <li><span class="guide-num">4</span><div><strong>Réglages :</strong> vérifiez que Reloaded-II est bien détecté et installez les dépendances manquantes.</div></li>
+            <li><span class="guide-num">5</span><div><strong>Exporter :</strong> générez le <code>.zip</code> final prêt à partager.</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="connexion">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Connecter Reloaded-II</h2>
+          <p>Comment vérifier que l'outil est bien relié à Reloaded-II et que les dépendances sont prêtes.</p>
+        </div>
+        <div class="guide-grid">
+          <a class="guide-shot" href="../images/iqc-covers/ui-reloaded.webp" data-lb="iqc"><img src="../images/iqc-covers/ui-reloaded.webp" alt="Fenêtre Réglages du Covers Lab montrant l'état de Reloaded-II" loading="lazy" width="517" height="696"></a>
+          <ol class="guide-list">
+            <li><span class="guide-num">1</span><div><strong>Lien actif :</strong> les deux coches vertes <em>Reloaded-II trouvé</em> et <em>Mod relié à Reloaded-II</em> confirment que le mod est lié au dossier <code>Mods</code> de Reloaded-II (aucune copie manuelle à faire).</div></li>
+            <li><span class="guide-num">2</span><div><strong>Jeu prêt :</strong> quand un jeu est configuré, il passe en vert (<em>Tout est installé, mod activé</em>). S'il manque une dépendance, un bouton <strong>Installer et activer</strong> la télécharge et active le mod pour ce jeu.</div></li>
+            <li><span class="guide-num">3</span><div><strong>Jeu absent :</strong> si un jeu affiche <em>Ajoute &lt;Jeu&gt; dans Reloaded-II (bouton « + »)</em>, ajoutez simplement l'exécutable du jeu dans Reloaded-II : il apparaîtra ici automatiquement.</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="cover-export">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Configurer une cover &amp; exporter</h2>
+          <p>Associer plusieurs jeux, remplacer la bande-son des openings et créer l'archive du mod.</p>
+        </div>
+        <div class="guide-grid">
+          <a class="guide-shot" href="../images/iqc-covers/ui-cover.webp" data-lb="iqc"><img src="../images/iqc-covers/ui-cover.webp" alt="Fenêtre Modifier une cover dans le Covers Lab" loading="lazy" width="517" height="696"></a>
+          <ol class="guide-list">
+            <li><span class="guide-num">1</span><div><strong>Multi-jeux :</strong> une même cover peut être liée à plusieurs jeux via les onglets du haut (recherche des musiques par nom ou ID).</div></li>
+            <li><span class="guide-num">2</span><div><strong>Opening (vidéo) :</strong> cochez la vidéo d'opening du jeu pour remplacer uniquement sa bande-son, sans réencodage de l'image.</div></li>
+            <li><span class="guide-num">3</span><div><strong>Boucle audio :</strong> détectée automatiquement par l'outil, ou réglable à la main (ex. <code>0:12-2:45</code> ou <code>non</code>).</div></li>
+          </ol>
+        </div>
+        <div class="guide-grid" style="margin-top:48px">
+          <a class="guide-shot" href="../images/iqc-covers/ui-export.webp" data-lb="iqc"><img src="../images/iqc-covers/ui-export.webp" alt="Fenêtre Exporter le mod dans le Covers Lab" loading="lazy" width="517" height="696"></a>
+          <ol class="guide-list">
+            <li><span class="guide-num">1</span><div><strong>Créer le zip :</strong> vérifiez le nom, la version et les crédits, puis cliquez sur <strong>Créer le zip</strong>. L'archive générée dans <code>data/publish/</code> contient les métadonnées Reloaded-II et ses dépendances.</div></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -114,11 +207,11 @@
       <div class="wrap">
         <div class="band-head">
           <h2>Jeux compatibles</h2>
-          <p>Le mod prend en charge sept jeux Persona sur PC.</p>
+          <p>Les sept jeux Persona pris en charge sur PC.</p>
         </div>
         <ul class="plain-list">
           <li><strong>Persona 5 Royal</strong> (P5R)</li>
-          <li><strong>Persona 4 Golden</strong> (P4G)</li>
+          <li><strong>Persona 4 Golden</strong> (P4G 64-bit)</li>
           <li><strong>Persona 3 Reload</strong> (P3R)</li>
           <li><strong>Persona 3 Portable</strong> (P3P)</li>
           <li><strong>Persona 4 Arena Ultimax</strong> (P4AU)</li>
@@ -128,48 +221,19 @@
       </div>
     </section>
 
-    <section class="band" id="fonctionnement">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Fonctionnement pour les joueurs</h2>
-          <p>Installation via Reloaded-II, choix par piste et gestion des openings.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Installation via Reloaded-II</h3>
-            <p>Glissez-déposez l'archive du mod dans <strong>Reloaded-II</strong>. Les dépendances (<strong>BGME Framework</strong> / <strong>Universal Redirector</strong>) sont gérées directement par Reloaded-II.</p>
-          </li>
-          <li>
-            <h3>Configuration par musique / cover</h3>
-            <p>Chaque musique ou cover peut être réglée indépendamment selon trois choix :</p>
-            <ul>
-              <li><strong>Remplacer l'originale</strong></li>
-              <li><strong>Aléatoire avec l'originale</strong></li>
-              <li><strong>Désactivée</strong></li>
-            </ul>
-          </li>
-          <li>
-            <h3>Boucle audio et openings</h3>
-            <p>Le mod prend en charge la <strong>boucle audio</strong> ainsi que le <strong>remplacement de la bande-son des vidéos d'opening</strong>, sans réencodage vidéo.</p>
-          </li>
-        </ol>
-        <p class="warn"><strong>Persona 5 Strikers (P5S) :</strong> le jeu se patche directement, avec sauvegarde de l'original.</p>
-      </div>
-    </section>
-
     <section class="band" id="createurs">
       <div class="wrap">
         <div class="band-head">
           <h2>IQC &amp; MegaTraducteur FR</h2>
-          <p>Les chaînes officielles des créateurs derrière les covers françaises intégrées au mod.</p>
+          <p>Les créateurs des covers françaises intégrées dans le mod.</p>
         </div>
         <div class="people">
           <article class="person">
             <img src="../images/partners/iqc.webp?v=de8a49d2" alt="IQC" loading="lazy" width="64" height="64">
             <div>
               <h3>IQC</h3>
-              <p class="role">Covers françaises</p>
-              <p>Collectif à l'origine des covers françaises intégrées dans le mod PC IQC Covers - Persona, avec MegaTraducteur FR.</p>
+              <p class="role">Collectif de covers françaises</p>
+              <p>Collectif qui publie des covers françaises de jeux vidéo (Persona 5, Persona 3, Yakuza 0…) sur YouTube et TikTok.</p>
               <p class="links"><a href="https://youtube.com/@iqc.musique?si=2pPHz4Bx4OyXvoLX" target="_blank" rel="noopener noreferrer">YouTube</a> <a href="https://www.tiktok.com/@i.q.cindividuquic?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok</a> <a href="https://discord.gg/MBjSR9khG2" target="_blank" rel="noopener noreferrer">Discord</a></p>
             </div>
           </article>
@@ -177,8 +241,8 @@
             <img src="../images/partners/megatraducteur-fr.webp?v=ae8751f9" alt="MegaTraducteur FR" loading="lazy" width="64" height="64">
             <div>
               <h3>MegaTraducteur FR</h3>
-              <p class="role">Covers françaises (membre d'IQC)</p>
-              <p>Membre d'IQC proposant des covers françaises de musiques de la série Persona sur sa chaîne YouTube.</p>
+              <p class="role">Covers françaises Persona (IQC)</p>
+              <p>Membre d'IQC. Il adapte et interprète en français les thèmes vocaux de Persona 3, Persona 4 et Persona 5 sur sa chaîne YouTube (<em>Life Will Change</em>, <em>It's Going Down Now</em>, <em>Full Moon Full Life</em>, <em>Your Affection</em>, <em>Signs Of Love</em>…).</p>
               <p class="links"><a href="https://www.youtube.com/@MegaTraducteurFR" target="_blank" rel="noopener noreferrer">YouTube</a></p>
             </div>
           </article>
@@ -201,7 +265,7 @@
           <li><a href="../p2is/patch-notes.html">Notes de version de Persona 2</a></li>
           <li><a href="../p1/">Traduction FR Persona 1 (PSP)</a></li>
           <li><a href="../#traductions">Jack Bros., Synchronicity, SMT II</a></li>
-          <li><a href="../iqc-covers/">IQC Covers - Persona</a></li>
+          <li><a href="../iqc-covers/">Covers FR dans Persona (IQC)</a></li>
           <li><a href="../faq.html">F.A.Q et installation</a></li>
           <li><a href="../patcher/">Patcher web (.xdelta, .ips)</a></li>
           <li><a href="../#universo">Universo Atlus FR</a></li>

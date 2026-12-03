@@ -68,7 +68,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=5cf835f9">
+  <link rel="stylesheet" href="../site.min.css?v=15fb2b2b">
   <style>
     .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
     .guide-grid.modal-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
@@ -76,13 +76,17 @@
     .guide-shot img { width: 100%; height: auto; display: block; }
     .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
     .guide-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
-    .guide-num { width: 28px; height: 28px; border-radius: 50%; background: var(--heart); color: #fff; font: 700 14px/28px var(--ui); text-align: center; }
+    .guide-num { font: 900 26px/1 var(--display); color: var(--heart); text-align: right; padding-top: 1px; }
     .guide-list strong { color: var(--white); }
     .guide-list code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #17161a; padding: 1px 6px; border-radius: 2px; color: var(--white); }
-    .cover-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-    .cover-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-    .cover-list strong { color: var(--white); }
-    .cover-list span { color: var(--dim); font-size: 14.5px; }
+    .yt-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 22px; }
+    .yt-grid a { display: block; color: var(--text); text-decoration: none; }
+    .yt-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); transition: opacity .2s; }
+    .yt-grid a:hover img { opacity: .8; }
+    .yt-grid strong { display: block; margin-top: 10px; color: var(--white); font-size: 16.5px; }
+    .yt-grid a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+    .yt-grid span { color: var(--dim); font-size: 14.5px; }
+    #iqcHeroBg { transition: opacity .7s ease; }
     @media (max-width: 860px) { .guide-grid, .guide-grid.modal-grid { grid-template-columns: minmax(0, 1fr); } .guide-grid.modal-grid .guide-shot { max-width: 420px; } }
   </style>
 </head>
@@ -112,23 +116,15 @@
   <main id="contenu">
     <section class="page-hero" style="--pc:#ff4d6d">
       <img id="iqcHeroBg" width="1280" height="720" src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp" alt="" style="object-position:50% 35%" fetchpriority="high">
-      <script>
-        (function () {
-          var ids = ["_xmnZBOSqXQ","d0rxFaeGnQQ","_-cKeDwmpm8","INKaq1IixY4","Z-zVLCdBzZA","iONwHNysP48","IiZ_qvOOE_4","Fi5-e67IbnE","MMhQiuX1hTs","-Hx-kpe9po4"];
-          var pick = ids[Math.floor(Math.random() * ids.length)];
-          var img = document.getElementById("iqcHeroBg");
-          if (img) img.src = "../images/iqc-covers/thumbs/" + pick + ".webp";
-        })();
-      </script>
+      <script>(function(){var ids=["_xmnZBOSqXQ","d0rxFaeGnQQ","_-cKeDwmpm8","INKaq1IixY4","Z-zVLCdBzZA","iONwHNysP48","IiZ_qvOOE_4","Fi5-e67IbnE","MMhQiuX1hTs","-Hx-kpe9po4"],el=document.getElementById("iqcHeroBg");if(!el)return;var b="../images/iqc-covers/thumbs/",i=Math.floor(Math.random()*ids.length);el.src=b+ids[i]+".webp";if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;setInterval(function(){var j=Math.floor(Math.random()*(ids.length-1));i=j>=i?j+1:j;var n=new Image();n.src=b+ids[i]+".webp";n.decode().then(function(){el.style.opacity=0;setTimeout(function(){el.src=n.src;el.style.opacity=""},700)},function(){})},8000)})()</script>
       <div class="wrap">
         <div>
           <h1>Covers FR <br>dans Persona</h1>
-          <p class="lead">Le mod PC <strong>Reloaded-II</strong> et l'outil <strong>Covers Lab</strong> pour intégrer les covers françaises d'<strong>IQC</strong> (dont <strong>MegaTraducteur FR</strong> fait partie) directement dans sept jeux Persona sur PC.</p>
+          <p class="lead">Entendre <em>Life Will Change</em> ou <em>Full Moon Full Life</em> chantées en français pendant la partie. Les reprises d'<strong>IQC</strong> et de <strong>MegaTraducteur FR</strong> remplacent les chansons d'origine dans les jeux Persona sur PC, grâce à un mod <strong>Reloaded-II</strong>.</p>
           <div class="actions">
             <a class="btn btn-heart" href="https://github.com/chenetulipe/megatraducteur-covers-persona/archive/refs/heads/main.zip">Télécharger le projet (.zip)</a>
             <a class="btn btn-line" href="https://github.com/chenetulipe/megatraducteur-covers-persona" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a>
           </div>
-          <p class="facts"><span><b>7</b>jeux Persona sur PC</span><span><b>Reloaded-II</b>dépendances auto</span><span><b>Covers Lab</b>interface locale</span></p>
         </div>
       </div>
     </section>
@@ -136,11 +132,12 @@
     <section class="band" id="joueurs">
       <div class="wrap">
         <div class="band-head">
-          <h2>Installer le mod (joueurs)</h2>
-          <p>Pour jouer avec les covers dans Persona sans toucher à l'outil de création.</p>
+          <h2>Installer le mod</h2>
+          <p>Pour jouer avec les covers. Pas besoin de l'outil de création plus bas.</p>
         </div>
         <div class="prose">
           <p>Glissez le <code>.zip</code> du mod directement dans la fenêtre de <strong>Reloaded-II</strong> : les dépendances nécessaires (<strong>BGME Framework</strong>, <strong>BGME Framework P3R</strong>, <strong>Universal Redirector</strong>, <strong>Ryo</strong>) sont téléchargées automatiquement par Reloaded-II. Activez ensuite le mod pour votre jeu.</p>
+          <p>Le mod marche avec <strong>Persona 5 Royal</strong>, <strong>Persona 4 Golden</strong> (version 64 bits), <strong>Persona 3 Reload</strong>, <strong>Persona 3 Portable</strong>, <strong>Persona 4 Arena Ultimax</strong>, <strong>Persona 5 Tactica</strong> et <strong>Persona 5 Strikers</strong>, dans leurs versions PC.</p>
           <p>Pour régler chaque cover, faites <strong>clic droit sur le mod → Configurer le mod</strong> et choisissez : <strong>Remplace l'originale</strong>, <strong>Aléatoire avec l'originale</strong> ou <strong>Désactivée</strong>.</p>
         </div>
       </div>
@@ -211,36 +208,18 @@
     <section class="band" id="covers">
       <div class="wrap">
         <div class="band-head">
-          <h2>Covers configurées</h2>
-          <p>Les 8 covers déclarées dans <code>covers.json</code> sur le dépôt, avec les vidéos YouTube correspondantes.</p>
+          <h2>Les covers du mod</h2>
+          <p>Huit chansons pour l'instant. Cliquez pour les écouter sur YouTube.</p>
         </div>
-        <ul class="cover-list">
-          <li><div><strong>Life Will Change</strong> <span>— P5R (Life Will Change)</span></div><a href="https://www.youtube.com/watch?v=Z-zVLCdBzZA" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-          <li><div><strong>Your Affection</strong> <span>— P4G (Your Affection)</span></div><a href="https://www.youtube.com/watch?v=-Hx-kpe9po4" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-          <li><div><strong>Your Affection (Métal)</strong> <span>— P4G (Your Affection)</span></div><a href="https://www.youtube.com/watch?v=Fi5-e67IbnE" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-          <li><div><strong>Signs of Love</strong> <span>— P4G (Signs of Love)</span></div><a href="https://www.youtube.com/watch?v=MMhQiuX1hTs" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-          <li><div><strong>It's Going Down Now</strong> <span>— P3R (It's Going Down Now)</span></div><a href="https://www.youtube.com/watch?v=IiZ_qvOOE_4" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-          <li><div><strong>Aria of the Soul</strong> <span>— P3R, P3P, P5T (Aria of the Soul)</span></div><a href="https://www.youtube.com/watch?v=iONwHNysP48" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-          <li><div><strong>Burn My Dread -Last Battle-</strong> <span>— P3R, P3P (Burn My Dread -Last Battle-)</span></div><a href="https://www.youtube.com/watch?v=_-cKeDwmpm8" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-          <li><div><strong>Full Moon Full Life</strong> <span>— P3R</span></div><a href="https://www.youtube.com/watch?v=INKaq1IixY4" target="_blank" rel="noopener noreferrer">Écouter sur YouTube</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="band" id="jeux">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Jeux compatibles</h2>
-          <p>Les sept jeux Persona pris en charge sur PC.</p>
-        </div>
-        <ul class="plain-list">
-          <li><strong>Persona 5 Royal</strong> (P5R)</li>
-          <li><strong>Persona 4 Golden</strong> (P4G 64-bit)</li>
-          <li><strong>Persona 3 Reload</strong> (P3R)</li>
-          <li><strong>Persona 3 Portable</strong> (P3P)</li>
-          <li><strong>Persona 4 Arena Ultimax</strong> (P4AU)</li>
-          <li><strong>Persona 5 Tactica</strong> (P5T)</li>
-          <li><strong>Persona 5 Strikers</strong> (P5S)</li>
+        <ul class="yt-grid">
+          <li><a href="https://www.youtube.com/watch?v=Z-zVLCdBzZA" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Life Will Change</strong><span>Persona 5 Royal</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=-Hx-kpe9po4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/-Hx-kpe9po4.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Your Affection</strong><span>Persona 4 Golden</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Fi5-e67IbnE" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/Fi5-e67IbnE.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Your Affection (version métal)</strong><span>Persona 4 Golden</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=MMhQiuX1hTs" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/MMhQiuX1hTs.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Signs of Love</strong><span>Persona 4 Golden</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=IiZ_qvOOE_4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/IiZ_qvOOE_4.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>It's Going Down Now</strong><span>Persona 3 Reload</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=iONwHNysP48" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/iONwHNysP48.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Aria of the Soul</strong><span>Persona 3 Reload, Persona 3 Portable, Persona 5 Tactica</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=_-cKeDwmpm8" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/_-cKeDwmpm8.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Burn My Dread -Last Battle-</strong><span>Persona 3 Reload, Persona 3 Portable</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=INKaq1IixY4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/INKaq1IixY4.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Full Moon Full Life</strong><span>Persona 3 Reload</span></a></li>
         </ul>
       </div>
     </section>

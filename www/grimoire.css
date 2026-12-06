@@ -651,3 +651,19 @@ html { scrollbar-color: #3a3940 #000; }
   .duo .duo-wide .duo-bg { width: 100%; }
   .duo-wide::before { background: linear-gradient(0deg, #000 30%, rgba(0,0,0,.78) 70%, rgba(0,0,0,.55) 100%); }
 }
+/* V14 : une grande série n'affiche que ses 12 premières œuvres sur l'accueil */
+.series.folded .entry.more, .series.folded .sub.more { display: none; }
+.fold-btn { margin-top: 34px; }
+/* V14 : les quatre petits projets prennent moins de place que P2 et P1 */
+.feature.small { min-height: 64svh; }
+.feature.small h3 { font-size: clamp(36px, 4.6vw, 64px); }
+.feature.small .wrap { padding: clamp(44px, 7vh, 80px) 0 clamp(32px, 5vh, 56px); }
+.feature.small .cover { width: clamp(130px, 12vw, 180px); }
+.feature.small .shots, .feature.small .shots-caption { display: none; }
+/* V14 (Impeccable) : pas de mot seul en fin de paragraphe, titres équilibrés, surfaces du navigateur aux couleurs du site */
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+::selection { background: var(--heart); color: #fff; }
+html { scrollbar-color: #3a383f var(--black); accent-color: var(--heart); }
+input, textarea { caret-color: var(--heart); }
+#traductions > .feature.small { contain-intrinsic-size: auto 620px; }

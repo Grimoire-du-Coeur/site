@@ -221,6 +221,17 @@
   const sid = name => "serie-" + fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const heart = '<svg class="fav" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-label="Dans vos favoris"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 
+  const opened = new Set();
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-unfold]");
+    if (!b) return;
+    const sec = document.getElementById(b.dataset.unfold);
+    opened.add(b.dataset.unfold);
+    if (sec) sec.classList.remove("folded");
+    const f = sec && sec.querySelector(".entry.more");
+    b.remove();
+    if (f) f.focus({ preventScroll: true });
+  });
   function renderCatalog() {
     const list = ITEMS.filter(matches);
     const narrowed = !!query || filter !== "all" || !!consoleF;
@@ -267,11 +278,16 @@
       jump.innerHTML = `<li class="pick-empty">Le tri ${sortMode === "az" ? "de A à Z" : "par statut"} est actif. Choisissez « Par série » dans « Trier » pour retrouver les séries.</li>`;
       return;
     }
+    // accueil moins long : une grande série montre ses 12 premières œuvres, le reste derrière un bouton
+    // (tout s'affiche dès qu'on cherche ou filtre, et une série ouverte le reste jusqu'au rechargement)
+    const FOLD = 12;
     groups.forEach((subs, series) => {
       const m = seriesOf(series), id = sid(series);
       const count = [...subs.values()].reduce((a, b) => a + b.length, 0);
+      const fold = !narrowed && count > FOLD + 2 && !opened.has(id);
+      let n = 0;
       opts += `<li><button type="button" data-jump="${id}" style="--sc:${m.color}"><span>${esc(series)}</span><span class="n">${count}</span></button></li>`;
-      html += `<section class="series" id="${id}" style="--sc:${m.color}" aria-labelledby="${id}-t">
+      html += `<section class="series${fold ? " folded" : ""}" id="${id}" style="--sc:${m.color}" aria-labelledby="${id}-t">
         <div class="series-banner">
           ${m.img ? `<img src="${m.img}" alt="" loading="lazy" decoding="async"${m.pixel ? ' class="pixel"' : ""} style="object-position:${m.pos || "50% 50%"}">` : ""}
           <div class="wrap">
@@ -285,10 +301,12 @@
         </div>
         <div class="wrap series-body">`;
       subs.forEach((items, sub) => {
-        html += `<div class="sub">${subs.size > 1 ? `<h4>${esc(sub)}</h4>` : ""}<div class="grid">`;
-        items.forEach(it => { html += entry(it); });
+        const first = n;
+        html += `<div class="sub${fold && first >= FOLD ? " more" : ""}">${subs.size > 1 ? `<h4>${esc(sub)}</h4>` : ""}<div class="grid">`;
+        items.forEach(it => { html += fold && n >= FOLD ? entry(it).replace('class="entry"', 'class="entry more"') : entry(it); n++; });
         html += `</div></div>`;
       });
+      if (fold) html += `<button class="btn btn-line fold-btn" type="button" data-unfold="${id}" aria-expanded="false">Voir les ${count} œuvres de ${esc(series)}</button>`;
       html += `</div></section>`;
     });
     shown = [];

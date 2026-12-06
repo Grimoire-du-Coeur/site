@@ -1,0 +1,133 @@
+---
+name: Le Grimoire du Cœur
+description: Persona et Shin Megami Tensei en français, sur fond noir, avec de grandes illustrations
+colors:
+  black: "#000000"
+  ink: "#0c0c0d"
+  white: "#ffffff"
+  text: "#e8e5de"
+  dim: "#a3a09a"
+  faint: "#8f8c86"
+  rule: "#26252a"
+  heart: "#e2243f"
+  heart-hover: "#c41730"
+  status-official: "#ffffff"
+  status-done: "#e3b341"
+  status-wip: "#ff4d64"
+typography:
+  display:
+    fontFamily: "Zen Old Mincho, Georgia, serif"
+    fontSize: "clamp(46px, 8.6vw, 132px)"
+    fontWeight: 900
+    lineHeight: 0.92
+    letterSpacing: "-0.02em"
+  heading:
+    fontFamily: "Zen Old Mincho, Georgia, serif"
+    fontSize: "clamp(28px, 3.4vw, 44px)"
+    fontWeight: 900
+    lineHeight: 1.05
+  body:
+    fontFamily: "Zen Kaku Gothic New, Segoe UI, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "Zen Kaku Gothic New, Segoe UI, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 700
+rounded:
+  none: "0px"
+  btn: "2px"
+  icon: "18px"
+spacing:
+  pad: "clamp(16px, 4vw, 56px)"
+  band: "clamp(64px, 9vw, 128px)"
+  wrap: "1280px"
+components:
+  button-primary:
+    backgroundColor: "{colors.heart}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.btn}"
+    padding: "12px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.heart-hover}"
+  button-line:
+    backgroundColor: "transparent"
+    textColor: "{colors.white}"
+    rounded: "{rounded.btn}"
+    padding: "12px 20px"
+---
+
+# Design System: Le Grimoire du Cœur
+
+## Overview
+
+Inspiré du site NERV Archives (Evangelion) : noir pur, très grande typographie à empattements, et une grande illustration officielle par jeu ou par série quand on descend. Le style plaît à chenetulipe : on l'affine, on ne le remplace pas. Le travail consiste à enlever ce qui fait « IA », pas à changer d'univers.
+
+## Colors
+
+### Primary
+- **Rouge du cœur** `#e2243f` : action principale (un seul bouton plein par bloc), fan-trads en cours, favoris, sélection de texte. Jamais en décor.
+
+### Neutral
+- Fond **noir pur** `#000`, surfaces `#0c0c0d`, filets `#26252a`.
+- Texte `#e8e5de`, secondaire `#a3a09a`, tertiaire `#8f8c86` (le minimum lisible sur noir).
+
+### Named Rules
+- **Une couleur par série** (`--sc`), tirée de ses jeux : elle souligne le nom de la série et l'encadré au survol d'une jaquette. Jamais sur un mot isolé d'un grand titre.
+- **Pas de bleu** comme couleur d'interface.
+
+## Typography
+
+- **Zen Old Mincho 900** pour les titres : énorme (jusqu'à 132 px), serré, sur une ou deux lignes équilibrées (`text-wrap: balance`).
+- **Zen Kaku Gothic New** 400 / 700 pour tout le reste. 16 px, interligne 1,65, 75 caractères par ligne au plus, pas de mot seul en fin de paragraphe (`text-wrap: pretty`).
+- Polices hébergées sur le site, avec des polices de repli calibrées pour que la page ne saute pas au chargement.
+
+### Named Rules
+- Pas d'étiquette en capitales au-dessus des titres, pas de mot en couleur ou en italique dans un grand titre.
+- Pas de gros chiffre avec petite légende : un chiffre s'écrit dans une phrase.
+
+## Layout
+
+- Contenu dans `.wrap` (1280 px max, marges `clamp(16px, 4vw, 56px)`).
+- Grandes bandes séparées par un filet (`.band`), titre à gauche, phrase d'intro à droite (`.band-head`).
+- Blocs projet (`.feature`) : illustration plein cadre, texte à gauche, jaquette à droite. Les deux projets phares (Persona 2, Persona 1) en grand, les autres en version compacte (`.feature.small`).
+- Sur téléphone : l'illustration passe en bandeau au-dessus du texte, jamais cachée derrière ; cadrée sur les personnages.
+
+## Elevation & Depth
+
+Aucune ombre décorative. La profondeur vient des dégradés noirs posés sur les illustrations (de gauche à droite et de bas en haut) pour garder le texte lisible. Seule la jaquette d'un bloc projet porte une ombre longue et douce. Effet de flou réservé à l'en-tête.
+
+## Shapes
+
+Angles presque droits : 2 px sur les boutons, 0 sur les images. Seules les icônes de communauté (Discord, PersonaDLE, IQC) sont arrondies (18 px).
+
+## Components
+
+### Buttons
+- `.btn-heart` : fond rouge, texte blanc gras, un seul par bloc.
+- `.btn-line` : contour fin blanc, fond transparent.
+
+### Navigation
+En-tête noir fixe, liens simples ; menu en panneau sur téléphone.
+
+### Listes
+Listes à filets (une ligne fine entre chaque élément) plutôt que des cartes : versions, œuvres de `/jeux/`, chemins de fichiers.
+
+### Catalogue (Universo Atlus)
+Grille de jaquettes 2:3 sous un grand bandeau par série. Sur l'accueil, une grande série montre 12 œuvres puis un bouton « Voir les N œuvres ».
+
+## Do's and Don'ts
+
+### Do:
+- Mettre une vraie illustration du jeu (SteamGridDB, Steam, wikis) en fond, recadrée sur les personnages.
+- Écrire « Nouveau » comme un mot en couleur après le titre.
+- Tirer au sort les illustrations qui tournent (accueil, covers), dès la première image.
+- Passer `python tools/finition.py` puis `python tools/verifier_liens.py` après chaque retouche.
+
+### Don't:
+- Pas de cartes à fond gris avec une barre de couleur sur un côté.
+- Pas de pastilles ni de badges colorés posés sur les images ; pas de pastilles rondes numérotées.
+- Pas de barres d'avancement sur l'accueil.
+- Pas de jaquette floutée en guise de fond.
+- Pas de texte japonais décoratif, pas de grille de quatre cartes identiques, pas de points médians entre les infos.

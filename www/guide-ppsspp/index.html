@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jouer à un jeu PSP traduit avec PPSSPP | Grimoire du Cœur</title>
+  <meta name="description" content="Installer PPSSPP sur PC, Android, iPhone ou Steam Deck, appliquer un patch français, régler l'émulateur et poser le pack de textures : le guide pas à pas pour Persona 1 et Persona 2.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://personalegrimoireducoeur.fr/guide-ppsspp/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
+  <meta property="og:title" content="Jouer à un jeu PSP traduit avec PPSSPP | Grimoire du Cœur">
+  <meta property="og:description" content="Installer PPSSPP sur PC, Android, iPhone ou Steam Deck, appliquer un patch français, régler l'émulateur et poser le pack de textures : le guide pas à pas pour Persona 1 et Persona 2.">
+  <meta property="og:url" content="https://personalegrimoireducoeur.fr/guide-ppsspp/">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="620">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jouer à un jeu PSP traduit avec PPSSPP | Grimoire du Cœur">
+  <meta name="twitter:description" content="Installer PPSSPP sur PC, Android, iPhone ou Steam Deck, appliquer un patch français, régler l'émulateur et poser le pack de textures : le guide pas à pas pour Persona 1 et Persona 2.">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg?v=b2542802">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=a067cbff">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png?v=9c0756f1">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png?v=03a84b69">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png?v=01bdcdf5">
+  <link rel="manifest" href="../favicon/site.webmanifest?v=fd3c805c">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Jouer à un jeu PSP traduit en français avec PPSSPP",
+    "description": "Installer PPSSPP sur PC, Android, iPhone ou Steam Deck, appliquer un patch français, régler l'émulateur et poser le pack de textures : le guide pas à pas pour Persona 1 et Persona 2.",
+    "url": "https://personalegrimoireducoeur.fr/guide-ppsspp/",
+    "inLanguage": "fr",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "PPSSPP"
+      },
+      {
+        "@type": "HowToTool",
+        "name": "Patcher web du Grimoire du Cœur"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Installer PPSSPP",
+        "text": "Téléchargez PPSSPP sur ppsspp.org (Windows, macOS, Linux) ou dans le magasin d'applications de votre téléphone."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Préparer le jeu",
+        "text": "Copiez votre propre UMD en .iso, puis appliquez le patch .xdelta avec le patcher web."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Lancer le jeu",
+        "text": "Dans PPSSPP, onglet Jeux, ouvrez le dossier qui contient l'ISO traduite et lancez-la."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Régler l'émulateur",
+        "text": "Moteur graphique Vulkan ou OpenGL, résolution 2x à 4x, remplacement des textures activé."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Poser le pack de textures",
+        "text": "Pour Persona 2, copiez le pack HD dans PSP/TEXTURES/ULES01557 : il affiche les accents."
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://personalegrimoireducoeur.fr/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guide PPSSPP",
+        "item": "https://personalegrimoireducoeur.fr/guide-ppsspp/"
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.min.css?v=ba55a470">
+  <style>
+    .guide-hero > img { object-position: 60% 30%; }
+    .steps-sm > li::before { font-size: clamp(48px, 5vw, 72px); }
+    .table-paths { width: 100%; border-collapse: collapse; margin: 8px 0 0; font-size: 15.5px; }
+    .table-paths th, .table-paths td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .table-paths th { color: var(--white); font-weight: 700; white-space: nowrap; }
+    .table-paths td code { word-break: break-all; }
+    @media (max-width: 560px) { .table-paths, .table-paths tbody, .table-paths tr, .table-paths th, .table-paths td { display: block; } .table-paths th { white-space: normal; padding-bottom: 2px; border-bottom: 0; } .table-paths td { padding-top: 0; } }
+    .soon { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 0; margin: 0; color: var(--text); font-size: 17px; }
+    @media (max-width: 900px) { .steps-sm { grid-template-columns: minmax(0, 1fr); } .steps-sm > li + li { padding-left: 0; border-left: 0; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Persona : Le Grimoire du Cœur, accueil"><img src="../images/logo.svg?v=b2542802" alt="Logo du Grimoire du Cœur" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="Navigation principale">
+        <a href="../#traductions">Nos patchs FR</a>
+        <a href="../#universo">Universo Atlus</a>
+        <a href="../#communaute">Discord</a>
+        <a href="../patcher/">Patcher web</a>
+        <a href="../faq.html">F.A.Q</a>
+        <a href="../partenaires.html">Partenaires</a>
+        <a href="../changelog.html">Changelog</a>
+        <a class="nav-icon" href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub du Grimoire du Cœur" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav-icon-label">GitHub</span></a>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Guide PPSSPP</li></ol></div></nav>
+  <main id="contenu">
+    <section class="page-hero guide-hero">
+      <img width="1920" height="620" src="../images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125" alt="" fetchpriority="high">
+      <div class="wrap">
+        <div>
+          <h1>Jouer en français <br>avec PPSSPP</h1>
+          <p class="lead">PPSSPP est l'émulateur PSP gratuit qui fait tourner nos traductions de <strong>Persona 2: Innocent Sin</strong> et de <strong>Persona 1</strong> sur PC, téléphone ou Steam Deck. Ce guide va de l'installation jusqu'à la première sauvegarde.</p>
+          <div class="actions">
+            <a class="btn btn-heart" href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">Télécharger PPSSPP</a>
+            <a class="btn btn-line" href="../patcher/">Patcher web</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="etapes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Les trois étapes</h2>
+          <p>Il faut votre propre copie du jeu : le site ne fournit ni ISO ni ROM, et le Discord non plus.</p>
+        </div>
+        <ol class="steps steps-sm">
+          <li>
+            <h3>Installer PPSSPP</h3>
+            <p>Sur <a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">ppsspp.org</a> pour Windows, macOS et Linux. Sur téléphone, dans le Play Store ou l'App Store. Sur Steam Deck, en Flatpak depuis Discover.</p>
+            <p>La version gratuite suffit. PPSSPP Gold est la même, payée pour soutenir son créateur.</p>
+          </li>
+          <li>
+            <h3>Préparer le jeu</h3>
+            <p>Copiez votre UMD en <code>.iso</code> avec une PSP modifiée (<a href="../faq.html">la F.A.Q explique comment</a>). Un fichier <code>.cso</code> ne marche pas : décompressez-le d'abord.</p>
+            <p>Déposez l'ISO et le patch <code>.xdelta</code> sur le <a href="../patcher/">patcher web</a> : il fabrique l'ISO en français, sans rien envoyer sur Internet.</p>
+          </li>
+          <li>
+            <h3>Lancer le jeu</h3>
+            <p>Dans PPSSPP, onglet <strong>Jeux</strong>, ouvrez le dossier où se trouve l'ISO traduite, puis cliquez sur sa jaquette.</p>
+            <p>Gardez l'ISO d'origine de côté : chaque nouvelle version du patch s'applique sur elle, pas sur l'ISO déjà traduite.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="versions">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>La bonne version du jeu</h2>
+          <p>Un patch ne s'applique qu'à une version précise. Sinon, le patcher refuse avec une erreur de somme de contrôle.</p>
+        </div>
+        <table class="table-paths">
+          <tr><th scope="row">Persona 2: Innocent Sin</th><td>Version européenne, <code>ULES-01557</code>. <a href="../p2is/">Le patch</a></td></tr>
+          <tr><th scope="row">Persona 1 (Shin Megami Tensei: Persona)</th><td>Version américaine, <code>ULUS-10432</code>. <a href="../p1/">La traduction</a></td></tr>
+        </table>
+        <p class="prose" style="margin-top:18px">Pour lire l'identifiant de votre copie : clic droit sur le jeu dans PPSSPP, puis <strong>Informations</strong>.</p>
+      </div>
+    </section>
+
+    <section class="band" id="reglages">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Les réglages</h2>
+          <p>Tout se trouve dans <strong>Paramètres</strong>, depuis l'écran d'accueil de PPSSPP.</p>
+        </div>
+        <div class="prose">
+          <p><strong>Moteur graphique</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir.</p>
+          <p><strong>Résolution de rendu</strong> : 2x à 4x PSP selon la puissance de la machine. Sur un téléphone modeste, restez à 2x.</p>
+          <p><strong>Remplacer les textures</strong> : à activer pour Persona 2 (dans <strong>Outils</strong>, <strong>Outils de développement</strong>). C'est ce qui affiche les accents.</p>
+          <p><strong>Mettre les textures en cache dans la RAM</strong> : activé, pour éviter les ralentissements avec le pack HD.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="textures">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Le pack de textures</h2>
+          <p>Indispensable pour Persona 2 : la police d'origine n'a pas d'accents, le pack les ajoute. Pour Persona 1, le pack HD de Ryuubu est facultatif.</p>
+        </div>
+        <p class="prose">Le dossier s'appelle <code>ULES01557</code>, sans tiret, et se place dans le dossier <code>TEXTURES</code> de PPSSPP :</p>
+        <table class="table-paths">
+          <tr><th scope="row">Windows (zip)</th><td><code>ppsspp/memstick/PSP/TEXTURES/ULES01557/</code></td></tr>
+          <tr><th scope="row">Windows (installeur)</th><td><code>Documents/PPSSPP/PSP/TEXTURES/ULES01557/</code></td></tr>
+          <tr><th scope="row">Android</th><td><code>Mémoire interne/PSP/TEXTURES/ULES01557/</code></td></tr>
+          <tr><th scope="row">Linux, Steam Deck</th><td><code>~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/PSP/TEXTURES/ULES01557/</code></td></tr>
+        </table>
+        <p class="prose" style="margin-top:18px">Redémarrez PPSSPP après avoir copié le pack. Si des lettres japonaises apparaissent à la place des accents (« oぢ » au lieu de « où »), le pack n'est pas lu : vérifiez le nom du dossier et l'option « Remplacer les textures ».</p>
+      </div>
+    </section>
+
+    <section class="band" id="sauvegardes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Les sauvegardes</h2>
+          <p>Elles sont dans <code>PSP/SAVEDATA</code>, à côté du dossier des textures.</p>
+        </div>
+        <div class="prose">
+          <p>Une sauvegarde reste valable d'une version du patch à l'autre. Une partie commencée sur la version anglaise européenne continue aussi en français.</p>
+          <p>Le dossier se copie tel quel entre PPSSPP, une PSP et une PS Vita. Une sauvegarde de la version américaine de Persona 2, en revanche, n'est pas reconnue par la version européenne.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="problemes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Si ça ne marche pas</h2>
+          <p>Les trois cas qu'on voit le plus souvent sur le Discord.</p>
+        </div>
+        <div class="prose">
+          <p><strong>Le jeu est en anglais</strong> : c'est l'ancienne ISO qui a été lancée. Le patcher crée un nouveau fichier, c'est lui qu'il faut ouvrir.</p>
+          <p><strong>Écran noir au lancement</strong> : changez de moteur graphique (Vulkan ou OpenGL) dans les paramètres.</p>
+          <p><strong>Le patcher refuse le jeu</strong> : la version n'est pas la bonne, ou l'ISO a déjà été modifiée. Repartez d'une copie propre de la version indiquée plus haut.</p>
+          <p>Pour le reste, <a href="../faq.html">la F.A.Q</a> répond à près de cent questions, et le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> a un salon d'entraide.</p>
+        </div>
+        <p class="soon" style="margin-top:40px">Des tutoriels vidéo jeu par jeu, filmés par chenetulipe, arrivent sur la page <a href="../videos.html">Vidéos</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img class="foot-logo" src="../images/logo.svg?v=b2542802" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
+      </div>
+      <div>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="../p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="../p2is/patch-notes.html">Notes de version de Persona 2</a></li>
+          <li><a href="../p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="../#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="../iqc-covers/">Covers FR dans Persona (IQC)</a></li>
+          <li><a href="../faq.html">F.A.Q et installation</a></li>
+          <li><a href="../guide-ppsspp/">Guide PPSSPP (jeux PSP)</a></li>
+          <li><a href="../patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="../#universo">Universo Atlus FR</a></li>
+          <li><a href="../jeux/">Toutes les œuvres</a></li>
+          <li><a href="../videos.html">Vidéos</a></li>
+          <li><a href="../partenaires.html">Partenaires</a></li>
+          <li><a href="../kit-presse.html">Kit presse</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
+          <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
+        </ul>
+      </div>
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
+    </div>
+  </footer>
+  <script src="../pages.min.js?v=7c28e127" defer></script>
+</body>
+</html>

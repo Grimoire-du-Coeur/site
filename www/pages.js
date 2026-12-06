@@ -27,11 +27,18 @@
   /* menu mobile */
   const toggle = $("#navToggle"), nav = $("#siteNav");
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
+    const icon = toggle.querySelector("path");
+    const setMenu = open => {
+      nav.classList.toggle("open", open);
+      document.documentElement.classList.toggle("nav-open", open);  // la page dessous ne défile plus
       toggle.setAttribute("aria-expanded", open);
-    });
-    nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
+      toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+      if (icon) icon.setAttribute("d", open ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16");
+    };
+    toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); } });
+    matchMedia("(min-width: 1101px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
   }
 
   /* illustrations suivantes de l'accueil : chargées après la page, pour ne pas retarder la première */
@@ -273,7 +280,14 @@
     openHash();
     const links = $$(".faq-side a");
     const obs = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+      if (!e.isIntersecting) return;
+      // la catégorie a son lien (#persona-2-…) ; sinon on allume celui du jeu qui la contient (#persona-1)
+      const g = e.target.closest(".faq-group");
+      const href = links.some(a => a.getAttribute("href") === "#" + e.target.id) ? "#" + e.target.id : g ? "#" + g.id : "";
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === href));
+      // sur téléphone, la rangée de sections défile pour garder la section en cours visible
+      const on = links.find(a => a.classList.contains("on")), row = on && on.closest("ol");
+      if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 16, behavior: "smooth" });
     }), { rootMargin: "-35% 0px -60% 0px" });
     cats.forEach(c => obs.observe(c));
   }

@@ -667,3 +667,32 @@ h1, h2, h3, h4 { text-wrap: balance; }
 html { scrollbar-color: #3a383f var(--black); accent-color: var(--heart); }
 input, textarea { caret-color: var(--heart); }
 #traductions > .feature.small { contain-intrinsic-size: auto 620px; }
+/* Menu sur téléphone : plein écran, grands liens, la page dessous ne bouge plus */
+.nav .nav-m { display: none; }
+@media (max-width: 1100px) {
+  .nav { inset: var(--top-h) 0 auto 0; height: calc(100vh - var(--top-h)); height: calc(100dvh - var(--top-h)); max-height: none; padding: 4px var(--pad) calc(28px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+  .nav a { font: 900 23px/1.2 var(--display); color: var(--text); padding: 15px 0; }
+  .nav .nav-m { display: block; }
+  .nav .nav-icon { font: 400 16px var(--ui); color: var(--dim); }
+  .nav .nav-discord { font: 700 16px var(--ui); color: var(--white); margin-top: 22px; padding: 14px; }
+  html.nav-open { overflow: hidden; }
+  .nav-toggle[aria-expanded="true"] { border-color: var(--white); }
+}
+/* Catalogue sur téléphone : 3 jaquettes par rangée, bandeaux plus bas, barre d'outils sur deux lignes */
+@media (max-width: 760px) {
+  #seriesPick { order: 2; }
+  .filters { order: 3; flex: 1 1 0; }
+  .feedback { order: 4; }
+  .series-banner { min-height: 40svh; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; }
+  .entry { gap: 6px; }
+  .entry .t { font-size: 14px; line-height: 1.25; }
+  .entry .p, .entry .status { font-size: 12.5px; }
+  .entry .fav { top: 5px; right: 5px; }
+  .nocover { font-size: 15px; padding: 8px; }
+}
+/* une série visée par un lien s'affiche sous la barre de recherche collée en haut, pas dessous */
+#universo-catalog .series { scroll-margin-top: 66px; }
+@media (max-width: 760px) { #universo-catalog .series { scroll-margin-top: 120px; } }

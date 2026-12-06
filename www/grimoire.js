@@ -280,7 +280,7 @@
     }
     // accueil moins long : une grande série montre ses 12 premières œuvres, le reste derrière un bouton
     // (tout s'affiche dès qu'on cherche ou filtre, et une série ouverte le reste jusqu'au rechargement)
-    const FOLD = 12;
+    const FOLD = matchMedia("(max-width: 480px)").matches ? 9 : 12;  // 3 rangées de 3 sur téléphone
     groups.forEach((subs, series) => {
       const m = seriesOf(series), id = sid(series);
       const count = [...subs.values()].reduce((a, b) => a + b.length, 0);
@@ -358,8 +358,7 @@
     const b = e.target.closest("[data-jump]");
     if (!b) return;
     seriesPick.close();
-    const el = document.getElementById(b.dataset.jump);
-    if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    stickTo(document.getElementById(b.dataset.jump));
   });
   // consoles et supports, du plus courant au plus rare
   const consoleCounts = new Map();
@@ -487,7 +486,11 @@
     };
     $$("[data-go]", sheet).forEach(b => b.onclick = () => b.dataset.go && openSheet(bySlug[b.dataset.go]));
 
-    if (updateHash) try { history.replaceState(null, "", "#" + slug); } catch (e) {}
+    // la fiche ajoute une étape à l'historique : le bouton « retour » du téléphone la ferme au lieu de quitter le site
+    if (updateHash) try {
+      if (sheetEntry) history.replaceState({ sheet: 1 }, "", "#" + slug);
+      else { history.pushState({ sheet: 1 }, "", "#" + slug); sheetEntry = true; }
+    } catch (e) {}
     sheet.setAttribute("aria-hidden", "false");
     sheet.classList.add("open");
     scrim.classList.add("open");
@@ -495,17 +498,23 @@
     $(".sheet-scroll", sheet).scrollTop = 0;
     $("[data-close]", sheet).focus({ preventScroll: true });
   }
-  function closeSheet() {
+  function closeSheet(fromBack) {
     if (!current) return;
     current = null;
     sheet.classList.remove("open");
     sheet.setAttribute("aria-hidden", "true");
     scrim.classList.remove("open");
     document.documentElement.classList.remove("locked");
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (sheetEntry) {
+      sheetEntry = false;
+      skipHash = true; setTimeout(() => { skipHash = false; }, 300);  // le retour change l'adresse : on ne redéfile pas
+      if (fromBack !== true) history.back();
+    } else try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
   }
-  scrim.addEventListener("click", closeSheet);
+  let sheetEntry = false, skipHash = false;
+  addEventListener("popstate", () => { if (current && sheetEntry) closeSheet(true); });
+  scrim.addEventListener("click", () => closeSheet());
   document.addEventListener("keydown", e => {
     if (!current) return;
     if (e.key === "Escape") { closeSheet(); return; }
@@ -530,20 +539,35 @@
     if (f) { if (f.dataset.filterTo === "reset") clearSearch(); setFilter("all"); }
   });
 
+  /* Aller à une partie de l'accueil et y rester : les blocs au-dessus prennent leur vraie hauteur
+     en s'affichant (images, catalogue), ce qui faisait arriver 2 000 px trop haut sur téléphone.
+     On recale la cible tant que la page bouge, et on arrête dès que le visiteur touche l'écran. */
+  function stickTo(el) {
+    if (!el) return;
+    let done = false;
+    const align = () => { if (!done) el.scrollIntoView({ block: "start" }); };
+    const ro = new ResizeObserver(align);
+    const end = () => { done = true; ro.disconnect(); };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(t => addEventListener(t, end, { once: true, passive: true }));
+    setTimeout(end, 3000);
+    ro.observe(document.body);
+    align();
+  }
+
   function fromHash() {
     const it = findByHash(location.hash);
     if (it) { openSheet(it, { updateHash: false }); return; }
     // lien vers une série (#serie-…) alors qu'un filtre ou un tri la cache : on remet tout à zéro, puis on y va
-    const h = location.hash.slice(1);
-    if (!/^serie-/.test(h) || document.getElementById(h)) return;
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && document.getElementById(h)) { stickTo(document.getElementById(h)); return; }
+    if (!/^serie-/.test(h)) return;
     closeSheet();
     clearSearch(); filter = "all";
     $$("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
     setOpts({ sort: "series", cons: "" });
-    const el = document.getElementById(h);
-    if (el) el.scrollIntoView();
+    stickTo(document.getElementById(h));
   }
-  addEventListener("hashchange", fromHash);
+  addEventListener("hashchange", () => { if (!skipHash) fromHash(); });
 
   // compatibilité avec les autres pages (index.html#synchronicity) et l'ancien code
   window.openGameModal = title => {

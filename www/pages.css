@@ -410,3 +410,11 @@ a.entry:hover .t { text-decoration: underline; }
 .warn, .guide-list > li > div { max-width: 75ch; }
 .band-head h2 { overflow-wrap: anywhere; hyphens: auto; }
 #faqSearch::placeholder { color: var(--dim); }
+/* F.A.Q sur téléphone : recherche et sections restent en haut pendant la lecture */
+@media (max-width: 900px) {
+  .faq-side { position: sticky; top: var(--top-h); z-index: 20; background: var(--black); margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad) 4px; border-bottom: 1px solid var(--rule); }
+  .faq-side input { margin-bottom: 10px; padding: 9px 12px; }
+  .faq-side ol { padding-bottom: 8px; scrollbar-width: none; }
+  .faq-side a.on { color: var(--white); border-color: var(--heart); }
+  .faq-layout [id] { scroll-margin-top: 130px; }
+}

@@ -97,7 +97,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=ba55a470">
+  <link rel="stylesheet" href="../site.min.css?v=1adeef21">
   <style>
     .guide-hero > img { object-position: 60% 30%; }
     .steps-sm > li::before { font-size: clamp(48px, 5vw, 72px); }
@@ -106,6 +106,15 @@
     .table-paths th { color: var(--white); font-weight: 700; white-space: nowrap; }
     .table-paths td code { word-break: break-all; }
     @media (max-width: 560px) { .table-paths, .table-paths tbody, .table-paths tr, .table-paths th, .table-paths td { display: block; } .table-paths th { white-space: normal; padding-bottom: 2px; border-bottom: 0; } .table-paths td { padding-top: 0; } }
+    .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 8px; }
+    .guide-shot { display: block; border: 1px solid var(--rule); background: var(--ink); cursor: zoom-in; }
+    .guide-shot img { width: 100%; height: auto; display: block; }
+    .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    .guide-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .guide-num { font: 900 26px/1 var(--display); color: var(--heart); text-align: right; padding-top: 1px; }
+    .guide-list strong { color: var(--white); }
+    .guide-cap { margin: 10px 0 0; color: var(--dim); font-size: 14.5px; }
+    @media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
     .soon { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 0; margin: 0; color: var(--text); font-size: 17px; }
     @media (max-width: 900px) { .steps-sm { grid-template-columns: minmax(0, 1fr); } .steps-sm > li + li { padding-left: 0; border-left: 0; } }
   </style>
@@ -123,6 +132,7 @@
         <a href="../#universo">Universo Atlus</a>
         <a href="../#communaute">Discord</a>
         <a href="../patcher/">Patcher web</a>
+        <a class="nav-m" href="../guide-ppsspp/">Guide PPSSPP</a>
         <a href="../faq.html">F.A.Q</a>
         <a href="../partenaires.html">Partenaires</a>
         <a href="../changelog.html">Changelog</a>
@@ -167,10 +177,14 @@
           </li>
           <li>
             <h3>Lancer le jeu</h3>
-            <p>Dans PPSSPP, onglet <strong>Jeux</strong>, ouvrez le dossier où se trouve l'ISO traduite, puis cliquez sur sa jaquette.</p>
+            <p>Dans PPSSPP, cliquez sur <strong>Charger…</strong> et choisissez l'ISO traduite. Le jeu reste ensuite dans l'onglet <strong>Récemment</strong>.</p>
             <p>Gardez l'ISO d'origine de côté : chaque nouvelle version du patch s'applique sur elle, pas sur l'ISO déjà traduite.</p>
           </li>
         </ol>
+        <div class="guide-grid" style="margin-top:56px">
+          <a class="guide-shot" href="../images/guide-ppsspp/accueil.webp?v=0afb85d9" data-lb="ppsspp"><img src="../images/guide-ppsspp/accueil.webp?v=0afb85d9" alt="Écran d'accueil de PPSSPP : Charger, l'onglet Récemment et Paramètres" loading="lazy" width="960" height="570"></a>
+          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Charger…</strong> ouvre l'ISO traduite, celle que le patcher vient de créer.</div></li><li><span class="guide-num">2</span><div>Le jeu reste dans <strong>Récemment</strong> : un clic le lance, un clic droit ouvre sa fiche (appui long sur téléphone).</div></li><li><span class="guide-num">3</span><div><strong>Paramètres</strong> mène aux réglages expliqués plus bas.</div></li></ol>
+        </div>
       </div>
     </section>
 
@@ -184,7 +198,11 @@
           <tr><th scope="row">Persona 2: Innocent Sin</th><td>Version européenne, <code>ULES-01557</code>. <a href="../p2is/">Le patch</a></td></tr>
           <tr><th scope="row">Persona 1 (Shin Megami Tensei: Persona)</th><td>Version américaine, <code>ULUS-10432</code>. <a href="../p1/">La traduction</a></td></tr>
         </table>
-        <p class="prose" style="margin-top:18px">Pour lire l'identifiant de votre copie : clic droit sur le jeu dans PPSSPP, puis <strong>Informations</strong>.</p>
+        <p class="prose" style="margin-top:28px">Pour lire l'identifiant de votre copie, faites un clic droit sur sa jaquette dans PPSSPP (appui long sur téléphone) : sa fiche s'ouvre.</p>
+        <div class="guide-grid">
+          <a class="guide-shot" href="../images/guide-ppsspp/infos.webp?v=8c8dbfd5" data-lb="ppsspp"><img src="../images/guide-ppsspp/infos.webp?v=8c8dbfd5" alt="Fiche de Persona 2: Innocent Sin dans PPSSPP, avec l'identifiant ULES01557" loading="lazy" width="960" height="570"></a>
+          <ol class="guide-list"><li><span class="guide-num">1</span><div>L'identifiant : <code>ULES01557</code> pour Persona 2 en version européenne. Avec un autre identifiant, le patch ne s'applique pas.</div></li><li><span class="guide-num">2</span><div><strong>Paramètres du jeu</strong> : des réglages pour ce jeu seulement, sans changer ceux des autres.</div></li></ol>
+        </div>
       </div>
     </section>
 
@@ -194,12 +212,11 @@
           <h2>Les réglages</h2>
           <p>Tout se trouve dans <strong>Paramètres</strong>, depuis l'écran d'accueil de PPSSPP.</p>
         </div>
-        <div class="prose">
-          <p><strong>Moteur graphique</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir.</p>
-          <p><strong>Résolution de rendu</strong> : 2x à 4x PSP selon la puissance de la machine. Sur un téléphone modeste, restez à 2x.</p>
-          <p><strong>Remplacer les textures</strong> : à activer pour Persona 2 (dans <strong>Outils</strong>, <strong>Outils de développement</strong>). C'est ce qui affiche les accents.</p>
-          <p><strong>Mettre les textures en cache dans la RAM</strong> : activé, pour éviter les ralentissements avec le pack HD.</p>
+        <div class="guide-grid">
+          <a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=f3a1616e" data-lb="ppsspp"><img src="../images/guide-ppsspp/reglages.webp?v=f3a1616e" alt="Paramètres de PPSSPP, onglet Graphismes : définition du rendu, Remplacer les textures et Vulkan" loading="lazy" width="960" height="570"></a>
+          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Définition du rendu</strong> : PSP ×2 à ×4 selon la machine. Sur un téléphone modeste, restez à ×2.</div></li><li><span class="guide-num">2</span><div><strong>Remplacer les textures</strong> : à cocher pour Persona 2, c'est ce qui affiche les accents. Sur les anciennes versions de PPSSPP, l'option est dans <strong>Outils</strong>, <strong>Outils de développement</strong>.</div></li><li><span class="guide-num">3</span><div><strong>Rendu back-end</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir. PPSSPP redémarre après ce changement.</div></li></ol>
         </div>
+        <p class="prose" style="margin-top:24px">Avec le pack HD de Persona 2, la <a href="../faq.html#persona-2-ppsspp-textures-hd">F.A.Q</a> conseille aussi la mise en cache des textures dans la RAM, pour éviter les ralentissements.</p>
       </div>
     </section>
 
@@ -217,6 +234,10 @@
           <tr><th scope="row">Linux, Steam Deck</th><td><code>~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/PSP/TEXTURES/ULES01557/</code></td></tr>
         </table>
         <p class="prose" style="margin-top:18px">Redémarrez PPSSPP après avoir copié le pack. Si des lettres japonaises apparaissent à la place des accents (« oぢ » au lieu de « où »), le pack n'est pas lu : vérifiez le nom du dossier et l'option « Remplacer les textures ».</p>
+        <figure style="margin:32px 0 0;max-width:640px">
+          <a class="guide-shot" href="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" data-lb="ppsspp"><img src="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" alt="Maya dans Persona 2: Innocent Sin en français, avec les accents du pack de textures" loading="lazy" width="960" height="539"></a>
+          <figcaption class="guide-cap">Avec le pack : « spécial » s'affiche avec son accent.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -230,6 +251,12 @@
           <p>Une sauvegarde reste valable d'une version du patch à l'autre. Une partie commencée sur la version anglaise européenne continue aussi en français.</p>
           <p>Le dossier se copie tel quel entre PPSSPP, une PSP et une PS Vita. Une sauvegarde de la version américaine de Persona 2, en revanche, n'est pas reconnue par la version européenne.</p>
         </div>
+        <p class="prose" style="margin-top:28px">PPSSPP propose aussi des <strong>états de sauvegarde</strong> : une photo de la partie à l'instant près, dans le menu qui s'ouvre avec <kbd>Échap</kbd> (ou le bouton pause sur téléphone).</p>
+        <div class="guide-grid">
+          <a class="guide-shot" href="../images/guide-ppsspp/pause.webp?v=f143b9cb" data-lb="ppsspp"><img src="../images/guide-ppsspp/pause.webp?v=f143b9cb" alt="Menu pause de PPSSPP avec cinq emplacements d'état de sauvegarde" loading="lazy" width="960" height="570"></a>
+          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Sauvegarder état</strong> enregistre la partie dans l'emplacement choisi, n'importe où, même en plein combat.</div></li><li><span class="guide-num">2</span><div><strong>Charger état</strong> reprend exactement à cet instant.</div></li></ol>
+        </div>
+        <p class="prose" style="margin-top:24px">Un état ne remplace pas la sauvegarde du jeu : après une mise à jour du patch, il peut ramener l'ancien texte. Sauvegardez aussi en jeu de temps en temps.</p>
       </div>
     </section>
 
@@ -291,6 +318,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=7c28e127" defer></script>
+  <script src="../pages.min.js?v=639ab5dd" defer></script>
 </body>
 </html>

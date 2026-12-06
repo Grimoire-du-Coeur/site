@@ -418,3 +418,29 @@ a.entry:hover .t { text-decoration: underline; }
   .faq-side a.on { color: var(--white); border-color: var(--heart); }
   .faq-layout [id] { scroll-margin-top: 130px; }
 }
+
+/* v14.1 : sur téléphone, l'illustration d'une œuvre passe en bandeau au-dessus du texte (elle était cachée derrière) */
+@media (max-width: 760px) {
+  .work-hero { --wb: clamp(180px, 50vw, 300px); }
+  .work-bg { position: relative; inset: auto; display: block; height: var(--wb); opacity: 1; z-index: 0; }
+  .work-hero::before { bottom: auto; height: var(--wb); z-index: 1; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.35) 30%, transparent 60%); }
+  .work-top { position: relative; z-index: 2; margin-top: -64px; padding-top: 0; }
+  .work-cover { box-shadow: 0 12px 32px rgba(0,0,0,.8); }
+  .work-head h1 { align-self: end; padding-top: 64px; }
+  /* fil d'Ariane sur une ligne : seulement le retour vers la série */
+  .crumbs ol { flex-wrap: nowrap; }
+  .crumbs li { display: none; }
+  .crumbs li:nth-last-child(2) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .crumbs li:nth-last-child(2)::before { content: "‹"; margin: 0 8px 0 0; }
+}
+
+/* v14.1 : /jeux/ en jaquettes, série par série */
+.wi-grid { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 28px 18px; }
+.wi-grid li { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.wi-grid a { display: flex; flex-direction: column; gap: 8px; color: var(--white); font-weight: 700; font-size: 14.5px; line-height: 1.3; text-decoration: none; }
+.wi-grid img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--ink); transition: opacity .15s; }
+.wi-grid a:hover img { opacity: .8; }
+.wi-grid a:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+.wi-grid .p { color: var(--dim); font-size: 13px; line-height: 1.35; }
+.wi-grid .status { font-size: 13px; }
+@media (max-width: 480px) { .wi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; } .wi-grid a { font-size: 13.5px; } .wi-grid .p { font-size: 12px; } .wi-grid .status { font-size: 12px; } }

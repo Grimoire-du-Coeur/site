@@ -70,7 +70,7 @@
       {
         "@type": "HowToStep",
         "name": "Poser le pack de textures",
-        "text": "Pour Persona 2, copiez le pack HD dans PSP/TEXTURES/ULES01557 : il affiche les accents."
+        "text": "Facultatif : pour une interface plus nette, copiez le pack HD de Persona 2 dans PSP/TEXTURES/ULES01557."
       }
     ]
   }
@@ -97,7 +97,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=1adeef21">
+  <link rel="stylesheet" href="../site.min.css?v=bf1860be">
   <style>
     .guide-hero > img { object-position: 60% 30%; }
     .steps-sm > li::before { font-size: clamp(48px, 5vw, 72px); }
@@ -130,7 +130,7 @@
       <nav class="nav" id="siteNav" aria-label="Navigation principale">
         <a href="../#traductions">Nos patchs FR</a>
         <a href="../#universo">Universo Atlus</a>
-        <a href="../#communaute">Discord</a>
+        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a>
         <a href="../patcher/">Patcher web</a>
         <a class="nav-m" href="../guide-ppsspp/">Guide PPSSPP</a>
         <a href="../faq.html">F.A.Q</a>
@@ -214,7 +214,7 @@
         </div>
         <div class="guide-grid">
           <a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=f3a1616e" data-lb="ppsspp"><img src="../images/guide-ppsspp/reglages.webp?v=f3a1616e" alt="Paramètres de PPSSPP, onglet Graphismes : définition du rendu, Remplacer les textures et Vulkan" loading="lazy" width="960" height="570"></a>
-          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Définition du rendu</strong> : PSP ×2 à ×4 selon la machine. Sur un téléphone modeste, restez à ×2.</div></li><li><span class="guide-num">2</span><div><strong>Remplacer les textures</strong> : à cocher pour Persona 2, c'est ce qui affiche les accents. Sur les anciennes versions de PPSSPP, l'option est dans <strong>Outils</strong>, <strong>Outils de développement</strong>.</div></li><li><span class="guide-num">3</span><div><strong>Rendu back-end</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir. PPSSPP redémarre après ce changement.</div></li></ol>
+          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Définition du rendu</strong> : PSP ×2 à ×4 selon la machine. Sur un téléphone modeste, restez à ×2.</div></li><li><span class="guide-num">2</span><div><strong>Remplacer les textures</strong> : à cocher seulement si vous installez un pack HD. Sur les anciennes versions de PPSSPP, l'option est dans <strong>Outils</strong>, <strong>Outils de développement</strong>.</div></li><li><span class="guide-num">3</span><div><strong>Rendu back-end</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir. PPSSPP redémarre après ce changement.</div></li></ol>
         </div>
         <p class="prose" style="margin-top:24px">Avec le pack HD de Persona 2, la <a href="../faq.html#persona-2-ppsspp-textures-hd">F.A.Q</a> conseille aussi la mise en cache des textures dans la RAM, pour éviter les ralentissements.</p>
       </div>
@@ -224,7 +224,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2>Le pack de textures</h2>
-          <p>Indispensable pour Persona 2 : la police d'origine n'a pas d'accents, le pack les ajoute. Pour Persona 1, le pack HD de Ryuubu est facultatif.</p>
+          <p>Facultatif. Le jeu patché a déjà ses accents ; le pack rend l'interface plus nette sur un grand écran. Pour Persona 1, il existe aussi le pack HD de Ryuubu.</p>
         </div>
         <p class="prose">Le dossier s'appelle <code>ULES01557</code>, sans tiret, et se place dans le dossier <code>TEXTURES</code> de PPSSPP :</p>
         <table class="table-paths">
@@ -233,10 +233,10 @@
           <tr><th scope="row">Android</th><td><code>Mémoire interne/PSP/TEXTURES/ULES01557/</code></td></tr>
           <tr><th scope="row">Linux, Steam Deck</th><td><code>~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/PSP/TEXTURES/ULES01557/</code></td></tr>
         </table>
-        <p class="prose" style="margin-top:18px">Redémarrez PPSSPP après avoir copié le pack. Si des lettres japonaises apparaissent à la place des accents (« oぢ » au lieu de « où »), le pack n'est pas lu : vérifiez le nom du dossier et l'option « Remplacer les textures ».</p>
+        <p class="prose" style="margin-top:18px">Redémarrez PPSSPP après avoir copié le pack. Si l'interface reste floue, le pack n'est pas lu : vérifiez le nom du dossier et l'option « Remplacer les textures ».</p>
         <figure style="margin:32px 0 0;max-width:640px">
-          <a class="guide-shot" href="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" data-lb="ppsspp"><img src="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" alt="Maya dans Persona 2: Innocent Sin en français, avec les accents du pack de textures" loading="lazy" width="960" height="539"></a>
-          <figcaption class="guide-cap">Avec le pack : « spécial » s'affiche avec son accent.</figcaption>
+          <a class="guide-shot" href="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" data-lb="ppsspp"><img src="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" alt="Maya dans Persona 2: Innocent Sin en français, avec les accents" loading="lazy" width="960" height="539"></a>
+          <figcaption class="guide-cap">Le jeu patché, en jeu : « spécial » s'affiche avec son accent.</figcaption>
         </figure>
       </div>
     </section>
@@ -318,6 +318,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=639ab5dd" defer></script>
+  <script src="../pages.min.js?v=b3a3f58b" defer></script>
 </body>
 </html>

@@ -61,7 +61,7 @@
   </script>
   <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.min.css?v=1adeef21">
+  <link rel="stylesheet" href="site.min.css?v=bf1860be">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -74,7 +74,7 @@
       <nav class="nav" id="siteNav" aria-label="Navigation principale">
         <a href="./#traductions" data-sec="traductions">Nos patchs FR</a>
         <a href="./#universo" data-sec="universo">Universo Atlus</a>
-        <a href="./#communaute" data-sec="communaute">Discord</a>
+        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a>
         <a href="patcher/">Patcher web</a>
         <a class="nav-m" href="guide-ppsspp/">Guide PPSSPP</a>
         <a href="faq.html">F.A.Q</a>
@@ -100,8 +100,12 @@
     </section>
     <section class="band" style="border-top:0;padding-top:40px">
       <div class="wrap"><h2 class="sr-only">Toutes les versions du site</h2><ol class="timeline">
+        <li id="v14-1">
+          <div class="when"><b>v14.1</b><time datetime="2026-12-06">6 déc. 2026</time><span class="by">Par chenetulipe</span><span class="latest">Version actuelle</span></div>
+          <div class="body"><h3>Les accents de Persona 2, une page /jeux/ en jaquettes et un accueil plus court</h3><ul class="tags"><li>Mobile</li><li>Accueil</li><li>Persona 2</li><li>Référencement</li></ul><ul><li><strong>Persona 2 et les accents :</strong> le guide PPSSPP, la F.A.Q et le patcher disaient à tort que le pack de textures HD était obligatoire pour voir les accents. Le jeu patché les affiche déjà sur PPSSPP ; le pack est facultatif et rend seulement l'interface plus nette. Sur une vraie PSP, les accents des dialogues restent pour l'instant en caractères japonais.</li><li><strong>Sur téléphone :</strong> les pages des œuvres montrent enfin leur illustration, en bandeau au-dessus du titre, au lieu de la cacher derrière le texte ; le fil d'Ariane tient sur une ligne. La grande image de l'accueil a sa propre version recadrée sur les personnages, plus nette. Dans l'Universo, chaque série devient une rangée qu'on fait glisser du doigt, et la barre de recherche se range quand on descend puis revient quand on remonte.</li><li><strong>Accueil plus court :</strong> les séries de l'Universo montrent une rangée de jaquettes puis « Voir les N œuvres », et leurs bandeaux sont moins hauts. Sur PC, la page passe d'environ 25 000 à 19 500 pixels de haut.</li><li><strong><a href="jeux/">Tous les jeux</a> :</strong> la liste devient une grille de jaquettes, série par série, avec le statut sous chaque titre.</li><li><strong>Menu :</strong> « Discord » ouvre directement le serveur. Les petits points de couleur devant les statuts et les nouveautés disparaissent : le statut s'écrit en couleur. La barre des nouveautés annonce le patch 0.3.4 de Persona 2, le guide PPSSPP et les covers d'IQC. Jack Bros. a une vraie illustration à la place de son énorme logo en pixels.</li><li><strong><a href="faq.html">F.A.Q</a> :</strong> deux questions tirées de ce que les gens cherchent sur Google : un patch français pour Persona 3, 4 ou 5 (inutile, ils sont traduits officiellement) et par où commencer avec PPSSPP.</li><li><strong>Pages et Google :</strong> textes des <a href="partenaires.html">partenaires</a> relus, <a href="mentions-legales.html">mentions légales</a> à jour (illustrations SteamGridDB des pages d'œuvres), titres plus clairs dans Google pour la F.A.Q, /jeux/, le patcher et les partenaires. Les anciennes adresses redirigent sans « :443 » parasite.</li><li><strong>Coulisses :</strong> un nouvel outil vérifie à chaque pull request que chaque œuvre a le même statut partout ; le compactage du JavaScript ne mange plus les espaces des textes (« Par où commencer ? »).</li></ul></div>
+        </li>
         <li id="v14-0">
-          <div class="when"><b>v14.0</b><time datetime="2026-12-06">6 déc. 2026</time><span class="by">Par chenetulipe</span><span class="latest">Version actuelle</span></div>
+          <div class="when"><b>v14.0</b><time datetime="2026-12-06">6 déc. 2026</time><span class="by">Par chenetulipe</span></div>
           <div class="body"><h3>Un site enfin agréable sur téléphone, un guide PPSSPP et de vraies illustrations</h3><ul class="tags"><li>Mobile</li><li>Accueil</li><li>Pages des œuvres</li><li>Nouvelles pages</li></ul><ul><li><strong>Sur téléphone :</strong> le menu prend tout l'écran, avec de grands liens et une croix pour le fermer ; la page dessous ne défile plus. Le bouton « retour » du téléphone ferme la fiche d'un jeu au lieu de quitter le site. Un lien vers une série (par exemple depuis une page de jeu) arrive au bon endroit, au lieu de s'arrêter bien plus haut. Dans le catalogue, trois jaquettes par rangée, des bandeaux moins hauts et une barre de recherche sur deux lignes : l'accueil est près de 5 000 px plus court. Dans la F.A.Q, la recherche et les sections restent en haut de l'écran pendant la lecture, et la section en cours s'allume.</li><li><strong>Accueil plus court :</strong> Shin Megami Tensei II, Persona Q2, Synchronicity et Jack Bros. ont un bloc plus compact que les deux grands projets. Dans le catalogue, les grandes séries (Persona, Shin Megami Tensei…) montrent 12 œuvres, puis un bouton « Voir les N œuvres de la série ».</li><li><strong>Toutes les œuvres :</strong> la page <a href="jeux/">/jeux/</a> ne répète plus le catalogue de l'accueil. C'est maintenant un sommaire : chaque série, ses œuvres, la console et le statut, une ligne par œuvre.</li><li><strong>Pages des œuvres :</strong> 31 pages ont une vraie illustration du jeu en haut, à la place de l'image de la série. Les infos du haut des pages de patch se lisent comme une phrase, sans étiquettes.</li><li><strong>Nouveau guide :</strong> <a href="guide-ppsspp/">Jouer en français avec PPSSPP</a>, pour installer l'émulateur, la bonne version du jeu, les réglages, le pack de textures et les sauvegardes de Persona 2: Innocent Sin et Persona 1, avec des captures de PPSSPP annotées. Des vidéos jeu par jeu suivront. Le guide est dans le menu sur téléphone, dans le pied de page et dans les onglets de Persona 2.</li><li><strong>F.A.Q :</strong> l'option « Remplacer les textures » est maintenant indiquée dans Paramètres, Graphismes, là où les versions récentes de PPSSPP la rangent.</li><li><strong>Détails :</strong> plus de mot seul en fin de ligne dans les titres et les paragraphes, le texte sélectionné passe en rouge, et la recherche de la F.A.Q est plus lisible.</li></ul></div>
         </li>
         <li id="v13-2">
@@ -301,6 +305,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="pages.min.js?v=639ab5dd" defer></script>
+  <script src="pages.min.js?v=b3a3f58b" defer></script>
 </body>
 </html>

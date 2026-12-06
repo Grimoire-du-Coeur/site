@@ -221,6 +221,17 @@
   const sid = name => "serie-" + fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const heart = '<svg class="fav" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-label="Dans vos favoris"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 
+  const opened = new Set();
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-unfold]");
+    if (!b) return;
+    const sec = document.getElementById(b.dataset.unfold);
+    opened.add(b.dataset.unfold);
+    if (sec) sec.classList.remove("folded");
+    const f = sec && sec.querySelector(".entry.more");
+    b.remove();
+    if (f) f.focus({ preventScroll: true });
+  });
   function renderCatalog() {
     const list = ITEMS.filter(matches);
     const narrowed = !!query || filter !== "all" || !!consoleF;
@@ -267,11 +278,16 @@
       jump.innerHTML = `<li class="pick-empty">Le tri ${sortMode === "az" ? "de A à Z" : "par statut"} est actif. Choisissez « Par série » dans « Trier » pour retrouver les séries.</li>`;
       return;
     }
+    // accueil moins long : une grande série montre ses 12 premières œuvres, le reste derrière un bouton
+    // (tout s'affiche dès qu'on cherche ou filtre, et une série ouverte le reste jusqu'au rechargement)
+    const FOLD = matchMedia("(max-width: 480px)").matches ? 9 : 12;  // 3 rangées de 3 sur téléphone
     groups.forEach((subs, series) => {
       const m = seriesOf(series), id = sid(series);
       const count = [...subs.values()].reduce((a, b) => a + b.length, 0);
+      const fold = !narrowed && count > FOLD + 2 && !opened.has(id);
+      let n = 0;
       opts += `<li><button type="button" data-jump="${id}" style="--sc:${m.color}"><span>${esc(series)}</span><span class="n">${count}</span></button></li>`;
-      html += `<section class="series" id="${id}" style="--sc:${m.color}" aria-labelledby="${id}-t">
+      html += `<section class="series${fold ? " folded" : ""}" id="${id}" style="--sc:${m.color}" aria-labelledby="${id}-t">
         <div class="series-banner">
           ${m.img ? `<img src="${m.img}" alt="" loading="lazy" decoding="async"${m.pixel ? ' class="pixel"' : ""} style="object-position:${m.pos || "50% 50%"}">` : ""}
           <div class="wrap">
@@ -285,10 +301,12 @@
         </div>
         <div class="wrap series-body">`;
       subs.forEach((items, sub) => {
-        html += `<div class="sub">${subs.size > 1 ? `<h4>${esc(sub)}</h4>` : ""}<div class="grid">`;
-        items.forEach(it => { html += entry(it); });
+        const first = n;
+        html += `<div class="sub${fold && first >= FOLD ? " more" : ""}">${subs.size > 1 ? `<h4>${esc(sub)}</h4>` : ""}<div class="grid">`;
+        items.forEach(it => { html += fold && n >= FOLD ? entry(it).replace('class="entry"', 'class="entry more"') : entry(it); n++; });
         html += `</div></div>`;
       });
+      if (fold) html += `<button class="btn btn-line fold-btn" type="button" data-unfold="${id}" aria-expanded="false">Voir les ${count} œuvres de ${esc(series)}</button>`;
       html += `</div></section>`;
     });
     shown = [];
@@ -340,8 +358,7 @@
     const b = e.target.closest("[data-jump]");
     if (!b) return;
     seriesPick.close();
-    const el = document.getElementById(b.dataset.jump);
-    if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    stickTo(document.getElementById(b.dataset.jump));
   });
   // consoles et supports, du plus courant au plus rare
   const consoleCounts = new Map();
@@ -469,7 +486,11 @@
     };
     $$("[data-go]", sheet).forEach(b => b.onclick = () => b.dataset.go && openSheet(bySlug[b.dataset.go]));
 
-    if (updateHash) try { history.replaceState(null, "", "#" + slug); } catch (e) {}
+    // la fiche ajoute une étape à l'historique : le bouton « retour » du téléphone la ferme au lieu de quitter le site
+    if (updateHash) try {
+      if (sheetEntry) history.replaceState({ sheet: 1 }, "", "#" + slug);
+      else { history.pushState({ sheet: 1 }, "", "#" + slug); sheetEntry = true; }
+    } catch (e) {}
     sheet.setAttribute("aria-hidden", "false");
     sheet.classList.add("open");
     scrim.classList.add("open");
@@ -477,17 +498,23 @@
     $(".sheet-scroll", sheet).scrollTop = 0;
     $("[data-close]", sheet).focus({ preventScroll: true });
   }
-  function closeSheet() {
+  function closeSheet(fromBack) {
     if (!current) return;
     current = null;
     sheet.classList.remove("open");
     sheet.setAttribute("aria-hidden", "true");
     scrim.classList.remove("open");
     document.documentElement.classList.remove("locked");
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (sheetEntry) {
+      sheetEntry = false;
+      skipHash = true; setTimeout(() => { skipHash = false; }, 300);  // le retour change l'adresse : on ne redéfile pas
+      if (fromBack !== true) history.back();
+    } else try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
   }
-  scrim.addEventListener("click", closeSheet);
+  let sheetEntry = false, skipHash = false;
+  addEventListener("popstate", () => { if (current && sheetEntry) closeSheet(true); });
+  scrim.addEventListener("click", () => closeSheet());
   document.addEventListener("keydown", e => {
     if (!current) return;
     if (e.key === "Escape") { closeSheet(); return; }
@@ -512,20 +539,35 @@
     if (f) { if (f.dataset.filterTo === "reset") clearSearch(); setFilter("all"); }
   });
 
+  /* Aller à une partie de l'accueil et y rester : les blocs au-dessus prennent leur vraie hauteur
+     en s'affichant (images, catalogue), ce qui faisait arriver 2 000 px trop haut sur téléphone.
+     On recale la cible tant que la page bouge, et on arrête dès que le visiteur touche l'écran. */
+  function stickTo(el) {
+    if (!el) return;
+    let done = false;
+    const align = () => { if (!done) el.scrollIntoView({ block: "start" }); };
+    const ro = new ResizeObserver(align);
+    const end = () => { done = true; ro.disconnect(); };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(t => addEventListener(t, end, { once: true, passive: true }));
+    setTimeout(end, 3000);
+    ro.observe(document.body);
+    align();
+  }
+
   function fromHash() {
     const it = findByHash(location.hash);
     if (it) { openSheet(it, { updateHash: false }); return; }
     // lien vers une série (#serie-…) alors qu'un filtre ou un tri la cache : on remet tout à zéro, puis on y va
-    const h = location.hash.slice(1);
-    if (!/^serie-/.test(h) || document.getElementById(h)) return;
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && document.getElementById(h)) { stickTo(document.getElementById(h)); return; }
+    if (!/^serie-/.test(h)) return;
     closeSheet();
     clearSearch(); filter = "all";
     $$("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
     setOpts({ sort: "series", cons: "" });
-    const el = document.getElementById(h);
-    if (el) el.scrollIntoView();
+    stickTo(document.getElementById(h));
   }
-  addEventListener("hashchange", fromHash);
+  addEventListener("hashchange", () => { if (!skipHash) fromHash(); });
 
   // compatibilité avec les autres pages (index.html#synchronicity) et l'ancien code
   window.openGameModal = title => {

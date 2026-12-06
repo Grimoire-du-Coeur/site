@@ -1,0 +1,35 @@
+# Vérifications automatiques sur chaque pull request : rien n'est déployé ici.
+# Si une case est rouge sur la PR, le détail est dans l'onglet « Checks ».
+name: Vérifications
+
+on:
+  pull_request:
+    paths: ['www/**', 'tools/**', '.github/workflows/verifications.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install rcssmin==1.1.2 rjsmin==1.2.2
+
+      - name: Fichiers compactés et versions (?v=) à jour
+        run: python tools/finition.py --check
+
+      - name: Liens internes, images et ancres
+        run: python tools/verifier_liens.py
+
+      - name: Le JavaScript se lit sans erreur
+        run: for f in www/grimoire.js www/pages.js www/data.js www/sw.js; do node --check "$f"; done
+
+      - name: Tics « IA » repérés par Impeccable (pour info, ne bloque pas)
+        continue-on-error: true
+        run: npx --yes impeccable detect www/index.html www/iqc-covers/index.html www/guide-ppsspp/index.html

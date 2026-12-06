@@ -5,3 +5,8 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Skill Impeccable et son hook : installés sur le PC de chenetulipe, pas dans le site
+.claude/
+.agent/
+.agents/

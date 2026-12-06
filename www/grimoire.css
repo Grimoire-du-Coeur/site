@@ -732,3 +732,20 @@ input, textarea { caret-color: var(--heart); }
 @media (max-width: 760px) {
   #universo-catalog:not(.compact) .series-banner p:not(.start) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 }
+
+/* v14.2 : sur téléphone, le bouton du patch arrive tout de suite sous le titre */
+.lead-short { display: none; }
+@media (max-width: 760px) { .hero .lead-long { display: none; } .hero .lead-short { display: inline; } }
+
+/* v14.2 : sur téléphone, les petits projets prennent moins de place : bandeau plus bas, résumé en quatre lignes, captures sur la page du jeu */
+@media (max-width: 760px) {
+  .feature.small > .bg { height: 42vw; min-height: 150px; }
+  .feature.small::before { height: max(150px, 42vw); }
+  .feature.small .wrap { margin-top: -32px; }
+  .feature.small .syn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .feature.small .shots, .feature.small .shots-caption { display: none; }
+  .feature > .bg[src*="heroes/jack-bros"] { object-position: 72% 40% !important; }
+}
+
+/* v14.2 : sur téléphone, chaque bandeau de série a son propre cadrage (mpos dans grimoire.js) */
+@media (max-width: 760px) { .series-banner img { object-position: var(--mpos) !important; } }

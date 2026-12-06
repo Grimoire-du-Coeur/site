@@ -27,6 +27,9 @@ jobs:
       - name: Liens internes, images et ancres
         run: python tools/verifier_liens.py
 
+      - name: Même statut partout (catalogue, page de l'œuvre, /jeux/)
+        run: python tools/verifier_statuts.py
+
       - name: Le JavaScript se lit sans erreur
         run: for f in www/grimoire.js www/pages.js www/data.js www/sw.js; do node --check "$f"; done
 

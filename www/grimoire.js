@@ -237,6 +237,7 @@
     const narrowed = !!query || filter !== "all" || !!consoleF;
     const dot = $("#optsPick .pick-dot");
     if (dot) dot.hidden = sortMode === "series" && !consoleF;
+    $("#optsPick")?.classList.toggle("is-set", !(sortMode === "series" && !consoleF));
     catalog.classList.toggle("compact", narrowed);
     if (feedback) feedback.textContent = query ? (list.length ? `${list.length} résultat${list.length > 1 ? "s" : ""} pour « ${input.value.trim()} »` : "") : "";
     if (!list.length) {
@@ -280,9 +281,12 @@
     }
     // accueil moins long : une grande série montre ses 12 premières œuvres, le reste derrière un bouton
     // (tout s'affiche dès qu'on cherche ou filtre, et une série ouverte le reste jusqu'au rechargement)
-    const FOLD = matchMedia("(max-width: 480px)").matches ? 9 : 12;  // 3 rangées de 3 sur téléphone
+    const FOLD = 6;  // une rangée sur PC, deux rangées de 3 sur téléphone
     groups.forEach((subs, series) => {
       const m = seriesOf(series), id = sid(series);
+      // petite série (6 œuvres au plus), ou téléphone : jeux, mangas et romans dans une seule rangée, sans sous-titres
+      const all = [...subs.values()].flat();
+      if (subs.size > 1 && (all.length <= 6 || (!narrowed && matchMedia("(max-width: 760px)").matches))) subs = new Map([["", all]]);
       const count = [...subs.values()].reduce((a, b) => a + b.length, 0);
       const fold = !narrowed && count > FOLD + 2 && !opened.has(id);
       let n = 0;
@@ -623,6 +627,25 @@
     if (e.isIntersecting) secLinks.forEach(a => a.classList.toggle("on", a.dataset.sec === e.target.id));
   }), { rootMargin: "-40% 0px -55% 0px" });
   ["traductions", "communaute", "universo"].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
+
+  /* barre de recherche du catalogue, sur téléphone : elle s'efface quand on descend et revient dès qu'on remonte */
+  const tools = $(".tools");
+  if (tools) {
+    const small = matchMedia("(max-width: 760px)");
+    let lastY = scrollY, ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = scrollY, d = y - lastY;
+        if (!small.matches || tools.contains(document.activeElement) || document.querySelector(".pick-pop:not([hidden])")) tools.classList.remove("tools-away");
+        else if (d > 8) tools.classList.add("tools-away");
+        else if (d < -8) tools.classList.remove("tools-away");
+        if (Math.abs(d) > 8) lastY = y;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 
   /* ---------- Démarrage ---------- */
   updateCounts();

@@ -696,3 +696,39 @@ input, textarea { caret-color: var(--heart); }
 /* une série visée par un lien s'affiche sous la barre de recherche collée en haut, pas dessous */
 #universo-catalog .series { scroll-margin-top: 66px; }
 @media (max-width: 760px) { #universo-catalog .series { scroll-margin-top: 120px; } }
+
+/* v14.1 : plus de petits points de couleur ; le statut s'écrit en couleur, sans pastille */
+.status::before, .news-item.is-new .news-kind::before, .duo .pulse, .pick-dot { display: none !important; }
+.status { gap: 0; }
+.filters .status { color: var(--st); }
+.filters .status.all { color: inherit; }
+.pick-opts.is-set { border-color: var(--heart); }
+
+/* v14.1 : sur téléphone, chaque illustration de l'accueil a sa version recadrée sur les personnages (images/series/m/*-mob.webp) */
+@media (max-width: 760px) { .hero-media img { object-position: 50% 30% !important; } }
+
+/* v14.1 : sur téléphone, la barre du catalogue se range quand on descend */
+.tools { transition: transform .25s ease; }
+@media (max-width: 760px) { .tools.tools-away { transform: translateY(calc(-100% - var(--top-h))); } }
+
+/* v14.1 : accueil plus court, bandeaux de série moins hauts */
+.series-banner { min-height: 46svh; }
+@media (max-width: 760px) { .series-banner { min-height: 34svh; } }
+
+/* v14.1 : sur téléphone, chaque série de l'Universo est une rangée qu'on fait glisser (au lieu d'une grande grille) */
+@media (max-width: 760px) {
+  #universo-catalog:not(.compact) .series:not(.series-flat) .grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; scroll-padding: 0 var(--pad); }
+  #universo-catalog:not(.compact) .series:not(.series-flat) .grid::-webkit-scrollbar { display: none; }
+  #universo-catalog:not(.compact) .series:not(.series-flat) .entry { flex: 0 0 calc((100% - 24px) / 2.6); scroll-snap-align: start; display: flex; flex-direction: column; height: auto; }
+  #universo-catalog:not(.compact) .series.folded .entry.more { display: flex; }
+  #universo-catalog:not(.compact) .series.folded .sub.more { display: block; }
+  #universo-catalog:not(.compact) .fold-btn { display: none; }
+  #universo-catalog:not(.compact) .series-body { padding: 20px 0 36px; }
+  #universo-catalog:not(.compact) .sub { margin-bottom: 24px; }
+  #universo-catalog:not(.compact) .sub:last-child { margin-bottom: 0; }
+}
+
+/* v14.1 : sur téléphone, la présentation d'une série tient en trois lignes */
+@media (max-width: 760px) {
+  #universo-catalog:not(.compact) .series-banner p:not(.start) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+}

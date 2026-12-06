@@ -81,11 +81,77 @@ put(WWW / "data.min.js", "const megatenData=" + json.dumps(data, ensure_ascii=Fa
 # 2. fichiers compactés
 css = "\n".join(read(WWW / n) for n in ("grimoire.css", "pages.css"))
 put(WWW / "site.min.css", rcssmin.cssmin(css))
+def jsmin(js):
+    """rjsmin ne connaît pas les gabarits `…${x}…` : il y mangeait des espaces (« commencer?Persona »).
+    On les met de côté le temps de compacter, puis on les remet tels quels."""
+    out, keep, n = [], [], len(js)
+
+    def skip_string(i):  # i est sur le guillemet d'ouverture ; renvoie l'indice après la fermeture
+        q, i = js[i], i + 1
+        while js[i] != q:
+            i += 2 if js[i] == "\\" else 1
+        return i + 1
+
+    def skip_template(i):  # i est juste après le ` d'ouverture
+        while i < n:
+            c = js[i]
+            if c == "\\":
+                i += 2
+            elif c == "`":
+                return i + 1
+            elif c == "$" and js[i + 1:i + 2] == "{":
+                i = skip_code(i + 2)
+            else:
+                i += 1
+        raise ValueError("gabarit ` non fermé")
+
+    def skip_code(i):  # le code d'un ${…}, jusqu'à son } fermant
+        depth = 0
+        while i < n:
+            c = js[i]
+            if c in "'\"":
+                i = skip_string(i)
+            elif c == "`":
+                i = skip_template(i + 1)
+            elif c == "{":
+                depth, i = depth + 1, i + 1
+            elif c == "}":
+                if depth == 0:
+                    return i + 1
+                depth, i = depth - 1, i + 1
+            else:
+                i += 1
+        raise ValueError("${ non fermé")
+
+    i = 0
+    while i < n:
+        c = js[i]
+        if js.startswith("//", i):
+            j = js.find("\n", i)
+            j = n if j < 0 else j
+        elif js.startswith("/*", i):
+            j = js.index("*/", i) + 2
+        elif c in "'\"":
+            j = skip_string(i)
+        elif c == "`":
+            j = skip_template(i + 1)
+            keep.append(js[i:j])
+            out.append('"@@T%d@@"' % (len(keep) - 1))
+            i = j
+            continue
+        else:
+            j = i + 1
+        out.append(js[i:j])
+        i = j
+    mini = rjsmin.jsmin("".join(out))
+    return re.sub(r'"@@T(\d+)@@"', lambda m: keep[int(m.group(1))], mini)
+
+
 for n in ("grimoire", "pages"):
-    put(WWW / f"{n}.min.js", rjsmin.jsmin(read(WWW / f"{n}.js")))
+    put(WWW / f"{n}.min.js", jsmin(read(WWW / f"{n}.js")))
 
 # 3. empreintes : d'abord les fichiers cités, puis ceux qui les citent
-attr = re.compile(r'\b(src|href|data-src|content|poster)="([^"]+)"')
+attr = re.compile(r'\b(src|href|data-src|data-mob|content|poster)="([^"]+)"')
 srcset = re.compile(r'\bsrcset="([^"]+)"')
 cssurl = re.compile(r'url\((["\']?)([^)"\']+)\1\)')
 jsstr = re.compile(r'(["\'`])((?:\.\./)*(?:images|covers|fonts)/[^"\'`?]+\.(?:webp|png|jpe?g|svg|gif))(?:\?v=[0-9a-f]{8})?\1')

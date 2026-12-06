@@ -43,7 +43,7 @@
 
   /* illustrations suivantes de l'accueil : chargées après la page, pour ne pas retarder la première */
   const later = $$("img[data-src]");
-  if (later.length) addEventListener("load", () => setTimeout(() => later.forEach(im => { im.src = im.dataset.src; }), 1200));
+  if (later.length) addEventListener("load", () => setTimeout(() => later.forEach(im => { im.src = (matchMedia("(max-width: 760px)").matches && im.dataset.mob) || im.dataset.src; }), 1200));
 
   /* visionneuse : toute image marquée data-lb s'agrandit dans la page.
      Les images d'un même groupe (data-lb="nom") défilent ensemble ; le conteneur [data-lb-actions]

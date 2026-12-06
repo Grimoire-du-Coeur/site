@@ -106,7 +106,7 @@
       <div class="wrap">
         <div>
           <h1>Notes <br>de version</h1>
-          <p class="lead">Dernière version : <span data-release="version">v0.3.1 bêta</span>. Chaque version publiée du patch, de la première bêta jouable de juillet 2026 à la v0.3.1 bêta, avec ce qu'elle corrige. Les notes viennent directement des versions publiées sur GitHub.</p>
+          <p class="lead">Dernière version : <span data-release="version">v0.3.4 bêta</span>. Chaque version publiée du patch, de la première bêta jouable de juillet 2026 à la v0.3.4 bêta, avec ce qu'elle corrige. Les notes viennent directement des versions publiées sur GitHub.</p>
           
         </div>
       </div>
@@ -114,8 +114,120 @@
     <section class="band" style="border-top:0;padding-top:40px">
       <div class="wrap">
         <h2 class="sr-only">Toutes les versions du patch</h2><ol class="timeline" data-releases>
+        <li id="v0-3-4-beta">
+          <div class="when"><b>v0.3.4 bêta</b><time datetime="2026-12-05">5 décembre 2026</time><span class="latest">Dernière version</span></div>
+          <div class="body">
+            <h3>Cinématique sous-titrée &amp; descriptions des démons</h3>
+            <p>Nouvelle version ! Cette <strong>0.3.4-beta</strong> sous-titre en français <strong>la seule cinématique doublée du jeu</strong>, et termine la traduction de <strong>75 descriptions de démons et de Personae</strong> qui étaient restées à moitié en anglais.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.4-beta/P2IS_FR_Beta_v.0.3.4.xdelta">P2IS_FR_Beta_v.0.3.4.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.3.4-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Nouvelle version ! Cette <strong>0.3.4-beta</strong> sous-titre en français <strong>la seule cinématique doublée du jeu</strong>, et termine la traduction de <strong>75 descriptions de démons et de Personae</strong> qui étaient restées à moitié en anglais.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v.0.3.4.xdelta</code></strong> – Nouveau patch à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><em>Note :</em> le Pack HD <strong><code>P2IS-HD-FR-beta0.3.zip</code></strong> de la v0.3.0 reste valable pour cette version.</li></ul>
+<h4>Nouveautés de la v0.3.4</h4>
+<h4>1. Une cinématique sous-titrée en français</h4>
+<ul><li>La seule cinématique <strong>doublée</strong> du jeu a maintenant des <strong>sous-titres français</strong>. Pas de spoil, vous la reconnaîtrez !</li><li>Les sous-titres sont incrustés directement dans la vidéo : ils s'affichent <strong>sur vraie PSP comme sur émulateur</strong>, avec ou sans Pack HD.</li><li>La qualité de l'image ne change pas.</li></ul>
+<h4>2. Les descriptions des démons et des Personae</h4>
+<ul><li><strong>75 descriptions</strong> étaient restées à moitié en anglais (<em>« Grec dieu presiding over love with magic arrows »</em>...). Elles sont maintenant entièrement en français.</li><li>Trois casques qui portaient encore un nom anglais sont traduits.</li></ul>
+<h4>3. Outils du projet</h4>
+<ul><li>Les outils de vérification de la traduction refonctionnent : deux d'entre eux n'inspectaient rien, et un autre affichait des centaines de fausses alertes.</li><li>Un nouvel outil permet de sous-titrer les cinématiques. D'autres suivront.</li></ul>
+<p><em>Tous les correctifs de la 0.3.3 sont inclus (plantage au Ramen Shiraishi, noms du héros).</em></p>
+<h4>Problèmes connus</h4>
+<ul><li><strong>Climax Theater (mode Quête)</strong> : toujours en anglais. Il sera traduit plus tard, avec les quêtes DLC.</li><li><strong>Le poème de la cinématique de l'écran-titre</strong> et le générique de l'ouverture sont encore en anglais.</li><li><strong>Quelques équipements</strong> portent le même nom (plusieurs « Chapeau » différents).</li><li><strong>Conversations avec les démons (<code>TM_EVE</code>)</strong> : une quinzaine de réponses restent en anglais.</li><li><strong>Ne lancez pas « Données inst. » (Install Data)</strong> sur l'ISO patchée : le jeu repasserait en anglais.</li></ul>
+<h4>« La ROM ne se lance pas » / « ISO corrompu » ?</h4>
+<p>Le patch a presque toujours été appliqué sur la mauvaise ISO, ou il a été interrompu :</p>
+<ul><li>Votre ISO d'origine doit être l'européenne <strong>non modifiée</strong> : <code>ULES01557</code>, <strong>1 131 184 128 octets</strong>, CRC32 <strong><code>1B2E13FF</code></strong>.</li><li>Le fichier patché doit faire <strong>exactement la même taille</strong> (1 131 184 128 octets). S'il est plus petit, refaites le patch, de préférence sur PC.</li><li>Une ISO américaine (<code>ULUS10584</code>), un <code>.cso</code> ou une ISO déjà patchée ne fonctionneront pas : repartez toujours de l'ISO originale.</li></ul>
+<h4>Ce qu'on attend de vous pour la V1</h4>
+<p>Pendant vos parties, remontez-nous <strong>tout</strong> :</p>
+<ul><li><strong>Tout texte en anglais</strong>, même un seul mot dans un menu ;</li><li><strong>Tout texte qui dépasse</strong> de sa bulle, de son cadre ou qui est coupé ;</li><li><strong>Tout ce qui a l'air bizarre</strong> : symboles étranges, texte décalé, blocage ou plantage.</li></ul>
+<p>Le plus utile : <strong>une capture d'écran + l'endroit où vous étiez</strong> (lieu, scène, PNJ, menu).</p>
+<h4>Remerciements</h4>
+<ul><li>Merci à toute la commu du Discord !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v.0.3.4.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong></li><li>Téléchargez le pack HD anglais de <strong>Karasu</strong> sur GameBanana (version <code>ULUS10584</code>) et renommez son dossier <code>ULUS10584</code> en <code>ULES01557</code>.</li><li>Placez-le dans <code>PSP/TEXTURES/</code> de PPSSPP.</li><li>Décompressez <code>P2IS-HD-FR-beta0.3.zip</code> au même endroit et <strong>remplacez les fichiers</strong> (images françaises + <code>textures.ini</code>).</li><li>Activez l'option <em>"Remplacer les textures"</em> dans les paramètres graphiques de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez un plantage, une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-3-3-beta">
+          <div class="when"><b>v0.3.3 bêta</b><time datetime="2026-12-03">3 décembre 2026</time></div>
+          <div class="body">
+            <h3>Plantage au Ramen Shiraishi &amp; noms du héros</h3>
+            <p>Petit correctif, <strong>à installer absolument</strong> ! Cette <strong>0.3.3-beta</strong> corrige le <strong>plantage au chargement en sortant du Ramen Shiraishi</strong> (juste après le ramen char siu banane, au début du jeu), et rend le <strong>nom du héros</strong> à plusieurs répliques où il avait disparu.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.3-beta/P2IS_FR_Beta_v.0.3.3.xdelta">P2IS_FR_Beta_v.0.3.3.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.3.3-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Petit correctif, <strong>à installer absolument</strong> ! Cette <strong>0.3.3-beta</strong> corrige le <strong>plantage au chargement en sortant du Ramen Shiraishi</strong> (juste après le ramen char siu banane, au début du jeu), et rend le <strong>nom du héros</strong> à plusieurs répliques où il avait disparu.</p>
+<p><strong>Tous les joueurs de la 0.3.2 doivent passer à cette version.</strong></p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v.0.3.3.xdelta</code></strong> – Nouveau patch à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><em>Note :</em> le Pack HD <strong><code>P2IS-HD-FR-beta0.3.zip</code></strong> de la v0.3.0 reste valable pour cette version.</li></ul>
+<h4>Nouveautés de la v0.3.3</h4>
+<h4>1. Plantage en sortant du Ramen Shiraishi</h4>
+<ul><li><strong>Le symptôme :</strong> après la réplique <em>« Un ramen char siu banane ! »</em>, l'écran de chargement se figeait en sortant du restaurant, et le jeu ne reprenait jamais.</li><li><strong>La cause :</strong> deux répliques du <em>« Jeune homme vigoureux »</em> (croisé juste après l'achat des armes) ouvraient une citation sans jamais la refermer. Le jeu lisait alors n'importe quoi en mémoire.</li><li><strong>Le correctif :</strong> les deux répliques sont réécrites avec leur citation complète, et un test vérifie désormais qu'aucune traduction ne perd ce type de balise.</li></ul>
+<h4>2. Le nom du héros est de retour</h4>
+<ul><li><strong>7 répliques</strong> affichaient une virgule à la place du nom du héros (<em>« Fais attention, »</em>, <em>« ..., ne nous égare pas ! »</em>...) : Maya, Eikichi, Yukino, Mme Saeko et quelques PNJ.</li></ul>
+<h4>3. Une réplique du Climax Theater réparée</h4>
+<ul><li>Une réplique de <strong>Mitsugi l'ouvreuse</strong> avait perdu deux balises internes du jeu : sa structure d'origine est restaurée.</li></ul>
+<h4>4. Outils du projet</h4>
+<ul><li><strong>Audio Lab</strong> : l'interface passe entièrement en anglais avec le bouton EN, et les pistes de musique présentes en double (une par mode <em>Original / Remix</em>) sont remplacées ensemble.</li><li><strong>Décompression CRILAYLA</strong> : les 2 derniers octets d'un fichier ressortaient faux. Corrigé (sans effet sur les versions déjà publiées).</li></ul>
+<p><em>Tous les correctifs de la 0.3.2 sont inclus (plantages de la 0.3.1, PC de Baofu).</em></p>
+<h4>Problèmes connus</h4>
+<ul><li><strong>Climax Theater (mode Quête)</strong> : toujours en anglais. Il sera traduit plus tard, avec les quêtes DLC.</li><li><strong>Conversations avec les démons (<code>TM_EVE</code>)</strong> : une quinzaine de réponses restent en anglais (leur format est plus complexe), et certaines sont raccourcies pour tenir dans la place disponible.</li><li><strong>Ne lancez pas « Données inst. » (Install Data)</strong> sur l'ISO patchée : le jeu repasserait en anglais.</li></ul>
+<h4>« La ROM ne se lance pas » / « ISO corrompu » ?</h4>
+<p>Le patch a presque toujours été appliqué sur la mauvaise ISO, ou il a été interrompu :</p>
+<ul><li>Votre ISO d'origine doit être l'européenne <strong>non modifiée</strong> : <code>ULES01557</code>, <strong>1 131 184 128 octets</strong>, CRC32 <strong><code>1B2E13FF</code></strong>.</li><li>Le fichier patché doit faire <strong>exactement la même taille</strong> (1 131 184 128 octets). S'il est plus petit, refaites le patch, de préférence sur PC.</li><li>Une ISO américaine (<code>ULUS10584</code>), un <code>.cso</code> ou une ISO déjà patchée ne fonctionneront pas : repartez toujours de l'ISO originale.</li></ul>
+<h4>Ce qu'on attend de vous pour la V1</h4>
+<p>Pendant vos parties, remontez-nous <strong>tout</strong> :</p>
+<ul><li><strong>Tout texte en anglais</strong>, même un seul mot dans un menu ;</li><li><strong>Tout texte qui dépasse</strong> de sa bulle, de son cadre ou qui est coupé ;</li><li><strong>Tout ce qui a l'air bizarre</strong> : symboles étranges, texte décalé, blocage ou plantage.</li></ul>
+<p>Le plus utile : <strong>une capture d'écran + l'endroit où vous étiez</strong> (lieu, scène, PNJ, menu).</p>
+<h4>Remerciements</h4>
+<ul><li>Merci à toute la commu du Discord !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v.0.3.3.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong></li><li>Téléchargez le pack HD anglais de <strong>Karasu</strong> sur GameBanana (version <code>ULUS10584</code>) et renommez son dossier <code>ULUS10584</code> en <code>ULES01557</code>.</li><li>Placez-le dans <code>PSP/TEXTURES/</code> de PPSSPP.</li><li>Décompressez <code>P2IS-HD-FR-beta0.3.zip</code> au même endroit et <strong>remplacez les fichiers</strong> (images françaises + <code>textures.ini</code>).</li><li>Activez l'option <em>"Remplacer les textures"</em> dans les paramètres graphiques de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez un plantage, une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
+        <li id="v0-3-2-beta">
+          <div class="when"><b>v0.3.2 bêta</b><time datetime="2026-11-26">26 novembre 2026</time></div>
+          <div class="body">
+            <h3>Correctifs des plantages, PC de Baofu, Contacts &amp; répliques coupées</h3>
+            <p>Version correctif, <strong>à installer absolument</strong> ! Cette <strong>0.3.2-beta</strong> corrige les <strong>plantages de la 0.3.1</strong> (chargement infini au parc d'Aoba, sauvegardes qui ne se rechargent pas, plantage après Igor) et un plantage plus ancien au <strong>PC de Baofu</strong>. Elle traduit aussi de nouvelles répliques de combat et de Contacts, et plus aucune réplique de l'histoire n'est coupée.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.2-beta/P2IS_FR_Beta_v.0.3.2.xdelta">P2IS_FR_Beta_v.0.3.2.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v0.3.2-beta" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p>Version correctif, <strong>à installer absolument</strong> ! Cette <strong>0.3.2-beta</strong> corrige les <strong>plantages de la 0.3.1</strong> (chargement infini au parc d'Aoba, sauvegardes qui ne se rechargent pas, plantage après Igor) et un plantage plus ancien au <strong>PC de Baofu</strong>. Elle traduit aussi de nouvelles répliques de combat et de Contacts, et plus aucune réplique de l'histoire n'est coupée.</p>
+<p><strong>Tous les joueurs de la 0.3.1 doivent passer à cette version.</strong></p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_Beta_v.0.3.2.xdelta</code></strong> – Nouveau patch à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><em>Note :</em> le Pack HD <strong><code>P2IS-HD-FR-beta0.3.zip</code></strong> de la v0.3.0 reste valable pour cette version.</li></ul>
+<h4>Nouveautés de la v0.3.2</h4>
+<h4>1. Fin des plantages de la 0.3.1</h4>
+<ul><li><strong>Les symptômes :</strong> chargement infini en sortant du parc d'Aoba après la scène des Muses, sauvegarde qui ne se recharge pas (écran noir ou plantage), plantage après avoir parlé à Igor.</li><li><strong>La cause :</strong> l'outil qui écrit les textes des menus dans le jeu écrasait, juste après certains textes, des données du jeu.</li><li><strong>Le correctif :</strong> l'outil n'écrit plus jamais en dehors de la place des textes d'origine, et un test le vérifie désormais à chaque version.</li><li><strong>Vos sauvegardes</strong> faites en 0.3.1 devraient se recharger normalement : le problème venait du jeu patché, pas des sauvegardes.</li></ul>
+<h4>2. Le PC de Baofu (Double Slash)</h4>
+<ul><li>Au PC rouge, le nom <em>« Colporteur Baofu »</em> s'affichait sans texte, avec un menu vide, puis le jeu plantait : <strong>corrigé</strong>.</li><li>Les menus du PC (<em>rumeurs, quartiers, sujets...</em>) sont maintenant <strong>en français</strong>.</li></ul>
+<h4>3. Plus aucune réplique coupée</h4>
+<ul><li><strong>13 répliques</strong> étaient trop longues et l'outil les coupait avec <em>« ... »</em> : elles ont été réécrites pour tenir en entier (<em>le jeune homme ivre au bar, Katsura de SPADE, le lycéen masqué...</em>).</li><li>Le menu de la <strong>boutique de vêtements</strong> a été raccourci pour s'afficher correctement (<em>Armures, Accessoires, Vendre, Parler...</em>).</li></ul>
+<h4>4. Conversations avec les démons (<code>TM_EVE</code>)</h4>
+<ul><li><strong>21 réponses de plus</strong> en français lors des Contacts (<em>« Aimez vos parents ! », « T'es incroyable ! J'admire ça ! »...</em>) : <strong>94</strong> au lieu de 73.</li><li>Une réponse affichait par erreur la réplique du personnage suivant : corrigé.</li></ul>
+<h4>5. Dialogues de combat (<code>F_BE</code>)</h4>
+<ul><li>Une réplique de plus traduite (<em>« Du calme, Eikichi ! Tu ne peux pas gagner seul ! »</em>) : <strong>159 sur 160</strong>.</li></ul>
+<h4>6. Vos retours GitHub</h4>
+<ul><li><strong>« ï » s'affichait « ü »</strong> (<em>haïr</em>, <em>Gaïa</em>) : deux lettres étaient inversées dans la table des accents.</li><li><strong>Les parents d'Eikichi</strong> s'appellent partout <strong>Papa Métal</strong> et <strong>Mama Métal</strong> (combats, histoire, menus).</li><li><strong>« Lazy boy »</strong> devient partout <strong>« Fainéant »</strong>.</li></ul>
+<h4>Problèmes connus</h4>
+<ul><li><strong>Climax Theater (mode Quête)</strong> : toujours en anglais. Il sera traduit plus tard, avec les quêtes DLC.</li><li><strong>Conversations avec les démons (<code>TM_EVE</code>)</strong> : une quinzaine de réponses restent en anglais (leur format est plus complexe), et certaines sont raccourcies pour tenir dans la place disponible.</li><li><strong>Ne lancez pas « Données inst. » (Install Data)</strong> sur l'ISO patchée : le jeu repasserait en anglais.</li></ul>
+<h4>« La ROM ne se lance pas » / « ISO corrompu » ?</h4>
+<p>Le patch a presque toujours été appliqué sur la mauvaise ISO, ou il a été interrompu :</p>
+<ul><li>Votre ISO d'origine doit être l'européenne <strong>non modifiée</strong> : <code>ULES01557</code>, <strong>1 131 184 128 octets</strong>, CRC32 <strong><code>1B2E13FF</code></strong>.</li><li>Le fichier patché doit faire <strong>exactement la même taille</strong> (1 131 184 128 octets). S'il est plus petit, refaites le patch, de préférence sur PC.</li><li>Une ISO américaine (<code>ULUS10584</code>), un <code>.cso</code> ou une ISO déjà patchée ne fonctionneront pas : repartez toujours de l'ISO originale.</li></ul>
+<h4>Ce qu'on attend de vous pour la V1</h4>
+<p>Pendant vos parties, remontez-nous <strong>tout</strong> :</p>
+<ul><li><strong>Tout texte en anglais</strong>, même un seul mot dans un menu ;</li><li><strong>Tout texte qui dépasse</strong> de sa bulle, de son cadre ou qui est coupé ;</li><li><strong>Tout ce qui a l'air bizarre</strong> : symboles étranges, texte décalé, blocage ou plantage.</li></ul>
+<p>Le plus utile : <strong>une capture d'écran + l'endroit où vous étiez</strong> (lieu, scène, PNJ, menu).</p>
+<h4>Remerciements</h4>
+<ul><li>Merci à <strong>@Kyozia</strong> et <strong>Octi</strong> pour leurs retours très détaillés (captures et vidéos) sur les plantages de la 0.3.1 !</li><li>Merci à <strong>@Setsaria</strong>, <strong>@Muse-haut</strong>, <strong>@Seb180212</strong> et <strong>@jg0b</strong> pour leurs retours et leurs tests, et à <strong>@CodeByHaamza</strong> pour le dépôt.</li><li>Merci à toute la commu du Discord !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_Beta_v.0.3.2.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Pack HD - Optionnel pour PPSSPP) :</strong></li><li>Téléchargez le pack HD anglais de <strong>Karasu</strong> sur GameBanana (version <code>ULUS10584</code>) et renommez son dossier <code>ULUS10584</code> en <code>ULES01557</code>.</li><li>Placez-le dans <code>PSP/TEXTURES/</code> de PPSSPP.</li><li>Décompressez <code>P2IS-HD-FR-beta0.3.zip</code> au même endroit et <strong>remplacez les fichiers</strong> (images françaises + <code>textures.ini</code>).</li><li>Activez l'option <em>"Remplacer les textures"</em> dans les paramètres graphiques de PPSSPP.</li></ul>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez un plantage, une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
+
         <li id="v0-3-1-beta">
-          <div class="when"><b>v0.3.1 bêta</b><time datetime="2026-11-07">7 novembre 2026</time><span class="latest">Dernière version</span></div>
+          <div class="when"><b>v0.3.1 bêta</b><time datetime="2026-11-07">7 novembre 2026</time></div>
           <div class="body">
             <h3>PNJ du lycée, Personae, profils &amp; énigme de la forêt</h3>
             <p>Petite version, gros contenu ! Cette <strong>0.3.1-beta</strong> traduit des textes qui étaient <strong>cachés dans des fichiers que personne n'avait encore réussi à ouvrir</strong> : les élèves du lycée au tout début du jeu (la quête de Mme Saeko), les profils des personnages, les descriptions des objets, les fleurs qui parlent, l'énigme de la forêt du mont Katatsumuri et les paroles des Personae.</p>

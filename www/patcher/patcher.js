@@ -63,8 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (isP2) {
             msg += `<br><div style="background: rgba(255, 184, 0, 0.08); border: 1px solid rgba(255, 184, 0, 0.28); border-radius: 8px; padding: 0.85rem 1rem; margin-top: 0.5rem; text-align: left;">` +
-                   `<strong style="color: #fbbf24; font-size: 0.95rem;">🎮 Rappel PPSSPP (iOS / Android / PC) :</strong><br>` +
-                   `<span style="color: #cbd5e1; font-size: 0.86rem; line-height: 1.5; display: inline-block; margin-top: 0.25rem;">Pour afficher les lettres accentuées françaises (é, è, à, ç...), installez le <strong>Pack de Textures HD</strong> dans <code>PSP/TEXTURES/ULES01557/</code> et activez l'option <strong>« Remplacer les textures »</strong> dans PPSSPP (<em>Paramètres &gt; Outils &gt; Outils de développement</em>). Sinon, des caractères japonais s'afficheront à la place des accents.</span>` +
+                   `<strong style="color: #fbbf24; font-size: 0.95rem;">Votre jeu est prêt</strong><br>` +
+                   `<span style="color: #cbd5e1; font-size: 0.86rem; line-height: 1.5; display: inline-block; margin-top: 0.25rem;">L'ISO patchée se joue telle quelle sur PPSSPP, sur PSP et sur PS Vita : les accents et les menus en français sont dans le jeu. En bonus sur PPSSPP, le <a href="../p2is/#installer" style="color:#fbbf24">pack de textures HD</a> rend l'interface plus nette.</span>` +
                    `</div>`;
         }
         showAlert("Patch appliqué avec succès", msg, "success");

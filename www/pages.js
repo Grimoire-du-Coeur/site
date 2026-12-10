@@ -231,10 +231,11 @@
   }
 
   /* vidéos YouTube : le lecteur se lance dans la page au clic (youtube-nocookie, rien n'est chargé avant) */
-  $$(".videos a[data-yt]").forEach(a => a.addEventListener("click", e => {
+  $$("a[data-yt]").forEach(a => a.addEventListener("click", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    const box = $(".thumb", a);
+    let box = $(".thumb", a);
+    if (!box) { box = document.createElement("span"); box.className = "thumb"; $("img", a).replaceWith(box); }
     if (box.classList.contains("playing")) return;
     box.classList.add("playing");
     const f = document.createElement("iframe");
@@ -271,6 +272,7 @@
       });
       cats.forEach(c => c.hidden = !$$("details:not([hidden])", c).length);
       if (empty) empty.hidden = !!$$("details:not([hidden])", faq).length;
+      const top = $(".faq-top"); if (top) top.hidden = !!q;
     });
     const openHash = () => {
       const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));

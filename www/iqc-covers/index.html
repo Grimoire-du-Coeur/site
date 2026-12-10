@@ -68,7 +68,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=91afbeb4">
+  <link rel="stylesheet" href="../site.min.css?v=34602d2c">
   <style>
     .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
     .guide-grid.modal-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
@@ -83,6 +83,8 @@
     .yt-grid a { display: block; color: var(--text); text-decoration: none; }
     .yt-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); transition: opacity .2s; }
     .yt-grid a:hover img { opacity: .8; }
+    .yt-grid .thumb { display: block; position: relative; aspect-ratio: 16 / 9; background: var(--ink); }
+    .yt-grid .thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .yt-grid strong { display: block; margin-top: 10px; color: var(--white); font-size: 16.5px; }
     .yt-grid a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
     .yt-grid span { color: var(--dim); font-size: 14.5px; }
@@ -210,19 +212,25 @@
       <div class="wrap">
         <div class="band-head">
           <h2>Les covers du mod</h2>
-          <p>Les huit chansons du mod pour l'instant. Cliquez pour les écouter sur YouTube.</p>
+          <p>Les huit chansons déjà dans le mod. Cliquez pour les écouter ici.</p>
         </div>
         <ul class="yt-grid">
-          <li><a href="https://www.youtube.com/watch?v=Z-zVLCdBzZA" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp?v=b38eb6b3" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Life Will Change</strong><span>Persona 5 Royal</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=-Hx-kpe9po4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/-Hx-kpe9po4.webp?v=1f4f8cb0" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Your Affection</strong><span>Persona 4 Golden</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=Fi5-e67IbnE" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/Fi5-e67IbnE.webp?v=678b5584" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Your Affection (version métal)</strong><span>Persona 4 Golden</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=MMhQiuX1hTs" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/MMhQiuX1hTs.webp?v=dc31e716" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Signs of Love</strong><span>Persona 4 Golden</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=IiZ_qvOOE_4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/IiZ_qvOOE_4.webp?v=e7dbaac7" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>It's Going Down Now</strong><span>Persona 3 Reload</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=iONwHNysP48" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/iONwHNysP48.webp?v=3c2a16e6" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Aria of the Soul</strong><span>Persona 3 Reload, Persona 3 Portable, Persona 5 Tactica</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=_-cKeDwmpm8" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/_-cKeDwmpm8.webp?v=8a47ffaa" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Burn My Dread -Last Battle-</strong><span>Persona 3 Reload, Persona 3 Portable</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=INKaq1IixY4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/INKaq1IixY4.webp?v=4d69de32" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Full Moon Full Life</strong><span>Persona 3 Reload</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Z-zVLCdBzZA" data-yt="Z-zVLCdBzZA" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp?v=b38eb6b3" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Life Will Change</strong><span>Persona 5 Royal</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=-Hx-kpe9po4" data-yt="-Hx-kpe9po4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/-Hx-kpe9po4.webp?v=1f4f8cb0" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Your Affection</strong><span>Persona 4 Golden</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Fi5-e67IbnE" data-yt="Fi5-e67IbnE" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/Fi5-e67IbnE.webp?v=678b5584" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Your Affection (version métal)</strong><span>Persona 4 Golden</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=MMhQiuX1hTs" data-yt="MMhQiuX1hTs" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/MMhQiuX1hTs.webp?v=dc31e716" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Signs of Love</strong><span>Persona 4 Golden</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=IiZ_qvOOE_4" data-yt="IiZ_qvOOE_4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/IiZ_qvOOE_4.webp?v=e7dbaac7" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>It's Going Down Now</strong><span>Persona 3 Reload</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=iONwHNysP48" data-yt="iONwHNysP48" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/iONwHNysP48.webp?v=3c2a16e6" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Aria of the Soul</strong><span>Persona 3 Reload, Persona 3 Portable, Persona 5 Tactica</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=_-cKeDwmpm8" data-yt="_-cKeDwmpm8" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/_-cKeDwmpm8.webp?v=8a47ffaa" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Burn My Dread -Last Battle-</strong><span>Persona 3 Reload, Persona 3 Portable</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=INKaq1IixY4" data-yt="INKaq1IixY4" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/INKaq1IixY4.webp?v=4d69de32" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Full Moon Full Life</strong><span>Persona 3 Reload</span></a></li>
         </ul>
-        <p style="margin-top:28px">Ce sont les chansons déjà dans le mod. Les autres reprises sont sur les chaînes YouTube de <a href="https://www.youtube.com/@MegaTraducteurFR" target="_blank" rel="noopener noreferrer">MegaTraducteur FR</a> et d'<a href="https://youtube.com/@iqc.musique" target="_blank" rel="noopener noreferrer">IQC</a>.</p>
+        <h3 style="margin-top:48px">Pas encore dans le mod</h3>
+        <ul class="yt-grid" style="margin-top:20px">
+          <li><a href="https://www.youtube.com/watch?v=_xmnZBOSqXQ" data-yt="_xmnZBOSqXQ" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/_xmnZBOSqXQ.webp?v=d4aa37b5" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>Last Surprise</strong><span>Persona 5, par Mporte et MegaTraducteur FR</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=d0rxFaeGnQQ" data-yt="d0rxFaeGnQQ" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/d0rxFaeGnQQ.webp?v=70370732" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>I Believe</strong><span>Persona 5, par Leratchomeur</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=QfcxTExa6gU" data-yt="QfcxTExa6gU" target="_blank" rel="noopener noreferrer"><img src="../images/iqc-covers/thumbs/QfcxTExa6gU.webp?v=21013950" alt="" loading="lazy" decoding="async" width="1280" height="720"><strong>YO (Acid Jazz Ver.)</strong><span>Catherine: Full Body, par MegaTraducteur FR</span></a></li>
+        </ul>
+        <p style="margin-top:28px">Toutes leurs reprises, Persona ou pas, sont sur les chaînes YouTube de <a href="https://www.youtube.com/@MegaTraducteurFR" target="_blank" rel="noopener noreferrer">MegaTraducteur FR</a> et d'<a href="https://youtube.com/@iqc.musique" target="_blank" rel="noopener noreferrer">IQC</a>.</p>
       </div>
     </section>
 
@@ -297,6 +305,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=b3a3f58b" defer></script>
+  <script src="../pages.min.js?v=8fb5ab30" defer></script>
 </body>
 </html>

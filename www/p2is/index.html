@@ -36,7 +36,7 @@
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../images/series/persona-2-boxart.webp?v=2250f6b3" as="image">
-  <link rel="stylesheet" href="../site.min.css?v=91afbeb4">
+  <link rel="stylesheet" href="../site.min.css?v=34602d2c">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -83,23 +83,33 @@
       <div class="wrap">
         <div class="band-head">
           <h2>Installer le patch</h2>
-          <p>Le patch ne contient aucun fichier du jeu : il modifie votre propre copie. Comptez cinq minutes, sans rien installer sur votre ordinateur.</p>
+          <p>Quatre étapes, une dizaine de minutes. Le patch ne contient aucun fichier du jeu : il modifie votre propre copie, et rien n'est envoyé sur Internet.</p>
         </div>
-        <ol class="steps">
+        <div class="videos">
+          <a href="https://youtu.be/_MAqA4xnxDQ" data-yt="_MAqA4xnxDQ" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/_MAqA4xnxDQ.webp?v=1783039d" alt="Tutoriel d'installation du patch FR Persona 2: Innocent Sin" loading="lazy" width="480" height="360"></div><span>Tutoriel d'installation en vidéo</span></a>
+          <a href="https://youtu.be/rGHRMPw-bbo" data-yt="rGHRMPw-bbo" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/rGHRMPw-bbo.webp?v=ef67dd85" alt="Aperçu de Persona 2: Innocent Sin traduit en français" loading="lazy" width="480" height="360"></div><span>Aperçu du jeu en français</span></a>
+        </div>
+        <ol class="steps steps-4">
           <li>
-            <h3>Votre ISO européenne</h3>
-            <p>Le patch fonctionne uniquement sur la version européenne du jeu PSP, identifiant <code>ULES01557</code>, en <code>.iso</code> non compressé, extraite de votre propre UMD.</p>
-            <p>Les versions japonaise et américaine ne marchent pas : le patcher affiche alors l'erreur <code>-17712</code>.</p>
+            <h3>Vérifier votre jeu</h3>
+            <p>Il faut la version <strong>européenne</strong> du jeu PSP, identifiant <code>ULES01557</code>, en <code>.iso</code> extraite de votre propre UMD. Un <code>.cso</code> doit d'abord être décompressé.</p>
+            <p>Pour lire l'identifiant : dans PPSSPP, clic droit sur la jaquette (appui long sur téléphone). Les versions japonaise et américaine ne marchent pas.</p>
           </li>
           <li>
-            <h3>Appliquer le patch</h3>
-            <p>Téléchargez le fichier <code>.xdelta</code> de la dernière version, puis ouvrez le <a href="../patcher/">patcher en ligne</a> : déposez l'ISO et le patch, et récupérez l'ISO traduite. Tout se passe dans votre navigateur, même sur téléphone.</p>
+            <h3>Patcher</h3>
+            <p>Téléchargez le <code>.xdelta</code>, ouvrez le <a href="../patcher/">patcher en ligne</a>, déposez l'ISO et le patch : vous récupérez l'ISO en français. Ça marche aussi sur téléphone.</p>
             <p><a class="btn btn-heart" data-release="link" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.4-beta/P2IS_FR_Beta_v.0.3.4.xdelta">Télécharger le .xdelta</a></p>
+            <p>Gardez l'ISO d'origine : les prochaines versions du patch s'appliqueront sur elle.</p>
+          </li>
+          <li>
+            <h3>Installer PPSSPP</h3>
+            <p>L'émulateur gratuit, sur <a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">ppsspp.org</a> pour PC et Mac, sur le Play Store ou l'App Store pour téléphone. Le <a href="../guide-ppsspp/">guide PPSSPP</a> détaille les réglages.</p>
+            <p>Vous avez une vraie PSP ou une PS Vita ? L'ISO patchée y marche aussi, passez à la suite.</p>
           </li>
           <li>
             <h3>Jouer</h3>
-            <p>L'ISO patchée se joue telle quelle, sur PPSSPP comme sur une vraie PSP : les accents et les menus en français sont directement dans le jeu.</p>
-            <p>Sur PPSSPP, le pack de textures HD est un bonus, pour une interface plus nette sur grand écran :</p>
+            <p>Dans PPSSPP, <em>Charger…</em> puis choisissez l'ISO traduite. Les accents et les menus en français sont déjà dans le jeu.</p>
+            <p>En bonus sur PPSSPP, un pack de textures HD rend l'interface plus nette :</p>
             <ul>
               <li>le pack de base <a href="https://gamebanana.com/mods/308752" target="_blank" rel="noopener noreferrer">HD UI for Persona 2</a> dans <code>TEXTURES/ULES01557/</code> ;</li>
               <li>par-dessus, le <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v0.3.0-beta/P2IS-HD-FR-beta0.3.zip">pack de textures FR</a> du projet ;</li>
@@ -108,11 +118,15 @@
           </li>
         </ol>
         <p class="warn"><strong>Un caractère japonais à la place d'une lettre accentuée ?</strong> C'est un bug : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/issues/new/choose" target="_blank" rel="noopener noreferrer">signalez-le</a> avec une capture et l'endroit où vous étiez. Évitez aussi l'option <em>Install Data</em> du jeu, qui remet les fichiers d'origine en anglais.</p>
-        <div class="videos">
-          <a href="https://youtu.be/_MAqA4xnxDQ" data-yt="_MAqA4xnxDQ" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/_MAqA4xnxDQ.webp?v=1783039d" alt="Tutoriel d'installation du patch FR Persona 2: Innocent Sin" loading="lazy" width="480" height="360"></div><span>Tutoriel d'installation en vidéo</span></a>
-          <a href="https://youtu.be/rGHRMPw-bbo" data-yt="rGHRMPw-bbo" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/rGHRMPw-bbo.webp?v=ef67dd85" alt="Aperçu de Persona 2: Innocent Sin traduit en français" loading="lazy" width="480" height="360"></div><span>Aperçu du jeu en français</span></a>
+        <div class="stuck">
+          <h3>Ça bloque ?</h3>
+          <ul>
+            <li><a href="../faq.html#q5">Le patcher refuse le jeu (« checksum »)</a></li>
+            <li><a href="../faq.html#q16">Mon jeu est en .cso</a></li>
+            <li><a href="../faq.html#q36">Des caractères japonais à la place des accents</a></li>
+            <li><a href="../faq.html#persona-2">Toutes les questions sur Persona 2</a></li>
+          </ul>
         </div>
-        <p style="margin-top:28px"><a class="btn btn-line" href="../guide-ppsspp/">Le guide PPSSPP pas à pas</a> <a class="btn btn-line" href="../faq.html#persona-2">Un problème ? Toutes les questions dans la F.A.Q</a></p>
       </div>
     </section>
 
@@ -234,6 +248,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=b3a3f58b" defer></script>
+  <script src="../pages.min.js?v=8fb5ab30" defer></script>
 </body>
 </html>

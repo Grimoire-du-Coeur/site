@@ -31,7 +31,21 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "chenetulipe & équipe"
+    "localization": "chenetulipe & équipe",
+    "videos": [
+      {
+        "id": "_MAqA4xnxDQ",
+        "titre": "Installer le patch sur PPSSPP, par chenetulipe"
+      },
+      {
+        "id": "rGHRMPw-bbo",
+        "titre": "Le jeu en français"
+      },
+      {
+        "id": "wxEEJYjx2Sw",
+        "titre": "Le projet de traduction : comment contribuer ?"
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -320,7 +334,13 @@ const megatenData = [
     "coverUrl": "covers/persona-5-the-phantom-x-fr.webp",
     "stores": [],
     "developer": "Black Wings Game Studio & Atlus",
-    "publisher": "Perfect World Games / SEGA"
+    "publisher": "Perfect World Games / SEGA",
+    "videos": [
+      {
+        "id": "hrvpKlM_OwA",
+        "titre": "Le projet, présenté par Gyotre"
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -584,7 +604,13 @@ const megatenData = [
     ],
     "developer": "AIC A.S.T.A. (Studio d'animation)",
     "publisher": "Aniplex / Atlus",
-    "localization": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)"
+    "localization": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)",
+    "videos": [
+      {
+        "id": "59wM1R9OCJE",
+        "titre": "Fandub VF : épisode 1"
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -1155,7 +1181,13 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "chenetulipe & équipe"
+    "localization": "chenetulipe & équipe",
+    "videos": [
+      {
+        "id": "0wa2-KVE9Sg",
+        "titre": "Découverte du patch v1.0"
+      }
+    ]
   },
   {
     "series": "Metaphor: ReFantazio",

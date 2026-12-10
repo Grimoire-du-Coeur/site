@@ -31,7 +31,21 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "chenetulipe & équipe"
+    "localization": "chenetulipe & équipe",
+    "videos": [
+      {
+        "id": "_MAqA4xnxDQ",
+        "titre": "Installer le patch sur PPSSPP, par chenetulipe"
+      },
+      {
+        "id": "rGHRMPw-bbo",
+        "titre": "Le jeu en français"
+      },
+      {
+        "id": "wxEEJYjx2Sw",
+        "titre": "Le projet de traduction : comment contribuer ?"
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -320,7 +334,13 @@ const megatenData = [
     "coverUrl": "covers/persona-5-the-phantom-x-fr.webp",
     "stores": [],
     "developer": "Black Wings Game Studio & Atlus",
-    "publisher": "Perfect World Games / SEGA"
+    "publisher": "Perfect World Games / SEGA",
+    "videos": [
+      {
+        "id": "hrvpKlM_OwA",
+        "titre": "Le projet, présenté par Gyotre"
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -558,7 +578,7 @@ const megatenData = [
     "subcategory": "Animations Persona",
     "title": "Persona 4 The Animation",
     "platform": "Série Animée",
-    "notes": "Adaptation animée culte du jeu vidéo par le studio AIC A.S.T.A. Avec une mise en scène pleine d'énergie et d'humour, l'animé suit la vie lycéenne de Yu Narukami et les affrontements contre les Shadows dans le monde de la télévision. La série a été diffusée en France avec des sous-titres officiels (VOSTFR). Parallèlement, un doublage bénévole (Fandub VF) mené par FreezyWeakBa a été réalisé sur les 7 premiers épisodes.",
+    "notes": "Adaptation animée culte du jeu vidéo par le studio AIC A.S.T.A. Avec une mise en scène pleine d'énergie et d'humour, l'animé suit la vie lycéenne de Yu Narukami et les affrontements contre les Shadows dans le monde de la télévision. La série a été diffusée en France avec des sous-titres officiels (VOSTFR). Parallèlement, un doublage bénévole (Fandub VF) mené par FreezyWeakBa a été réalisé sur les 8 premiers épisodes.",
     "traduction": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_The_Animation",
     "links": "https://anime-sama.to/catalogue/persona/saison2/",
@@ -572,7 +592,7 @@ const megatenData = [
         "icon": "anime"
       },
       {
-        "name": "YouTube (Fandub VF - 7 épisodes)",
+        "name": "YouTube (Fandub VF - 8 épisodes)",
         "url": "https://www.youtube.com/watch?v=59wM1R9OCJE&list=PLR3iderK-Pc8",
         "icon": "anime"
       },
@@ -584,7 +604,13 @@ const megatenData = [
     ],
     "developer": "AIC A.S.T.A. (Studio d'animation)",
     "publisher": "Aniplex / Atlus",
-    "localization": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)"
+    "localization": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)",
+    "videos": [
+      {
+        "id": "59wM1R9OCJE",
+        "titre": "Fandub VF : épisode 1"
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -1155,7 +1181,13 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "chenetulipe & équipe"
+    "localization": "chenetulipe & équipe",
+    "videos": [
+      {
+        "id": "0wa2-KVE9Sg",
+        "titre": "Découverte du patch v1.0"
+      }
+    ]
   },
   {
     "series": "Metaphor: ReFantazio",

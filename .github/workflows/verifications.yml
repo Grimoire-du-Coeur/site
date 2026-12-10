@@ -24,6 +24,9 @@ jobs:
       - name: Fichiers compactés et versions (?v=) à jour
         run: python tools/finition.py --check
 
+      - name: Fiches /jeux/ alignées sur data.js (vidéos, titres, sections vides)
+        run: python tools/fiches.py --check
+
       - name: Liens internes, images et ancres
         run: python tools/verifier_liens.py
 

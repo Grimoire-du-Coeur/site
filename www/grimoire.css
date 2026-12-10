@@ -749,3 +749,48 @@ input, textarea { caret-color: var(--heart); }
 
 /* v14.2 : sur téléphone, chaque bandeau de série a son propre cadrage (mpos dans grimoire.js) */
 @media (max-width: 760px) { .series-banner img { object-position: var(--mpos) !important; } }
+
+/* ===================== v18 : fonds sans « noir fondu » ===================== */
+/* bandeaux de série (PC) : l'illustration en entier, au bon format, plus recadrée ni assombrie ;
+   seul le bas se fond dans la page, et le titre vient mordre dessus comme sur l'accueil */
+@media (min-width: 761px) {
+  #universo-catalog:not(.compact) .series-banner { display: block; min-height: 0; overflow: hidden; }
+  #universo-catalog:not(.compact) .series-banner::before { display: none; }
+  #universo-catalog:not(.compact) .series-banner > img { position: relative; inset: auto; z-index: 0; display: block; width: 100%; height: auto; aspect-ratio: 1920 / 620; min-height: 260px; max-height: 58svh; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+  #universo-catalog:not(.compact) .series-banner > .wrap { position: relative; z-index: 2; margin-top: clamp(-150px, -8vw, -56px); padding-bottom: clamp(24px, 4vh, 48px); }
+  #universo-catalog:not(.compact) .series-banner h3 { text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+  /* Metaphor : l'illustration a un grand fond blanc à gauche, on ne garde que les personnages */
+  #universo-catalog:not(.compact) .series-banner > img[src*="images/series/metaphor"] { transform: scale(1.6); transform-origin: 100% 42%; }
+}
+
+/* Covers FR dans Persona : même principe que les panneaux des projets (Jack Bros.) : la vignette tirée au sort couvre toute la bande */
+.duo > .duo-wide { grid-template-columns: auto minmax(0, 620px); justify-content: start; align-items: start; min-height: clamp(340px, 46vw, 520px); align-content: end; }
+.duo .duo-wide .duo-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 40%; transition: opacity .7s ease; }
+.duo-wide::before { display: block; content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,.1) 80%), linear-gradient(0deg, rgba(0,0,0,.9) 0%, transparent 45%); }
+@media (max-width: 860px) {
+  .duo > .duo-wide { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 38vw; }
+  .duo-wide::before { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.88) 55%, rgba(0,0,0,.2) 100%); }
+  .duo .duo-wide .duo-bg { height: 56vw; max-height: 340px; }
+}
+
+/* panneaux des projets : mêmes boutons, mêmes colonnes d'un projet à l'autre
+   (1er : l'action principale, 2e : installer ou discuter, 3e : la fiche du jeu) */
+@media (min-width: 861px) {
+  .feature .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
+  .feature .actions .btn { width: 100%; padding-inline: 12px; white-space: nowrap; }
+  .feature .actions .btn-line[data-open] { grid-column: 3; }
+}
+
+/* pied de page : plus bas, liens sur deux colonnes */
+.foot { padding: 44px 0 28px; }
+.foot .wrap { gap: 28px 36px; }
+.foot h2 { font-size: 26px; margin-bottom: 10px; }
+.foot-logo { width: 44px; height: 44px; margin-bottom: 12px; }
+.foot ul { gap: 6px; }
+.foot .wrap > div:nth-child(2) ul { display: block; columns: 2; column-gap: 28px; }
+.foot .wrap > div:nth-child(2) li { break-inside: avoid; margin-bottom: 6px; }
+.foot .legal { max-width: none; }
+@media (max-width: 760px) { .foot .wrap > div:nth-child(2) ul { columns: 1; } }
+
+/* catalogue complet : lien sous la liste de l accueil */
+.catalog-more { padding: 8px 0 clamp(48px, 7vw, 96px); }

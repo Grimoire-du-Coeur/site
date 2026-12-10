@@ -97,7 +97,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=373ea124">
+  <link rel="stylesheet" href="../site.min.css?v=91afbeb4">
   <style>
     .guide-hero > img { object-position: 60% 30%; }
     .steps-sm > li::before { font-size: clamp(48px, 5vw, 72px); }
@@ -149,7 +149,7 @@
       <div class="wrap">
         <div>
           <h1>Jouer en français <br>avec PPSSPP</h1>
-          <p class="lead">PPSSPP est l'émulateur PSP gratuit qui fait tourner nos traductions de <strong>Persona 2: Innocent Sin</strong> et de <strong>Persona 1</strong> sur PC, téléphone ou Steam Deck. Ce guide va de l'installation jusqu'à la première sauvegarde.</p>
+          <p class="lead">PPSSPP est l'émulateur PSP gratuit qui fait tourner nos traductions de <strong>Persona 2: Innocent Sin</strong> et de <strong>Persona 1</strong> sur PC, téléphone ou Steam Deck. On installe l'émulateur, on lance le jeu patché, et on règle deux ou trois choses.</p>
           <div class="actions">
             <a class="btn btn-heart" href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">Télécharger PPSSPP</a>
             <a class="btn btn-line" href="../patcher/">Patcher web</a>
@@ -161,7 +161,7 @@
     <section class="band" id="etapes">
       <div class="wrap">
         <div class="band-head">
-          <h2>Les trois étapes</h2>
+          <h2>Pour jouer</h2>
           <p>Il faut votre propre copie du jeu : le site ne fournit ni ISO ni ROM, et le Discord non plus.</p>
         </div>
         <ol class="steps steps-sm">
@@ -173,7 +173,7 @@
           <li>
             <h3>Préparer le jeu</h3>
             <p>Copiez votre UMD en <code>.iso</code> avec une PSP modifiée (<a href="../faq.html">la F.A.Q explique comment</a>). Un fichier <code>.cso</code> ne marche pas : décompressez-le d'abord.</p>
-            <p>Déposez l'ISO et le patch <code>.xdelta</code> sur le <a href="../patcher/">patcher web</a> : il fabrique l'ISO en français, sans rien envoyer sur Internet.</p>
+            <p>Déposez l'ISO et le patch <code>.xdelta</code> sur le <a href="../patcher/">patcher web</a>. Il crée l'ISO en français, et rien ne quitte votre appareil.</p>
           </li>
           <li>
             <h3>Lancer le jeu</h3>
@@ -192,7 +192,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2>La bonne version du jeu</h2>
-          <p>Un patch ne s'applique qu'à une version précise. Sinon, le patcher refuse avec une erreur de somme de contrôle.</p>
+          <p>Un patch ne marche que sur une version précise du jeu. Sinon, le patcher refuse et parle de somme de contrôle.</p>
         </div>
         <table class="table-paths">
           <tr><th scope="row">Persona 2: Innocent Sin</th><td>Version européenne, <code>ULES-01557</code>. <a href="../p2is/">Le patch</a></td></tr>
@@ -224,7 +224,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2>Le pack de textures</h2>
-          <p>Facultatif. Le jeu patché a déjà ses accents ; le pack rend l'interface plus nette sur un grand écran. Pour Persona 1, il existe aussi le pack HD de Ryuubu.</p>
+          <p>Le pack est facultatif : les accents et les menus en français sont déjà dans l'ISO patchée, le pack rend juste l'interface plus nette sur un grand écran. Pour Persona 1, il existe aussi le pack HD de Ryuubu.</p>
         </div>
         <p class="prose">Le dossier s'appelle <code>ULES01557</code>, sans tiret, et se place dans le dossier <code>TEXTURES</code> de PPSSPP :</p>
         <table class="table-paths">
@@ -264,15 +264,15 @@
       <div class="wrap">
         <div class="band-head">
           <h2>Si ça ne marche pas</h2>
-          <p>Les trois cas qu'on voit le plus souvent sur le Discord.</p>
+          <p>Ce qu'on nous demande le plus souvent sur le Discord.</p>
         </div>
         <div class="prose">
           <p><strong>Le jeu est en anglais</strong> : c'est l'ancienne ISO qui a été lancée. Le patcher crée un nouveau fichier, c'est lui qu'il faut ouvrir.</p>
           <p><strong>Écran noir au lancement</strong> : changez de moteur graphique (Vulkan ou OpenGL) dans les paramètres.</p>
           <p><strong>Le patcher refuse le jeu</strong> : la version n'est pas la bonne, ou l'ISO a déjà été modifiée. Repartez d'une copie propre de la version indiquée plus haut.</p>
-          <p>Pour le reste, <a href="../faq.html">la F.A.Q</a> répond à près de cent questions, et le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> a un salon d'entraide.</p>
+          <p>Autre chose ? Voyez la <a href="../faq.html">F.A.Q</a>, ou demandez sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> (il y a un salon d'entraide).</p>
         </div>
-        <p class="soon" style="margin-top:40px">Des tutoriels vidéo jeu par jeu, filmés par chenetulipe, arrivent sur la page <a href="../videos.html">Vidéos</a>.</p>
+        <p style="margin-top:40px">Vous préférez la vidéo ? chenetulipe montre l'installation de Persona 2 pas à pas : <a href="https://youtu.be/_MAqA4xnxDQ" target="_blank" rel="noopener noreferrer">à voir sur YouTube</a>, ou sur la page <a href="../videos.html">Vidéos</a>.</p>
       </div>
     </section>
   </main>

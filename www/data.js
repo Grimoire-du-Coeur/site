@@ -578,7 +578,7 @@ const megatenData = [
     "subcategory": "Animations Persona",
     "title": "Persona 4 The Animation",
     "platform": "Série Animée",
-    "notes": "Adaptation animée culte du jeu vidéo par le studio AIC A.S.T.A. Avec une mise en scène pleine d'énergie et d'humour, l'animé suit la vie lycéenne de Yu Narukami et les affrontements contre les Shadows dans le monde de la télévision. La série a été diffusée en France avec des sous-titres officiels (VOSTFR). Parallèlement, un doublage bénévole (Fandub VF) mené par FreezyWeakBa a été réalisé sur les 7 premiers épisodes.",
+    "notes": "Adaptation animée culte du jeu vidéo par le studio AIC A.S.T.A. Avec une mise en scène pleine d'énergie et d'humour, l'animé suit la vie lycéenne de Yu Narukami et les affrontements contre les Shadows dans le monde de la télévision. La série a été diffusée en France avec des sous-titres officiels (VOSTFR). Parallèlement, un doublage bénévole (Fandub VF) mené par FreezyWeakBa a été réalisé sur les 8 premiers épisodes.",
     "traduction": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_The_Animation",
     "links": "https://anime-sama.to/catalogue/persona/saison2/",
@@ -592,7 +592,7 @@ const megatenData = [
         "icon": "anime"
       },
       {
-        "name": "YouTube (Fandub VF - 7 épisodes)",
+        "name": "YouTube (Fandub VF - 8 épisodes)",
         "url": "https://www.youtube.com/watch?v=59wM1R9OCJE&list=PLR3iderK-Pc8",
         "icon": "anime"
       },

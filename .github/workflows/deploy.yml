@@ -121,7 +121,7 @@ jobs:
             set cmd:fail-exit yes;
             set sftp:connect-program 'ssh -a -x -i $CLE -o UserKnownHostsFile=$KH';
             open -u ${{ secrets.OVH_UTILISATEUR }}, sftp://${{ secrets.OVH_HOTE }}:${{ secrets.OVH_PORT_SSH || 22 }};
-            mirror -R $SUPPR --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
+            mirror -R $SUPPR --no-perms --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
           "
 
       - name: Lister l'arborescence distante (SFTP)
@@ -178,7 +178,7 @@ jobs:
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate true;
             open -u '${{ secrets.OVH_UTILISATEUR }}','${{ secrets.OVH_MOT_DE_PASSE }}' ftp://${{ secrets.OVH_HOTE }};
-            mirror -R $SUPPR --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
+            mirror -R $SUPPR --no-perms --parallel=4 --verbose $BLANC $EXCLUS www/ ${{ secrets.OVH_CHEMIN_DISTANT }}/;
           "
 
       - name: Verifier que le site repond

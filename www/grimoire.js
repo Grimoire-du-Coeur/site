@@ -120,8 +120,12 @@
     if (it.linkLabel) label = it.linkLabel;
     return { url, label, local: !/^https?:/.test(url) };
   }
+  // sur /jeux/, le même catalogue est servi depuis un sous-dossier : les chemins du site partent de la racine
+  const ROOT = document.documentElement.dataset.root || "";
+  const R = p => (p && !/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(p) ? ROOT + p : p);
+  const FULL = document.documentElement.hasAttribute("data-full-catalog");
   const coverImg = (it, cls = "", eager = false) => it.coverUrl
-    ? `<img src="${esc(it.coverUrl)}" alt="Jaquette de ${esc(it.title)}" width="200" height="300" ${eager ? "" : 'loading="lazy"'} decoding="async"${cls}>`
+    ? `<img src="${esc(R(it.coverUrl))}" alt="Jaquette de ${esc(it.title)}" width="200" height="300" ${eager ? "" : 'loading="lazy"'} decoding="async"${cls}>`
     : `<div class="nocover">${esc(it.title)}</div>`;
 
   /* ---------- Compteurs ---------- */
@@ -288,12 +292,12 @@
       const all = [...subs.values()].flat();
       if (subs.size > 1 && (all.length <= 6 || (!narrowed && matchMedia("(max-width: 760px)").matches))) subs = new Map([["", all]]);
       const count = [...subs.values()].reduce((a, b) => a + b.length, 0);
-      const fold = !narrowed && count > FOLD + 2 && !opened.has(id);
+      const fold = !FULL && !narrowed && count > FOLD + 2 && !opened.has(id);
       let n = 0;
       opts += `<li><button type="button" data-jump="${id}" style="--sc:${m.color}"><span>${esc(series)}</span><span class="n">${count}</span></button></li>`;
       html += `<section class="series${fold ? " folded" : ""}" id="${id}" style="--sc:${m.color}" aria-labelledby="${id}-t">
         <div class="series-banner">
-          ${m.img ? `<img src="${m.img}" alt="" loading="lazy" decoding="async"${m.pixel ? ' class="pixel"' : ""} style="object-position:${m.pos || "50% 50%"};--mpos:${m.mpos || m.pos || "50% 50%"}">` : ""}
+          ${m.img ? `<img src="${R(m.img)}" alt="" loading="lazy" decoding="async"${m.pixel ? ' class="pixel"' : ""} style="object-position:${m.pos || "50% 50%"};--mpos:${m.mpos || m.pos || "50% 50%"}">` : ""}
           <div class="wrap">
             <div>
               <h3 id="${id}-t">${esc(series)}</h3>
@@ -447,14 +451,14 @@
     sheet.innerHTML = `
       <button class="sheet-close" type="button" data-close>Fermer</button>
       <div class="sheet-scroll">
-        <div class="sheet-hero">${it.coverUrl ? `<div class="blur" style="background-image:url('${esc(it.coverUrl)}')"></div>` : ""}${coverImg(it, "", true)}</div>
+        <div class="sheet-hero">${it.coverUrl ? `<div class="blur" style="background-image:url('${esc(R(it.coverUrl))}')"></div>` : ""}${coverImg(it, "", true)}</div>
         <div class="sheet-in">
             <p class="path">${esc(it.series)}${it.subcategory ? " › " + esc(it.subcategory) : ""}</p>
             <h2 id="sheetTitle">${esc(it.title)}</h2>
             <p class="status ${s.cls}">${s.label}</p>
             <dl class="specs">${specs.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
           <p class="notes">${esc(it.notes || "Pas encore de description pour cette œuvre.")}</p>
-          <a class="btn btn-line sheet-page" href="jeux/${slug}/${location.protocol === "file:" ? "index.html" : ""}">Page complète de ${esc(it.title)}</a>
+          <a class="btn btn-line sheet-page" href="${ROOT}jeux/${slug}/${location.protocol === "file:" ? "index.html" : ""}">Page complète de ${esc(it.title)}</a>
           ${(it.versions || []).length ? `<p class="links-label">Traductions disponibles</p><ul class="versions">${it.versions.map(v => `<li><a href="${esc(v.url)}" ${ext}><b>${esc(v.label)}</b><span class="v-meta">${esc(v.by)}, ${esc(v.year)}. ${esc(v.state)}.</span><span class="v-txt">${esc(v.text)}</span></a></li>`).join("")}</ul>` : ""}
           ${ml || it.readOnlineUrl || it.forumUrl || wiki ? `<div class="link-row">
             ${ml ? `<a class="btn btn-heart" href="${esc(ml.url)}" ${ml.local ? "" : ext}>${esc(ml.label)}</a>` : ""}
@@ -462,7 +466,7 @@
             ${it.forumUrl ? `<a class="btn btn-line" href="${esc(it.forumUrl)}" ${ext}>Topic du forum</a>` : ""}
             ${wiki ? `<a class="btn btn-line" href="${esc(wiki)}" ${ext}>${wikiLabel}</a>` : ""}
           </div>` : ""}
-          ${stores.length ? `<p class="links-label">${streaming ? "Où le regarder" : "Où l'acheter"}</p><div class="link-row">${stores.map(st => `<a class="btn btn-line" href="${esc(st.url)}" ${ext}>${ICONS[st.icon] ? `<img src="${ICONS[st.icon]}" alt="" width="18" height="18">` : ""}${esc(st.name)}</a>`).join("")}</div>` : ""}
+          ${stores.length ? `<p class="links-label">${streaming ? "Où le regarder" : "Où l'acheter"}</p><div class="link-row">${stores.map(st => `<a class="btn btn-line" href="${esc(st.url)}" ${ext}>${ICONS[st.icon] ? `<img src="${R(ICONS[st.icon])}" alt="" width="18" height="18">` : ""}${esc(st.name)}</a>`).join("")}</div>` : ""}
           <div class="link-row sheet-tools">
             <button class="btn btn-line ${isFav(slug) ? "is-on" : ""}" type="button" data-fav aria-pressed="${isFav(slug)}">${isFav(slug) ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
             <button class="btn btn-quiet" type="button" data-share>Copier le lien de la fiche</button>

@@ -791,3 +791,6 @@ input, textarea { caret-color: var(--heart); }
 .foot .wrap > div:nth-child(2) li { break-inside: avoid; margin-bottom: 6px; }
 .foot .legal { max-width: none; }
 @media (max-width: 760px) { .foot .wrap > div:nth-child(2) ul { columns: 1; } }
+
+/* catalogue complet : lien sous la liste de l accueil */
+.catalog-more { padding: 8px 0 clamp(48px, 7vw, 96px); }

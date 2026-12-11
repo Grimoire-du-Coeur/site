@@ -1,8 +1,15 @@
-"""Garde les fiches /jeux/<œuvre>/ alignées sur data.js.
+"""Garde les fiches /jeux/<œuvre>/ alignées sur leurs données.
 
-data.js est la source : pour chaque œuvre, le champ facultatif "videos"
-(liste de {"id": <id YouTube>, "titre": <légende>}) produit le bloc
-« En vidéo » de sa fiche, entre les marqueurs <!-- videos --> et <!-- /videos -->.
+Sources :
+- www/data.js : pour chaque œuvre, le champ facultatif "videos"
+  (liste de {"id": <id YouTube>, "titre": <légende>}) produit le bloc « En vidéo ».
+  Une boutique Steam, PlayStation, Xbox ou Switch dans "stores" ajoute
+  l'emplacement du tableau des prix, rempli par le navigateur à partir de
+  www/prix.json (mis à jour chaque jour par tools/prix.py).
+- tools/comparatifs.json : les tableaux « Quelle version choisir ? ».
+
+Chaque bloc vit entre deux marqueurs (<!-- videos --> … <!-- /videos -->, etc.) :
+le script les crée, les met à jour ou les retire.
 
 Le script vérifie aussi que chaque œuvre a sa fiche, que le titre de la fiche
 correspond, qu'aucune section n'est vide et que les vignettes existent.
@@ -10,7 +17,7 @@ correspond, qu'aucune section n'est vide et que les vignettes existent.
     python tools/fiches.py          met les fiches à jour
     python tools/fiches.py --check  signale ce qui n'est pas à jour (code 1)
 
-Les vignettes sont dans www/images/videos/<id>.webp (480x360).
+Les vignettes vidéo sont dans www/images/videos/<id>.webp (480x360).
 Lancez ensuite tools/finition.py, qui recalcule les ?v= des images.
 """
 import html
@@ -19,8 +26,8 @@ import re
 import sys
 from pathlib import Path
 
-WWW = Path(__file__).resolve().parent.parent / "www"
-DEBUT, FIN = "<!-- videos -->", "<!-- /videos -->"
+RACINE = Path(__file__).resolve().parent.parent
+WWW = RACINE / "www"
 
 
 def charger():
@@ -28,23 +35,88 @@ def charger():
     return json.loads(raw[raw.index("["):raw.rindex("]") + 1])
 
 
+def charger_comparatifs():
+    f = RACINE / "tools" / "comparatifs.json"
+    if not f.exists():
+        return {}
+    groupes = json.loads(f.read_text(encoding="utf-8"))
+    par_fiche = {}
+    for cle, g in groupes.items():
+        if cle.startswith("_"):
+            continue
+        for slug in g["fiches"]:
+            par_fiche[slug] = g["versions"]
+    return par_fiche
+
+
+def esc(t):
+    return html.escape(str(t), quote=True)
+
+
 def bloc_videos(videos, nl):
     cartes = []
     for v in videos:
-        i, t = v["id"], html.escape(v["titre"], quote=True)
+        i, t = v["id"], esc(v["titre"])
         cartes.append(
             f'<a href="https://youtu.be/{i}" data-yt="{i}" target="_blank" rel="noopener noreferrer">'
             f'<div class="thumb"><img src="../../images/videos/{i}.webp" alt="{t}" loading="lazy" width="480" height="360"></div>'
             f'<span>{t}</span></a>')
-    return (f"{DEBUT}{nl}          <h2>En vidéo</h2>{nl}"
-            f'          <div class="videos">{"".join(cartes)}</div>{nl}          {FIN}')
+    return (f"<!-- videos -->{nl}          <h2>En vidéo</h2>{nl}"
+            f'          <div class="videos">{"".join(cartes)}</div>{nl}          <!-- /videos -->')
+
+
+FR = {True: ("oui", "En français"), False: ("non", "Pas en français"), "patch": ("patch", "Patch de fans"), "encours": ("encours", "Patch FR en cours")}
+
+
+def bloc_comparatif(slug, versions, nl):
+    lignes = []
+    for v in versions:
+        cle, libelle = FR[v["francais"]]
+        nom = esc(v["nom"])
+        if v.get("fiche") == slug:
+            nom = f"<strong>{nom}</strong> <span class=\"vs-here\">(cette page)</span>"
+        elif v.get("fiche"):
+            nom = f'<a href="../{v["fiche"]}/">{nom}</a>'
+        lignes.append(
+            f'<li class="vs-{cle}"><div class="vs-name">{nom}</div>'
+            f'<div class="vs-plat">{esc(v["consoles"])}</div>'
+            f'<div class="vs-fr"><span>{libelle}</span></div>'
+            f'<p class="vs-note">{esc(v["note"])}</p></li>')
+    return (f"<!-- comparatif -->{nl}          <h2>Quelle version choisir ?</h2>{nl}"
+            f'          <ul class="versus">{"".join(lignes)}</ul>{nl}          <!-- /comparatif -->')
+
+
+def bloc_prix(slug, nl):
+    return f'<!-- prix --><div class="work-price" data-prix="{slug}" hidden></div><!-- /prix -->'
 
 
 def sans_version(s):
     return re.sub(r"\?v=[0-9a-f]+", "", s)
 
 
-def traiter(e, ecrire, problemes):
+def poser(s, nom, voulu, avant, nl):
+    """Place (ou met à jour, ou retire) le bloc <!-- nom -->. `avant` : liste
+    d'ancres, la première trouvée reçoit le bloc juste avant sa ligne."""
+    debut, fin = f"<!-- {nom} -->", f"<!-- /{nom} -->"
+    if debut in s:
+        a, b = s.index(debut), s.index(fin) + len(fin)
+        if sans_version(s[a:b]) == sans_version(voulu):
+            return s
+        if voulu:
+            return s[:a] + voulu + s[b:]
+        return re.sub(r"[ \t]*" + re.escape(s[a:b]) + r"\r?\n?", "", s, count=1)
+    if not voulu:
+        return s
+    for ancre in avant:
+        i = ancre(s) if callable(ancre) else s.find(ancre)
+        if i >= 0:
+            ligne = s.rfind(nl, 0, i) + len(nl)
+            retrait = re.match(r"[ \t]*", s[ligne:]).group(0)
+            return s[:ligne] + retrait + voulu + nl + s[ligne:]
+    raise ValueError(f"aucune ancre pour le bloc {nom}")
+
+
+def traiter(e, comparatifs, ecrire, problemes):
     slug = e["folder_name"]
     p = WWW / "jeux" / slug / "index.html"
     if not p.exists():
@@ -65,37 +137,39 @@ def traiter(e, ecrire, problemes):
         if not (WWW / "images" / "videos" / f'{v["id"]}.webp').exists():
             problemes.append(f'{slug} : vignette manquante images/videos/{v["id"]}.webp')
 
-    if DEBUT in s:
-        a, b = s.index(DEBUT), s.index(FIN) + len(FIN)
-        actuel = s[a:b]
-        voulu = bloc_videos(videos, nl) if videos else ""
-        if sans_version(actuel) == sans_version(voulu):
-            return False
-        neuf = s[:a] + voulu + s[b:] if videos else re.sub(r"[ \t]*" + re.escape(actuel) + r"\r?\n", "", s, count=1)
-    elif videos:
-        cible = s.find('<p class="work-src">')
-        if cible < 0:
-            cible = s.index("</div>", s.index('<div class="work-text">'))
-            debut_ligne = s.rfind(nl, 0, cible) + len(nl)
-            neuf = s[:debut_ligne] + "          " + bloc_videos(videos, nl) + nl + s[debut_ligne:]
-        else:
-            debut_ligne = s.rfind(nl, 0, cible) + len(nl)
-            neuf = s[:debut_ligne] + "          " + bloc_videos(videos, nl) + nl + s[debut_ligne:]
-    else:
-        return False
+    def fin_texte(t):
+        # le </div> qui ferme la colonne de texte, juste avant l'encadré
+        a = t.find('<aside class="work-side">')
+        return t.rfind("</div>", 0, a) if a >= 0 else -1
+    neuf = s
+    neuf = poser(neuf, "videos", bloc_videos(videos, nl) if videos else "",
+                 ['<p class="work-src">', fin_texte], nl)
+    vs = comparatifs.get(slug)
+    neuf = poser(neuf, "comparatif", bloc_comparatif(slug, vs, nl) if vs else "",
+                 ["<!-- videos -->", '<p class="work-src">', fin_texte], nl)
+    vendu = any(st.get("icon") in ("steam", "playstation", "xbox", "switch") for st in e.get("stores") or [])
+    neuf = poser(neuf, "prix", bloc_prix(slug, nl) if vendu else "",
+                 ['<p class="work-report">'], nl)
 
+    if neuf == s:
+        return False
     if ecrire:
         p.write_bytes(neuf.encode("utf-8"))
     else:
-        problemes.append(f"{slug} : bloc vidéo pas à jour")
+        problemes.append(f"{slug} : blocs générés pas à jour (vidéos, comparatif ou prix)")
     return True
 
 
 def main():
     check = "--check" in sys.argv
     problemes, changes = [], []
+    comparatifs = charger_comparatifs()
+    slugs = {e["folder_name"] for e in charger()}
+    for s in comparatifs:
+        if s not in slugs:
+            problemes.append(f"comparatifs.json : fiche inconnue {s}")
     for e in charger():
-        if traiter(e, not check, problemes):
+        if traiter(e, comparatifs, not check, problemes):
             changes.append(e["folder_name"])
     if not check and changes:
         print(f"{len(changes)} fiche(s) mise(s) à jour : " + ", ".join(changes))

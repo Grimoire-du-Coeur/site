@@ -1,0 +1,47 @@
+name: Prix des jeux
+
+# Chaque matin, relève les prix des jeux du catalogue sur Steam, PlayStation, Xbox et Nintendo (www/prix.json).
+# Si un prix ou une promo a changé, le fichier est commité sur main, puis la mise en ligne
+# est lancée (un commit fait par le robot ne la déclenche pas tout seul). Sinon, rien ne se passe.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: prix
+  cancel-in-progress: false
+
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Relever les prix
+        run: python tools/prix.py
+
+      - name: Commiter si un prix a changé
+        run: |
+          if git diff --quiet -- www/prix.json; then
+            echo "Pas de changement."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add www/prix.json
+          git commit -m "Prix des jeux du $(date -u +%d/%m/%Y)"
+          git push
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

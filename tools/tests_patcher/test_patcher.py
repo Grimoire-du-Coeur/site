@@ -1,0 +1,569 @@
+#!/usr/bin/env python3
+"""Tests des moteurs de patch du patcher web (www/patcher/patcher.js).
+
+1. Génère des sources aléatoires, des cibles modifiées et des patchs valides
+   (encodeurs Python simples) pour IPS, BPS, UPS, PPF1/2/3, APS (GBA et N64).
+2. Applique chaque patch avec un décodeur Python de référence et compare octet par octet.
+3. Si node est installé, applique aussi les mêmes patchs avec le vrai code de patcher.js
+   (fonctions pures de PatcherEngine) via run_js.js.
+
+Usage : python tools/tests_patcher/test_patcher.py
+"""
+import os
+import random
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PATCHER_JS = os.path.normpath(os.path.join(HERE, "..", "..", "www", "patcher", "patcher.js"))
+
+
+class PatchError(Exception):
+    pass
+
+
+def crc(b):
+    return zlib.crc32(bytes(b)) & 0xFFFFFFFF
+
+
+def le32(n):
+    return struct.pack("<I", n)
+
+
+# ------------------------------------------------------------ varint (BPS/UPS)
+def enc_vint(n):
+    out = bytearray()
+    while True:
+        x = n & 0x7F
+        n >>= 7
+        if n == 0:
+            out.append(0x80 | x)
+            break
+        out.append(x)
+        n -= 1
+    return bytes(out)
+
+
+def dec_vint(b, pos):
+    data, shift = 0, 1
+    while True:
+        x = b[pos]
+        pos += 1
+        data += (x & 0x7F) * shift
+        if x & 0x80:
+            break
+        shift <<= 7
+        data += shift
+    return data, pos
+
+
+# ------------------------------------------------------------------- BPS
+def enc_bps(src, tgt):
+    out = bytearray(b"BPS1")
+    out += enc_vint(len(src)) + enc_vint(len(tgt)) + enc_vint(0)
+    K = 8
+    sidx = {}
+    for i in range(len(src) - K + 1):
+        sidx.setdefault(bytes(src[i:i + K]), i)
+    tidx = {}
+    o = 0
+    srel = 0
+    trel = 0
+    pend = bytearray()
+
+    def flush():
+        nonlocal pend
+        if pend:
+            out.extend(enc_vint(((len(pend) - 1) << 2) | 1))
+            out.extend(pend)
+            pend = bytearray()
+
+    def rel(d):
+        return enc_vint((abs(d) << 1) | (1 if d < 0 else 0))
+
+    while o < len(tgt):
+        # SourceRead : mêmes octets à la même position
+        n = 0
+        while o + n < len(tgt) and o + n < len(src) and src[o + n] == tgt[o + n]:
+            n += 1
+        if n >= 4:
+            flush()
+            out.extend(enc_vint(((n - 1) << 2) | 0))
+            for j in range(n):
+                if o + j + K <= len(tgt):
+                    tidx.setdefault(bytes(tgt[o + j:o + j + K]), o + j)
+            o += n
+            continue
+        key = bytes(tgt[o:o + K])
+        if len(key) == K and key in sidx:
+            s = sidx[key]
+            n = 0
+            while o + n < len(tgt) and s + n < len(src) and src[s + n] == tgt[o + n]:
+                n += 1
+            flush()
+            out.extend(enc_vint(((n - 1) << 2) | 2))
+            out.extend(rel(s - srel))
+            srel = s + n
+            o += n
+            continue
+        if len(key) == K and key in tidx:
+            s = tidx[key]
+            n = 0
+            while o + n < len(tgt) and tgt[s + n] == tgt[o + n]:  # recouvrement permis
+                n += 1
+            flush()
+            out.extend(enc_vint(((n - 1) << 2) | 3))
+            out.extend(rel(s - trel))
+            trel = s + n
+            o += n
+            continue
+        if o >= K - 1 and o - K + 1 >= 0 and len(tgt[o - K + 1:o + 1]) == K:
+            tidx.setdefault(bytes(tgt[o - K + 1:o + 1]), o - K + 1)
+        pend.append(tgt[o])
+        o += 1
+    flush()
+    out += le32(crc(src)) + le32(crc(tgt))
+    out += le32(crc(out))
+    return bytes(out)
+
+
+def dec_bps(src, patch):
+    if patch[:4] != b"BPS1":
+        raise PatchError("magic")
+    end = len(patch) - 12
+    scrc, tcrc, pcrc = struct.unpack("<III", patch[end:])
+    if crc(patch[:-4]) != pcrc:
+        raise PatchError("CRC32 du patch")
+    pos = 4
+    ssz, pos = dec_vint(patch, pos)
+    tsz, pos = dec_vint(patch, pos)
+    msz, pos = dec_vint(patch, pos)
+    pos += msz
+    if crc(src) != scrc or len(src) != ssz:
+        raise PatchError("CRC32 attendu %08X, trouvé %08X" % (scrc, crc(src)))
+    out = bytearray()
+    srel = trel = 0
+    while pos < end:
+        d, pos = dec_vint(patch, pos)
+        cmd, ln = d & 3, (d >> 2) + 1
+        if cmd == 0:
+            out += src[len(out):len(out) + ln]
+        elif cmd == 1:
+            out += patch[pos:pos + ln]
+            pos += ln
+        elif cmd == 2:
+            x, pos = dec_vint(patch, pos)
+            srel += -(x >> 1) if x & 1 else (x >> 1)
+            out += src[srel:srel + ln]
+            srel += ln
+        else:
+            x, pos = dec_vint(patch, pos)
+            trel += -(x >> 1) if x & 1 else (x >> 1)
+            for _ in range(ln):
+                out.append(out[trel])
+                trel += 1
+    if len(out) != tsz or crc(out) != tcrc:
+        raise PatchError("sortie")
+    return bytes(out)
+
+
+# ------------------------------------------------------------------- UPS
+def enc_ups(src, tgt):
+    out = bytearray(b"UPS1") + enc_vint(len(src)) + enc_vint(len(tgt))
+    n = max(len(src), len(tgt))
+    a = bytes(src) + b"\0" * (n - len(src))
+    b = bytes(tgt) + b"\0" * (n - len(tgt))
+    last = 0
+    i = 0
+    while i < n:
+        if a[i] == b[i]:
+            i += 1
+            continue
+        out += enc_vint(i - last)
+        while i < n and a[i] != b[i]:
+            out.append(a[i] ^ b[i])
+            i += 1
+        out.append(0)
+        i += 1
+        last = i
+    out += le32(crc(src)) + le32(crc(tgt))
+    out += le32(crc(out))
+    return bytes(out)
+
+
+def dec_ups(src, patch):
+    if patch[:4] != b"UPS1":
+        raise PatchError("magic")
+    end = len(patch) - 12
+    scrc, tcrc, pcrc = struct.unpack("<III", patch[end:])
+    if crc(patch[:-4]) != pcrc:
+        raise PatchError("CRC32 du patch")
+    pos = 4
+    ssz, pos = dec_vint(patch, pos)
+    tsz, pos = dec_vint(patch, pos)
+    if len(src) == ssz and crc(src) == scrc:
+        osz, ecrc = tsz, tcrc
+    elif len(src) == tsz and crc(src) == tcrc:
+        osz, ecrc = ssz, scrc
+    else:
+        raise PatchError("CRC32 attendu %08X, trouvé %08X" % (scrc, crc(src)))
+    out = bytearray(src) + bytearray(max(ssz, tsz) - len(src))
+    off = 0
+    while pos < end:
+        d, pos = dec_vint(patch, pos)
+        off += d
+        while True:
+            x = patch[pos]
+            pos += 1
+            if off < len(out):
+                out[off] ^= x
+            off += 1
+            if x == 0:
+                break
+    out = bytes(out[:osz])
+    if crc(out) != ecrc:
+        raise PatchError("sortie")
+    return out
+
+
+# ------------------------------------------------------------------- IPS
+def diff_runs(src, tgt):
+    """Segments (offset, octets) de tgt qui diffèrent de src (src étendu de zéros)."""
+    a = bytes(src) + b"\0" * max(0, len(tgt) - len(src))
+    runs = []
+    i = 0
+    while i < len(tgt):
+        if a[i] == tgt[i]:
+            i += 1
+            continue
+        j = i
+        gap = 0
+        while j < len(tgt) and gap < 6:
+            if a[j] == tgt[j]:
+                gap += 1
+            else:
+                gap = 0
+            j += 1
+        j -= gap
+        runs.append((i, bytes(tgt[i:j])))
+        i = j
+    return runs
+
+
+def enc_ips(src, tgt, truncate=False):
+    out = bytearray(b"PATCH")
+    for off, data in diff_runs(src, tgt):
+        if off == 0x454F46:
+            continue
+        for k in range(0, len(data), 0xFFFF):
+            chunk = data[k:k + 0xFFFF]
+            o = off + k
+            if len(chunk) >= 10 and len(set(chunk)) == 1:
+                out += o.to_bytes(3, "big") + b"\0\0" + len(chunk).to_bytes(2, "big") + chunk[:1]
+            else:
+                out += o.to_bytes(3, "big") + len(chunk).to_bytes(2, "big") + chunk
+    out += b"EOF"
+    if truncate:
+        out += len(tgt).to_bytes(3, "big")
+    return bytes(out)
+
+
+def dec_ips(src, patch):
+    if patch[:5] != b"PATCH":
+        raise PatchError("magic")
+    out = bytearray(src)
+    pos = 5
+    while patch[pos:pos + 3] != b"EOF":
+        off = int.from_bytes(patch[pos:pos + 3], "big")
+        n = int.from_bytes(patch[pos + 3:pos + 5], "big")
+        pos += 5
+        if n == 0:
+            rl = int.from_bytes(patch[pos:pos + 2], "big")
+            v = patch[pos + 2]
+            pos += 3
+            data = bytes([v]) * rl
+        else:
+            data = patch[pos:pos + n]
+            pos += n
+        if off + len(data) > len(out):
+            out += bytearray(off + len(data) - len(out))
+        out[off:off + len(data)] = data
+    pos += 3
+    if len(patch) >= pos + 3:
+        del out[int.from_bytes(patch[pos:pos + 3], "big"):]
+    return bytes(out)
+
+
+# ------------------------------------------------------------------- PPF
+def ppf_desc(text):
+    return text.encode("ascii").ljust(50, b" ")
+
+
+def enc_ppf(version, src, tgt, undo=False, blockcheck=False, diz=False, big_offset=False):
+    if version == 1:
+        out = bytearray(b"PPF10") + b"\0" + ppf_desc("test ppf1")
+    elif version == 2:
+        out = bytearray(b"PPF20") + b"\0" + ppf_desc("test ppf2") + le32(len(src)) + bytes(src[0x9320:0x9320 + 1024])
+    else:
+        out = bytearray(b"PPF30") + b"\2" + ppf_desc("test ppf3")
+        out += bytes([0, 1 if blockcheck else 0, 1 if undo else 0, 0])
+        if blockcheck:
+            out += bytes(src[0x9320:0x9320 + 1024])
+    a = bytes(src) + b"\0" * max(0, len(tgt) - len(src))
+    for off, data in diff_runs(src, tgt):
+        for k in range(0, len(data), 255):
+            chunk = data[k:k + 255]
+            o = off + k
+            out += (struct.pack("<Q", o) if version == 3 else le32(o)) + bytes([len(chunk)]) + chunk
+            if version == 3 and undo:
+                out += a[o:o + len(chunk)]
+    if diz:
+        out += b"@BEGIN_FILE_ID.DIZ" + b"Test\r\n" + b"@END_FILE_ID.DIZ" + le32(22)
+    return bytes(out)
+
+
+def dec_ppf(src, patch):
+    if patch[:3] != b"PPF":
+        raise PatchError("magic")
+    v = patch[3] - 0x30
+    undo = False
+    if v == 1:
+        pos = 56
+    elif v == 2:
+        if struct.unpack("<I", patch[56:60])[0] != len(src):
+            raise PatchError("taille")
+        pos = 1084
+    else:
+        undo = patch[58] == 1
+        pos = 1084 if patch[57] == 1 else 60
+    out = bytearray(src)
+    while pos < len(patch):
+        if patch[pos:pos + 18] == b"@BEGIN_FILE_ID.DIZ":
+            break
+        if v == 3:
+            off = struct.unpack("<Q", patch[pos:pos + 8])[0]
+            pos += 8
+        else:
+            off = struct.unpack("<I", patch[pos:pos + 4])[0]
+            pos += 4
+        n = patch[pos]
+        pos += 1
+        data = patch[pos:pos + n]
+        pos += n * (2 if undo else 1)
+        if off + n > len(out):
+            out += bytearray(off + n - len(out))
+        out[off:off + n] = data
+    return bytes(out)
+
+
+# ------------------------------------------------------------------- APS
+def enc_aps_gba(src, tgt):
+    out = bytearray(b"APS1") + le32(len(src)) + le32(len(tgt))
+    a = bytes(src) + b"\0" * max(0, len(tgt) - len(src))
+    for off in range(0, len(tgt), 0x10000):
+        blk_t = bytes(tgt[off:off + 0x10000]).ljust(0x10000, b"\0")
+        blk_s = a[off:off + 0x10000].ljust(0x10000, b"\0")
+        if blk_t != blk_s:
+            out += le32(off) + struct.pack("<HH", 0, 0)  # CRC16 non vérifiés par le patcher
+            out += bytes(x ^ y for x, y in zip(blk_s, blk_t))
+    return bytes(out)
+
+
+def dec_aps_gba(src, patch):
+    osz, nsz = struct.unpack("<II", patch[4:12])
+    if len(src) != osz:
+        raise PatchError("taille")
+    out = bytearray(src[:nsz]) + bytearray(max(0, nsz - len(src)))
+    for pos in range(12, len(patch), 0x10008):
+        off = struct.unpack("<I", patch[pos:pos + 4])[0]
+        for i in range(min(0x10000, nsz - off)):
+            out[off + i] ^= patch[pos + 8 + i]
+    return bytes(out)
+
+
+def enc_aps_n64(src, tgt, n64_header=True):
+    out = bytearray(b"APS10") + bytes([1 if n64_header else 0, 0]) + ppf_desc("test aps n64")
+    if n64_header:
+        out += b"\0" + b"NAB" + b"E" + bytes(8) + bytes(5)
+    out += le32(len(tgt))
+    for off, data in diff_runs(src, tgt):
+        k = 0
+        while k < len(data):
+            chunk = data[k:k + 255]
+            o = off + k
+            if len(chunk) >= 6 and len(set(chunk)) == 1:
+                out += le32(o) + b"\0" + chunk[:1] + bytes([len(chunk)])
+            else:
+                out += le32(o) + bytes([len(chunk)]) + chunk
+            k += 255
+    return bytes(out)
+
+
+def dec_aps_n64(src, patch):
+    pos = 57 + (18 if patch[5] == 1 else 0)
+    sz = struct.unpack("<I", patch[pos:pos + 4])[0]
+    pos += 4
+    out = bytearray(src[:sz]) + bytearray(max(0, sz - len(src)))
+    while pos < len(patch):
+        off = struct.unpack("<I", patch[pos:pos + 4])[0]
+        n = patch[pos + 4]
+        pos += 5
+        if n == 0:
+            v, rl = patch[pos], patch[pos + 1]
+            pos += 2
+            data = bytes([v]) * rl
+        else:
+            data = patch[pos:pos + n]
+            pos += n
+        out[off:off + len(data)] = data
+    return bytes(out)
+
+
+# --------------------------------------------------------------- jeux d'essai
+def make_pair(rng, size, tgt_size=None, edits=12):
+    """Source aléatoire (avec zones répétitives) et cible modifiée."""
+    src = bytearray(rng.randbytes(size))
+    src[1000:1500] = bytes([0x55]) * 500
+    tgt = bytearray(src)
+    for _ in range(edits):
+        p = rng.randrange(0, len(tgt) - 300)
+        kind = rng.choice(["rand", "fill", "copy"])
+        n = rng.randrange(1, 250)
+        if kind == "rand":
+            tgt[p:p + n] = rng.randbytes(n)
+        elif kind == "fill":
+            tgt[p:p + n] = bytes([rng.randrange(1, 255)]) * n
+        else:
+            q = rng.randrange(0, len(src) - n)
+            tgt[p:p + n] = src[q:q + n]
+    # Zone répétée (TargetCopy pour BPS)
+    tgt[3000:3016] = b"ABCDEFGH" * 2
+    tgt[3016:3200] = tgt[3000:3016] * 11 + tgt[3000:3008]
+    if tgt_size is not None:
+        if tgt_size > len(tgt):
+            tgt += rng.randbytes(tgt_size - len(tgt))
+        else:
+            del tgt[tgt_size:]
+    return bytes(src), bytes(tgt)
+
+
+def build_cases():
+    rng = random.Random(1234)
+    cases = []  # (nom, format, src, patch, attendu, ref_decode)
+
+    def add(name, fmt, src, patch, expected, ref):
+        cases.append((name, fmt, src, patch, expected, ref))
+
+    S = 70000
+    s, t = make_pair(rng, S)
+    add("ips_meme_taille", "ips", s, enc_ips(s, t), t, dec_ips)
+    s2, t2 = make_pair(rng, S, S + 5000)
+    add("ips_agrandi", "ips", s2, enc_ips(s2, t2), t2, dec_ips)
+    s3, t3 = make_pair(rng, S, S - 4000)
+    add("ips_tronque", "ips", s3, enc_ips(s3, t3, truncate=True), t3, dec_ips)
+
+    add("bps_meme_taille", "bps", s, enc_bps(s, t), t, dec_bps)
+    add("bps_agrandi", "bps", s2, enc_bps(s2, t2), t2, dec_bps)
+    add("bps_reduit", "bps", s3, enc_bps(s3, t3), t3, dec_bps)
+
+    add("ups_meme_taille", "ups", s, enc_ups(s, t), t, dec_ups)
+    add("ups_agrandi", "ups", s2, enc_ups(s2, t2), t2, dec_ups)
+    add("ups_reduit", "ups", s3, enc_ups(s3, t3), t3, dec_ups)
+    add("ups_sens_inverse", "ups", t2, enc_ups(s2, t2), s2, dec_ups)
+
+    add("ppf1", "ppf", s, enc_ppf(1, s, t), t, dec_ppf)
+    add("ppf2", "ppf", s, enc_ppf(2, s, t), t, dec_ppf)
+    add("ppf2_diz", "ppf", s, enc_ppf(2, s, t, diz=True), t, dec_ppf)
+    add("ppf3", "ppf", s, enc_ppf(3, s, t), t, dec_ppf)
+    add("ppf3_undo_blockcheck", "ppf", s, enc_ppf(3, s, t, undo=True, blockcheck=True), t, dec_ppf)
+    add("ppf3_agrandi_diz", "ppf", s2, enc_ppf(3, s2, t2, diz=True), t2, dec_ppf)
+
+    G = 200000
+    gs, gt = make_pair(rng, G, G + 70000, edits=30)
+    add("aps_gba", "aps", gs, enc_aps_gba(gs, gt), gt, dec_aps_gba)
+    ns, nt = make_pair(rng, S, S + 300)
+    add("aps_n64", "aps", ns, enc_aps_n64(ns, nt), nt, dec_aps_n64)
+    add("aps_simple", "aps", ns, enc_aps_n64(ns, nt, n64_header=False), nt, dec_aps_n64)
+
+    # Cas d'erreur : mauvaise source (doit lever une erreur « CRC32 attendu »)
+    bad = bytearray(s)
+    bad[5000] ^= 0xFF
+    errors = [
+        ("bps_mauvaise_source", "bps", bytes(bad), enc_bps(s, t)),
+        ("ups_mauvaise_source", "ups", bytes(bad), enc_ups(s, t)),
+    ]
+    return cases, errors
+
+
+def detection_checks():
+    """Signatures magiques attendues (même logique que detectFormat)."""
+    return [
+        (b"\xD6\xC3\xC4\x00\x00", "x.bin", "xdelta"), (b"BPS1\x80", "x.ips", "bps"),
+        (b"UPS1\x80", "x.bin", "ups"), (b"PPF30\x02", "x", "ppf"), (b"PPF10", "x", "ppf"),
+        (b"APS1\0\0", "x", "aps"), (b"APS10\0", "x", "aps"), (b"PATCH\0", "x.bps", "ips"),
+        (b"\0\0\0\0", "mon.xdelta", "xdelta"), (b"\0\0\0\0", "mon.vcdiff", "xdelta"),
+        (b"\0\0\0\0", "mon.zip", None),
+    ]
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    cases, errors = build_cases()
+    fails = 0
+    tmp = tempfile.mkdtemp(prefix="patcher_tests_")
+    manifest = []
+    print("== Référence Python (encodeur -> décodeur, comparaison octet par octet) ==")
+    for name, fmt, src, patch, expected, ref in cases:
+        try:
+            got = ref(src, patch)
+            ok = got == expected
+            info = "" if ok else " (différence à l'octet %d)" % next(
+                (i for i, (x, y) in enumerate(zip(got, expected)) if x != y), min(len(got), len(expected)))
+        except Exception as e:  # noqa
+            ok, info = False, " (exception : %r)" % e
+        print("  [%s] %s : %d octets de patch, %d octets de sortie%s" % ("OK" if ok else "ECHEC", name, len(patch), len(expected), info))
+        fails += 0 if ok else 1
+        for ext, data in (("src", src), ("patch", patch), ("exp", expected)):
+            with open(os.path.join(tmp, name + "." + ext), "wb") as f:
+                f.write(data)
+        manifest.append("ok\t%s\t%s" % (name, fmt))
+    for name, fmt, src, patch in errors:
+        ref = {"bps": dec_bps, "ups": dec_ups}[fmt]
+        try:
+            ref(src, patch)
+            ok, msg = False, "aucune erreur"
+        except PatchError as e:
+            ok, msg = "CRC32 attendu" in str(e), str(e)
+        print("  [%s] %s : %s" % ("OK" if ok else "ECHEC", name, msg))
+        fails += 0 if ok else 1
+        for ext, data in (("src", src), ("patch", patch)):
+            with open(os.path.join(tmp, name + "." + ext), "wb") as f:
+                f.write(data)
+        manifest.append("err\t%s\t%s" % (name, fmt))
+    with open(os.path.join(tmp, "manifest.txt"), "w", newline="\n") as f:
+        f.write("\n".join(manifest))
+
+    node = shutil.which("node")
+    print("\n== Code JS réel de patcher.js (node) ==")
+    if not node:
+        print("  node n'est pas installé : tests JS NON exécutés (les fichiers de test sont dans %s)." % tmp)
+        print("  Pour les lancer plus tard : node tools/tests_patcher/run_js.js <dossier>")
+        js_status = "non exécuté"
+    else:
+        r = subprocess.run([node, os.path.join(HERE, "run_js.js"), PATCHER_JS, tmp], capture_output=True, text=True)
+        print(r.stdout.rstrip())
+        if r.returncode != 0:
+            print(r.stderr.rstrip())
+            fails += 1
+        js_status = "OK" if r.returncode == 0 else "ECHEC"
+    print("\nRésultat : %d échec(s). JS : %s." % (fails, js_status))
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

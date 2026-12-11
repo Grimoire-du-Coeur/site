@@ -1,0 +1,34 @@
+# Contrôle hebdomadaire des liens externes du site (liens morts).
+# Crée ou met à jour une issue « Liens externes morts » s'il y en a, la ferme quand tout est réparé.
+# Peut aussi être lancé à la main : onglet Actions > Liens externes > Run workflow.
+name: Liens externes
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'   # chaque lundi à 7h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: liens-externes
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Tester les liens externes et mettre à jour l'issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python tools/liens_externes.py --issue

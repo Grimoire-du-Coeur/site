@@ -145,7 +145,7 @@ const megatenData = [
     "subcategory": "Jeux Principaux Persona",
     "title": "Persona 5: Royal",
     "platform": "PS4, PS5, NS, XB1, XSX, PC",
-    "notes": "Condamné à tort, Joker est transféré au lycée Shujin à Tokyo où il réveille sa Persona aux côtés des Voleurs Fantômes. En infiltrant le Metaverse pour dérober les désirs corrompus des adultes malveillants, ils arrachent les masques de la société. Cette édition ultime enrichit l'aventure d'un nouveau semestre d'études, d'un Palais inédit et de la gymnaste Kasumi Yoshizawa.",
+    "notes": "Condamné à tort, Joker est transféré au lycée Shujin à Tokyo où il réveille sa Persona aux côtés des Voleurs Fantômes. En infiltrant le Metaverse pour dérober les désirs corrompus des adultes malveillants, ils arrachent les masques de la société. Cette édition ultime enrichit l'aventure d'un nouveau semestre d'études, d'un Palais inédit et de nouveaux personnages.",
     "traduction": "SEGA / Atlus",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_Royal",
     "links": "",
@@ -266,7 +266,7 @@ const megatenData = [
       },
       {
         "name": "PlayStation Store",
-        "url": "https://store.playstation.com/fr-fr/concept/10001004",
+        "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA20040_00-BSTUBCUSA2004000",
         "icon": "playstation"
       },
       {
@@ -362,7 +362,7 @@ const megatenData = [
       },
       {
         "name": "PlayStation Store",
-        "url": "https://store.playstation.com/fr-fr/concept/10002826",
+        "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA27210_00-P4ARENAULTIMWEST",
         "icon": "playstation"
       },
       {
@@ -1255,7 +1255,7 @@ const megatenData = [
     "subcategory": "Jeux Catherine",
     "title": "Catherine: Full Body",
     "platform": "PS4, NS",
-    "notes": "Vincent Brooks est partagé entre Katherine, sa fiancée de longue date, et Catherine, la séductrice envoûtante surgie de nulle part. L'arrivée de Rin, pianiste amnésique au cœur pur, vient transformer ce dilemme en un vertigineux carré amoureux. Entre angoisses sentimentales le jour et cauchemars d'escalade mortels la nuit, quel sera votre idéal ?",
+    "notes": "Vincent Brooks est partagé entre Katherine, sa fiancée de longue date, et Catherine, la séductrice envoûtante surgie de nulle part. L'arrivée d'une mystérieuse jeune pianiste vient encore compliquer ce dilemme. Entre angoisses sentimentales le jour et cauchemars d'escalade mortels la nuit, quel sera votre idéal ?",
     "traduction": "SEGA / Atlus",
     "wiki": "https://megamitensei.fandom.com/wiki/Catherine",
     "links": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Catherine-Full-Body-1747973.html",

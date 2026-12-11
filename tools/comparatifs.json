@@ -1,9 +1,30 @@
 {
-  "_lisez-moi": "Tableaux « Quelle version choisir ? » des fiches /jeux/. Chaque groupe s'affiche sur les fiches listées dans « fiches ». francais : true (en français), false (anglais seulement) ou \"patch\" (traduction de fans). Lancez ensuite python tools/fiches.py.",
+  "_lisez-moi": "Tableaux « Quelle version choisir ? » des fiches /jeux/. Chaque groupe s'affiche sur les fiches listées dans « fiches ». francais : true (en français), false (pas en français), \"patch\" (traduction de fans terminée) ou \"encours\" (traduction de fans en cours). Pas de spoil dans les notes : on dit ce que la version ajoute, sans nommer les nouveaux personnages. Lancez ensuite python tools/fiches.py.",
+  "persona-1": {
+    "fiches": ["persona-1-psp-fr"],
+    "versions": [
+      {"nom": "Revelations: Persona", "consoles": "PlayStation", "francais": false, "note": "La première version occidentale, en anglais, avec des noms et des passages changés."},
+      {"nom": "Shin Megami Tensei: Persona", "consoles": "PSP", "francais": "encours", "fiche": "persona-1-psp-fr", "note": "La version PSP, plus fidèle au jeu japonais. C'est elle que notre patch traduit."}
+    ]
+  },
+  "persona-2-is": {
+    "fiches": ["persona-2-innocent-sin-psp-fr"],
+    "versions": [
+      {"nom": "Persona 2: Innocent Sin", "consoles": "PlayStation", "francais": false, "note": "Le jeu d'origine, sorti seulement au Japon."},
+      {"nom": "Persona 2: Innocent Sin", "consoles": "PSP", "francais": "encours", "fiche": "persona-2-innocent-sin-psp-fr", "note": "La version PSP, en anglais. Notre patch la met en français (bêta)."}
+    ]
+  },
+  "persona-2-ep": {
+    "fiches": ["persona-2-eternal-punishment-psp-fr"],
+    "versions": [
+      {"nom": "Persona 2: Eternal Punishment", "consoles": "PlayStation", "francais": false, "note": "Le jeu d'origine, en anglais."},
+      {"nom": "Persona 2: Eternal Punishment", "consoles": "PSP", "francais": "encours", "fiche": "persona-2-eternal-punishment-psp-fr", "note": "La version PSP, sortie seulement au Japon. Une traduction française est en cours."}
+    ]
+  },
   "persona-3": {
     "fiches": ["persona-3-portable-p3p-fr", "persona-3-reload-fr"],
     "versions": [
-      {"nom": "Persona 3 FES", "consoles": "PS2", "francais": false, "note": "Le jeu d'origine avec l'épilogue The Answer."},
+      {"nom": "Persona 3 FES", "consoles": "PS2", "francais": false, "note": "Le jeu d'origine, avec un épilogue jouable en plus."},
       {"nom": "Persona 3 Portable", "consoles": "PSP", "francais": false, "note": "Ajoute une héroïne au choix, mais sans exploration de la ville en 3D."},
       {"nom": "Persona 3 Portable", "consoles": "PC, PS4, Switch, Xbox", "francais": true, "fiche": "persona-3-portable-p3p-fr", "note": "La version PSP remise à jour, avec les textes en français."},
       {"nom": "Persona 3 Reload", "consoles": "PC, PS4, PS5, Xbox, Switch 2", "francais": true, "fiche": "persona-3-reload-fr", "note": "Le remake complet, entièrement refait. Héros masculin seulement."}
@@ -14,14 +35,22 @@
     "versions": [
       {"nom": "Persona 4", "consoles": "PS2", "francais": false, "note": "Le jeu d'origine."},
       {"nom": "Persona 4 Golden", "consoles": "PS Vita", "francais": "patch", "note": "Officiellement en anglais ; le Projet Golden l'a traduit en français."},
-      {"nom": "Persona 4 Golden", "consoles": "PC, PS4, Switch, Xbox", "francais": true, "fiche": "persona-4-golden-fr", "note": "La version Golden, avec ses ajouts (Marie, un mois de plus), traduite officiellement."}
+      {"nom": "Persona 4 Golden", "consoles": "PC, PS4, Switch, Xbox", "francais": true, "fiche": "persona-4-golden-fr", "note": "La version Golden, avec du contenu en plus, traduite officiellement."}
+    ]
+  },
+  "persona-4-arena": {
+    "fiches": ["persona-4-arena-ultimax-fr"],
+    "versions": [
+      {"nom": "Persona 4 Arena", "consoles": "PS3, Xbox 360", "francais": false, "note": "Le premier jeu de combat, en anglais."},
+      {"nom": "Persona 4 Arena Ultimax", "consoles": "PS3, Xbox 360", "francais": false, "note": "La suite, d'abord sortie en anglais."},
+      {"nom": "Persona 4 Arena Ultimax", "consoles": "PC, PS4, Switch", "francais": true, "fiche": "persona-4-arena-ultimax-fr", "note": "La nouvelle version, avec les textes en français."}
     ]
   },
   "persona-5": {
     "fiches": ["persona-5-royal-fr"],
     "versions": [
       {"nom": "Persona 5", "consoles": "PS3, PS4", "francais": false, "note": "Le jeu d'origine."},
-      {"nom": "Persona 5 Royal", "consoles": "PC, PS4, PS5, Switch, Xbox", "francais": true, "fiche": "persona-5-royal-fr", "note": "La version complète : Kasumi, un semestre et un palais en plus."}
+      {"nom": "Persona 5 Royal", "consoles": "PC, PS4, PS5, Switch, Xbox", "francais": true, "fiche": "persona-5-royal-fr", "note": "La version complète : de nouveaux personnages, un semestre et un palais en plus."}
     ]
   },
   "catherine": {
@@ -29,14 +58,37 @@
     "versions": [
       {"nom": "Catherine", "consoles": "PS3, Xbox 360", "francais": false, "note": "Le jeu d'origine."},
       {"nom": "Catherine Classic", "consoles": "PC", "francais": true, "fiche": "catherine-classic-fr", "note": "Le jeu d'origine sur PC."},
-      {"nom": "Catherine: Full Body", "consoles": "PS4, Switch", "francais": true, "fiche": "catherine-full-body-fr", "note": "Ajoute Rin, une troisième héroïne, et de nouvelles fins."}
+      {"nom": "Catherine: Full Body", "consoles": "PS4, Switch", "francais": true, "fiche": "catherine-full-body-fr", "note": "Ajoute un nouveau personnage, de nouvelles fins et de nouveaux niveaux."}
     ]
   },
   "nocturne": {
-    "fiches": ["shin-megami-tensei-iii-nocturne-hd-remaster-fr"],
+    "fiches": ["shin-megami-tensei-iii-nocturne-hd-remaster-fr", "shin-megami-tensei-lucifers-call-fr"],
     "versions": [
-      {"nom": "Shin Megami Tensei: Lucifer's Call", "consoles": "PS2", "francais": false, "note": "Le nom européen de Nocturne, sorti en 2005."},
-      {"nom": "Shin Megami Tensei III: Nocturne HD Remaster", "consoles": "PC, PS4, Switch", "francais": true, "fiche": "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "note": "Le remaster, traduit en français."}
+      {"nom": "Shin Megami Tensei: Lucifer's Call", "consoles": "PS2", "francais": true, "fiche": "shin-megami-tensei-lucifers-call-fr", "note": "Le nom européen de Nocturne, sorti en 2005."},
+      {"nom": "Shin Megami Tensei III: Nocturne HD Remaster", "consoles": "PC, PS4, Switch", "francais": true, "fiche": "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "note": "Le remaster en haute définition."}
+    ]
+  },
+  "raidou": {
+    "fiches": ["raidou-remastered-the-mystery-of-the-soulless-army-fr"],
+    "versions": [
+      {"nom": "Devil Summoner: Raidou Kuzunoha vs. The Soulless Army", "consoles": "PS2", "francais": false, "note": "Le jeu d'origine, en anglais."},
+      {"nom": "Raidou Remastered: The Mystery of the Soulless Army", "consoles": "PC, PS4, PS5, Switch, Xbox", "francais": true, "fiche": "raidou-remastered-the-mystery-of-the-soulless-army-fr", "note": "La nouvelle version, avec les textes en français."}
+    ]
+  },
+  "tokyo-mirage": {
+    "fiches": ["tokyo-mirage-sessions-fe-encore-fr"],
+    "versions": [
+      {"nom": "Tokyo Mirage Sessions #FE", "consoles": "Wii U", "francais": false, "note": "Le jeu d'origine."},
+      {"nom": "Tokyo Mirage Sessions #FE Encore", "consoles": "Switch", "francais": true, "fiche": "tokyo-mirage-sessions-fe-encore-fr", "note": "La version Switch, avec du contenu en plus."}
+    ]
+  },
+  "etrian-odyssey": {
+    "fiches": ["etrian-odyssey-1-hd-fr", "etrian-odyssey-2-hd-fr", "etrian-odyssey-3-hd-fr"],
+    "versions": [
+      {"nom": "Etrian Odyssey I, II et III", "consoles": "DS", "francais": false, "note": "Les jeux d'origine, en anglais."},
+      {"nom": "Etrian Odyssey HD", "consoles": "PC, Switch", "francais": true, "fiche": "etrian-odyssey-1-hd-fr", "note": "Le premier jeu remis à jour."},
+      {"nom": "Etrian Odyssey II HD", "consoles": "PC, Switch", "francais": true, "fiche": "etrian-odyssey-2-hd-fr", "note": "Le deuxième jeu remis à jour."},
+      {"nom": "Etrian Odyssey III HD", "consoles": "PC, Switch", "francais": true, "fiche": "etrian-odyssey-3-hd-fr", "note": "Le troisième jeu remis à jour."}
     ]
   }
 }

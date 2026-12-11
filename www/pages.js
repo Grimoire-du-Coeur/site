@@ -299,18 +299,24 @@
     cats.forEach(c => obs.observe(c));
   }
 
-  // prix Steam des fiches, relevé chaque matin par tools/prix_steam.py
+  // prix des fiches, relevés chaque matin par tools/prix.py sur quatre boutiques
   const prixEl = $("[data-prix]");
   if (prixEl) {
     const root = document.documentElement.dataset.root || "../../";
+    const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"] };
+    const val = p => p.gratuit ? 0 : parseFloat(String(p.prix).replace(",", "."));
     fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
-      const p = d && d.jeux && d.jeux[prixEl.dataset.prix];
-      if (!p) return;
+      const j = d && d.jeux && d.jeux[prixEl.dataset.prix];
+      if (!j) return;
+      const rows = Object.keys(NOMS).filter(k => j[k]).map(k => [k, j[k]]);
+      if (!rows.length) return;
+      const min = Math.min(...rows.map(([, p]) => val(p))), max = Math.max(...rows.map(([, p]) => val(p)));
       const quand = new Date(d.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
-      const lien = `<a href="${p.url}" target="_blank" rel="noopener noreferrer">Steam</a>`;
-      if (p.gratuit) prixEl.innerHTML = `<span class="wp-now">Gratuit</span><span class="wp-src">Sur ${lien}, relevé le ${quand}</span>`;
-      else prixEl.innerHTML = `<span class="wp-now">${p.prix}</span>` + (p.remise ? `<span class="wp-old">${p.initial}</span><span class="wp-off">-${p.remise} %</span>` : "") +
-        `<span class="wp-src">${p.remise ? "En promo sur" : "Prix sur"} ${lien}, relevé le ${quand}</span>`;
+      const promo = rows.some(([, p]) => p.remise);
+      prixEl.innerHTML = `<p class="wp-title">Prix du jour${promo ? " <span class=\"wp-flag\">Promo en cours</span>" : ""}</p><table class="wp-table"><tbody>` +
+        rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row"><a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</a></th>` +
+          `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>` : ""}</td></tr>`).join("") +
+        `</tbody></table><p class="wp-src">Relevé le ${quand}. Les prix peuvent changer dans la journée.</p>`;
       prixEl.hidden = false;
     }).catch(() => {});
   }

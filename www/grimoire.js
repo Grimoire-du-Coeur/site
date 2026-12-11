@@ -319,12 +319,12 @@
     let html = "", opts = "";
     const entry = it => {
       const s = STATUS[it.status] || STATUS.green, slug = slugOf(it);
-      return `<button type="button" class="entry" data-open="${slug}" data-slug="${slug}">
+      return `<div class="entry" role="button" tabindex="0" data-open="${slug}" data-slug="${slug}">
             <span class="pic">${coverImg(it, "", false)}${isFav(slug) ? heart : heart.replace("<svg", "<svg hidden")}</span>
             <span class="t">${esc(it.title)}${isNew(it) ? ' <span class="new-tag">Nouveau</span>' : ""}</span>
             <span class="p">${esc(platformText(it.platform, it.stores))}</span>
             <span class="status ${s.cls}">${s.short}</span>
-          </button>`;
+          </div>`;
     };
     // tri A à Z ou par statut : une seule grille, sans les bandeaux de série
     if (sortMode !== "series") {
@@ -605,10 +605,17 @@
     }
   });
 
+  // cartes du catalogue : Entrée ou Espace ouvrent la fiche, comme un bouton
+  document.addEventListener("keydown", e => {
+    const o = e.target.closest && e.target.closest('.entry[role="button"][data-open]');
+    if (o && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openSheet(bySlug[o.dataset.open]); }
+  });
   // un seul écouteur pour tous les boutons « ouvrir une fiche » et « changer de filtre »
+  // on peut sélectionner et copier le texte d'une carte : un clic qui termine une sélection n'ouvre rien
+  const selecting = el => { const sel = getSelection(); return sel && !sel.isCollapsed && el.contains(sel.anchorNode); };
   document.addEventListener("click", e => {
     const o = e.target.closest("[data-open]");
-    if (o) { openSheet(bySlug[o.dataset.open]); return; }
+    if (o) { if (!selecting(o)) openSheet(bySlug[o.dataset.open]); return; }
     const f = e.target.closest("[data-filter-to]");
     if (f) { if (f.dataset.filterTo === "reset") clearSearch(); setFilter("all"); }
   });

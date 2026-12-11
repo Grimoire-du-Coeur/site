@@ -2,98 +2,356 @@
  "date": "2026-12-11",
  "jeux": {
   "persona-4-golden-fr": {
-   "url": "https://store.steampowered.com/app/1113000/Persona_4_Golden/",
-   "prix": "19,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1113000/Persona_4_Golden/"
+   },
+   "playstation": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA33874_00-DAYLIGHT00000000"
+   },
+   "xbox": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9PK4B09SMN5C"
+   },
+   "switch": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-4-Golden-2232935.html"
+   }
   },
   "persona-3-portable-p3p-fr": {
-   "url": "https://store.steampowered.com/app/1809700/Persona_3_Portable/",
-   "prix": "19,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1809700/Persona_3_Portable/"
+   },
+   "playstation": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA33872_00-MIDNIGHT00000000"
+   },
+   "xbox": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9NJWL0XVLP7T"
+   },
+   "switch": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-3-Portable-2232950.html"
+   }
   },
   "persona-5-royal-fr": {
-   "url": "https://store.steampowered.com/app/1687950/Persona_5_Royal/",
-   "prix": "59,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1687950/Persona_5_Royal/"
+   },
+   "playstation": {
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
+    "url": "https://store.playstation.com/fr-fr/concept/10002771"
+   },
+   "xbox": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9NZDHXL9SJJ8"
+   },
+   "switch": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-5-Royal-2232781.html"
+   }
   },
   "persona-3-reload-fr": {
-   "url": "https://store.steampowered.com/app/2161700/Persona_3_Reload/",
-   "prix": "59,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/2161700/Persona_3_Reload/"
+   },
+   "playstation": {
+    "prix": "20,99 €",
+    "initial": "59,99 €",
+    "remise": 65,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA10873_00-APPLICATION00000"
+   },
+   "xbox": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9NKK6Z0K3RH2"
+   }
   },
   "persona-5-scramble-the-phantom-strikers-fr": {
-   "url": "https://store.steampowered.com/app/1382330/Persona_5_Strikers/",
-   "prix": "59,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1382330/Persona_5_Strikers/"
+   },
+   "playstation": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA20040_00-BSTUBCUSA2004000"
+   },
+   "switch": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Persona-5-Strikers-1892623.html"
+   }
   },
   "persona-5-tactica-fr": {
-   "url": "https://store.steampowered.com/app/2252570/Persona_5_Tactica/",
-   "gratuit": true
+   "playstation": {
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA16196_00-P5TPS5EU00000000"
+   },
+   "xbox": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9P07F616XR9R"
+   },
+   "switch": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Persona-5-Tactica-2401275.html"
+   }
   },
   "persona-4-arena-ultimax-fr": {
-   "url": "https://store.steampowered.com/app/1602010/Persona_4_Arena_Ultimax/",
-   "prix": "29,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "29,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1602010/Persona_4_Arena_Ultimax/"
+   },
+   "playstation": {
+    "prix": "29,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA27210_00-P4ARENAULTIMWEST"
+   },
+   "switch": {
+    "prix": "29,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-4-Arena-Ultimax-2183661.html"
+   }
+  },
+  "persona-3-dancing-moon-night-fr": {
+   "playstation": {
+    "prix": "29,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP2475-CUSA12810_00-PERSONA3DEU00000"
+   }
+  },
+  "persona-5-dancing-star-night-fr": {
+   "playstation": {
+    "prix": "29,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP2475-CUSA12813_00-PERSONA5DEU00000"
+   }
   },
   "shin-megami-tensei-iii-nocturne-hd-remaster-fr": {
-   "url": "https://store.steampowered.com/app/1413480/Shin_Megami_Tensei_III_Nocturne_HD_Remaster/",
-   "prix": "49,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1413480/Shin_Megami_Tensei_III_Nocturne_HD_Remaster/"
+   },
+   "playstation": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA24920_00-SMT3NOCTURNEHDRE"
+   },
+   "switch": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Shin-Megami-Tensei-III-Nocturne-HD-Remaster-1943312.html"
+   }
   },
   "shin-megami-tensei-v-vengeance-fr": {
-   "url": "https://store.steampowered.com/app/1875830/Shin_Megami_Tensei_V_Vengeance/",
-   "prix": "59,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1875830/Shin_Megami_Tensei_V_Vengeance/"
+   },
+   "playstation": {
+    "prix": "17,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000"
+   },
+   "switch": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Shin-Megami-Tensei-V-Vengeance-2523762.html"
+   }
+  },
+  "tokyo-mirage-sessions-fe-encore-fr": {
+   "switch": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Tokyo-Mirage-Sessions-FE-Encore-1633056.html"
+   }
   },
   "soul-hackers-2-fr": {
-   "url": "https://store.steampowered.com/app/1777620/Soul_Hackers_2/",
-   "prix": "59,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1777620/Soul_Hackers_2/"
+   },
+   "playstation": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA03744_00-SOULHACKERS00PS5"
+   },
+   "xbox": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9PBS5BHSPHFJ"
+   }
   },
   "raidou-remastered-the-mystery-of-the-soulless-army-fr": {
-   "url": "https://store.steampowered.com/app/2288350/RAIDOU_Remastered_The_Mystery_of_the_Soulless_Army/",
-   "prix": "49,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/2288350/RAIDOU_Remastered_The_Mystery_of_the_Soulless_Army/"
+   },
+   "playstation": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/concept/10007963"
+   },
+   "switch": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/RAIDOU-Remastered-The-Mystery-of-the-Soulless-Army-2777747.html"
+   },
+   "xbox": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9NB58STJ848G"
+   }
   },
   "metaphor-refantazio-fr": {
-   "url": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/",
-   "prix": "39,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/"
+   },
+   "playstation": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/concept/10001029"
+   },
+   "xbox": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9N5DV8310XP7"
+   }
+  },
+  "catherine-full-body-fr": {
+   "switch": {
+    "prix": "49,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Catherine-Full-Body-1747973.html"
+   },
+   "playstation": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA15036_00-CATHERINEFBEU009"
+   }
   },
   "catherine-classic-fr": {
-   "url": "https://store.steampowered.com/app/893180/Catherine_Classic/",
-   "prix": "19,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "19,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/893180/Catherine_Classic/"
+   }
   },
   "etrian-odyssey-1-hd-fr": {
-   "url": "https://store.steampowered.com/app/1868180/Etrian_Odyssey_HD/",
-   "prix": "39,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1868180/Etrian_Odyssey_HD/"
+   },
+   "switch": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Etrian-Odyssey-HD-2339228.html"
+   }
   },
   "etrian-odyssey-2-hd-fr": {
-   "url": "https://store.steampowered.com/app/1868170/Etrian_Odyssey_II_HD/",
-   "prix": "39,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1868170/Etrian_Odyssey_II_HD/"
+   },
+   "switch": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Etrian-Odyssey-II-HD-2339844.html"
+   }
   },
   "etrian-odyssey-3-hd-fr": {
-   "url": "https://store.steampowered.com/app/1810820/Etrian_Odyssey_III_HD/",
-   "prix": "39,99€",
-   "initial": null,
-   "remise": 0
+   "steam": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/1810820/Etrian_Odyssey_III_HD/"
+   },
+   "switch": {
+    "prix": "39,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Etrian-Odyssey-III-HD-2339867.html"
+   }
   }
  }
 }

@@ -3,9 +3,9 @@
 Sources :
 - www/data.js : pour chaque œuvre, le champ facultatif "videos"
   (liste de {"id": <id YouTube>, "titre": <légende>}) produit le bloc « En vidéo ».
-  Une boutique Steam dans "stores" ajoute l'emplacement du prix, rempli par
-  le navigateur à partir de www/prix.json (mis à jour chaque jour par
-  tools/prix_steam.py).
+  Une boutique Steam, PlayStation, Xbox ou Switch dans "stores" ajoute
+  l'emplacement du tableau des prix, rempli par le navigateur à partir de
+  www/prix.json (mis à jour chaque jour par tools/prix.py).
 - tools/comparatifs.json : les tableaux « Quelle version choisir ? ».
 
 Chaque bloc vit entre deux marqueurs (<!-- videos --> … <!-- /videos -->, etc.) :
@@ -65,7 +65,7 @@ def bloc_videos(videos, nl):
             f'          <div class="videos">{"".join(cartes)}</div>{nl}          <!-- /videos -->')
 
 
-FR = {True: ("oui", "En français"), False: ("non", "Anglais seulement"), "patch": ("patch", "Patch de fans")}
+FR = {True: ("oui", "En français"), False: ("non", "Pas en français"), "patch": ("patch", "Patch de fans"), "encours": ("encours", "Patch FR en cours")}
 
 
 def bloc_comparatif(slug, versions, nl):
@@ -87,7 +87,7 @@ def bloc_comparatif(slug, versions, nl):
 
 
 def bloc_prix(slug, nl):
-    return f'<!-- prix --><p class="work-price" data-prix="{slug}" hidden></p><!-- /prix -->'
+    return f'<!-- prix --><div class="work-price" data-prix="{slug}" hidden></div><!-- /prix -->'
 
 
 def sans_version(s):
@@ -147,8 +147,8 @@ def traiter(e, comparatifs, ecrire, problemes):
     vs = comparatifs.get(slug)
     neuf = poser(neuf, "comparatif", bloc_comparatif(slug, vs, nl) if vs else "",
                  ["<!-- videos -->", '<p class="work-src">', fin_texte], nl)
-    steam = any("store.steampowered.com/app/" in st.get("url", "") for st in e.get("stores") or [])
-    neuf = poser(neuf, "prix", bloc_prix(slug, nl) if steam else "",
+    vendu = any(st.get("icon") in ("steam", "playstation", "xbox", "switch") for st in e.get("stores") or [])
+    neuf = poser(neuf, "prix", bloc_prix(slug, nl) if vendu else "",
                  ['<p class="work-report">'], nl)
 
     if neuf == s:

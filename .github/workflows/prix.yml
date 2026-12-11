@@ -1,6 +1,6 @@
-name: Prix Steam
+name: Prix des jeux
 
-# Chaque matin, relève les prix Steam des jeux du catalogue (www/prix.json).
+# Chaque matin, relève les prix des jeux du catalogue sur Steam, PlayStation, Xbox et Nintendo (www/prix.json).
 # Si un prix ou une promo a changé, le fichier est commité sur main, ce qui
 # relance la mise en ligne. Sinon, rien ne se passe.
 on:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: prix-steam
+  group: prix
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
 
       - name: Relever les prix
-        run: python tools/prix_steam.py
+        run: python tools/prix.py
 
       - name: Commiter si un prix a changé
         run: |
@@ -39,5 +39,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add www/prix.json
-          git commit -m "Prix Steam du $(date -u +%d/%m/%Y)"
+          git commit -m "Prix des jeux du $(date -u +%d/%m/%Y)"
           git push

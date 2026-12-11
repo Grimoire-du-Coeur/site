@@ -229,7 +229,7 @@ button, input, select { font: inherit; color: inherit; }
 .sub { margin-bottom: 40px; }
 .sub > h4 { font: 700 15px/1.3 var(--ui); color: var(--sc); margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 30px 22px; }
-.entry { display: flex; flex-direction: column; gap: 8px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.entry { display: flex; flex-direction: column; gap: 8px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; outline: none; -webkit-user-select: text; user-select: text; }
 .entry .pic { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--ink); }
 .entry .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s var(--ease); }
 .entry:hover .pic img { transform: scale(1.04); }

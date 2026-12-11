@@ -1,0 +1,42 @@
+{
+  "_lisez-moi": "Tableaux « Quelle version choisir ? » des fiches /jeux/. Chaque groupe s'affiche sur les fiches listées dans « fiches ». francais : true (en français), false (anglais seulement) ou \"patch\" (traduction de fans). Lancez ensuite python tools/fiches.py.",
+  "persona-3": {
+    "fiches": ["persona-3-portable-p3p-fr", "persona-3-reload-fr"],
+    "versions": [
+      {"nom": "Persona 3 FES", "consoles": "PS2", "francais": false, "note": "Le jeu d'origine avec l'épilogue The Answer."},
+      {"nom": "Persona 3 Portable", "consoles": "PSP", "francais": false, "note": "Ajoute une héroïne au choix, mais sans exploration de la ville en 3D."},
+      {"nom": "Persona 3 Portable", "consoles": "PC, PS4, Switch, Xbox", "francais": true, "fiche": "persona-3-portable-p3p-fr", "note": "La version PSP remise à jour, avec les textes en français."},
+      {"nom": "Persona 3 Reload", "consoles": "PC, PS4, PS5, Xbox, Switch 2", "francais": true, "fiche": "persona-3-reload-fr", "note": "Le remake complet, entièrement refait. Héros masculin seulement."}
+    ]
+  },
+  "persona-4": {
+    "fiches": ["persona-4-golden-fr"],
+    "versions": [
+      {"nom": "Persona 4", "consoles": "PS2", "francais": false, "note": "Le jeu d'origine."},
+      {"nom": "Persona 4 Golden", "consoles": "PS Vita", "francais": "patch", "note": "Officiellement en anglais ; le Projet Golden l'a traduit en français."},
+      {"nom": "Persona 4 Golden", "consoles": "PC, PS4, Switch, Xbox", "francais": true, "fiche": "persona-4-golden-fr", "note": "La version Golden, avec ses ajouts (Marie, un mois de plus), traduite officiellement."}
+    ]
+  },
+  "persona-5": {
+    "fiches": ["persona-5-royal-fr"],
+    "versions": [
+      {"nom": "Persona 5", "consoles": "PS3, PS4", "francais": false, "note": "Le jeu d'origine."},
+      {"nom": "Persona 5 Royal", "consoles": "PC, PS4, PS5, Switch, Xbox", "francais": true, "fiche": "persona-5-royal-fr", "note": "La version complète : Kasumi, un semestre et un palais en plus."}
+    ]
+  },
+  "catherine": {
+    "fiches": ["catherine-classic-fr", "catherine-full-body-fr"],
+    "versions": [
+      {"nom": "Catherine", "consoles": "PS3, Xbox 360", "francais": false, "note": "Le jeu d'origine."},
+      {"nom": "Catherine Classic", "consoles": "PC", "francais": true, "fiche": "catherine-classic-fr", "note": "Le jeu d'origine sur PC."},
+      {"nom": "Catherine: Full Body", "consoles": "PS4, Switch", "francais": true, "fiche": "catherine-full-body-fr", "note": "Ajoute Rin, une troisième héroïne, et de nouvelles fins."}
+    ]
+  },
+  "nocturne": {
+    "fiches": ["shin-megami-tensei-iii-nocturne-hd-remaster-fr"],
+    "versions": [
+      {"nom": "Shin Megami Tensei: Lucifer's Call", "consoles": "PS2", "francais": false, "note": "Le nom européen de Nocturne, sorti en 2005."},
+      {"nom": "Shin Megami Tensei III: Nocturne HD Remaster", "consoles": "PC, PS4, Switch", "francais": true, "fiche": "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "note": "Le remaster, traduit en français."}
+    ]
+  }
+}

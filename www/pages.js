@@ -274,8 +274,13 @@
       if (empty) empty.hidden = !!$$("details:not([hidden])", faq).length;
       const top = $(".faq-top"); if (top) top.hidden = !!q;
     });
+    // questions fusionnées : les anciens liens (#q44) mènent à la question gardée (#q41)
+    let alias = {};
+    try { alias = JSON.parse(faq.dataset.alias || "{}"); } catch (e) {}
     const openHash = () => {
-      const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      let id = location.hash && decodeURIComponent(location.hash.slice(1));
+      if (id && alias[id]) { id = alias[id]; try { history.replaceState(null, "", "#" + id); } catch (e) {} }
+      const t = id && document.getElementById(id);
       if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView({ block: "start" }); }
     };
     addEventListener("hashchange", openHash);
@@ -292,5 +297,21 @@
       if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 16, behavior: "smooth" });
     }), { rootMargin: "-35% 0px -60% 0px" });
     cats.forEach(c => obs.observe(c));
+  }
+
+  // prix Steam des fiches, relevé chaque matin par tools/prix_steam.py
+  const prixEl = $("[data-prix]");
+  if (prixEl) {
+    const root = document.documentElement.dataset.root || "../../";
+    fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+      const p = d && d.jeux && d.jeux[prixEl.dataset.prix];
+      if (!p) return;
+      const quand = new Date(d.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+      const lien = `<a href="${p.url}" target="_blank" rel="noopener noreferrer">Steam</a>`;
+      if (p.gratuit) prixEl.innerHTML = `<span class="wp-now">Gratuit</span><span class="wp-src">Sur ${lien}, relevé le ${quand}</span>`;
+      else prixEl.innerHTML = `<span class="wp-now">${p.prix}</span>` + (p.remise ? `<span class="wp-old">${p.initial}</span><span class="wp-off">-${p.remise} %</span>` : "") +
+        `<span class="wp-src">${p.remise ? "En promo sur" : "Prix sur"} ${lien}, relevé le ${quand}</span>`;
+      prixEl.hidden = false;
+    }).catch(() => {});
   }
 })();

@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-11",
+ "jeux": {
+  "persona-4-golden-fr": {
+   "url": "https://store.steampowered.com/app/1113000/Persona_4_Golden/",
+   "prix": "19,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "persona-3-portable-p3p-fr": {
+   "url": "https://store.steampowered.com/app/1809700/Persona_3_Portable/",
+   "prix": "19,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "persona-5-royal-fr": {
+   "url": "https://store.steampowered.com/app/1687950/Persona_5_Royal/",
+   "prix": "59,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "persona-3-reload-fr": {
+   "url": "https://store.steampowered.com/app/2161700/Persona_3_Reload/",
+   "prix": "59,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "persona-5-scramble-the-phantom-strikers-fr": {
+   "url": "https://store.steampowered.com/app/1382330/Persona_5_Strikers/",
+   "prix": "59,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "persona-5-tactica-fr": {
+   "url": "https://store.steampowered.com/app/2252570/Persona_5_Tactica/",
+   "gratuit": true
+  },
+  "persona-4-arena-ultimax-fr": {
+   "url": "https://store.steampowered.com/app/1602010/Persona_4_Arena_Ultimax/",
+   "prix": "29,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "shin-megami-tensei-iii-nocturne-hd-remaster-fr": {
+   "url": "https://store.steampowered.com/app/1413480/Shin_Megami_Tensei_III_Nocturne_HD_Remaster/",
+   "prix": "49,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "shin-megami-tensei-v-vengeance-fr": {
+   "url": "https://store.steampowered.com/app/1875830/Shin_Megami_Tensei_V_Vengeance/",
+   "prix": "59,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "soul-hackers-2-fr": {
+   "url": "https://store.steampowered.com/app/1777620/Soul_Hackers_2/",
+   "prix": "59,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "raidou-remastered-the-mystery-of-the-soulless-army-fr": {
+   "url": "https://store.steampowered.com/app/2288350/RAIDOU_Remastered_The_Mystery_of_the_Soulless_Army/",
+   "prix": "49,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "metaphor-refantazio-fr": {
+   "url": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/",
+   "prix": "39,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "catherine-classic-fr": {
+   "url": "https://store.steampowered.com/app/893180/Catherine_Classic/",
+   "prix": "19,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "etrian-odyssey-1-hd-fr": {
+   "url": "https://store.steampowered.com/app/1868180/Etrian_Odyssey_HD/",
+   "prix": "39,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "etrian-odyssey-2-hd-fr": {
+   "url": "https://store.steampowered.com/app/1868170/Etrian_Odyssey_II_HD/",
+   "prix": "39,99€",
+   "initial": null,
+   "remise": 0
+  },
+  "etrian-odyssey-3-hd-fr": {
+   "url": "https://store.steampowered.com/app/1810820/Etrian_Odyssey_III_HD/",
+   "prix": "39,99€",
+   "initial": null,
+   "remise": 0
+  }
+ }
+}

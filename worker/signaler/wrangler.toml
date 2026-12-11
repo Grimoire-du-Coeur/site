@@ -1,0 +1,18 @@
+name = "signaler-grimoire"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Le sous-domaine doit appartenir à une zone Cloudflare de votre compte.
+routes = [
+  { pattern = "signaler.personalegrimoireducoeur.fr", custom_domain = true }
+]
+
+# Limite de débit par adresse IP (facultatif).
+# 1) npx wrangler kv namespace create LIMITES
+# 2) copiez l'identifiant affiché ci-dessous, puis retirez les "#".
+# [[kv_namespaces]]
+# binding = "LIMITES"
+# id = "REMPLACER_PAR_L_ID_DU_KV"
+
+# Les secrets TURNSTILE_SECRET et GITHUB_TOKEN s'ajoutent avec
+# "npx wrangler secret put" : ils ne se mettent jamais dans ce fichier.

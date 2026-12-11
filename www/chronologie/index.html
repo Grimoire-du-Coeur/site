@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronologie Persona : tous les jeux et ce qui existe en français | Grimoire du Cœur</title>
+  <meta name="description" content="Tous les jeux Persona dans l'ordre de sortie, de 1996 à aujourd'hui, avec pour chacun ce qui se joue en français : version officielle, traduction Persona par des fans ou patch en cours. Et par lequel commencer.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://personalegrimoireducoeur.fr/chronologie/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
+  <meta property="og:title" content="Chronologie Persona : tous les jeux et ce qui existe en français | Grimoire du Cœur">
+  <meta property="og:description" content="Tous les jeux Persona dans l'ordre de sortie, de 1996 à aujourd'hui, avec pour chacun ce qui se joue en français : version officielle, traduction Persona par des fans ou patch en cours. Et par lequel commencer.">
+  <meta property="og:url" content="https://personalegrimoireducoeur.fr/chronologie/">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="620">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chronologie Persona : tous les jeux et ce qui existe en français | Grimoire du Cœur">
+  <meta name="twitter:description" content="Tous les jeux Persona dans l'ordre de sortie, de 1996 à aujourd'hui, avec pour chacun ce qui se joue en français : version officielle, traduction Persona par des fans ou patch en cours. Et par lequel commencer.">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/series/persona-2-innocent-sin-hero.webp?v=a7ce7125">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg?v=b2542802">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=a067cbff">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png?v=9c0756f1">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png?v=03a84b69">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png?v=01bdcdf5">
+  <link rel="manifest" href="../favicon/site.webmanifest?v=fd3c805c">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://personalegrimoireducoeur.fr/" },
+      { "@type": "ListItem", "position": 2, "name": "Chronologie Persona", "item": "https://personalegrimoireducoeur.fr/chronologie/" }
+    ]
+  }
+  </script>
+  <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.min.css?v=452c90b1">
+  <style>
+    .chrono-intro { max-width: 760px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--dim); }
+    .legend li { display: inline-flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--faint); }
+    .st-green .dot, .legend .st-green .dot { box-shadow: inset 0 0 0 1.5px var(--s-official); }
+    .st-yellow .dot { background: var(--s-done); box-shadow: none; }
+    .st-orange .dot { background: var(--s-wip); box-shadow: none; }
+    .chrono-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 0; }
+    .chrono-tools button { padding: 8px 14px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+    .chrono-tools button[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
+    .line { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 34px 22px; margin-top: 34px; }
+    .year { position: relative; }
+    .year > h3 { position: relative; margin: 0 0 16px; padding: 0 0 12px; font: 900 28px/1 var(--display); color: var(--white); border-bottom: 1px solid var(--rule); }
+    .year > h3::after { content: ""; position: absolute; left: 0; bottom: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--white); }
+    .year ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .game { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px; border: 1px solid var(--rule); background: var(--ink); color: inherit; text-decoration: none; }
+    a.game:hover { border-color: var(--faint); }
+    .game img { width: 58px; height: 78px; object-fit: cover; background: #111; }
+    .game.st-none img { opacity: .35; filter: grayscale(1); }
+    .game b { display: block; color: var(--white); font-size: 15.5px; line-height: 1.3; }
+    .game .plat { display: block; margin-top: 2px; color: var(--dim); font-size: 13.5px; }
+    .game .fr { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 13.5px; }
+    .game .via { display: block; margin-top: 4px; color: var(--dim); font-size: 13.5px; }
+    .line.only-fr .game.st-none { display: none; }
+    .line.only-fr .year:not(:has(.game:not(.st-none))) { display: none; }
+    @media (max-width: 760px) {
+      .line { grid-template-columns: minmax(0, 1fr); gap: 0; border-left: 1px solid var(--rule); margin-left: 4px; padding-left: 20px; }
+      .year { padding: 0 0 26px; }
+      .year > h3 { border-bottom: 0; padding: 0; margin-bottom: 12px; }
+      .year > h3::after { left: -25px; bottom: auto; top: 9px; }
+    }
+    .quiz { max-width: 760px; }
+    .quiz fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+    .quiz legend { margin: 0 0 10px; color: var(--white); font-weight: 700; font-size: 17px; }
+    .quiz .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quiz label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; font-size: 15.5px; }
+    .quiz input { accent-color: var(--white); margin: 0; }
+    .quiz label:has(input:checked) { border-color: var(--white); color: var(--white); }
+    .quiz-out { margin: 8px 0 0; padding: 20px 22px; border: 1px solid var(--rule); }
+    .quiz-out h3 { margin: 0 0 6px; color: var(--white); font-size: 21px; }
+    .quiz-out p { margin: 0 0 12px; }
+    .quiz-out p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Persona : Le Grimoire du Cœur, accueil"><img src="../images/logo.svg?v=b2542802" alt="Logo du Grimoire du Cœur" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="Navigation principale">
+        <a href="../#traductions">Nos patchs FR</a>
+        <a href="../#universo">Universo Atlus</a>
+        <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../patcher/">Patcher web</a>
+        <a class="nav-m" href="../guide-ppsspp/">Guide PPSSPP</a>
+        <a href="../faq.html">F.A.Q</a>
+        <a href="../partenaires.html">Partenaires</a>
+        <a href="../changelog.html">Changelog</a>
+        <a class="nav-icon" href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub du Grimoire du Cœur" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="nav-icon-label">GitHub</span></a>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Chronologie Persona</li></ol></div></nav>
+  <main id="contenu">
+    <section class="band">
+      <div class="wrap chrono-intro">
+        <h1>Tous les Persona, dans l'ordre</h1>
+        <p class="lead">Chaque jeu Persona depuis 1996, avec ce qu'on peut y jouer en français aujourd'hui. Beaucoup de jeux ont eu une version longue ou un remake plus tard : c'est souvent celle-là qui est traduite. Cliquez sur un jeu pour ouvrir sa fiche.</p>
+        <ul class="legend">
+          <li class="st-green"><span class="dot"></span>En français, version officielle</li>
+          <li class="st-yellow"><span class="dot"></span>Traduction de fans terminée</li>
+          <li class="st-orange"><span class="dot"></span>Traduction de fans en cours</li>
+          <li class="st-none"><span class="dot"></span>Pas en français</li>
+        </ul>
+        <div class="chrono-tools" role="group" aria-label="Quels jeux afficher">
+          <button type="button" data-show="all" aria-pressed="true">Tous les jeux</button>
+          <button type="button" data-show="fr" aria-pressed="false">Seulement ceux en français</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="line" id="chrono"></div>
+      </div>
+    </section>
+
+    <section class="band" id="commencer" aria-labelledby="commencerT">
+      <div class="wrap quiz">
+        <h2 id="commencerT">Par quel Persona commencer ?</h2>
+        <p>Chaque Persona numéroté raconte une histoire séparée, avec de nouveaux personnages : on peut commencer par n'importe lequel. Trois questions pour choisir.</p>
+        <form id="quiz">
+          <fieldset><legend>Sur quoi jouez-vous ?</legend><div class="opts">
+            <label><input type="radio" name="sup" value="moderne" checked>PC, PlayStation, Xbox ou Switch</label>
+            <label><input type="radio" name="sup" value="psp">PSP, PS Vita ou émulateur</label>
+          </div></fieldset>
+          <fieldset><legend>Quel genre d'histoire ?</legend><div class="opts">
+            <label><input type="radio" name="ton" value="enquete" checked>Une enquête dans une petite ville</label>
+            <label><input type="radio" name="ton" value="sombre">Plus sombre, autour de la mort</label>
+            <label><input type="radio" name="ton" value="style">Des voleurs stylés dans Tokyo</label>
+          </div></fieldset>
+          <fieldset><legend>Combien de temps avez-vous ?</legend><div class="opts">
+            <label><input type="radio" name="duree" value="long" checked>Un long jeu ne me fait pas peur</label>
+            <label><input type="radio" name="duree" value="court">Plutôt quelque chose de court</label>
+          </div></fieldset>
+        </form>
+        <div class="quiz-out" id="quizOut" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img class="foot-logo" src="../images/logo.svg?v=b2542802" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
+      </div>
+      <div>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="../p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="../p2is/patch-notes.html">Notes de version de Persona 2</a></li>
+          <li><a href="../p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="../#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="../iqc-covers/">Covers FR dans Persona (IQC)</a></li>
+          <li><a href="../faq.html">F.A.Q et installation</a></li>
+          <li><a href="../guide-ppsspp/">Guide PPSSPP (jeux PSP)</a></li>
+          <li><a href="../patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="../#universo">Universo Atlus FR</a></li>
+          <li><a href="../jeux/">Toutes les œuvres</a></li>
+          <li><a href="../videos.html">Vidéos</a></li>
+          <li><a href="../partenaires.html">Partenaires</a></li>
+          <li><a href="../kit-presse.html">Kit presse</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
+          <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
+        </ul>
+      </div>
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
+    </div>
+  </footer>
+  <script src="../data.min.js?v=349eee94" defer></script>
+  <script src="chronologie.js?v=8746a01c" defer></script>
+  <script src="../pages.min.js?v=8f26e915" defer></script>
+</body>
+</html>

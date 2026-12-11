@@ -206,20 +206,72 @@
     smt: "shin megami tensei", p2is: "persona 2 innocent sin", p2ep: "persona 2 eternal punishment",
     p3p: "persona 3 portable", p3r: "persona 3 reload", p4g: "persona 4 golden",
     p5r: "persona 5 royal", p5s: "persona 5 strikers", p5t: "persona 5 tactica",
-    p5x: "persona 5 the phantom x", pq: "persona q", pq2: "persona q2", dds: "digital devil"
+    p5x: "persona 5 the phantom x", pq: "persona q", pq2: "persona q2", dds: "digital devil",
+    p1: "shin megami tensei persona psp", p3d: "persona 3 dancing", p4d: "persona 4 dancing", p5d: "persona 5 dancing",
+    p4a: "persona 4 arena", p4au: "persona 4 arena ultimax", smt1: "shin megami tensei 1", smt2: "shin megami tensei ii",
+    smt3: "shin megami tensei iii", smt4: "shin megami tensei iv", smt5: "shin megami tensei v", smtv: "shin megami tensei v",
+    tms: "tokyo mirage", tmsfe: "tokyo mirage", eo: "etrian odyssey", cfb: "catherine full body", fb: "full body",
+    sh2: "soul hackers 2", ddsaga: "digital devil saga", mrf: "metaphor", refantazio: "metaphor",
+    personna: "persona", perona: "persona", megaten: "megami tensei", atlus: ""
   };
+  // expressions entières, avant le découpage en mots
+  const SEARCH_PHRASES = [
+    [/\bpersona 1\b/g, "shin megami tensei persona psp"],
+    [/\bsmt (\d)\b/g, "smt$1"],
+    [/\bshin megami tensei (\d)\b/g, (m, d) => "shin megami tensei " + (ROMAN[d] || d)],
+    [/\bp (\d)\b/g, "persona $1"],
+  ];
+  const ROMAN = { 1: "1", 2: "ii", 3: "iii", 4: "iv", 5: "v" };
+  // une faute de frappe par mot (deux pour les mots longs) est tolérée
+  function near(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return false;
+    const max = a.length >= 7 ? 2 : 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      let best = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return false;
+      prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+  // « Je joue sur… » : grandes familles de consoles
+  const PLAY_GROUPS = [
+    ["switch", "Switch", ["Switch", "Switch 2"]],
+    ["playstation", "PS4 et PS5", ["PS4", "PS5"]],
+    ["xbox", "Xbox", ["Xbox One", "Xbox Series"]],
+    ["pc", "PC", ["PC", "PC (Steam)"]],
+    ["vita", "PS Vita", ["PS Vita"]],
+    ["psp", "PSP et PPSSPP", ["PSP"]],
+    ["3ds", "3DS et DS", ["3DS", "DS"]],
+    ["retro", "Rétro", ["PlayStation", "PS2", "Super Nintendo", "Game Boy Color", "Virtual Boy", "Game Gear", "Famicom", "Super Famicom", "Wii", "PS1"]],
+    ["lire", "À lire ou à regarder", ["Manga", "Roman", "Film", "Série animée"]],
+  ];
+  const groupOf = key => PLAY_GROUPS.find(g => g[0] === key);
   function matches(it) {
     if (filter === "favorites" ? !isFav(slugOf(it)) : (filter !== "all" && it.status !== filter)) return false;
-    if (consoleF && !plats(it).includes(consoleF)) return false;
+    if (consoleF) {
+      const g = consoleF.startsWith("g:") && groupOf(consoleF.slice(2));
+      const ps = plats(it);
+      if (g ? !ps.some(p => g[2].includes(p)) : !ps.includes(consoleF)) return false;
+    }
     if (!query) return true;
     const core = fold([it.title, it.originalTitle, it.series, it.subcategory, it.platform, platformText(it.platform, it.stores), it.author, it.developer, it.publisher, it.traduction, it.localization, ...(it.versions || []).map(v => v.by)].join(" "));
     const coreWords = core.split(/[^a-z0-9]+/).filter(Boolean);
     const noteWords = fold(it.notes || "").split(/[^a-z0-9]+/).filter(Boolean);
-    const tokens = query.split(/\s+/).flatMap(w => (SEARCH_ALIASES[w] || w).split(/\s+/)).map(w => w.replace(/[^a-z0-9]+/g, "")).filter(Boolean);
+    let q = query;
+    SEARCH_PHRASES.forEach(([re, to]) => { q = q.replace(re, to); });
+    const tokens = q.split(/\s+/).flatMap(w => (w in SEARCH_ALIASES ? SEARCH_ALIASES[w] : w).split(/\s+/)).map(w => w.replace(/[^a-z0-9]+/g, "")).filter(Boolean);
     return tokens.every(w => {
+      if (/^[1-5]$/.test(w)) return coreWords.includes(w) || coreWords.includes(ROMAN[w]);
       if (w.length === 1) return coreWords.includes(w);
       if (w.length === 2) return coreWords.some(cw => cw.startsWith(w));
-      return core.includes(w) || noteWords.some(nw => nw.startsWith(w));
+      if (core.includes(w) || noteWords.some(nw => nw.startsWith(w))) return true;
+      return w.length >= 4 && coreWords.some(cw => cw.length >= 4 && near(w, cw));
     });
   }
   const sid = name => "serie-" + fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -302,7 +354,7 @@
             <div>
               <h3 id="${id}-t">${esc(series)}</h3>
               ${m.text ? `<p>${esc(m.text)}</p>` : ""}
-              ${START[series] && !narrowed ? `<p class="start"><b>Par où commencer ?</b> ${esc(START[series])}</p>` : ""}
+              ${START[series] && !narrowed ? `<p class="start"><b>Par où commencer ?</b> ${esc(START[series])}${series === "Persona" ? ` <a href="${R("chronologie/#commencer")}">Choisir en trois questions</a>, ou voir <a href="${R("chronologie/")}">la chronologie</a>.` : ""}</p>` : ""}
               <span class="count">${count} œuvre${count > 1 ? "s" : ""} en français${narrowed ? " dans cette sélection" : ""}</span>
             </div>
           </div>
@@ -375,10 +427,24 @@
   consoleList.innerHTML = `<li><button type="button" data-console="" aria-pressed="true"><span>Tous les supports</span><span class="n">${ITEMS.length}</span></button></li>` +
     [...consoleCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"))
       .map(([c, n]) => `<li><button type="button" data-console="${esc(c)}" aria-pressed="false"><span>${esc(c)}</span><span class="n">${n}</span></button></li>`).join("");
+  const playsOn = $("#playsOn");
+  if (playsOn) {
+    const countIn = g => ITEMS.filter(it => plats(it).some(p => g[2].includes(p))).length;
+    playsOn.innerHTML = `<span class="plays-label" id="playsLabel">Je joue sur</span><div class="plays-list" role="group" aria-labelledby="playsLabel">` +
+      PLAY_GROUPS.map(g => [g, countIn(g)]).filter(([, n]) => n > 0)
+        .map(([g, n]) => `<button type="button" data-play="${g[0]}" aria-pressed="false">${esc(g[1])}<span class="n">${n}</span></button>`).join("") + `</div>`;
+    playsOn.addEventListener("click", e => {
+      const b = e.target.closest("[data-play]");
+      if (!b) return;
+      const key = "g:" + b.dataset.play;
+      setOpts({ cons: consoleF === key ? "" : key });
+    });
+  }
   function setOpts({ sort = sortMode, cons = consoleF } = {}) {
     sortMode = sort; consoleF = cons;
     $$("[data-sort]", optsPick.pop).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === sortMode)));
     $$("[data-console]", consoleList).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.console === consoleF)));
+    if (playsOn) $$("[data-play]", playsOn).forEach(b => b.setAttribute("aria-pressed", String("g:" + b.dataset.play === consoleF)));
     renderCatalog(); toCatalogTop();
   }
   optsPick.pop.addEventListener("click", e => {

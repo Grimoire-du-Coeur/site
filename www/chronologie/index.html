@@ -46,9 +46,7 @@
     .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--dim); }
     .legend li { display: inline-flex; align-items: center; gap: 8px; }
     .legend .sw { width: 26px; height: 0; border-top: 4px solid; }
-    .legend .sw.dash { border-top-style: dashed; }
-    .legend .sw.dot { border-top-style: dotted; }
-    .legend .sw.flat { width: 4px; height: 18px; border-top: 0; background: currentColor; }
+    .legend-note { margin: 14px 0 0; color: var(--dim); font-size: 15px; }
     .dotfr { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--faint); }
     .st-green .dotfr, .nc-fr.st-green .dot { box-shadow: inset 0 0 0 1.5px var(--white); }
     .st-yellow .dotfr, .nc-fr.st-yellow .dot { background: var(--s-done); box-shadow: none; }
@@ -59,22 +57,35 @@
     .chrono-tools .zoom { margin-left: auto; display: flex; gap: 6px; }
     .chrono-tools .zoom button { min-width: 40px; }
     .board-wrap { position: relative; }
-    #board { position: relative; height: min(72vh, 760px); background: #f3f1ec; border: 1px solid var(--rule); overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    #board { position: relative; height: min(74vh, 780px); background: var(--ink); border: 1px solid var(--rule); overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
     #board:active { cursor: grabbing; }
     #boardSvg { display: block; width: 100%; height: 100%; }
+    #board .yl { stroke: #19191c; stroke-width: 2; }
+    #board .yl5 { stroke: #2a292e; }
+    #board .lane-sep { stroke: var(--rule); stroke-width: 2; }
+    #board .axis-bg { fill: var(--ink); }
+    #board .yr { font: 600 24px var(--ui); fill: var(--faint); }
+    #board .yr5 { fill: var(--white); }
+    #board .yr-empty { font-size: 17px; }
+    #board .lane-name { font: 700 30px var(--ui); paint-order: stroke; stroke: var(--ink); stroke-width: 10px; stroke-linejoin: round; }
+    #board .logo-bg { fill: var(--ink); }
+    #board .card { fill: #151517; stroke: #2b2a30; stroke-width: 2; }
+    #board .kind { font: 18px var(--ui); fill: var(--dim); }
+    #board .ttl { font: 700 20px var(--ui); fill: var(--white); }
+    #board .meta { font: 18px var(--ui); fill: var(--text); }
+    #board .dot { fill: none; stroke: var(--faint); stroke-width: 2.5; }
+    #board .st-green .dot { stroke: var(--white); }
+    #board .st-yellow .dot { fill: var(--s-done); stroke: none; }
+    #board .st-orange .dot { fill: var(--s-wip); stroke: none; }
     #board .node { cursor: pointer; outline: none; }
-    #board .node .hit { fill: transparent; stroke: transparent; stroke-width: 6; }
-    #board .node:hover .hit, #board .node:focus-visible .hit { stroke: #111; stroke-dasharray: 10 8; }
-    #board .lab { font: 600 28px var(--ui); fill: #3a3631; }
-    #board .dot { fill: transparent; stroke: #8a857c; stroke-width: 3; }
-    #board .st-green .dot { stroke: #111; stroke-width: 4; }
-    #board .st-yellow .dot { fill: #d49b12; stroke: none; }
-    #board .st-orange .dot { fill: #e2243f; stroke: none; }
-    #board .band-label { font: 700 40px var(--ui); fill: #3a3631; }
-    #board.focus .node:not(.on), #board.focus .edges path:not(.on) { opacity: .18; }
+    #board .node .hit { fill: transparent; stroke: transparent; stroke-width: 3; }
+    #board .node:hover .hit, #board .node:focus-visible .hit { stroke: var(--dim); stroke-dasharray: 8 6; }
+    #board .node.on .hit { stroke: var(--white); stroke-dasharray: none; }
+    #board.focus .node:not(.on) { opacity: .2; }
+    #board.focus .lines { opacity: .35; }
     #board.only-fr .node.st-none { opacity: .15; }
-    .node, .edges path { transition: opacity .15s; }
-    #nodeCard { position: absolute; right: 14px; top: 14px; width: min(340px, calc(100% - 28px)); padding: 18px 18px 16px; background: var(--ink); border: 1px solid var(--rule); color: var(--text); font-size: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    #board .node, #board .lines { transition: opacity .15s; }
+    #nodeCard { position: absolute; right: 14px; top: 76px; width: min(340px, calc(100% - 28px)); padding: 18px 18px 16px; background: var(--ink); border: 1px solid var(--faint); color: var(--text); font-size: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
     #nodeCard h3 { margin: 0 30px 4px 0; color: var(--white); font-size: 19px; line-height: 1.25; }
     #nodeCard p { margin: 0 0 8px; }
     #nodeCard .nc-meta, #nodeCard .nc-links, #nodeCard .nc-by { color: var(--dim); font-size: 14px; }
@@ -87,7 +98,7 @@
       #board { height: 64vh; }
       .legend { gap: 6px 16px; font-size: 14px; }
       .legend.extra { display: none; }
-      #nodeCard { top: auto; bottom: 10px; right: 10px; }
+      #nodeCard { top: auto; bottom: 10px; right: 10px; max-height: 60%; overflow: auto; }
       .chrono-tools .zoom { margin-left: 0; }
     }
     .quiz { max-width: 760px; }
@@ -131,20 +142,15 @@
     <section class="band">
       <div class="wrap chrono-intro">
         <h1>Tout l'univers Persona, relié</h1>
-        <p class="lead">Les jeux, mangas, romans et séries de Persona, et comment ils se suivent : de Shin Megami Tensei if... jusqu'à Persona 5. Chaque couleur est une époque. Cliquez sur une œuvre pour voir ce qui existe en français et à quoi elle est liée.</p>
+        <p class="lead">Les jeux, mangas, séries, films et romans de Persona, année par année, de Shin Megami Tensei if... (1994) jusqu'à Persona 4 Revival. Une ligne par épisode. Cliquez sur une œuvre pour voir ce qui existe en français et à quoi elle est liée.</p>
         <ul class="legend" aria-label="Couleurs et traits">
-          <li><span class="sw" style="color:#9b59b6"></span>Persona 1</li>
+          <li><span class="sw" style="color:#a66cc4"></span>Persona 1</li>
           <li><span class="sw" style="color:#e67e22"></span>Persona 2</li>
           <li><span class="sw" style="color:#14b1e7"></span>Persona 3</li>
           <li><span class="sw" style="color:#f2d20f"></span>Persona 4</li>
           <li><span class="sw" style="color:#e0302f"></span>Persona 5</li>
         </ul>
-        <ul class="legend extra">
-          <li><span class="sw" style="color:var(--text)"></span>Suite ou œuvre liée</li>
-          <li><span class="sw flat" style="color:var(--text)"></span>Autre version du même jeu</li>
-          <li><span class="sw dash" style="color:var(--text)"></span>Spin-off</li>
-          <li><span class="sw dot" style="color:var(--text)"></span>Lien plus lointain</li>
-        </ul>
+        <p class="legend-note">Sur la ligne de couleur : le jeu et ses versions. En dessous : les autres jeux, puis les mangas, séries, films et romans.</p>
         <ul class="legend extra">
           <li class="st-green"><span class="dotfr"></span>En français</li>
           <li class="st-yellow"><span class="dotfr"></span>Traduit par des fans</li>
@@ -170,7 +176,7 @@
           </div>
           <div id="nodeCard" hidden aria-live="polite"></div>
         </div>
-        <p class="board-help">Glissez pour vous déplacer, zoomez à la molette ou avec deux doigts. D'après la frise de chenetulipe.</p>
+        <p class="board-help">Glissez pour vous déplacer, zoomez à la molette ou avec deux doigts. D'après la frise de chenetulipe ; logos : SteamGridDB.</p>
       </div>
     </section>
 
@@ -240,7 +246,7 @@
     </div>
   </footer>
   <script src="../data.min.js?v=92cba055" defer></script>
-  <script src="chronologie.js?v=c637bdc4" defer></script>
+  <script src="chronologie.js?v=c7e76677" defer></script>
   <script src="../pages.min.js?v=ba373037" defer></script>
 </body>
 </html>

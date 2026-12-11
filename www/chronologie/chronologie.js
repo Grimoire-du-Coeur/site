@@ -1,6 +1,7 @@
-// Frise Persona, reprise de la timeline Canva de chenetulipe : mêmes logos,
-// mêmes places, mêmes flèches. On peut la déplacer, zoomer et cliquer sur
-// chaque œuvre. L'état en français vient de data.js (comme le catalogue).
+// Frise Persona : une ligne par époque, les années en haut, de Shin Megami Tensei if...
+// à Persona 5. Les jeux principaux et leurs versions sont sur la ligne de l'époque ;
+// en dessous, les autres jeux, puis les mangas, séries, films et romans.
+// L'état en français vient de data.js (comme le catalogue).
 (() => {
   "use strict";
   const $ = s => document.querySelector(s);
@@ -9,95 +10,82 @@
   const bySlug = Object.fromEntries(DATA.map(e => [e.folder_name, e]));
   const SVGNS = "http://www.w3.org/2000/svg";
 
-  // couleurs des époques, comme sur le Canva
-  const C = { k: "#222", p1: "#9b59b6", p2: "#e67e22", p3: "#14b1e7", p4: "#f2d20f", p5: "#e0302f", gris: "#9a958c" };
+  const C = { k: "#9a958c", p1: "#a66cc4", p2: "#e67e22", p3: "#14b1e7", p4: "#f2d20f", p5: "#e0302f" };
+  const LANES = [["k", "Avant Persona"], ["p1", "Persona 1"], ["p2", "Persona 2"], ["p3", "Persona 3"], ["p4", "Persona 4"], ["p5", "Persona 5"]];
 
-  // [id, x, y, largeur, hauteur, titre, type, année, fiche du catalogue, époque]
-  const NODES = [
-    ["if", 54, 2322, 251, 145, "Shin Megami Tensei if...", "Jeu", 1994, "shin-megami-tensei-if-fr", "k"],
-    ["atc", 415, 2200, 265, 68, "Persona ~Anomalous Tower Chronicle~", "", null, null, "p1"],
-    ["p1", 405, 2370, 280, 75, "Shin Megami Tensei: Persona", "Jeu", 1996, "persona-1-psp-fr", "p1"],
-    ["digital", 788, 2283, 262, 249, "Megami Ibunroku Persona: Digital Collection", "", null, null, "p1"],
-    ["p2is", 1089, 2379, 390, 57, "Persona 2: Innocent Sin", "Jeu", 1999, "persona-2-innocent-sin-psp-fr", "p2"],
-    ["lostmem", 1509, 2291, 322, 242, "Persona 2: Tsumi – Lost Memories", "", null, null, "p2"],
-    ["crime", 1862, 2217, 335, 397, "Persona: Crime et Châtiment", "Manga", null, "persona-crime-et-ch-timent-fr", "p2"],
-    ["p2ep", 2228, 2384, 388, 66, "Persona 2: Eternal Punishment", "Jeu", 2000, "persona-2-eternal-punishment-psp-fr", "p2"],
-    ["infinity", 2644, 2291, 323, 242, "Persona 2: Batsu – Infinity Mask", "", null, null, "p2"],
-    ["aegis", 2422, 2718, 372, 145, "Aegis: The First Mission", "", null, null, "p3"],
-    ["p3p", 3087, 2050, 336, 164, "Persona 3 Portable", "Jeu", 2009, "persona-3-portable-p3p-fr", "p3"],
-    ["p3r", 3088, 2296, 284, 235, "Persona 3 Reload", "Jeu", 2024, "persona-3-reload-fr", "p3"],
-    ["p3", 3128, 2584, 220, 156, "Persona 3", "Jeu", 2006, null, "p3"],
-    ["social", 3098, 2802, 286, 220, "Persona 3 Social et Persona 3 Escape", "Jeux pour téléphone", null, null, "p3"],
-    ["p3d", 3190, 3052, 245, 217, "Persona 3: Dancing in Moonlight", "Jeu", 2018, "persona-3-dancing-moon-night-fr", "p3"],
-    ["pq", 3394, 1530, 461, 210, "Persona Q: Shadow of the Labyrinth", "Jeu", 2014, "persona-q-shadow-of-the-labyrinth-fr", "p3"],
-    ["epaigis", 3488, 2332, 317, 136, "Persona 3 Reload: Episode Aigis", "Extension", 2024, null, "p3"],
-    ["p3fes", 3497, 2582, 323, 165, "Persona 3 FES", "Jeu", 2007, null, "p3"],
-    ["p4g", 4024, 2286, 283, 236, "Persona 4 Golden", "Jeu", 2012, "persona-4-golden-fr", "p4"],
-    ["p4r", 4024, 2574, 261, 210, "Persona 4 Revival", "Jeu annoncé", null, null, "p4"],
-    ["p4", 4064, 1990, 181, 233, "Persona 4", "Jeu", 2008, null, "p4"],
-    ["pq2", 4078, 1492, 442, 245, "Persona Q2: New Cinema Labyrinth", "Jeu", 2018, "persona-q2-new-cinema-labyrinth-fr", "p4"],
-    ["p4a", 4382, 2304, 377, 218, "Persona 4 Arena", "Jeu", 2012, null, "p4"],
-    ["p4au", 4819, 2289, 391, 264, "Persona 4 Arena Ultimax", "Jeu", 2013, "persona-4-arena-ultimax-fr", "p4"],
-    ["p4d", 5083, 2602, 224, 210, "Persona 4: Dancing All Night", "Jeu", 2015, null, "p4"],
-    ["naoto", 5111, 2906, 283, 347, "Persona × Détective Naoto", "Roman", null, null, "p4"],
-    ["p5r", 5380, 2260, 390, 260, "Persona 5 Royal", "Jeu", 2019, "persona-5-royal-fr", "p5"],
-    ["p5x", 5415, 1965, 370, 195, "Persona 5: The Phantom X", "Jeu", 2024, "persona-5-the-phantom-x-fr", "p5"],
-    ["p5", 5395, 2650, 320, 180, "Persona 5", "Jeu", 2016, null, "p5"],
-    ["p5d", 5713, 2855, 297, 231, "Persona 5: Dancing in Starlight", "Jeu", 2018, "persona-5-dancing-star-night-fr", "p5"],
-    ["p5t", 5973, 2314, 243, 186, "Persona 5 Tactica", "Jeu", 2023, "persona-5-tactica-fr", "p5"],
-    ["p5s", 6255, 2644, 281, 242, "Persona 5 Strikers", "Jeu", 2020, "persona-5-scramble-the-phantom-strikers-fr", "p5"],
-    ["trinity", 6760, 1484, 475, 189, "Persona: Trinity Soul", "Série animée", 2008, null, "p3"],
-  ];
-  // œuvres du catalogue absentes du Canva : rangée des adaptations, sous leur époque
-  const EXTRA = [
-    ["p3manga", 2600, "persona-3-manga-fr", "p3"], ["p3movie", 2830, "persona-3-the-movie-vostfr", "p3"],
-    ["p3anth", 3060, "persona-3-portable-comic-anthology-fr", "p3"],
-    ["p4manga", 3980, "persona-4-manga-fr", "p4"], ["p4anim", 4210, "persona-4-the-animation-vostfr", "p4"],
-    ["p4ganim", 4440, "persona-4-the-golden-animation-vostfr", "p4"],
-    ["p5manga", 5400, "persona-5-manga-fr", "p5"], ["p5anim", 5630, "persona-5-the-animation-vostfr", "p5"],
-    ["p5day", 5860, "persona-5-the-animation-the-day-breakers-vostfr", "p5"],
-  ];
-  const KIND = slug => {
-    const s = (bySlug[slug] && bySlug[slug].subcategory) || "";
-    return /Anim/.test(s) ? (/movie|film/i.test(slug) ? "Films" : "Série animée") : /Manga/.test(s) ? "Manga" : "";
+  // [id, époque, rangée, année, titre, type, fiche du catalogue, logo, liée à, titre court]
+  // rangées : "jeu" (le jeu et ses versions, sur la ligne de l'époque), "autre" (autres jeux), "media" (mangas, animés, romans)
+  const W = [
+    ["if", "k", "jeu", 1994, "Shin Megami Tensei if...", "Jeu Super Famicom, avant la série Persona", null, "if", []],
+    ["p1", "p1", "jeu", 1996, "Megami Ibunroku Persona (Revelations: Persona)", "Jeu PlayStation", null, "p1", ["if"]],
+    ["p1psp", "p1", "jeu", 2009, "Shin Megami Tensei: Persona", "Remake PSP", "persona-1-psp-fr", "p1psp", ["p1"]],
+    ["digital", "p1", "autre", 1998, "Megami Ibunroku Persona: Digital Collection", "Collection numérique (Japon)", null, null, ["p1"], "Persona: Digital Collection"],
+    ["iku", "p1", "autre", 2006, "Megami Ibunroku Persona: Ikū no Tō-hen", "Jeu pour téléphone (Japon)", null, null, ["p1"], "Persona: Ikū no Tō-hen"],
+    ["crime", "p1", "media", 2000, "Persona: Crime et Châtiment (Tsumi to Batsu)", "Manga", "persona-crime-et-ch-timent-fr", null, ["p1"], "Persona: Crime et Châtiment"],
+    ["p2is", "p2", "jeu", 1999, "Persona 2: Innocent Sin", "Jeu PlayStation (Japon)", null, "p2is", ["p1"]],
+    ["p2ep", "p2", "jeu", 2000, "Persona 2: Eternal Punishment", "Jeu PlayStation, suite d'Innocent Sin", null, "p2ep", ["p2is"]],
+    ["p2ispsp", "p2", "jeu", 2011, "Persona 2: Innocent Sin (PSP)", "Remake PSP", "persona-2-innocent-sin-psp-fr", "p2is", ["p2is"]],
+    ["p2eppsp", "p2", "jeu", 2012, "Persona 2: Eternal Punishment (PSP)", "Remake PSP (Japon)", "persona-2-eternal-punishment-psp-fr", "p2ep", ["p2ep"]],
+    ["lostmem", "p2", "autre", 2007, "Persona 2 Tsumi: Lost Memories", "Jeu pour téléphone (Japon)", null, null, ["p2is"]],
+    ["infinity", "p2", "autre", 2008, "Persona 2 Batsu: Infinity Mask", "Jeu pour téléphone (Japon)", null, null, ["p2ep"]],
+    ["p3", "p3", "jeu", 2006, "Persona 3", "Jeu PS2", null, "p3", ["p2ep"]],
+    ["p3fes", "p3", "jeu", 2007, "Persona 3 FES", "Version enrichie PS2, avec un épilogue jouable", null, "p3fes", ["p3"]],
+    ["p3p", "p3", "jeu", 2009, "Persona 3 Portable", "Version PSP, puis PC et consoles", "persona-3-portable-p3p-fr", "p3p", ["p3"]],
+    ["p3r", "p3", "jeu", 2024, "Persona 3 Reload", "Remake", "persona-3-reload-fr", "p3r", ["p3"]],
+    ["aegis", "p3", "autre", 2007, "Aegis: The First Mission", "Jeu pour téléphone (Japon)", null, null, ["p3"]],
+    ["p3mob", "p3", "autre", 2007, "Persona 3 Em, Social, Escape…", "Jeux pour téléphone (Japon), de 2007 à 2010", null, null, ["p3"]],
+    ["p3d", "p3", "autre", 2018, "Persona 3: Dancing in Moonlight", "Jeu de rythme", "persona-3-dancing-moon-night-fr", "p3d", ["p3"]],
+    ["epaigis", "p3", "autre", 2024, "Persona 3 Reload: Episode Aigis", "Extension de Persona 3 Reload", null, null, ["p3r"], "P3 Reload: Episode Aigis"],
+    ["p3manga", "p3", "media", 2007, "Persona 3 (manga)", "Manga", "persona-3-manga-fr", null, ["p3"]],
+    ["trinity", "p3", "media", 2008, "Persona: Trinity Soul", "Série animée dans l'univers de Persona 3", null, null, ["p3"]],
+    ["p3movie", "p3", "media", 2013, "Persona 3 The Movie", "Quatre films, de 2013 à 2016", "persona-3-the-movie-vostfr", null, ["p3"]],
+    ["p4", "p4", "jeu", 2008, "Persona 4", "Jeu PS2", null, "p4", ["p3"]],
+    ["p4g", "p4", "jeu", 2012, "Persona 4 Golden", "Version enrichie, sur PS Vita puis PC et consoles", "persona-4-golden-fr", "p4g", ["p4"]],
+    ["p4r", "p4", "jeu", 2027, "Persona 4 Revival", "Remake annoncé", null, "p4r", ["p4"]],
+    ["p4a", "p4", "autre", 2012, "Persona 4 Arena", "Jeu de combat, suite de Persona 3 et 4", null, "p4a", ["p4", "p3"]],
+    ["p4au", "p4", "autre", 2013, "Persona 4 Arena Ultimax", "Jeu de combat, suite de Persona 4 Arena", "persona-4-arena-ultimax-fr", "p4au", ["p4a"]],
+    ["pq", "p4", "autre", 2014, "Persona Q: Shadow of the Labyrinth", "Jeu 3DS avec les héros de Persona 3 et 4", "persona-q-shadow-of-the-labyrinth-fr", "pq", ["p3", "p4"]],
+    ["p4d", "p4", "autre", 2015, "Persona 4: Dancing All Night", "Jeu de rythme", null, "p4d", ["p4"]],
+    ["p4manga", "p4", "media", 2009, "Persona 4 (manga)", "Manga", "persona-4-manga-fr", null, ["p4"]],
+    ["p4anim", "p4", "media", 2011, "Persona 4 The Animation", "Série animée", "persona-4-the-animation-vostfr", null, ["p4"]],
+    ["p4hope", "p4", "media", 2012, "Persona 4 The Animation: The Factor of Hope", "Film qui reprend la série", null, null, ["p4anim"], "P4 The Animation: The Factor of Hope"],
+    ["naoto", "p4", "media", 2012, "Persona × Détective Naoto", "Roman", null, null, ["p4"]],
+    ["p4ganim", "p4", "media", 2014, "Persona 4 The Golden Animation", "Série animée", "persona-4-the-golden-animation-vostfr", null, ["p4g"]],
+    ["p5", "p5", "jeu", 2016, "Persona 5", "Jeu PS3 et PS4", null, "p5", ["p4"]],
+    ["p5r", "p5", "jeu", 2019, "Persona 5 Royal", "Version enrichie", "persona-5-royal-fr", "p5r", ["p5"]],
+    ["pq2", "p5", "autre", 2018, "Persona Q2: New Cinema Labyrinth", "Jeu 3DS avec les héros de Persona 3, 4 et 5", "persona-q2-new-cinema-labyrinth-fr", "pq2", ["pq", "p5"]],
+    ["p5d", "p5", "autre", 2018, "Persona 5: Dancing in Starlight", "Jeu de rythme", "persona-5-dancing-star-night-fr", "p5d", ["p5"]],
+    ["p5s", "p5", "autre", 2020, "Persona 5 Strikers", "Suite de Persona 5, en action", "persona-5-scramble-the-phantom-strikers-fr", "p5s", ["p5"]],
+    ["p5t", "p5", "autre", 2023, "Persona 5 Tactica", "Jeu de stratégie", "persona-5-tactica-fr", "p5t", ["p5"]],
+    ["p5x", "p5", "autre", 2024, "Persona 5: The Phantom X", "Jeu pour téléphone et PC", "persona-5-the-phantom-x-fr", "p5x", ["p5"]],
+    ["p5day", "p5", "media", 2016, "Persona 5 The Animation: The Day Breakers", "Épisode spécial", "persona-5-the-animation-the-day-breakers-vostfr", null, ["p5"], "P5: The Day Breakers"],
+    ["p5manga", "p5", "media", 2017, "Persona 5 (manga)", "Manga", "persona-5-manga-fr", null, ["p5"]],
+    ["p5anim", "p5", "media", 2018, "Persona 5 The Animation", "Série animée", "persona-5-the-animation-vostfr", null, ["p5"]],
+  ].map(([id, era, row, year, title, kind, slug, logo, of, short]) => ({ id, era, row, year, title, kind, slug, logo, of, short: short || title }));
+  const byId = Object.fromEntries(W.map(w => [w.id, w]));
+
+  // doublage des animés : rien d'officiel connu en français
+  const VF = {
+    trinity: "Pas d'édition française connue.",
+    p4anim: "Pas de VF officielle. Un doublage de fans est en cours.",
   };
-  EXTRA.forEach(([id, x, slug, era]) => {
-    const e = bySlug[slug];
-    if (e) NODES.push([id, x, 3440, 150, 212, e.title, KIND(slug), null, slug, era, "../" + e.coverUrl]);
-  });
-
-  // flèches : [de, côté, vers, côté, genre, époque]
-  // genre : suite (flèche pleine), version (trait sans flèche), derive (tirets), lien (pointillés)
-  const EDGES = [
-    ["if", "r", "p1", "l", "suite", "k"], ["atc", "b", "p1", "t", "version", "p1"],
-    ["p1", "r", "digital", "l", "suite", "p1"], ["digital", "r", "p2is", "l", "suite", "p1"],
-    ["p2is", "r", "lostmem", "l", "suite", "p2"], ["lostmem", "r", "crime", "l", "suite", "p2"],
-    ["crime", "r", "p2ep", "l", "suite", "p2"], ["p2ep", "r", "infinity", "l", "suite", "p2"],
-    ["infinity", "r", "p3r", "l", "suite", "p2"],
-    ["aegis", "r", "p3r", "bl", "suite", "p3"], ["p3p", "b", "p3r", "t", "version", "p3"],
-    ["p3r", "b", "p3", "t", "version", "p3"], ["p3", "r", "p3fes", "l", "suite", "p3"],
-    ["epaigis", "b", "p3fes", "t", "version", "p3"], ["p3r", "r", "epaigis", "l", "suite", "p3"],
-    ["epaigis", "r", "p4g", "l", "suite", "p3"], ["p3", "b", "social", "t", "suite", "p3"],
-    ["p3", "br", "p3d", "t", "derive", "p3"], ["p3p", "t", "pq2", "l", "suite", "p3"],
-    ["p3r", "tr", "pq", "b", "suite", "p3"], ["p3r", "tr", "trinity", "l", "lien", "p3"],
-    ["p3r", "tr", "p5x", "l", "derive", "p3"], ["p3r", "br", "p4a", "bl", "suite", "p3"],
-    ["p4", "b", "p4g", "t", "version", "p4"], ["p4g", "b", "p4r", "t", "version", "p4"],
-    ["p4", "t", "pq", "br", "suite", "p4"], ["p4g", "tr", "pq2", "b", "suite", "p4"],
-    ["p4g", "r", "p4a", "l", "suite", "p4"], ["p4a", "r", "p4au", "l", "suite", "p4"],
-    ["p4au", "r", "p5r", "l", "suite", "p4"], ["p4au", "b", "p4d", "t", "derive", "p4"],
-    ["p4a", "b", "naoto", "l", "derive", "p4"],
-    ["p5x", "b", "p5r", "t", "version", "p5"], ["p5r", "b", "p5", "t", "version", "p5"],
-    ["p5r", "r", "p5t", "l", "suite", "p5"], ["p5", "r", "p5s", "l", "suite", "p5"],
-    ["p5", "b", "p5d", "t", "derive", "p5"], ["p5", "tl", "pq2", "r", "suite", "p5"],
-  ];
+  const isAnime = w => /Série|Film|Épisode/.test(w.kind);
 
   const FR = {
     green: ["En français", "st-green"], yellow: ["Traduit par des fans", "st-yellow"],
     orange: ["Traduction en cours", "st-orange"], none: ["Pas de version FR connue", "st-none"],
   };
-  const statusOf = n => n[8] && bySlug[n[8]] ? bySlug[n[8]].status : "none";
+  const statusOf = w => w.slug && bySlug[w.slug] ? bySlug[w.slug].status : "none";
+  const frLabel = w => {
+    if (w.id === "p4r") return "Annoncé";
+    const st = statusOf(w);
+    if (st === "green" && isAnime(w)) return "En VOSTFR";
+    return FR[st][0];
+  };
+  // version courte, sous chaque œuvre de la frise
+  const SHORTFR = { green: "En français", yellow: "Traduit par des fans", orange: "Traduction en cours", none: "Pas en français" };
+  const frShort = w => w.id === "p4r" ? "Annoncé" : statusOf(w) === "green" && isAnime(w) ? "En VOSTFR" : SHORTFR[statusOf(w)];
   const href = slug => slug === "persona-2-innocent-sin-psp-fr" ? "../p2is/" : slug === "persona-1-psp-fr" ? "../p1/" : `../jeux/${slug}/`;
-  const node = Object.fromEntries(NODES.map(n => [n[0], n]));
 
   const board = $("#board"), svg = $("#boardSvg");
   if (!board || !svg) return;
@@ -107,122 +95,194 @@
     if (parent) parent.appendChild(e);
     return e;
   };
+  const txt = (parent, x, y, s, cls, anchor) => { const t = el("text", { x, y, class: cls }, parent); if (anchor) t.setAttribute("text-anchor", anchor); t.textContent = s; return t; };
+  function wrap(s, max, lines) {
+    const out = [""];
+    s.split(" ").forEach(w => {
+      const cur = out[out.length - 1];
+      if (!cur) out[out.length - 1] = w;
+      else if ((cur + " " + w).length <= max) out[out.length - 1] = cur + " " + w;
+      else out.push(w);
+    });
+    if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/\s*\S*$/, "") + "…"; }
+    return out;
+  }
 
-  // pointes de flèche, une par couleur
-  const defs = el("defs", {}, svg);
-  Object.entries(C).forEach(([k, col]) => {
-    const m = el("marker", { id: "fl-" + k, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
-    el("path", { d: "M1 1 L9 5 L1 9", fill: "none", stroke: col, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, m);
+  // ---------- placement ----------
+  // une année sans œuvre prend peu de place : la frise reste lisible sans grands vides
+  const Y0 = 1994, Y1 = 2027, YW = 260, YW0 = 84, X0 = 40, HEAD = 64;
+  const used = new Set(W.map(w => w.year));
+  const colW = yr => used.has(yr) ? YW : YW0;
+  const XS = {}; { let x = X0; for (let yr = Y0; yr <= Y1 + 1; yr++) { XS[yr] = x; x += colW(yr); } }
+  const X = y => XS[y];
+  const CW = 230, PADX = (YW - CW) / 2;
+  const ROWH = { jeu: 196, autre: 180, media: 182 };
+  const LANE_TOP = 54, LANE_BOTTOM = 26;
+  const geo = {};
+  let y = HEAD + 20;
+  const laneBox = {};
+  LANES.forEach(([era]) => {
+    const top = y;
+    y += LANE_TOP;
+    ["jeu", "autre", "media"].forEach(row => {
+      const items = W.filter(w => w.era === era && w.row === row).sort((a, b) => a.year - b.year);
+      if (!items.length) return;
+      const tracks = [];
+      items.forEach(w => {
+        let t = tracks.findIndex(last => last < w.year);
+        if (t < 0) { t = tracks.length; tracks.push(0); }
+        tracks[t] = w.year;
+        geo[w.id] = { x: X(w.year) + PADX, y: y + t * ROWH[row], w: CW, h: ROWH[row] - 22 };
+      });
+      y += tracks.length * ROWH[row];
+    });
+    y += LANE_BOTTOM;
+    laneBox[era] = { top, bottom: y };
+  });
+  const TOTAL = { w: X(Y1 + 1) + X0, h: y + 20 };
+
+  // ---------- dessin ----------
+  const grid = el("g", { class: "grid" }, svg);
+  for (let yr = Y0; yr <= Y1 + 1; yr++) el("line", { x1: X(yr), x2: X(yr), y1: HEAD, y2: TOTAL.h, class: yr % 5 === 0 ? "yl yl5" : "yl" }, grid);
+  LANES.forEach(([era], i) => {
+    if (i) el("line", { x1: 0, x2: TOTAL.w, y1: laneBox[era].top, y2: laneBox[era].top, class: "lane-sep" }, grid);
   });
 
-  const point = (n, side) => {
-    const [, x, y, w, h] = n;
-    const P = {
-      l: [x - 8, y + h / 2, -1, 0], r: [x + w + 8, y + h / 2, 1, 0], t: [x + w / 2, y - 10, 0, -1], b: [x + w / 2, y + h + 10, 0, 1],
-      tl: [x + w * .25, y - 10, 0, -1], tr: [x + w * .8, y - 10, .6, -1], bl: [x + w * .25, y + h + 10, 0, 1], br: [x + w * .75, y + h + 10, 0, 1],
-    };
-    return P[side];
-  };
-  const edgesG = el("g", { class: "edges" }, svg);
-  const edgeEls = [];
-  EDGES.forEach(([a, sa, b, sb, kind, era]) => {
-    const p = point(node[a], sa), q = point(node[b], sb);
-    // logos très proches : une petite flèche centrée dans l'espace
-    if (sa === "r" && sb === "l" && q[0] - p[0] < 60) { const m = (p[0] + q[0]) / 2; p[0] = m - 30; q[0] = m + 30; }
-    if (sa === "b" && sb === "t" && q[1] - p[1] < 40) { const m = (p[1] + q[1]) / 2; p[1] = m - 20; q[1] = m + 20; }
-    const dist = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const k = Math.min(dist * .45, 900);
-    const straight = (sa === "r" && sb === "l" && Math.abs(p[1] - q[1]) < 30) || (sa === "b" && sb === "t" && Math.abs(p[0] - q[0]) < 30);
-    const d = straight ? `M${p[0]} ${p[1]} L${q[0]} ${q[1]}`
-      : `M${p[0]} ${p[1]} C${p[0] + p[2] * k} ${p[1] + p[3] * k} ${q[0] + q[2] * k} ${q[1] + q[3] * k} ${q[0]} ${q[1]}`;
-    const attrs = { d, fill: "none", stroke: C[era], "stroke-width": kind === "version" ? 7 : 8, "stroke-linecap": "round" };
-    if (kind !== "version") attrs["marker-end"] = `url(#fl-${era})`;
-    if (kind === "derive") attrs["stroke-dasharray"] = "34 22";
-    if (kind === "lien") attrs["stroke-dasharray"] = "2 20";
-    const pth = el("path", attrs, edgesG);
-    pth.dataset.a = a; pth.dataset.b = b;
-    edgeEls.push(pth);
+  const lines = el("g", { class: "lines" }, svg);
+  const spineY = {};
+  const arrow = (x, yy, col, parent) => el("path", { d: `M${x - 9} ${yy - 11} L${x + 5} ${yy} L${x - 9} ${yy + 11}`, fill: "none", stroke: col, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, parent);
+  LANES.forEach(([era]) => {
+    const games = W.filter(w => w.era === era && w.row === "jeu").sort((a, b) => a.year - b.year);
+    const g0 = geo[games[0].id];
+    const sy = g0.y + 62;
+    spineY[era] = { y: sy, x1: g0.x + CW / 2, x2: geo[games[games.length - 1].id].x + CW / 2 };
+    if (games.length > 1) {
+      el("line", { x1: spineY[era].x1, x2: spineY[era].x2, y1: sy, y2: sy, stroke: C[era], "stroke-width": 6, class: "spine", "data-era": era }, lines);
+      for (let i = 1; i < games.length; i++) arrow((geo[games[i - 1].id].x + CW + geo[games[i].id].x) / 2, sy, C[era], lines);
+    }
+  });
+  // passage d'une époque à la suivante : un trait droit, dans l'espace entre deux années
+  LANES.forEach(([era], i) => {
+    if (!i) return;
+    const prev = LANES[i - 1][0], first = W.filter(w => w.era === era && w.row === "jeu").sort((a, b) => a.year - b.year)[0];
+    const xs = X(first.year), p = spineY[prev], q = spineY[era];
+    const d = `M${Math.min(p.x2, xs)} ${p.y} L${xs} ${p.y} L${xs} ${q.y} L${geo[first.id].x - 6} ${q.y}`;
+    el("path", { d, fill: "none", stroke: C[prev], "stroke-width": 4, "stroke-dasharray": "2 12", "stroke-linecap": "round", class: "era-link", "data-a": first.of[0], "data-b": first.id }, lines);
+    arrow(geo[first.id].x - 8, q.y, C[prev], lines);
   });
 
-  // rangée des adaptations
-  const exG = el("g", { class: "extras" }, svg);
-  const t = el("text", { x: 2600, y: 3395, class: "band-label" }, exG);
-  t.textContent = "Mangas, séries et films (dans le catalogue)";
-  [["p3", 2600, 3210], ["p4", 3980, 4590], ["p5", 5400, 6010]].forEach(([era, x0, x1]) =>
-    el("line", { x1: x0, x2: x1, y1: 3418, y2: 3418, stroke: C[era], "stroke-width": 6 }, exG));
-
-  // œuvres
   const nodesG = el("g", { class: "nodes" }, svg);
   const nodeEls = {};
-  NODES.forEach(n => {
-    const [id, x, y, w, h, title, kind, year, slug, era, img] = n;
-    const st = statusOf(n);
-    const g = el("g", { class: `node ${FR[st][1]}`, tabindex: 0, role: "button", "aria-label": `${title}, ${FR[st][0]}` }, nodesG);
-    g.dataset.id = id;
-    el("rect", { x: x - 14, y: y - 14, width: w + 28, height: h + 28, rx: 14, class: "hit" }, g);
-    el("image", { href: img || `logos/${id}.webp`, x, y, width: w, height: h, preserveAspectRatio: "xMidYMid meet" }, g);
-    const label = id === "p4r" ? "Annoncé" : st === "none" ? "" : FR[st][0];
-    if (label) {
-      const ly = y + h + 46, cx = x + w / 2, tw = label.length * 12.5;
-      el("circle", { cx: cx - tw / 2 - 8, cy: ly - 9, r: 9, class: "dot" }, g);
-      const lt = el("text", { x: cx + 8, y: ly, class: "lab", "text-anchor": "middle" }, g);
-      lt.textContent = label;
+  W.forEach(w => {
+    const { x, y: gy, w: cw, h } = geo[w.id];
+    const st = statusOf(w);
+    const g = el("g", { class: `node ${FR[st][1]} row-${w.row}`, tabindex: 0, role: "button", "aria-label": `${w.title}, ${w.year}, ${frLabel(w)}` }, nodesG);
+    g.dataset.id = w.id;
+    el("rect", { x: x - 8, y: gy - 8, width: cw + 16, height: h + 16, rx: 10, class: "hit" }, g);
+    if (w.logo) {
+      // le logo, posé sur un fond pour couper la ligne de l'époque
+      const lh = w.row === "jeu" ? 124 : 104;
+      el("rect", { x, y: gy, width: cw, height: lh, class: "logo-bg" }, g);
+      el("image", { href: `logos/${w.logo}.webp`, x: x + 6, y: gy + 4, width: cw - 12, height: lh - 8, preserveAspectRatio: "xMidYMid meet" }, g);
+      const ly = gy + lh + 28;
+      const t = txt(g, x + cw / 2 + 9, ly, `${w.year}  ·  ${frShort(w)}`, "meta", "middle");
+      const dot = el("circle", { cx: x + 8, cy: ly - 7, r: 6, class: "dot" }, g);
+      // le point se colle au texte centré, une fois la police chargée
+      const place = () => dot.setAttribute("cx", x + cw / 2 + 9 - t.getComputedTextLength() / 2 - 13);
+      place(); if (document.fonts) document.fonts.ready.then(place);
+    } else {
+      el("rect", { x, y: gy, width: cw, height: h, rx: 6, class: "card" }, g);
+      el("rect", { x, y: gy, width: 5, height: h, class: "stripe", fill: C[w.era] }, g);
+      const e = w.slug && bySlug[w.slug];
+      let tx = x + 18, max = 16;
+      if (e && e.coverUrl) {
+        el("image", { href: "../" + e.coverUrl, x: x + 14, y: gy + 14, width: 62, height: 93, preserveAspectRatio: "xMidYMid slice" }, g);
+        tx = x + 86; max = 13;
+      }
+      txt(g, tx, gy + 30, w.kind.split(/[,(]/)[0].trim().slice(0, max + 4), "kind");
+      wrap(w.short, max, 3).forEach((l, i) => txt(g, tx, gy + 60 + i * 25, l, "ttl"));
+      const ly = gy + h - 16;
+      txt(g, x + 34, ly, `${w.year}  ·  ${frShort(w)}`, "meta");
+      el("circle", { cx: x + 22, cy: ly - 7, r: 6, class: "dot" }, g);
     }
-    const tt = el("title", {}, g); tt.textContent = title;
-    nodeEls[id] = g;
+    const tt = el("title", {}, g); tt.textContent = `${w.title} (${w.year})`;
+    nodeEls[w.id] = g;
   });
 
-  // fiche de l'œuvre choisie
-  const card = $("#nodeCard");
-  function select(id) {
-    const n = node[id];
-    const neigh = new Set([id]);
-    EDGES.forEach(([a, , b]) => { if (a === id) neigh.add(b); if (b === id) neigh.add(a); });
-    board.classList.toggle("focus", !!id);
-    Object.entries(nodeEls).forEach(([k, g]) => g.classList.toggle("on", neigh.has(k)));
-    edgeEls.forEach(p => p.classList.toggle("on", p.dataset.a === id || p.dataset.b === id));
-    if (!n || !card) return;
-    const [, , , , , title, kind, year, slug] = n;
-    const st = statusOf(n);
-    const e = slug && bySlug[slug];
-    const linked = [...neigh].filter(k => k !== id).map(k => node[k][5]);
-    card.innerHTML = `<button type="button" class="nc-close" aria-label="Fermer">×</button>
-      <h3>${esc(title)}</h3>
-      <p class="nc-meta">${[kind, year].filter(Boolean).map(esc).join(" · ")}</p>
-      <p class="nc-fr ${FR[st][1]}"><span class="dot"></span>${id === "p4r" ? "Annoncé, pas encore sorti" : FR[st][0]}</p>
-      ${e && e.traduction ? `<p class="nc-by">${esc(e.traduction)}</p>` : ""}
-      ${linked.length ? `<p class="nc-links">Lié à : ${linked.map(esc).join(", ")}</p>` : ""}
-      ${slug ? `<a class="btn btn-line" href="${href(slug)}">Voir la fiche</a>` : ""}`;
-    card.hidden = false;
-    card.querySelector(".nc-close").onclick = () => { select(null); };
-  }
-  function clear() { board.classList.remove("focus"); if (card) card.hidden = true; }
-  const _sel = select;
-  select = id => id ? _sel(id) : clear(); // eslint-disable-line no-func-assign
+  // années en haut et noms des époques à gauche : ils restent visibles quand on se déplace
+  const axis = el("g", { class: "axis" }, svg);
+  el("rect", { x: -5000, y: 0, width: TOTAL.w + 10000, height: HEAD, class: "axis-bg" }, axis);
+  for (let yr = Y0; yr <= Y1; yr++) txt(axis, X(yr) + colW(yr) / 2, 42, String(yr), (yr % 5 === 0 ? "yr yr5" : "yr") + (used.has(yr) ? "" : " yr-empty"), "middle");
+  const laneLabels = LANES.map(([era, name]) => {
+    const g = el("g", { class: "lane-label" }, svg);
+    const t = txt(g, 16, laneBox[era].top + 38, name, "lane-name");
+    t.setAttribute("fill", C[era]);
+    return g;
+  });
 
-  // déplacement et zoom
-  const FULL = { x: -40, y: 1380, w: 7320, h: 2330 };
-  let vb = { ...FULL };
-  const apply = () => svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  // ---------- choix d'une œuvre ----------
+  const card = $("#nodeCard");
+  const related = id => {
+    const s = new Set([id]);
+    (byId[id].of || []).forEach(p => s.add(p));
+    W.forEach(w => { if (w.of.includes(id)) s.add(w.id); });
+    return s;
+  };
+  function select(id) {
+    if (!id) { board.classList.remove("focus"); if (card) card.hidden = true; return; }
+    const w = byId[id], rel = related(id);
+    board.classList.add("focus");
+    Object.entries(nodeEls).forEach(([k, g]) => g.classList.toggle("on", rel.has(k)));
+    if (!card) return;
+    const st = statusOf(w), e = w.slug && bySlug[w.slug];
+    const linked = [...rel].filter(k => k !== id).map(k => byId[k].short);
+    card.innerHTML = `<button type="button" class="nc-close" aria-label="Fermer">×</button>
+      <h3>${esc(w.title)}</h3>
+      <p class="nc-meta">${esc(w.kind)} · ${w.id === "p4r" ? "annoncé pour " : ""}${w.year}</p>
+      <p class="nc-fr ${FR[st][1]}"><span class="dot"></span>${w.id === "p4r" ? "Annoncé, pas encore sorti" : esc(frLabel(w))}</p>
+      ${e && e.traduction ? `<p class="nc-by">${isAnime(w) ? "En France : " : "Version française : "}${esc(e.traduction)}</p>` : ""}
+      ${isAnime(w) ? `<p class="nc-by">Doublage français : ${esc(VF[w.id] || "pas de VF officielle connue.")}</p>` : ""}
+      ${linked.length ? `<p class="nc-links">Lié à : ${linked.map(esc).join(", ")}</p>` : ""}
+      ${w.slug ? `<a class="btn btn-line" href="${href(w.slug)}">Voir la fiche</a>` : ""}`;
+    card.hidden = false;
+    card.querySelector(".nc-close").onclick = () => select(null);
+  }
+
+  // ---------- déplacement et zoom ----------
+  let vb = { x: 0, y: 0, w: TOTAL.w, h: TOTAL.h };
   const ratio = () => board.clientHeight / board.clientWidth;
-  function fit(all) {
+  function apply() {
     const r = ratio();
-    if (all || board.clientWidth > 900) { vb.h = FULL.h; vb.w = Math.max(FULL.h / r, all ? FULL.w : FULL.h / r); vb.h = vb.w * r; vb.x = FULL.x; vb.y = FULL.y + (FULL.h - vb.h) / 2; }
-    // téléphone : on part du début de la frise (if... et Persona 1), assez grand pour lire les logos
-    else { vb.w = 1000; vb.h = vb.w * r; vb.x = FULL.x; vb.y = 2420 - vb.h / 2; }
+    vb.h = vb.w * r;
+    // on ne sort pas de la frise
+    vb.x = Math.min(Math.max(vb.x, -vb.w * .1), TOTAL.w - vb.w * .9);
+    vb.y = Math.min(Math.max(vb.y, 0), Math.max(0, TOTAL.h - vb.h));
+    svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    axis.setAttribute("transform", `translate(0 ${vb.y})`);
+    laneLabels.forEach(g => g.setAttribute("transform", `translate(${Math.max(vb.x, 0)} 0)`));
+  }
+  function fit(all) {
+    if (all) {
+      const r = ratio();
+      vb.w = Math.max(TOTAL.w, TOTAL.h / r); vb.x = 0; vb.y = 0;
+    } else {
+      // on part du début : Shin Megami Tensei if... et Persona 1, à une taille où tout se lit
+      vb.w = board.clientWidth < 600 ? 760 : Math.min(TOTAL.w, board.clientWidth * 1.45);
+      vb.x = 0; vb.y = 0;
+    }
     apply();
   }
   function zoom(f, cx, cy) {
-    const r = ratio();
-    const nw = Math.min(Math.max(vb.w * f, 600), FULL.w * 1.6);
-    const px = cx ?? .5, py = cy ?? .5;
-    vb.x += (vb.w - nw) * px; vb.y += (vb.w * r - nw * r) * py;
-    vb.w = nw; vb.h = nw * r; apply();
+    const nw = Math.min(Math.max(vb.w * f, 500), Math.max(TOTAL.w, TOTAL.h / ratio()) * 1.05);
+    const r = ratio(), px = cx ?? .5, py = cy ?? .5;
+    vb.x += (vb.w - nw) * px; vb.y += (vb.w - nw) * r * py;
+    vb.w = nw; apply();
   }
   board.addEventListener("wheel", e => {
     e.preventDefault();
     const b = svg.getBoundingClientRect();
-    zoom(Math.exp(e.deltaY * .0015), (e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height);
+    if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX) && !e.shiftKey) zoom(Math.exp(e.deltaY * .0015), (e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height);
+    else { vb.x += (e.deltaX || e.deltaY) * vb.w / b.width; apply(); }
   }, { passive: false });
   const pts = new Map();
   let moved = 0, pinch = 0;
@@ -262,7 +322,8 @@
     board.classList.toggle("only-fr", b.dataset.show === "fr");
   }));
   fit(false);
-  addEventListener("resize", () => fit(false));
+  let lastW = board.clientWidth;
+  addEventListener("resize", () => { if (board.clientWidth !== lastW) { lastW = board.clientWidth; fit(false); } });
 
   // par quel Persona commencer
   const PICKS = {

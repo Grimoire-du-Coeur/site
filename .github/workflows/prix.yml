@@ -1,8 +1,8 @@
 name: Prix des jeux
 
 # Chaque matin, relève les prix des jeux du catalogue sur Steam, PlayStation, Xbox et Nintendo (www/prix.json).
-# Si un prix ou une promo a changé, le fichier est commité sur main, ce qui
-# relance la mise en ligne. Sinon, rien ne se passe.
+# Si un prix ou une promo a changé, le fichier est commité sur main, puis la mise en ligne
+# est lancée (un commit fait par le robot ne la déclenche pas tout seul). Sinon, rien ne se passe.
 on:
   schedule:
     - cron: '0 6 * * *'
@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: prix
@@ -41,3 +42,6 @@ jobs:
           git add www/prix.json
           git commit -m "Prix des jeux du $(date -u +%d/%m/%Y)"
           git push
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -354,7 +354,7 @@
             <div>
               <h3 id="${id}-t">${esc(series)}</h3>
               ${m.text ? `<p>${esc(m.text)}</p>` : ""}
-              ${START[series] && !narrowed ? `<p class="start"><b>Par où commencer ?</b> ${esc(START[series])}${series === "Persona" ? ` <a href="${R("chronologie/#commencer")}">Choisir en trois questions</a>, ou voir <a href="${R("chronologie/")}">la chronologie</a>.` : ""}</p>` : ""}
+              ${START[series] && !narrowed ? `<p class="start"><b>Par où commencer ?</b> ${esc(START[series])}</p>` : ""}
               <span class="count">${count} œuvre${count > 1 ? "s" : ""} en français${narrowed ? " dans cette sélection" : ""}</span>
             </div>
           </div>

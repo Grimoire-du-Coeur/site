@@ -11,7 +11,6 @@ Tout le reste est automatique. Ce fichier dit, simplement, ce qui demande ta mai
 
 | Page | Ce qu'il faut regarder |
 | --- | --- |
-| http://localhost:8000/chronologie/ | La frise, année par année, une ligne par épisode. Glisse pour te déplacer, molette ou deux doigts pour zoomer, clique sur une œuvre. Teste le bouton « Ce qui existe en français ». |
 | http://localhost:8000/jeux/persona-5-royal-fr/ | À droite : le tableau « Prix du jour » (Steam, PlayStation, Xbox, Switch) et le moins cher en vert. En bas du texte : « Quelle version choisir ? ». |
 | http://localhost:8000/ | Le filtre « Je joue sur… » au-dessus du catalogue, la recherche (essaie « persna 5 » ou « p4g »), et sélectionne le titre d'une carte pour vérifier qu'on peut le copier. |
 | http://localhost:8000/patcher/ | Le patcher accepte maintenant tous les jeux et les formats .bps, .ups, .ppf, .aps. |

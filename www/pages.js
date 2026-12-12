@@ -282,8 +282,10 @@
 
     const tourner = (li, oui) => {
       li.classList.toggle("flip", oui);
-      const lien = li.querySelector(".cf-link");
-      if (lien) lien.tabIndex = oui ? 0 : -1;
+      li.querySelectorAll(".cf-link").forEach(el => { el.tabIndex = oui ? 0 : -1; });
+      if (!oui) return;
+      const img = li.querySelector(".cf-shot img");
+      if (img && !img.getAttribute("src")) img.src = img.dataset.src;
     };
     const changer = (li, i) => {
       if (centre) { centre.classList.remove("is-centre"); tourner(centre, false); const f = centre.querySelector(".cf-front"); if (f) f.tabIndex = -1; }
@@ -401,7 +403,7 @@
       if (li !== centre) { aller(items.indexOf(li)); return; }
       const oui = !li.classList.contains("flip");
       tourner(li, oui);
-      if (oui && e.detail === 0) li.querySelector(".cf-link").focus({ preventScroll: true });
+      if (e.detail === 0) li.querySelector(oui ? ".cf-link" : ".cf-front").focus({ preventScroll: true });
     });
 
     // l'inclinaison suit la souris sur la jaquette du centre (une fois par image affichée)

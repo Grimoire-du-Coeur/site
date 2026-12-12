@@ -910,11 +910,20 @@ input, textarea { caret-color: var(--heart); }
 .cf-front::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: calc(var(--a, 0) * .2); pointer-events: none; }
 .cf-front::after { content: ""; position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; transition: opacity .3s;
   background: radial-gradient(circle at calc(50% + var(--tx, 0) * 100%) calc(50% + var(--ty, 0) * 100%), rgba(255,255,255,.32), transparent 55%); }
-.cf-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #0c0c0f; border: 1px solid #34333a; }
-.cf-t { margin: 0; font: 900 15px/1.2 var(--display); color: var(--white); }
-.cf-syn { flex: 1; margin: 0; overflow: hidden; font-size: 12.5px; line-height: 1.45; color: var(--text); }
-.cf-link { flex: none; padding: 8px 0; border: 1px solid rgba(255,255,255,.6); text-align: center; font-size: 13px; font-weight: 700; color: var(--white); text-decoration: none; }
+/* le dos : ce que la légende sous le carrousel ne dit pas. Une image du jeu, sa description,
+   puis le lien vers sa page. Retournée, la jaquette grandit. */
+.cf-back { transform: rotateY(180deg); display: flex; flex-direction: column; background: #0b0b0e; border: 1px solid #34333a; isolation: isolate; }
+.flip .cf-back::before { content: ""; position: absolute; inset: -20%; z-index: -1; background: var(--cover) center / cover; filter: blur(22px) saturate(1.3); opacity: .25; }
+.cf-shot { position: relative; flex: none; height: 27%; overflow: hidden; background: #000; }
+.cf-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .4s; }
+.cf-shot img[src] { opacity: 1; }
+.cf-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, #0b0b0e); }
+.cf-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 15px 14px; }
+.cf-syn { flex: 1; min-height: 0; margin: 0; overflow: hidden; font-size: 12px; line-height: 1.6; color: var(--text);
+  -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent); mask-image: linear-gradient(180deg, #000 85%, transparent); }
+.cf-link { flex: none; padding: 7px 0; border: 1px solid rgba(255,255,255,.6); text-align: center; font-size: 12px; font-weight: 700; color: var(--white); text-decoration: none; }
 .cf-link:hover { background: var(--white); color: #000; }
+.cat-wall li.is-centre.flip .cf-tilt { --zoom: 1.24; }
 .cat-wall li.is-centre .cf-front { cursor: pointer; }
 .cat-wall li.is-centre .cf-tilt:hover, .cat-wall li.is-centre:focus-within .cf-tilt { --zoom: 1.08; }
 .cat-wall li.is-centre:not(.flip) .cf-tilt:hover .cf-front::after { opacity: 1; }
@@ -940,10 +949,12 @@ input, textarea { caret-color: var(--heart); }
   .cat-cap { height: 136px; }
   .cat-cap-t { font-size: 19px; }
   .cat-cap-m { font-size: 14px; }
-  .cf-back { padding: 10px; gap: 6px; }
-  .cf-t { font-size: 13px; }
-  .cf-syn { font-size: 11.5px; line-height: 1.4; }
-  .cf-link { padding: 6px 0; font-size: 12px; }
+  .cf-body { padding: 10px 10px 10px; gap: 9px; }
+  .cf-syn { font-size: 9.5px; line-height: 1.55; }
+  .cf-link { padding: 5px 0; font-size: 10.5px; }
+  .cat-wall li.is-centre.flip .cf-tilt { --zoom: 1.24; }
+  .cat-wall { padding-top: 64px; }
+  .cat-flow-btn { top: calc(64px + var(--cw) * .75); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cf { transform: scale(calc(1.16 - var(--a, 0) * .1)); }

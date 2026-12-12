@@ -48,12 +48,15 @@ def carte(e):
     cls, nom = STATUT[e["status"]]
     consoles = ", ".join(LISIBLE.get(c.strip(), c.strip()) for c in e["platform"].split(",") if c.strip())
     hero = (WWW / "images/heroes" / f"{slug}.webp").exists()
+    shot = f"images/heroes/m/{slug}-800.webp" if hero else e["coverUrl"]
     return (f'<li data-serie="{famille(e)}" data-slug="{slug}" data-statut="{cls}" data-statut-nom="{nom}" data-consoles="{esc(consoles)}"'
             + (' data-hero=""' if hero else "") + '>'
             f'<div class="cf"><div class="cf-tilt"><div class="cf-in">'
             f'<a class="cf-front" href="jeux/{slug}/"><img src="{e["coverUrl"]}" alt="{esc(e["title"])}" width="200" height="300" loading="lazy" decoding="async"></a>'
-            f'<div class="cf-back"><p class="cf-t">{esc(e["title"])}</p><p class="cf-syn">{esc(resume(e["notes"]))}</p>'
-            f'<a class="cf-link" href="jeux/{slug}/" tabindex="-1">Voir la fiche</a></div>'
+            f'<div class="cf-back" style="--cover:url({e["coverUrl"]})">'
+            f'<div class="cf-shot"><img data-src="{shot}" alt="" width="800" height="258" decoding="async"></div>'
+            f'<div class="cf-body"><p class="cf-syn">{esc(re.sub(r"\\s+", " ", e["notes"]).strip())}</p>'
+            f'<a class="cf-link" href="jeux/{slug}/" tabindex="-1">Voir la fiche</a></div></div>'
             '</div></div></div></li>')
 
 

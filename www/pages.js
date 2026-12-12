@@ -172,45 +172,98 @@
     $$("[data-find]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); open(); if (b.dataset.find) { input.value = b.dataset.find; render(); } }));
   }
 
-  /* accueil : les affiches des autres traductions défilent avec les flèches (au doigt sur téléphone) */
+  /* accueil : les affiches des autres traductions. Plus de défilement natif : les affiches sont posées
+     autour de celle du centre et glissent en transform (fluide, sans fin, sans copies). Flèches, clavier,
+     clic sur une affiche de côté, glisser à la souris ou au doigt. */
   const projs = $("#projsList");
-  if (projs) {
-    const btns = $$("[data-projs]");
-    const step = () => { const c = projs.firstElementChild; return c ? c.getBoundingClientRect().width + 16 : 400; };
-    const sync = () => {
-      const max = projs.scrollWidth - projs.clientWidth - 2;
-      btns.forEach(b => { b.disabled = b.dataset.projs < 0 ? projs.scrollLeft <= 2 : projs.scrollLeft >= max; });
+  if (projs && projs.children.length > 1) {
+    const cartes = [...projs.children], n = cartes.length;
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let i = 0, tir = null, bloque = 0;
+    projs.classList.add("pile");
+    projs.tabIndex = 0;
+    const pas = () => cartes[0].offsetWidth + (innerWidth < 761 ? 14 : 26);
+    const place = (dx = 0) => {
+      const p = pas();
+      projs.scrollLeft = 0;
+      cartes.forEach((li, k) => {
+        let o = ((k - i) % n + n) % n;
+        if (o > n / 2) o -= n;
+        const loin = Math.abs(o) >= 2, avant = li.dataset.o !== undefined ? Math.abs(Number(li.dataset.o)) >= 2 : true;
+        li.style.transition = tir ? "none" : (loin || avant ? "opacity .3s" : "");
+        li.dataset.o = o;
+        li.style.transform = `translateX(${o * p + dx}px) scale(${o === 0 ? 1 : .92})`;
+        li.classList.toggle("is-centre", o === 0);
+        li.classList.toggle("loin", loin);
+        li.setAttribute("aria-hidden", String(o !== 0));
+        li.querySelectorAll("a").forEach(x => { x.tabIndex = o === 0 ? 0 : -1; });
+      });
     };
-    btns.forEach(b => b.addEventListener("click", () => projs.scrollBy({ left: step() * Number(b.dataset.projs), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
-    projs.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
-    // à la souris : on attrape la rangée et on la fait glisser (au doigt, le navigateur le fait déjà)
-    let drag = null;
+    const aller = d => { i = ((i + d) % n + n) % n; place(); };
+    place();
+    $$("[data-projs]").forEach(bt => bt.addEventListener("click", () => aller(Number(bt.dataset.projs))));
+    projs.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault(); aller(e.key === "ArrowRight" ? 1 : -1);
+    });
     projs.addEventListener("pointerdown", e => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      drag = { x: e.clientX, left: projs.scrollLeft, moved: false };
+      if (e.button !== 0) return;
+      tir = { x: e.clientX, y: e.clientY, dx: 0, bouge: false, id: e.pointerId, carte: e.target.closest(".proj") };
     });
-    addEventListener("pointermove", e => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; projs.classList.add("dragging"); }
-      if (drag.moved) projs.scrollLeft = drag.left - dx;
+    projs.addEventListener("pointermove", e => {
+      if (!tir || e.pointerId !== tir.id) return;
+      const dx = e.clientX - tir.x;
+      if (!tir.bouge) {
+        if (Math.abs(e.clientY - tir.y) > Math.abs(dx) && Math.abs(e.clientY - tir.y) > 8) { tir = null; return; }  // on fait défiler la page
+        if (Math.abs(dx) < 8) return;
+        tir.bouge = true; projs.classList.add("dragging");
+        try { projs.setPointerCapture(tir.id); } catch (_) {}
+      }
+      tir.dx = dx;
+      place(calme ? 0 : dx);
     });
-    addEventListener("pointerup", () => {
-      if (!drag) return;
-      const moved = drag.moved;
-      drag = null;
-      if (!moved) return;
-      // on se recale sur l'affiche la plus proche, puis le défilement aimanté reprend
-      const step = projs.firstElementChild.getBoundingClientRect().width + 16;
-      const left = Math.round(projs.scrollLeft / step) * step;
+    const lacher = () => {
+      if (!tir) return;
+      const t = tir; tir = null;
       projs.classList.remove("dragging");
-      projs.scrollTo({ left, behavior: "smooth" });
-      // le clic qui suit un glissé n'ouvre pas la fiche
-      projs.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
-    });
+      if (!t.bouge) { place(); return; }
+      const sauts = Math.abs(t.dx) > 50 ? Math.max(1, Math.round(Math.abs(t.dx) / pas())) * (t.dx < 0 ? 1 : -1) : 0;
+      aller(sauts);
+      bloque = Date.now();
+    };
+    projs.addEventListener("pointerup", lacher);
+    projs.addEventListener("pointercancel", lacher);
+    projs.addEventListener("lostpointercapture", lacher);
+    // un clic sur une affiche de côté la ramène au centre
+    projs.addEventListener("click", e => {
+      if (Date.now() - bloque < 400) { e.preventDefault(); e.stopPropagation(); return; }
+      const li = e.target.closest(".proj");
+      if (!li || li.classList.contains("is-centre")) return;
+      e.preventDefault(); e.stopPropagation();
+      aller(Number(li.dataset.o));
+    }, { capture: true });
     projs.addEventListener("dragstart", e => e.preventDefault());
-    addEventListener("resize", sync);
-    sync();
+    projs.addEventListener("scroll", () => { if (projs.scrollLeft) projs.scrollLeft = 0; });
+    addEventListener("resize", () => place());
+  }
+
+  /* accueil : les nouveautés passent l'une après l'autre dans la ligne sous le menu */
+  const nouv = $$(".news-bar .hero-news li");
+  if (nouv.length) {
+    let k = 0, arret = false;
+    nouv[0].classList.add("on");
+    const bar = nouv[0].closest(".news-bar");
+    bar.addEventListener("pointerenter", () => { arret = true; });
+    bar.addEventListener("pointerleave", () => { arret = false; });
+    bar.addEventListener("focusin", () => { arret = true; });
+    bar.addEventListener("focusout", () => { arret = false; });
+    if (nouv.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+      if (arret || document.hidden) return;
+      const a = nouv[k]; k = (k + 1) % nouv.length;
+      a.classList.add("out"); a.classList.remove("on");
+      setTimeout(() => a.classList.remove("out"), 520);
+      nouv[k].classList.add("on");
+    }, 5000);
   }
 
   /* accueil : rubrique du menu soulignée selon la partie de la page à l'écran */
@@ -225,7 +278,7 @@
     const capT = $(".cat-cap-t"), capM = $(".cat-cap-m");
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, petit = matchMedia("(max-width: 760px)");
     let items = [], n = 0, pas = 1, premier = 0, centre = null, iCentre = 0, actifs = new Set(), raf = 0, fin = 0;
-    let promos = null, tir = null, survol = false, vu = false, dernier = 0, pause = calme, doigt = false, portee = 8;
+    let promos = null, tir = null, survol = false, vu = false, dernier = 0, pause = true, doigt = false, portee = 8;
 
     const mesurer = () => {
       pas = items[1].offsetLeft - items[0].offsetLeft;
@@ -474,6 +527,9 @@
       if (!r.ok) return;
       const d = await r.json();
       apply(d.approximate_presence_count, d.approximate_member_count);
+      // l'icône du serveur change avec les saisons : on prend toujours celle du moment
+      const ic = document.getElementById("discord-server-icon"), g = d.guild;
+      if (ic && g && g.id && g.icon) ic.src = `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.webp?size=128`;
       try { sessionStorage.setItem(KEY, JSON.stringify({ online: d.approximate_presence_count, members: d.approximate_member_count, time: Date.now() })); } catch (e) {}
     } catch (e) { /* on garde les valeurs écrites dans la page */ }
   }, 1000));
@@ -737,7 +793,7 @@
   }
 
   // prix relevés quatre fois par jour par tools/prix.py sur quatre boutiques (fiches et page des promos)
-  const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"] };
+  const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"], switch2: ["Switch 2", "switch.webp?v=723c24a1"] };
   const val = p => p.gratuit ? 0 : parseFloat(String(p.prix).replace(/[^\d,.]/g, "").replace(",", "."));
   const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
   const quandMaj = d => {
@@ -766,10 +822,13 @@
       if (!rows.length) return;
       const min = Math.min(...rows.map(([, p]) => val(p))), max = Math.max(...rows.map(([, p]) => val(p)));
       const promo = rows.some(([, p]) => p.remise);
-      prixEl.innerHTML = `<p class="wp-title">Prix du jour${promo ? " <span class=\"wp-flag\">Promo en cours</span>" : ""}</p><table class="wp-table"><tbody>` +
-        rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row">${shop(root, k, p)}</th>` +
-          `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>${finTag(p)}` : ""}</td></tr>`).join("") +
-        `</tbody></table><p class="wp-src">Prix vérifiés quatre fois par jour, dernier changement le ${quandMaj(d)}. <a href="${root}promos/">Toutes les promos du moment</a></p>`;
+      prixEl.innerHTML = `<p class="wp-title">Prix du jour${promo ? " <span class=\"wp-flag\">Promo en cours</span>" : ""}</p><ul class="wp-list">` +
+        rows.map(([k, p]) => {
+          const best = val(p) === min && min < max, fin = p.remise ? finTag(p) : "";
+          const sub = (p.remise ? `<span class="wp-off">-${p.remise} %</span>${p.initial ? `<s class="wp-was">${p.initial}</s>` : ""}` : "") + (best ? `<span class="wp-cheap">le moins cher</span>` : "") + fin;
+          return `<li class="wp-row${best ? " wp-best" : ""}"><span class="wp-shop">${shop(root, k, p)}</span><span class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</span>${sub ? `<span class="wp-sub">${sub}</span>` : ""}</li>`;
+        }).join("") +
+        `</ul><p class="wp-src">Prix vérifiés quatre fois par jour, dernier changement le ${quandMaj(d)}. <a href="${root}promos/">Toutes les promos du moment</a></p>`;
       prixEl.hidden = false;
     }).catch(() => {});
   }
@@ -780,7 +839,7 @@
     prixJson(document.documentElement.dataset.root || "../../").then(d => {
       if (!d || !d.jeux) return;
       consPrix.forEach(el => {
-        const p = d.jeux[el.dataset.prixOf] && d.jeux[el.dataset.prixOf][el.dataset.prixStore];
+        const j = d.jeux[el.dataset.prixOf], p = j && (j[el.dataset.prixStore] || (el.dataset.prixStore === "switch" ? j.switch2 : null));
         if (!p || !p.prix) return;
         el.innerHTML = p.remise ? `<b>${p.prix}</b><span class="wp-off">-${p.remise} %</span>${p.initial ? `<s>${p.initial}</s>` : ""}${finTag(p)}` : (p.gratuit ? "Gratuit" : p.prix);
       });
@@ -808,16 +867,26 @@
       }
       const shops = Object.keys(NOMS).filter(k => jeux.some(g => g.rows.some(([b, p]) => b === k && p.remise)));
       const cover = g => g.e.coverUrl ? `<img src="${root}${esc(g.e.coverUrl)}" alt="" width="100" height="150" loading="lazy" decoding="async">` : "";
-      const ligne = (k, p) => `<li${p.remise ? ' class="is-off"' : ""}>${shop(root, k, p)}` +
-        (p.remise ? `<span class="promo-price"><b>${p.prix}</b>${p.initial ? `<s>${p.initial}</s>` : ""}</span><span class="wp-off">-${p.remise} %</span>${finTag(p)}`
-                  : `<span class="promo-price">${p.prix}</span><span class="promo-normal">prix normal</span>`) + `</li>`;
+      const ligne = (k, p) => `<li${p.remise ? ' class="is-off"' : ""}><div class="promo-shop">${shop(root, k, p)}${finTag(p)}</div>` +
+        (p.remise ? `<span class="promo-price"><b>${p.prix}</b>${p.initial ? `<s>${p.initial}</s>` : ""}</span><span class="wp-off">-${p.remise} %</span>`
+                  : `<span class="promo-price">${p.gratuit ? "Gratuit" : p.prix}</span><span class="promo-normal">prix normal</span>`) + `</li>`;
+      // langue du jeu, d'après le statut du catalogue : green = traduction officielle, yellow et orange = fan-trad
+      const PLAT = { NS: "Switch", NS2: "Switch 2", XB1: "Xbox One", XSX: "Xbox Series", PSX: "PS1" };
+      const sur = e => String(e.platform || "").split(",").map(x => x.trim()).filter(Boolean).map(x => PLAT[x] || x).join(", ");
+      const langue = e => {
+        const par = String(e.traduction || "").replace(/\s*\(.*?\)/g, "").trim();
+        if (e.status === "green") return "Disponible en français, traduction officielle.";
+        if (e.status === "yellow") return `Pas de version française officielle. Il existe une fan-traduction terminée${par ? ", par " + par : ""}.`;
+        if (e.status === "orange") return `Pas de version française officielle. Une fan-traduction est en cours${par ? ", par " + par : ""}.`;
+        return "Pas de version française connue.";
+      };
       promosEl.innerHTML = `<p class="promos-count">${quand}</p>` +
         (shops.length > 1 ? `<div class="plays-list promos-filter" role="group" aria-label="Promos sur"><button type="button" aria-pressed="true" data-shop="">Toutes les boutiques</button>` +
           shops.map(k => `<button type="button" aria-pressed="false" data-shop="${k}"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</button>`).join("") + `</div>` : "") +
         `<ul class="promo-list">` + jeux.map(g => `<li class="promo" data-off="${g.rows.filter(([, p]) => p.remise).map(([k]) => k).join(" ")}">` +
-          `<a class="promo-cover" href="${fiche(g.slug)}" tabindex="-1" aria-hidden="true">${cover(g)}</a><div class="promo-body"><h3><a href="${fiche(g.slug)}">${esc(g.e.title)}</a></h3><ul class="promo-shops">` +
+          `<a class="promo-cover" href="${fiche(g.slug)}" tabindex="-1" aria-hidden="true">${cover(g)}</a><div class="promo-head"><h2><a href="${fiche(g.slug)}">${esc(g.e.title)}</a></h2><p class="promo-lang${g.e.status === "green" ? "" : " is-warn"}">${esc(langue(g.e))}</p><p class="promo-plat">Sur ${esc(sur(g.e))}</p></div><ul class="promo-shops">` +
           g.rows.slice().sort((a, b) => (b[1].remise ? 1 : 0) - (a[1].remise ? 1 : 0) || val(a[1]) - val(b[1])).map(([k, p]) => ligne(k, p)).join("") +
-          `</ul></div></li>`).join("") + `</ul>`;
+          `</ul></li>`).join("") + `</ul>`;
       promosEl.addEventListener("click", ev => {
         const btn = ev.target.closest("[data-shop]");
         if (!btn) return;
@@ -826,4 +895,55 @@
       });
     }).catch(() => { promosEl.innerHTML = `<p class="promos-none">Les prix n'ont pas pu être chargés. Ils sont aussi sur la fiche de chaque jeu.</p>`; });
   }
+  /* Covers FR : carrousel des vidéos (flèches, glisser à la souris, clavier) */
+  $$("[data-yt-car]").forEach(car => {
+    const list = $(".yt-car-list", car), btns = $$(".yt-car-nav button", car), bar = $(".yt-car-bar span", car);
+    if (!list) return;
+    const step = () => { const c = list.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 16) : 400; };
+    const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+    const sync = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      car.classList.toggle("fits", max <= 4);
+      btns.forEach(b => { b.disabled = Number(b.dataset.dir) < 0 ? list.scrollLeft <= 2 : list.scrollLeft >= max - 2; });
+      if (bar && max > 0) {
+        const share = list.clientWidth / list.scrollWidth;
+        bar.style.transform = `translateX(${(list.scrollLeft / max) * (1 - share) / share * 100}%) scaleX(${share})`;
+      }
+    };
+    btns.forEach(b => b.addEventListener("click", () => list.scrollBy({ left: step() * Number(b.dataset.dir) * Math.max(1, Math.floor(list.clientWidth / step())), behavior: smooth() })));
+    list.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    // flèches du clavier : on passe d'une carte à l'autre
+    list.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const a = $$(":scope > li > a", list), i = a.indexOf(document.activeElement);
+      const n = i < 0 ? null : a[i + (e.key === "ArrowRight" ? 1 : -1)];
+      if (n) { e.preventDefault(); n.focus(); }
+    });
+    // à la souris : on attrape la rangée et on la fait glisser (au doigt, le navigateur le fait déjà)
+    let drag = null;
+    list.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, left: list.scrollLeft, moved: false };
+    });
+    addEventListener("pointermove", e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; list.classList.add("dragging"); }
+      if (drag.moved) list.scrollLeft = drag.left - dx;
+    });
+    addEventListener("pointerup", () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      const s = step();
+      list.classList.remove("dragging");
+      list.scrollTo({ left: Math.round(list.scrollLeft / s) * s, behavior: "smooth" });
+      // le clic qui suit un glissé n'ouvre pas la vidéo
+      list.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+    });
+    list.addEventListener("dragstart", e => e.preventDefault());
+    addEventListener("resize", sync);
+    sync();
+  });
 })();

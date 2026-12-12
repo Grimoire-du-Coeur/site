@@ -97,10 +97,9 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=0fbfbdb4">
+  <link rel="stylesheet" href="../site.min.css?v=222d0126">
   <style>
     .guide-hero > img { object-position: 60% 30%; }
-    .steps-sm > li::before { font-size: clamp(48px, 5vw, 72px); }
     .table-paths { width: 100%; border-collapse: collapse; margin: 8px 0 0; font-size: 15.5px; }
     .table-paths th, .table-paths td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
     .table-paths th { color: var(--white); font-weight: 700; white-space: nowrap; }
@@ -116,7 +115,6 @@
     .guide-cap { margin: 10px 0 0; color: var(--dim); font-size: 14.5px; }
     @media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
     .soon { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 0; margin: 0; color: var(--text); font-size: 17px; }
-    @media (max-width: 900px) { .steps-sm { grid-template-columns: minmax(0, 1fr); } .steps-sm > li + li { padding-left: 0; border-left: 0; } }
   </style>
 </head>
 <body>
@@ -134,7 +132,7 @@
         <div class="nav-plus" id="navPlus"><a href="../guide-ppsspp/">Guide PPSSPP</a><a href="../iqc-covers/">Covers FR dans Persona</a><a href="../videos.html">Vidéos</a><a href="../partenaires.html">Partenaires</a><a href="../consoles/switch/">Jeux par console</a><a href="../changelog.html">Changelog</a><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre le Discord</a>
       </nav>
-      <button class="nav-search" type="button" data-search="../data.min.js?v=7d2a7ba8" aria-label="Chercher un jeu, un manga, un animé"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Chercher un jeu</span><kbd>/</kbd></button>
+      <button class="nav-search" type="button" data-search="../data.min.js?v=44cb4b40" aria-label="Chercher un jeu, un manga, un animé"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Chercher un jeu</span><kbd>/</kbd></button>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
@@ -161,25 +159,25 @@
           <h2>Pour jouer</h2>
           <p>Il faut votre propre copie du jeu : le site ne fournit ni ISO ni ROM, et le Discord non plus.</p>
         </div>
-        <ol class="steps steps-sm">
+        <ol class="pas">
           <li>
             <h3>Installer PPSSPP</h3>
-            <p>Sur <a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">ppsspp.org</a> pour Windows, macOS et Linux. Sur téléphone, dans le Play Store ou l'App Store. Sur Steam Deck, en Flatpak depuis Discover.</p>
-            <p>La version gratuite suffit. PPSSPP Gold est la même, payée pour soutenir son créateur.</p>
+            <div><p>Sur <a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">ppsspp.org</a> pour Windows, macOS et Linux. Sur téléphone, dans le Play Store ou l'App Store. Sur Steam Deck, en Flatpak depuis Discover.</p>
+            <p>La version gratuite suffit. PPSSPP Gold est la même, payée pour soutenir son créateur.</p></div>
           </li>
           <li>
             <h3>Préparer le jeu</h3>
-            <p>Copiez votre UMD en <code>.iso</code> avec une PSP modifiée (<a href="../faq.html">la F.A.Q explique comment</a>). Un fichier <code>.cso</code> ne marche pas : décompressez-le d'abord.</p>
-            <p>Déposez l'ISO et le patch <code>.xdelta</code> sur le <a href="../patcher/">patcher web</a>. Il crée l'ISO en français, et rien ne quitte votre appareil.</p>
+            <div><p>Copiez votre UMD en <code>.iso</code> avec une PSP modifiée (<a href="../faq.html">la F.A.Q explique comment</a>). Un fichier <code>.cso</code> ne marche pas : décompressez-le d'abord.</p>
+            <p>Déposez l'ISO et le patch <code>.xdelta</code> sur le <a href="../patcher/">patcher web</a>. Il crée l'ISO en français, et rien ne quitte votre appareil.</p></div>
           </li>
           <li>
             <h3>Lancer le jeu</h3>
-            <p>Dans PPSSPP, cliquez sur <strong>Charger…</strong> et choisissez l'ISO traduite. Le jeu reste ensuite dans l'onglet <strong>Récemment</strong>.</p>
-            <p>Gardez l'ISO d'origine de côté : chaque nouvelle version du patch s'applique sur elle, pas sur l'ISO déjà traduite.</p>
+            <div><p>Dans PPSSPP, cliquez sur <strong>Charger…</strong> et choisissez l'ISO traduite. Le jeu reste ensuite dans l'onglet <strong>Récemment</strong>.</p>
+            <p>Gardez l'ISO d'origine de côté : chaque nouvelle version du patch s'applique sur elle, pas sur l'ISO déjà traduite.</p></div>
           </li>
         </ol>
         <div class="guide-grid" style="margin-top:56px">
-          <a class="guide-shot" href="../images/guide-ppsspp/accueil.webp?v=0afb85d9" data-lb="ppsspp"><img src="../images/guide-ppsspp/accueil.webp?v=0afb85d9" alt="Écran d'accueil de PPSSPP : Charger, l'onglet Récemment et Paramètres" loading="lazy" width="960" height="570"></a>
+          <a class="guide-shot" href="../images/guide-ppsspp/accueil.webp?v=0c0cf1c8" data-lb="ppsspp"><img src="../images/guide-ppsspp/accueil.webp?v=0c0cf1c8" alt="Écran d'accueil de PPSSPP 2.0 : Charger, l'onglet Récemment et Paramètres" loading="lazy" width="960" height="570"></a>
           <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Charger…</strong> ouvre l'ISO traduite, celle que le patcher vient de créer.</div></li><li><span class="guide-num">2</span><div>Le jeu reste dans <strong>Récemment</strong> : un clic le lance, un clic droit ouvre sa fiche (appui long sur téléphone).</div></li><li><span class="guide-num">3</span><div><strong>Paramètres</strong> mène aux réglages expliqués plus bas.</div></li></ol>
         </div>
       </div>
@@ -210,7 +208,7 @@
           <p>Tout se trouve dans <strong>Paramètres</strong>, depuis l'écran d'accueil de PPSSPP.</p>
         </div>
         <div class="guide-grid">
-          <a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=f3a1616e" data-lb="ppsspp"><img src="../images/guide-ppsspp/reglages.webp?v=f3a1616e" alt="Paramètres de PPSSPP, onglet Graphismes : définition du rendu, Remplacer les textures et Vulkan" loading="lazy" width="960" height="570"></a>
+          <a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=adea41e6" data-lb="ppsspp"><img src="../images/guide-ppsspp/reglages.webp?v=adea41e6" alt="Paramètres de PPSSPP 2.0, onglet Graphismes : définition du rendu, Remplacer les textures et Vulkan" loading="lazy" width="960" height="570"></a>
           <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Définition du rendu</strong> : PSP ×2 à ×4 selon la machine. Sur un téléphone modeste, restez à ×2.</div></li><li><span class="guide-num">2</span><div><strong>Remplacer les textures</strong> : à cocher seulement si vous installez un pack HD. Sur les anciennes versions de PPSSPP, l'option est dans <strong>Outils</strong>, <strong>Outils de développement</strong>.</div></li><li><span class="guide-num">3</span><div><strong>Rendu back-end</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir. PPSSPP redémarre après ce changement.</div></li></ol>
         </div>
         <p class="prose" style="margin-top:24px">Avec le pack HD de Persona 2, la <a href="../faq.html#persona-2-ppsspp-textures-hd">F.A.Q</a> conseille aussi la mise en cache des textures dans la RAM, pour éviter les ralentissements.</p>
@@ -315,6 +313,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=5a5892fa" defer></script>
+  <script src="../pages.min.js?v=bf95c828" defer></script>
 </body>
 </html>

@@ -205,6 +205,11 @@ const megatenData = [
         "name": "Xbox",
         "url": "https://www.xbox.com/fr-FR/games/store/persona-3-reload/9nkk6z0k3rh2",
         "icon": "xbox"
+      },
+      {
+        "name": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Persona-3-Reload-2882297.html",
+        "icon": "switch2"
       }
     ],
     "developer": "P-Studio (Atlus)",
@@ -886,7 +891,7 @@ const megatenData = [
     "subcategory": "Mangas Shin Megami Tensei",
     "title": "Shin Megami Tensei: if...",
     "platform": "Manga",
-    "notes": "Le lycée Karukozaka est soudainement arraché à notre dimension et précipité dans les Enfers par un élève assoiffé de vengeance. Accompagné d'un camarade et d'un programme d'invocation, traversez les donjons des péchés capitaux pour retrouver le chemin du monde réel.",
+    "notes": "Le lycée Karukozaka est soudainement arraché à notre dimension et précipité dans les Enfers par un élève assoiffé de vengeance. Accompagné d'un camarade et d'un programme d'invocation, traversez les donjons des péchés capitaux pour retrouver le chemin du monde réel. Le manga adapte le jeu Super Famicom de 1994, sorti seulement au Japon : le jeu n'existe pas en français, seule une fan-traduction anglaise permet d'y jouer.",
     "traduction": "Éditions Ki-oon",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei%3A_if...",
     "links": "https://www.mangacollec.com/series/eba211ec-e750-49f5-a9cf-b80fb62c6fde",
@@ -1020,6 +1025,11 @@ const megatenData = [
         "name": "Xbox Store",
         "url": "https://www.xbox.com/fr-fr/search/results/games?q=RAIDOU+Remastered",
         "icon": "xbox"
+      },
+      {
+        "name": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/RAIDOU-Remastered-The-Mystery-of-the-Soulless-Army-2807785.html",
+        "icon": "switch2"
       }
     ],
     "developer": "Atlus",
@@ -1216,6 +1226,11 @@ const megatenData = [
         "name": "Xbox Store",
         "url": "https://www.xbox.com/fr-fr/search/results/games?q=Metaphor+ReFantazio",
         "icon": "xbox"
+      },
+      {
+        "name": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Metaphor-ReFantazio-3185680.html",
+        "icon": "switch2"
       }
     ],
     "developer": "Studio Zero (Atlus)",

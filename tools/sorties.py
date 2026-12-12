@@ -218,9 +218,9 @@ def main():
     else:
         items.append(("consoles/switch/", "Catalogue", "Les jeux Atlus en français, console par console", False))
 
-    lis = "\n".join(f'      <li><a class="news-item{" is-new" if neuf else ""}" href="{href}"><span class="news-kind">{e_(k)}</span>'
+    lis = "\n".join(f'            <li><a class="news-item{" is-new" if neuf else ""}" href="{href}"><span class="news-kind">{e_(k)}</span>'
                     f'<span class="news-text" title="{e_(t)}">{e_(t)}</span></a></li>' for href, k, t, neuf in items)
-    ecrire("index.html", lambda s: re.sub(r'(<ul class="wrap news-list">\n).*?(\n    </ul>)', lambda mm: mm.group(1) + lis + mm.group(2), s, flags=re.S))
+    ecrire("index.html", lambda s: re.sub(r'(<ul class="hero-news" aria-label="Nouveautés">\n).*?(\n          </ul>)', lambda mm: mm.group(1) + lis + mm.group(2), s, flags=re.S))
     print("Nouveautés à jour.")
 
 

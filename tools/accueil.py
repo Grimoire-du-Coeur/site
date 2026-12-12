@@ -50,11 +50,11 @@ def carte(e):
     hero = (WWW / "images/heroes" / f"{slug}.webp").exists()
     return (f'<li data-serie="{famille(e)}" data-slug="{slug}" data-statut="{cls}" data-statut-nom="{nom}" data-consoles="{esc(consoles)}"'
             + (' data-hero=""' if hero else "") + '>'
-            f'<div class="cf"><div class="cf-in">'
+            f'<div class="cf"><div class="cf-tilt"><div class="cf-in">'
             f'<a class="cf-front" href="jeux/{slug}/"><img src="{e["coverUrl"]}" alt="{esc(e["title"])}" width="200" height="300" loading="lazy" decoding="async"></a>'
             f'<div class="cf-back"><p class="cf-t">{esc(e["title"])}</p><p class="cf-syn">{esc(resume(e["notes"]))}</p>'
             f'<a class="cf-link" href="jeux/{slug}/" tabindex="-1">Voir la fiche</a></div>'
-            '</div></div></li>')
+            '</div></div></div></li>')
 
 
 def sid(nom):  # même règle que grimoire.js : « serie- » + nom sans accents ni signes

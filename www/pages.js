@@ -299,25 +299,73 @@
     cats.forEach(c => obs.observe(c));
   }
 
-  // prix des fiches, relevés chaque matin par tools/prix.py sur quatre boutiques
+  // prix relevés quatre fois par jour par tools/prix.py sur quatre boutiques (fiches et page des promos)
+  const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"] };
+  const val = p => p.gratuit ? 0 : parseFloat(String(p.prix).replace(/[^\d,.]/g, "").replace(",", "."));
+  const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  const quandMaj = d => {
+    if (!d.maj) return jour(d.date);
+    const t = new Date(d.maj), o = { timeZone: "Europe/Paris" };
+    return t.toLocaleDateString("fr-FR", { ...o, day: "numeric", month: "long" }) + " à " + t.toLocaleString("fr-FR", { ...o, hour: "numeric", hour12: false }).replace(/\D/g, "") + " h";
+  };
+  const shop = (root, k, p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16"><span class="shop-name">${NOMS[k][0]}</span></a>`;
+  const prixJson = root => fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null);
+
   const prixEl = $("[data-prix]");
   if (prixEl) {
     const root = document.documentElement.dataset.root || "../../";
-    const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"] };
-    const val = p => p.gratuit ? 0 : parseFloat(String(p.prix).replace(",", "."));
-    fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+    prixJson(root).then(d => {
       const j = d && d.jeux && d.jeux[prixEl.dataset.prix];
       if (!j) return;
       const rows = Object.keys(NOMS).filter(k => j[k]).map(k => [k, j[k]]);
       if (!rows.length) return;
       const min = Math.min(...rows.map(([, p]) => val(p))), max = Math.max(...rows.map(([, p]) => val(p)));
-      const quand = new Date(d.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
       const promo = rows.some(([, p]) => p.remise);
       prixEl.innerHTML = `<p class="wp-title">Prix du jour${promo ? " <span class=\"wp-flag\">Promo en cours</span>" : ""}</p><table class="wp-table"><tbody>` +
-        rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row"><a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</a></th>` +
+        rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row">${shop(root, k, p)}</th>` +
           `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>` : ""}</td></tr>`).join("") +
-        `</tbody></table><p class="wp-src">Relevé le ${quand}. Les prix peuvent changer dans la journée.</p>`;
+        `</tbody></table><p class="wp-src">Prix vérifiés quatre fois par jour, dernier changement le ${quandMaj(d)}. <a href="${root}promos/">Toutes les promos du moment</a></p>`;
       prixEl.hidden = false;
     }).catch(() => {});
+  }
+
+  // page des promos : seulement les jeux en réduction, avec le prix sur chaque boutique où il est vendu
+  const promosEl = $("[data-promos]");
+  if (promosEl) {
+    const root = document.documentElement.dataset.root || "../";
+    const fiches = {};
+    (typeof megatenData !== "undefined" ? megatenData : []).forEach(e => { fiches[e.folder_name] = e; });
+    const esc = s => String(s ?? "").replace(/[&<>\x22\x27]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fiche = slug => `${root}jeux/${slug}/`;
+    prixJson(root).then(d => {
+      if (!d || !d.jeux) throw 0;
+      const jeux = Object.entries(d.jeux).filter(([slug]) => fiches[slug]).map(([slug, j]) => {
+        const rows = Object.keys(NOMS).filter(k => j[k]).map(k => [k, j[k]]);
+        return { slug, e: fiches[slug], rows, best: Math.max(0, ...rows.map(([, p]) => p.remise || 0)) };
+      }).filter(g => g.best > 0).sort((a, b) => b.best - a.best || a.e.title.localeCompare(b.e.title, "fr"));
+      const quand = `Prix vérifiés quatre fois par jour, dernier changement le ${quandMaj(d)}.`;
+      if (!jeux.length) {
+        promosEl.innerHTML = `<p class="promos-none">Aucun jeu du catalogue n'est en promo en ce moment. ${quand}</p>`;
+        return;
+      }
+      const shops = Object.keys(NOMS).filter(k => jeux.some(g => g.rows.some(([b, p]) => b === k && p.remise)));
+      const cover = g => g.e.coverUrl ? `<img src="${root}${esc(g.e.coverUrl)}" alt="" width="100" height="150" loading="lazy" decoding="async">` : "";
+      const ligne = (k, p) => `<li${p.remise ? ' class="is-off"' : ""}>${shop(root, k, p)}` +
+        (p.remise ? `<span class="promo-price"><b>${p.prix}</b>${p.initial ? `<s>${p.initial}</s>` : ""}</span><span class="wp-off">-${p.remise} %</span>`
+                  : `<span class="promo-price">${p.prix}</span><span class="promo-normal">prix normal</span>`) + `</li>`;
+      promosEl.innerHTML = `<p class="promos-count">${quand}</p>` +
+        (shops.length > 1 ? `<div class="plays-list promos-filter" role="group" aria-label="Promos sur"><button type="button" aria-pressed="true" data-shop="">Toutes les boutiques</button>` +
+          shops.map(k => `<button type="button" aria-pressed="false" data-shop="${k}"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</button>`).join("") + `</div>` : "") +
+        `<ul class="promo-list">` + jeux.map(g => `<li class="promo" data-off="${g.rows.filter(([, p]) => p.remise).map(([k]) => k).join(" ")}">` +
+          `<a class="promo-cover" href="${fiche(g.slug)}" tabindex="-1" aria-hidden="true">${cover(g)}</a><div class="promo-body"><h3><a href="${fiche(g.slug)}">${esc(g.e.title)}</a></h3><ul class="promo-shops">` +
+          g.rows.slice().sort((a, b) => (b[1].remise ? 1 : 0) - (a[1].remise ? 1 : 0) || val(a[1]) - val(b[1])).map(([k, p]) => ligne(k, p)).join("") +
+          `</ul></div></li>`).join("") + `</ul>`;
+      promosEl.addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-shop]");
+        if (!btn) return;
+        $$("[data-shop]", promosEl).forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+        $$(".promo", promosEl).forEach(li => { li.hidden = !!btn.dataset.shop && !li.dataset.off.split(" ").includes(btn.dataset.shop); });
+      });
+    }).catch(() => { promosEl.innerHTML = `<p class="promos-none">Les prix n'ont pas pu être chargés. Ils sont aussi sur la fiche de chaque jeu.</p>`; });
   }
 })();

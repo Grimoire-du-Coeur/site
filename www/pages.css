@@ -498,3 +498,39 @@ a.entry:hover .t { text-decoration: underline; }
 .wp-table th a { flex-wrap: wrap; }
 .wp-best th a::after { content: "le moins cher"; flex-basis: 100%; padding-left: 24px; color: #5fd38d; font-size: 12px; line-height: 1.2; }
 .work-price .wp-src { margin: 8px 0 0; color: var(--dim); font-size: 12.5px; }
+.work-price .wp-src a { color: var(--text); }
+
+/* page des promos */
+.promos-lead { max-width: 760px; }
+.promos-count { color: var(--dim); margin: 0 0 18px; }
+.promos-none { max-width: 760px; padding: 18px 20px; border: 1px solid var(--rule); }
+.promos-filter { margin: 0 0 22px; flex-wrap: wrap; overflow: visible; }
+.promos-filter img { display: block; }
+.promo-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; }
+.promo { display: flex; gap: 16px; padding: 14px; border: 1px solid var(--rule); }
+.promo[hidden] { display: none; }
+.promo-cover { flex: none; }
+.promo-cover img { display: block; width: 84px; height: 126px; object-fit: cover; background: var(--ink); }
+.promo-body { min-width: 0; flex: 1; }
+.promo h3 { margin: 2px 0 10px; font-size: 17px; line-height: 1.3; }
+.promo h3 a { color: var(--white); text-decoration: none; }
+.promo h3 a:hover { text-decoration: underline; }
+.promo-shops { list-style: none; margin: 0; padding: 0; }
+.promo-shops li { display: grid; grid-template-columns: minmax(0, 1fr) auto 78px; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: 15px; color: var(--dim); }
+.promo-shops li.is-off { color: var(--text); }
+.promo-shops a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; min-width: 0; }
+.promo-shops a img { flex: none; }
+.promo-shops a:hover { color: var(--white); text-decoration: underline; }
+.promo-price { white-space: nowrap; text-align: right; }
+.promo-price s { color: var(--dim); }
+.is-off .promo-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.is-off .promo-price s { font-size: 13px; }
+.promo-price b { color: var(--white); }
+.promo-shops .wp-off { justify-self: end; }
+.promo-normal { justify-self: end; font-size: 12.5px; white-space: nowrap; }
+@media (max-width: 600px) {
+  .promo { padding: 12px; gap: 12px; }
+  .promo-cover img { width: 52px; height: 78px; }
+  .promo-shops li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+  .promo-normal { display: none; }
+}

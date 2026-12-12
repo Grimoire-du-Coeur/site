@@ -1,5 +1,6 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
+ "maj": "2026-12-12T13:22Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -120,6 +121,12 @@
    }
   },
   "persona-5-tactica-fr": {
+   "steam": {
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/2254740/Persona_5_Tactica/"
+   },
    "playstation": {
     "prix": "17,99 €",
     "initial": "59,99 €",
@@ -204,9 +211,15 @@
    },
    "playstation": {
     "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000"
+   },
+   "xbox": {
+    "prix": "59,99 €",
     "initial": null,
     "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000"
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9PF2Q5NMRDQF"
    },
    "switch": {
     "prix": "59,99 €",

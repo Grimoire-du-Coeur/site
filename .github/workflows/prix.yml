@@ -1,11 +1,17 @@
 name: Prix des jeux
 
-# Chaque matin, relève les prix des jeux du catalogue sur Steam, PlayStation, Xbox et Nintendo (www/prix.json).
+# Quatre fois par jour, relève les prix des jeux du catalogue sur Steam, PlayStation, Xbox et Nintendo (www/prix.json).
 # Si un prix ou une promo a changé, le fichier est commité sur main, puis la mise en ligne
 # est lancée (un commit fait par le robot ne la déclenche pas tout seul). Sinon, rien ne se passe.
 on:
   schedule:
+    # heures UTC. Steam change ses promos à 10 h heure du Pacifique (18 h UTC l'hiver, 17 h l'été),
+    # PlayStation le mercredi, Nintendo et Xbox sans heure fixe : on passe la nuit, le matin,
+    # en début d'après-midi et juste après Steam. Sans changement, rien n'est remis en ligne.
+    - cron: '15 1 * * *'
     - cron: '0 6 * * *'
+    - cron: '0 12 * * *'
+    - cron: '30 18 * * *'
   workflow_dispatch:
 
 permissions:

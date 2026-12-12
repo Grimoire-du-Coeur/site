@@ -294,7 +294,7 @@ const megatenData = [
     "stores": [
       {
         "name": "Steam",
-        "url": "https://store.steampowered.com/app/2252570/Persona_5_Tactica/",
+        "url": "https://store.steampowered.com/app/2254740/Persona_5_Tactica/",
         "icon": "steam"
       },
       {
@@ -426,7 +426,7 @@ const megatenData = [
     "subcategory": "Mangas & Comics Persona",
     "title": "Persona: Crime et Châtiment",
     "platform": "Manga",
-    "notes": "Dans la ville de Mikage-cho, les lycéens Kazumi et Naoya voient leurs démons intérieurs prendre forme après un rituel interdit. Un manga dessiné par Shiro Amano, publié en français par Delcourt. Persona France lui consacre un dossier complet.",
+    "notes": "Au lycée Seven Sisters de Sumaru City, Kazumi Kiba voit son ami d'enfance Rihito disparaître après la visite d'une étrange boutique de masques, puis le retrouve entouré de démons. Un manga de Naotsugu Matsueda, qui se passe quelques mois avant Persona 2: Eternal Punishment, publié en français par Delcourt. Persona France lui consacre un dossier complet.",
     "traduction": "Éditions Delcourt",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona:_Tsumi_to_Batsu",
     "links": "",
@@ -445,7 +445,7 @@ const megatenData = [
         "icon": "mangacollec"
       }
     ],
-    "developer": "Shiro Amano (Dessinateur)",
+    "developer": "Naotsugu Matsueda (Auteur)",
     "publisher": "Éditions Delcourt",
     "localization": "Éditions Delcourt"
   },
@@ -845,7 +845,7 @@ const megatenData = [
       },
       {
         "name": "Xbox",
-        "url": "https://www.xbox.com/fr-fr/games/store/shin-megami-tensei-v-vengeance/9NZ6N5748BVT",
+        "url": "https://www.xbox.com/fr-FR/games/store/p/9PF2Q5NMRDQF",
         "icon": "xbox"
       },
       {

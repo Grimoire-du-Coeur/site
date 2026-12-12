@@ -427,24 +427,10 @@
   consoleList.innerHTML = `<li><button type="button" data-console="" aria-pressed="true"><span>Tous les supports</span><span class="n">${ITEMS.length}</span></button></li>` +
     [...consoleCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"))
       .map(([c, n]) => `<li><button type="button" data-console="${esc(c)}" aria-pressed="false"><span>${esc(c)}</span><span class="n">${n}</span></button></li>`).join("");
-  const playsOn = $("#playsOn");
-  if (playsOn) {
-    const countIn = g => ITEMS.filter(it => plats(it).some(p => g[2].includes(p))).length;
-    playsOn.innerHTML = `<span class="plays-label" id="playsLabel">Je joue sur</span><div class="plays-list" role="group" aria-labelledby="playsLabel">` +
-      PLAY_GROUPS.map(g => [g, countIn(g)]).filter(([, n]) => n > 0)
-        .map(([g, n]) => `<button type="button" data-play="${g[0]}" aria-pressed="false">${esc(g[1])}<span class="n">${n}</span></button>`).join("") + `</div>`;
-    playsOn.addEventListener("click", e => {
-      const b = e.target.closest("[data-play]");
-      if (!b) return;
-      const key = "g:" + b.dataset.play;
-      setOpts({ cons: consoleF === key ? "" : key });
-    });
-  }
   function setOpts({ sort = sortMode, cons = consoleF } = {}) {
     sortMode = sort; consoleF = cons;
     $$("[data-sort]", optsPick.pop).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === sortMode)));
     $$("[data-console]", consoleList).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.console === consoleF)));
-    if (playsOn) $$("[data-play]", playsOn).forEach(b => b.setAttribute("aria-pressed", String("g:" + b.dataset.play === consoleF)));
     renderCatalog(); toCatalogTop();
   }
   optsPick.pop.addEventListener("click", e => {

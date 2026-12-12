@@ -773,12 +773,10 @@ input, textarea { caret-color: var(--heart); }
   .duo .duo-wide .duo-bg { height: 56vw; max-height: 340px; }
 }
 
-/* panneaux des projets : mêmes boutons, mêmes colonnes d'un projet à l'autre
-   (1er : l'action principale, 2e : installer ou discuter, 3e : la fiche du jeu) */
+/* panneaux des projets : des boutons de même taille, à la suite, sans case vide */
 @media (min-width: 861px) {
   .feature .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
   .feature .actions .btn { width: 100%; padding-inline: 12px; white-space: nowrap; }
-  .feature .actions .btn-line[data-open] { grid-column: 3; }
 }
 
 /* pied de page : plus bas, liens sur deux colonnes */
@@ -795,10 +793,7 @@ input, textarea { caret-color: var(--heart); }
 /* catalogue complet : lien sous la liste de l accueil */
 .catalog-more { padding: 8px 0 clamp(48px, 7vw, 96px); }
 
-/* v15 : « Je joue sur… » */
-.plays-on { display: flex; align-items: center; gap: 14px; margin-top: 22px; margin-bottom: 6px; }
-.plays-on:empty { display: none; }
-.plays-label { flex: none; color: var(--dim); font-size: 15px; }
+/* boutons-pastilles de filtre (page des promos) */
 .plays-list { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .plays-list::-webkit-scrollbar { display: none; }
 .plays-list button { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--rule); background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; border-radius: 999px; }
@@ -806,4 +801,3 @@ input, textarea { caret-color: var(--heart); }
 .plays-list button[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
 .plays-list .n { color: var(--dim); font-size: 13px; }
 .plays-list button[aria-pressed="true"] .n { color: #555; }
-@media (max-width: 760px) { .plays-on { flex-direction: column; align-items: stretch; gap: 8px; } .plays-list { margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad); } }

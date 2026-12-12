@@ -81,7 +81,8 @@ button, input, select { font: inherit; color: inherit; }
 .nav-toggle { display: none; width: 44px; height: 44px; place-items: center; background: none; border: 1px solid rgba(255,255,255,.3); border-radius: 2px; color: var(--white); cursor: pointer; }
 .nav-toggle[aria-expanded="true"] { border-color: var(--white); }
 @media (max-width: 1180px) {
-  .nav-search { width: 40px; padding: 0; justify-content: center; }
+  .nav-search { width: 40px; flex: none; padding: 0; justify-content: center; }
+  .nav-main { padding: 0 9px; }
   .nav-search span, .nav-search kbd { display: none; }
 }
 @media (max-width: 960px) {

@@ -5,7 +5,6 @@
   "use strict";
   const DATA = (typeof megatenData !== "undefined" && Array.isArray(megatenData)) ? megatenData : [];
   const FAV_KEY = "grimoire_favorites_v1";
-  const INVITE = "https://discord.gg/personafr";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -643,7 +642,7 @@
   };
   window.openSynchronicityModal = () => openSheet(bySlug["shin-megami-tensei-synchronicity-prologue-pc-fr"]);
 
-  /* ---------- Presse-papiers et Discord ---------- */
+  /* ---------- Presse-papiers ---------- */
   function copy(text, ok) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => legacy());
     else legacy();
@@ -654,43 +653,6 @@
       ta.remove();
     }
   }
-  const inv = $("#btnCopyInvite");
-  if (inv) inv.addEventListener("click", () => copy(INVITE, () => {
-    const s = $("#copyInviteText"); s.textContent = "Invitation copiée";
-    setTimeout(() => s.textContent = "Copier l'invitation", 2000);
-  }));
-
-  async function discordLive() {
-    const KEY = "discord_live_stats_cache_v2", TTL = 10 * 60 * 1000;
-    const apply = (online, members, icon) => {
-      const nf = n => Number(n).toLocaleString("fr-FR");
-      if (online) $("#stat-online-card").textContent = nf(online);
-      if (members) $("#stat-members-card").textContent = nf(members);
-      if (icon) { const img = $("#discord-server-icon"); if (img && img.src !== icon) img.src = icon; }
-    };
-    try {
-      const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
-      if (c) { apply(c.online, c.members, c.iconUrl); if (Date.now() - c.time < TTL) return; }
-    } catch (e) {}
-    try {
-      const r = await fetch("https://discord.com/api/v10/invites/personafr?with_counts=true");
-      if (!r.ok) return;
-      const d = await r.json();
-      const icon = d.guild && d.guild.icon ? `https://cdn.discordapp.com/icons/${d.guild.id}/${d.guild.icon}.webp?size=128` : null;
-      apply(d.approximate_presence_count, d.approximate_member_count, icon);
-      try { sessionStorage.setItem(KEY, JSON.stringify({ online: d.approximate_presence_count, members: d.approximate_member_count, iconUrl: icon, time: Date.now() })); } catch (e) {}
-    } catch (e) { /* on garde les valeurs écrites dans la page */ }
-  }
-
-  /* ---------- Menu et section active ---------- */
-  // le menu mobile est géré par pages.js, chargé sur toutes les pages
-  const nav = $("#siteNav");
-  const secLinks = $$("a[data-sec]", nav);
-  const secObs = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) secLinks.forEach(a => a.classList.toggle("on", a.dataset.sec === e.target.id));
-  }), { rootMargin: "-40% 0px -55% 0px" });
-  ["traductions", "communaute", "universo"].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
-
   /* barre de recherche du catalogue, sur téléphone : elle s'efface quand on descend et revient dès qu'on remonte */
   const tools = $(".tools");
   if (tools) {
@@ -729,7 +691,5 @@
     input.dispatchEvent(new Event("input"));
     $("#universo").scrollIntoView();
   }
-  // chiffres Discord en direct : la page affiche d'abord ceux écrits dans le HTML
-  addEventListener("load", () => setTimeout(discordLive, 1000));
   fromHash();
 })();

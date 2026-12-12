@@ -109,13 +109,16 @@ Angles presque droits : 2 px sur les boutons, 0 sur les images. Seules les icôn
 - `.btn-line` : contour fin blanc, fond transparent.
 
 ### Navigation
-En-tête noir fixe, liens simples ; menu en panneau sur téléphone.
+En-tête commun à toutes les pages, écrit par `tools/entete.py` (ne pas le modifier à la main) : logo, cinq rubriques (Nos traductions, Catalogue, Promos, Patcher, Aide), bouton Discord, recherche. Rubrique en cours soulignée en rouge. Sur téléphone, menu plein écran : rubriques en serif, liens secondaires sur deux colonnes, Discord en bas. Ne pas ajouter de sixième rubrique : le reste va dans `PLUS`.
 
 ### Listes
 Listes à filets (une ligne fine entre chaque élément) plutôt que des cartes : versions, œuvres de `/jeux/`, chemins de fichiers.
 
 ### Catalogue (Universo Atlus)
-Grille de jaquettes 2:3 sous un grand bandeau par série. Sur l'accueil, une grande série montre 12 œuvres puis un bouton « Voir les N œuvres ».
+Grille de jaquettes 2:3 sous un grand bandeau par série, sur `/jeux/` seulement. L'accueil n'en montre qu'une entrée (recherche + liste des séries) : ses chiffres et statuts sont écrits par `tools/accueil.py`.
+
+### Affiches (accueil)
+Nos traductions autres que Persona 2 : une rangée d'affiches en hauteur qu'on fait glisser, image recadrée en 4:5 dans `images/affiches/`.
 
 ## Do's and Don'ts
 

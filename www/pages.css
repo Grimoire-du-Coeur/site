@@ -502,10 +502,13 @@ a.entry:hover .t { text-decoration: underline; }
 
 /* page des promos */
 .promos-lead { max-width: 760px; }
-.promos-count, .promos-note { color: var(--dim); margin: 0 0 18px; }
+.promos-count { color: var(--dim); margin: 0 0 18px; }
 .promos-none { max-width: 760px; padding: 18px 20px; border: 1px solid var(--rule); }
-.promo-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 16px; }
+.promos-filter { margin: 0 0 22px; flex-wrap: wrap; overflow: visible; }
+.promos-filter img { display: block; }
+.promo-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; }
 .promo { display: flex; gap: 16px; padding: 14px; border: 1px solid var(--rule); }
+.promo[hidden] { display: none; }
 .promo-cover { flex: none; }
 .promo-cover img { display: block; width: 84px; height: 126px; object-fit: cover; background: var(--ink); }
 .promo-body { min-width: 0; flex: 1; }
@@ -513,22 +516,21 @@ a.entry:hover .t { text-decoration: underline; }
 .promo h3 a { color: var(--white); text-decoration: none; }
 .promo h3 a:hover { text-decoration: underline; }
 .promo-shops { list-style: none; margin: 0; padding: 0; }
-.promo-shops li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 15px; }
-.promo-shops a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; margin-right: auto; }
+.promo-shops li { display: grid; grid-template-columns: minmax(0, 1fr) auto 78px; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: 15px; color: var(--dim); }
+.promo-shops li.is-off { color: var(--text); }
+.promo-shops a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; min-width: 0; }
+.promo-shops a img { flex: none; }
 .promo-shops a:hover { color: var(--white); text-decoration: underline; }
-.promo-price { white-space: nowrap; }
+.promo-price { white-space: nowrap; text-align: right; }
 .promo-price s { color: var(--dim); }
+.is-off .promo-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.is-off .promo-price s { font-size: 13px; }
 .promo-price b { color: var(--white); }
-.promos-all { width: 100%; max-width: 900px; }
-.promos-all thead th { color: var(--dim); font-size: 13.5px; }
-.promos-all th a { color: var(--text); }
-.promos-all td:last-child { width: auto; text-align: left; }
-.promos-all td:last-child a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.promo-shops .wp-off { justify-self: end; }
+.promo-normal { justify-self: end; font-size: 12.5px; white-space: nowrap; }
 @media (max-width: 600px) {
   .promo { padding: 12px; gap: 12px; }
-  .promo-cover img { width: 64px; height: 96px; }
-  .promos-all .shop-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .promos-all thead th:last-child { font-size: 0; }
+  .promo-cover img { width: 52px; height: 78px; }
+  .promo-shops li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+  .promo-normal { display: none; }
 }
-.promos-all td:last-child { white-space: nowrap; padding-left: 10px; }
-.promos-all td:last-child img { flex: none; }

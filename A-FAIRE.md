@@ -28,6 +28,6 @@ Le formulaire « Signaler un bug » et le rapport Search Console sont mis de cô
 
 ## Ce qui tourne tout seul, sans rien faire
 
-- **Prix des jeux** : chaque matin à 7 h (heure de Paris), un robot relève les prix sur Steam, PlayStation, Xbox et Nintendo, les enregistre dans `www/prix.json` et remet le site en ligne. Les fiches lisent ce fichier à chaque visite : une promo apparaît donc le matin qui suit son début. Pour forcer un relevé : onglet Actions → « Prix des jeux » → Run workflow.
+- **Prix des jeux** : quatre fois par jour (vers 2 h, 7 h, 13 h et 19 h 30, heure de Paris), un robot relève les prix sur Steam, PlayStation, Xbox et Nintendo et les enregistre dans `www/prix.json`. Si un prix a changé, il remet le site en ligne ; sinon il ne fait rien. Le passage de 19 h 30 suit le changement des promos Steam (10 h heure du Pacifique). Le robot vérifie aussi que chaque lien de boutique mène au bon jeu : s'il voit « le lien mène à … » ou « aucun prix lu » dans son journal, le lien du catalogue est à corriger. La page `/promos/` liste les jeux en réduction. Pour forcer un relevé : onglet Actions → « Prix des jeux » → Run workflow.
 - **Liens morts** : chaque lundi, un robot teste tous les liens vers d'autres sites. S'il en trouve un cassé, il ouvre une issue « Liens externes morts ».
 - **Mise en ligne** : à chaque merge, le site se met en ligne. Un envoi raté ne casse plus le site et il est relancé tout seul.

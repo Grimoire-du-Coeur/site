@@ -51,12 +51,24 @@ def fiche(prix, initial, url):
     return {"prix": euros(prix), "initial": euros(initial) if initial else None, "remise": remise, "url": url}
 
 
+def meme_jeu(nom, titre, boutique):
+    """Un lien périmé ou faux peut mener à un autre jeu : on vérifie les deux premiers mots du titre."""
+    mots = [m for m in re.findall(r"[a-z0-9]+", titre.lower()) if len(m) > 2][:2]
+    propre = re.sub(r"[^a-z0-9 ]", " ", (nom or "").lower())
+    if all(m in propre for m in mots):
+        return True
+    print(f"    {boutique} : le lien mène à « {nom} », pas à {titre}")
+    return False
+
+
 def steam(url, titre):
     appid = re.search(r"/app/(\d+)", url).group(1)
-    d = json.loads(lire(f"https://store.steampowered.com/api/appdetails?appids={appid}&cc=fr&l=french&filters=price_overview"))[appid]
+    d = json.loads(lire(f"https://store.steampowered.com/api/appdetails?appids={appid}&cc=fr&l=french&filters=basic,price_overview"))[appid]
     if not d.get("success"):
         return None
     data = d.get("data") or {}
+    if isinstance(data, dict) and not meme_jeu(data.get("name"), titre, "Steam"):
+        return None
     po = data.get("price_overview") if isinstance(data, dict) else None
     if not po:
         return None  # pas de prix lisible : on n'affiche rien plutôt qu'un faux « gratuit »
@@ -104,7 +116,15 @@ def xbox(url, titre):
             return None
         big = prods[0]["ProductId"]
     d = json.loads(lire(f"https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds={big}&market=FR&languages=fr-fr"))
-    for sku in d["Products"][0]["DisplaySkuAvailabilities"]:
+    prod = d["Products"][0]
+    if not meme_jeu(prod["LocalizedProperties"][0].get("ProductTitle"), titre, "Xbox"):
+        return None
+    vendable = any("Purchase" in av.get("Actions", []) for sku in prod["DisplaySkuAvailabilities"] for av in sku["Availabilities"])
+    parent = [r["RelatedProductId"] for r in prod.get("RelatedProducts") or [] if r.get("RelationshipType") == "Parent"]
+    if not vendable and parent and not url.endswith("#parent"):
+        # certaines fiches Xbox ne se vendent pas seules : le jeu est vendu sous un autre identifiant
+        return xbox(f"https://www.xbox.com/fr-FR/games/store/p/{parent[0]}#parent", titre)
+    for sku in prod["DisplaySkuAvailabilities"]:
         for av in sku["Availabilities"]:
             if "Purchase" in av.get("Actions", []):
                 p = (av.get("OrderManagementData") or {}).get("Price") or {}
@@ -152,6 +172,8 @@ def main():
                 print(f"  {slug} / {b} : pas de réponse ({exc.__class__.__name__}), ancien prix gardé")
             if p:
                 res[b] = p
+            else:
+                print(f"  {slug} / {b} : aucun prix lu sur {url}")
             time.sleep(1.2)
         if res:
             tout[slug] = res
@@ -159,7 +181,8 @@ def main():
     if tout == ancien.get("jeux"):
         print("Aucun prix n'a changé.")
         return
-    SORTIE.write_text(json.dumps({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "jeux": tout},
+    SORTIE.write_text(json.dumps({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                                 "maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "jeux": tout},
                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Prix de {len(tout)} jeux écrits dans www/prix.json")
 

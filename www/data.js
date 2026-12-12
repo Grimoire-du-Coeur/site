@@ -294,7 +294,7 @@ const megatenData = [
     "stores": [
       {
         "name": "Steam",
-        "url": "https://store.steampowered.com/app/2252570/Persona_5_Tactica/",
+        "url": "https://store.steampowered.com/app/2254740/Persona_5_Tactica/",
         "icon": "steam"
       },
       {
@@ -845,7 +845,7 @@ const megatenData = [
       },
       {
         "name": "Xbox",
-        "url": "https://www.xbox.com/fr-fr/games/store/shin-megami-tensei-v-vengeance/9NZ6N5748BVT",
+        "url": "https://www.xbox.com/fr-FR/games/store/p/9PF2Q5NMRDQF",
         "icon": "xbox"
       },
       {

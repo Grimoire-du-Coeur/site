@@ -11,7 +11,7 @@
     "fiches": ["persona-2-innocent-sin-psp-fr"],
     "versions": [
       {"nom": "Persona 2: Innocent Sin", "consoles": "PlayStation", "francais": false, "note": "Le jeu d'origine, sorti seulement au Japon."},
-      {"nom": "Persona 2: Innocent Sin", "consoles": "PSP", "francais": "encours", "fiche": "persona-2-innocent-sin-psp-fr", "note": "La version PSP, en anglais. Notre patch la met en français (bêta)."}
+      {"nom": "Persona 2: Innocent Sin", "consoles": "PSP", "francais": "encours", "fiche": "persona-2-innocent-sin-psp-fr", "note": "La version PSP, en anglais. Notre patch la met en français (v1.0)."}
     ]
   },
   "persona-2-ep": {

@@ -1,43 +1,44 @@
-# Persona : Le Grimoire du Cœur
+# Le Grimoire du Cœur
 
-> Portail communautaire francophone bénévole et centre d'archivage de référence dédié à l'univers Persona, Shin Megami Tensei et à l'ensemble des jeux et œuvres du studio Atlus.
+> Groupe francophone bénévole de traduction de jeux Atlus (Persona, Shin Megami Tensei). Le site publie nos patchs de traduction française et un catalogue de tous les jeux, mangas, romans et animés de l'univers Atlus qu'on peut jouer, lire ou regarder en français, officiels ou traduits par des fans.
 
-- [Site Web Principal](https://personalegrimoireducoeur.fr/): Page d'accueil officielle, carrousels par saga, catalogue de traductions et actualités communautaires.
-- [Universo Atlus FR](https://personalegrimoireducoeur.fr/#universo): Répertoire interactif et catalogue complet de plus de 50 traductions francophones (officielles et fan-traductions).
-- [Patcher Web Universel](https://personalegrimoireducoeur.fr/patcher/): Outil de patch en ligne dans le navigateur (xdelta3/IPS WebAssembly, 100% local et confidentiel).
-- [Documentation Persona 2 Innocent Sin](https://personalegrimoireducoeur.fr/p2is/): Hub officiel du patch français pour Persona 2: Innocent Sin sur PSP.
-- [Patch Persona 1 (PSP)](https://personalegrimoireducoeur.fr/p1/): Avancement, captures et équipe de la traduction française de Shin Megami Tensei: Persona sur PSP.
-- [F.A.Q](https://personalegrimoireducoeur.fr/faq.html): 94 questions et réponses : appliquer un patch, Persona 2, Persona 1, Jack Bros., Shin Megami Tensei II, Synchronicity Prologue et le site.
-- [Partenaires & Vidéastes](https://personalegrimoireducoeur.fr/partenaires.html): Créateurs de contenu, chaînes YouTube et contributeurs partenaires.
-- [Changelog & Mises à Jour](https://personalegrimoireducoeur.fr/changelog.html): Historique détaillé des versions et évolutions du portail.
-- [Mentions Légales & Crédits](https://personalegrimoireducoeur.fr/mentions-legales.html): Propriété intellectuelle Atlus/SEGA, charte et politique de confidentialité.
+Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur la copie du jeu que l'on possède.
 
-## Projets Principaux de Traduction
+## Nos traductions
 
-- [Persona 2: Innocent Sin FR (PSP)](https://personalegrimoireducoeur.fr/p2is/): Patch de traduction française intégrale par chenetulipe et son équipe.
-- [Shin Megami Tensei: Persona FR (PSP)](https://personalegrimoireducoeur.fr/p1/): Fan-traduction française sur PSP par Hamza et chenetulipe, texte traduit à 100 %, relecture en cours. Code : https://github.com/Grimoire-du-Coeur/P1-FR-PSP
-- [Shin Megami Tensei II FR (PlayStation)](https://github.com/Grimoire-du-Coeur/SMT-II-FR-PSX): Traduction française menée avec l'équipe MegaTen [FR].
-- [Shin Megami Tensei: Synchronicity Prologue FR](https://github.com/gc-ultimate117/SMT-Synchronicity-FR-PC): Traduction française sur PC gérée par gc_ultimate et chenetulipe.
+- [Persona 2: Innocent Sin en français (PSP)](https://personalegrimoireducoeur.fr/p2is/): la v1.0 du patch est sortie le 12 décembre 2026. Le jeu est jouable en français du début à la fin, sur PPSSPP, PSP et PS Vita. Téléchargement, installation et pack de textures HD.
+- [Notes de version du patch Persona 2](https://personalegrimoireducoeur.fr/p2is/patch-notes.html): toutes les versions, de la première bêta de juillet 2026 à la v1.0.
+- [Shin Megami Tensei: Persona en français (PSP)](https://personalegrimoireducoeur.fr/p1/): texte traduit, relecture en cours, patch pas encore sorti.
+- [Persona Q2: New Cinema Labyrinth en français (3DS)](https://personalegrimoireducoeur.fr/jeux/persona-q2-new-cinema-labyrinth-fr/): fan-traduction en cours.
+- [Shin Megami Tensei II en français (PlayStation)](https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-ii-psx-fr/): fan-traduction en cours.
+- [Shin Megami Tensei: Synchronicity Prologue en français (PC)](https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-synchronicity-prologue-pc-fr/): fan-traduction terminée.
+- [Jack Bros. en français (Virtual Boy)](https://personalegrimoireducoeur.fr/jeux/jack-bros-virtual-boy-fr/): fan-traduction terminée.
 
-## Catalogue Universo Atlus FR : Jeux et Médias Atlus en Français
+## Catalogue : les jeux Atlus en français
 
-Le Grimoire du Cœur répond à la question : Quels jeux Atlus sont sortis ou traduits en français ?
-Plus de 50 œuvres sont recensées, documentées et liées à leurs boutiques ou patchs :
+- [Catalogue Universo Atlus FR](https://personalegrimoireducoeur.fr/jeux/): répond à « ce jeu Atlus existe-t-il en français ? ». Chaque œuvre a sa page : support, éditeur, type de traduction (officielle ou fan), où l'acheter ou comment patcher.
+- [Jeux en français sur Switch](https://personalegrimoireducoeur.fr/consoles/switch/)
+- [Jeux en français sur PlayStation](https://personalegrimoireducoeur.fr/consoles/playstation/)
+- [Jeux en français sur PC](https://personalegrimoireducoeur.fr/consoles/pc/)
+- [Jeux en français sur Xbox](https://personalegrimoireducoeur.fr/consoles/xbox/)
+- [Jeux en français sur PSP et PS Vita](https://personalegrimoireducoeur.fr/consoles/psp/)
+- [Jeux en français sur les anciennes consoles](https://personalegrimoireducoeur.fr/consoles/retro/)
+- [Promos du moment](https://personalegrimoireducoeur.fr/promos/): prix relevés quatre fois par jour sur Steam, PlayStation Store, Xbox et Nintendo eShop, avec la date de fin de chaque promo.
+- [Données du catalogue (JSON)](https://personalegrimoireducoeur.fr/ai-catalog.json)
 
-- **Persona** : Persona 5 Royal, Persona 3 Reload, Persona 4 Golden, Persona 5 Strikers, Persona 5 Tactica, Persona 3 Portable, Persona 4 Arena Ultimax, Persona 3 & 5 Dancing, Persona 2 Innocent Sin (Patch PSP FR), SMT Persona (Patch PSP FR), Persona 2 Eternal Punishment, Persona Q Shadow of the Labyrinth (en cours), Persona Q2 New Cinema Labyrinth (en cours).
-- **Shin Megami Tensei** : Shin Megami Tensei III Nocturne HD Remaster, Shin Megami Tensei V & SMT V: Vengeance, Tokyo Mirage Sessions #FE Encore, Shin Megami Tensei 1 (Patch PSX Terminus), Shin Megami Tensei IV (Patch 3DS Horologium), SMT Synchronicity Prologue.
-- **Etrian Odyssey** : Etrian Odyssey HD (officiel FR sur Nintendo Switch et PC Steam), Etrian Odyssey II HD (officiel FR sur Nintendo Switch et PC Steam), Etrian Odyssey III HD (officiel FR sur Nintendo Switch et PC Steam).
-- **Metaphor: ReFantazio** : Traduction française officielle SEGA sur PC, PS4, PS5, Xbox Series X|S, et Manga officiel traduit chez Éditions Mana Books.
-- **Catherine** : Catherine Classic (PC Steam) et Catherine Full Body (PS4, Nintendo Switch) en français officiel.
-- **Devil Summoner** : Soul Hackers 2 (officiel FR), Raidou Remastered The Mystery of the Soulless Army (officiel FR).
-- **Trauma Center & Séries Classiques** : Trauma Center: Under the Knife (DS), Trauma Center: Second Opinion (Wii), Trauma Center: New Blood (Wii), Trauma Team (Wii), Jack Bros. (Virtual Boy Patch FR), Majin Tensei (SNES Patch FR), Last Bible 1, 2 et Special (GBC et Game Gear Patch FR), Digital Devil Story Megami Tensei (Roman traduit en français), Digital Devil Saga That's Catch 22 (Roman traduit en français).
-- **Animations & Mangas** : Persona 3 The Movie (All The Anime VOSTFR), Persona 4 The Animation (VOSTFR officiel et Fandub VF), Persona 4 The Golden Animation (Crunchyroll et Prime Video), Persona 5 The Animation (Crunchyroll et Prime Video), Mangas Persona 3, 4 et 5 (Éditions Mana Books), Manga Crime et Châtiment (Éditions Delcourt), Mangas SMT if... et SMT Kahn (Éditions Ki-oon).
+## Aide
 
-## Communauté & Réseaux
+- [Patcher en ligne](https://personalegrimoireducoeur.fr/patcher/): applique un patch .xdelta, .ips, .bps ou .ppf dans le navigateur, sans rien envoyer en ligne.
+- [Guide PPSSPP](https://personalegrimoireducoeur.fr/guide-ppsspp/): installer et régler l'émulateur PSP pas à pas.
+- [FAQ](https://personalegrimoireducoeur.fr/faq.html): appliquer un patch, Persona 2, Persona 1, Jack Bros., Shin Megami Tensei II, Synchronicity Prologue et le site.
+- [Covers FR dans Persona](https://personalegrimoireducoeur.fr/iqc-covers/): les jaquettes françaises faites par la communauté.
 
-- [Serveur Discord Officiel](https://discord.gg/personafr): Communauté francophone Atlus fondée par Vikmor avec plus de 2 800 membres.
-- [Organisation GitHub](https://github.com/Grimoire-du-Coeur): Code source des projets et outils de la communauté.
+## Le site
 
-## Avertissement
-
-Le Grimoire du Cœur est un annuaire : il n'héberge aucun jeu, ne possède pas toutes les traductions recensées et ne fournit que des patchs à appliquer sur une copie légale du jeu.
+- [Changelog](https://personalegrimoireducoeur.fr/changelog.html): l'historique des versions du site.
+- [Partenaires](https://personalegrimoireducoeur.fr/partenaires.html): les vidéastes et créateurs qui travaillent avec nous.
+- [Vidéos](https://personalegrimoireducoeur.fr/videos.html)
+- [English summary](https://personalegrimoireducoeur.fr/en/)
+- [Mentions légales et crédits](https://personalegrimoireducoeur.fr/mentions-legales.html)
+- [Serveur Discord](https://discord.gg/personafr)
+- [GitHub](https://github.com/Grimoire-du-Coeur)

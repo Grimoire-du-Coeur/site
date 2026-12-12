@@ -38,8 +38,212 @@
     toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
     nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
     addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); } });
-    matchMedia("(min-width: 1101px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+    matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+    // ordinateur : le menu « Plus » (guide, vidéos, partenaires, changelog…)
+    const more = $(".nav-more"), plus = $("#navPlus");
+    if (more && plus) {
+      const setPlus = open => { plus.classList.toggle("open", open); more.setAttribute("aria-expanded", open); };
+      more.addEventListener("click", e => { e.stopPropagation(); setPlus(!plus.classList.contains("open")); });
+      document.addEventListener("click", e => { if (!e.target.closest("#navPlus")) setPlus(false); });
+      addEventListener("keydown", e => { if (e.key === "Escape" && plus.classList.contains("open")) { setPlus(false); more.focus(); } });
+    }
   }
+
+  /* recherche, sur toutes les pages : le bouton loupe de l'en-tête, la touche « / » ou Ctrl+K.
+     Le catalogue (data.min.js) n'est chargé qu'à la première ouverture. */
+  const findBtn = $(".nav-search");
+  if (findBtn) {
+    const root = findBtn.dataset.search.replace(/data\.min\.js.*$/, "");
+    const STATUS = { green: ["official", "Traduction officielle"], yellow: ["done", "Fan-trad terminée"], orange: ["wip", "Fan-trad en cours"] };
+    const QUICK = [["Nos traductions", root ? root + "#traductions" : "#traductions"], ["Tout le catalogue", root + "jeux/"], ["Promos du moment", root + "promos/"], ["Patcher un jeu", root + "patcher/"], ["Aide et installation", root + "faq.html"]];
+    const ALIAS = { smt: "shin megami tensei", p1: "persona psp", p2: "persona 2", p2is: "persona 2 innocent sin", p2ep: "persona 2 eternal punishment", p3: "persona 3", p3p: "persona 3 portable", p3r: "persona 3 reload", p4: "persona 4", p4g: "persona 4 golden", p5: "persona 5", p5r: "persona 5 royal", p5s: "persona 5 strikers", p5t: "persona 5 tactica", p5x: "persona 5 phantom x", pq: "persona q", pq2: "persona q2", p4au: "persona 4 arena ultimax", smtv: "shin megami tensei v", tms: "tokyo mirage", eo: "etrian odyssey", sh2: "soul hackers 2", dds: "digital devil" };
+    const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const esc = t => String(t ?? "").replace(/[&<>\x22]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const near = (a, b) => {  // une faute de frappe tolérée sur les mots de 4 lettres et plus
+      if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+      let i = 0, j = 0, d = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++d > 1) return false;
+        if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+      }
+      return d + (a.length - i) + (b.length - j) <= 1;
+    };
+    let items = null, box, input, body, links = [], sel = -1, last = null;
+    const load = () => items ? Promise.resolve() : new Promise((ok, ko) => {
+      if (typeof megatenData !== "undefined") return ok();
+      const sc = document.createElement("script");
+      sc.src = findBtn.dataset.search; sc.onload = ok; sc.onerror = ko;
+      document.head.appendChild(sc);
+    }).then(() => {
+      items = megatenData.map(e => ({ e, t: fold(e.title), k: fold([e.title, e.series, e.subcategory, e.platform, e.traduction].join(" ")).split(" ") }));
+    });
+    const words = q => fold(q).split(" ").filter(Boolean).flatMap(w => fold(ALIAS[w] || w).split(" "));
+    const search = q => {
+      const ws = words(q), qq = ws.join(" ");
+      if (!ws.length) return [];
+      return items.map(it => {
+        let score = 0;
+        for (const w of ws) {
+          if (it.k.some(t => t.startsWith(w))) score += 3;
+          else if (it.k.some(t => near(w, t))) score += 1;
+          else return null;
+        }
+        if (it.t.startsWith(qq)) score += 6; else if (it.t.includes(qq)) score += 3;
+        return { it, score };
+      }).filter(Boolean).sort((a, b) => b.score - a.score || a.it.e.title.localeCompare(b.it.e.title, "fr")).slice(0, 8).map(r => r.it.e);
+    };
+    const mark = n => {
+      links.forEach((a, i) => a.classList.toggle("sel", i === n));
+      sel = n;
+      if (links[n]) links[n].scrollIntoView({ block: "nearest" });
+    };
+    const render = () => {
+      const q = input.value.trim();
+      if (!q) {
+        body.innerHTML = `<p class="find-note">Un jeu, un manga, une console ou un surnom (p5r, smt v, nocturne…).</p><ul class="find-quick">` +
+          QUICK.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join("") + `</ul>`;
+      } else if (!items) {
+        body.innerHTML = `<p class="find-note">Chargement du catalogue…</p>`;
+      } else {
+        const res = search(q), all = `${root}jeux/?q=${encodeURIComponent(q)}`;
+        body.innerHTML = (res.length
+          ? `<ul class="find-res">` + res.map(e => {
+              const st = STATUS[e.status] || STATUS.green;
+              return `<li><a href="${root}jeux/${esc(e.folder_name)}/">` +
+                (e.coverUrl ? `<img src="${root}${esc(e.coverUrl)}" alt="" width="42" height="63" loading="lazy" decoding="async">` : `<span class="find-ph"></span>`) +
+                `<span><b>${esc(e.title)}</b><small>${esc(e.platform)}<span class="status ${st[0]}">${st[1]}</span></small></span></a></li>`;
+            }).join("") + `</ul>`
+          : `<p class="find-note">Rien trouvé pour « ${esc(q)} ». Le catalogue cherche aussi dans les consoles et les traducteurs :</p>`) +
+          `<a class="find-all" href="${all}">Chercher « ${esc(q)} » dans tout le catalogue</a>`;
+      }
+      links = $$("a", body);
+      mark(q && links.length > 1 ? 0 : -1);
+    };
+    const build = () => {
+      box = document.createElement("div");
+      box.className = "find";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "Chercher dans le Grimoire");
+      box.innerHTML = `<div class="find-panel"><div class="find-field">${findBtn.querySelector("svg").outerHTML}` +
+        `<input type="search" placeholder="Chercher un jeu, un manga, un animé…" autocomplete="off" spellcheck="false" aria-label="Chercher un jeu, un manga, un animé">` +
+        `<button class="find-close" type="button" aria-label="Fermer la recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
+        `<div class="find-body"></div></div>`;
+      document.body.appendChild(box);
+      input = $("input", box); body = $(".find-body", box);
+      input.addEventListener("input", () => { render(); if (!items) load().then(render, () => {}); });
+      input.addEventListener("keydown", e => {
+        if (e.key === "ArrowDown") { e.preventDefault(); mark(Math.min(sel + 1, links.length - 1)); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(sel - 1, 0)); }
+        else if (e.key === "Enter") {
+          e.preventDefault();
+          const q = input.value.trim(), go = links[sel] || links[0];
+          if (go) location.href = go.href; else if (q) location.href = `${root}jeux/?q=${encodeURIComponent(q)}`;
+        }
+      });
+      $(".find-close", box).addEventListener("click", close);
+      box.addEventListener("click", e => { if (e.target === box) close(); else if (e.target.closest("a")) close(true); });
+    };
+    const open = () => {
+      if (!box) build();
+      last = document.activeElement;
+      box.classList.add("open");
+      document.documentElement.classList.add("locked");
+      render();
+      load().then(() => { if (input.value.trim()) render(); }, () => {});
+      requestAnimationFrame(() => input.focus());
+    };
+    function close(keep) {
+      if (!box || !box.classList.contains("open")) return;
+      box.classList.remove("open");
+      document.documentElement.classList.remove("locked");
+      if (keep !== true && last) last.focus({ preventScroll: true });
+    }
+    findBtn.addEventListener("click", open);
+    // un survol ou un appui suffit à précharger le catalogue : la recherche répond dès la première lettre
+    ["pointerenter", "touchstart", "focus"].forEach(t => findBtn.addEventListener(t, () => load().catch(() => {}), { once: true, passive: true }));
+    document.addEventListener("keydown", e => {
+      const typing = /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable;
+      if (box && box.classList.contains("open") && e.key === "Escape") { e.preventDefault(); close(); return; }
+      if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); open(); }
+    });
+    // les liens « chercher » d'une page (accueil, 404) ouvrent la même recherche
+    $$("[data-find]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); open(); if (b.dataset.find) { input.value = b.dataset.find; render(); } }));
+  }
+
+  /* accueil : les affiches des autres traductions défilent avec les flèches (au doigt sur téléphone) */
+  const projs = $("#projsList");
+  if (projs) {
+    const btns = $$("[data-projs]");
+    const step = () => { const c = projs.firstElementChild; return c ? c.getBoundingClientRect().width + 16 : 400; };
+    const sync = () => {
+      const max = projs.scrollWidth - projs.clientWidth - 2;
+      btns.forEach(b => { b.disabled = b.dataset.projs < 0 ? projs.scrollLeft <= 2 : projs.scrollLeft >= max; });
+    };
+    btns.forEach(b => b.addEventListener("click", () => projs.scrollBy({ left: step() * Number(b.dataset.projs), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+    projs.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    // à la souris : on attrape la rangée et on la fait glisser (au doigt, le navigateur le fait déjà)
+    let drag = null;
+    projs.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, left: projs.scrollLeft, moved: false };
+    });
+    addEventListener("pointermove", e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; projs.classList.add("dragging"); }
+      if (drag.moved) projs.scrollLeft = drag.left - dx;
+    });
+    addEventListener("pointerup", () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      // on se recale sur l'affiche la plus proche, puis le défilement aimanté reprend
+      const step = projs.firstElementChild.getBoundingClientRect().width + 16;
+      const left = Math.round(projs.scrollLeft / step) * step;
+      projs.classList.remove("dragging");
+      projs.scrollTo({ left, behavior: "smooth" });
+      // le clic qui suit un glissé n'ouvre pas la fiche
+      projs.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+    });
+    projs.addEventListener("dragstart", e => e.preventDefault());
+    addEventListener("resize", sync);
+    sync();
+  }
+
+  /* accueil : rubrique du menu soulignée selon la partie de la page à l'écran */
+  const secLinks = $$(".nav-main[data-sec]").filter(a => document.getElementById(a.dataset.sec));
+  if (secLinks.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) secLinks.forEach(a => a.classList.toggle("on", a.dataset.sec === e.target.id));
+      else secLinks.forEach(a => { if (a.dataset.sec === e.target.id) a.classList.remove("on"); });
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    secLinks.forEach(a => io.observe(document.getElementById(a.dataset.sec)));
+  }
+
+  /* accueil : chiffres du serveur Discord en direct (la page affiche d'abord ceux écrits dans le HTML) */
+  const members = $("#stat-members-card");
+  if (members) addEventListener("load", () => setTimeout(async () => {
+    const KEY = "discord_live_stats_cache_v2", TTL = 10 * 60 * 1000;
+    const nf = n => Number(n).toLocaleString("fr-FR");
+    const apply = (online, total) => {
+      if (total) members.textContent = nf(total);
+      const on = $("#stat-online-card"); if (on && online) on.textContent = nf(online);
+    };
+    try {
+      const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (c) { apply(c.online, c.members); if (Date.now() - c.time < TTL) return; }
+    } catch (e) {}
+    try {
+      const r = await fetch("https://discord.com/api/v10/invites/personafr?with_counts=true");
+      if (!r.ok) return;
+      const d = await r.json();
+      apply(d.approximate_presence_count, d.approximate_member_count);
+      try { sessionStorage.setItem(KEY, JSON.stringify({ online: d.approximate_presence_count, members: d.approximate_member_count, time: Date.now() })); } catch (e) {}
+    } catch (e) { /* on garde les valeurs écrites dans la page */ }
+  }, 1000));
 
   /* illustrations suivantes de l'accueil : chargées après la page, pour ne pas retarder la première */
   const later = $$("img[data-src]");
@@ -108,11 +312,11 @@
     });
   }
 
-  /* « copier » : data-copy="id" copie le texte de l'élément visé */
-  $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
-    const el = document.getElementById(b.dataset.copy), label = b.textContent;
+  /* « copier » : data-copy="id" copie le texte de l'élément visé, data-copy-text copie le texte donné */
+  $$("[data-copy], [data-copy-text]").forEach(b => b.addEventListener("click", () => {
+    const text = b.dataset.copyText || document.getElementById(b.dataset.copy).textContent.trim(), label = b.textContent;
     const done = () => { b.textContent = "Copié"; setTimeout(() => b.textContent = label, 2000); };
-    if (navigator.clipboard) navigator.clipboard.writeText(el.textContent.trim()).then(done, () => {});
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
   }));
 
   /* retour en haut : sur téléphone, après un long défilement ; caché quand une fiche ou la visionneuse est ouverte */
@@ -309,6 +513,14 @@
     return t.toLocaleDateString("fr-FR", { ...o, day: "numeric", month: "long" }) + " à " + t.toLocaleString("fr-FR", { ...o, hour: "numeric", hour12: false }).replace(/\D/g, "") + " h";
   };
   const shop = (root, k, p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16"><span class="shop-name">${NOMS[k][0]}</span></a>`;
+  const finPromo = p => {
+    if (!p || !p.remise || !p.fin) return "";
+    const t = new Date(new Date(p.fin).getTime() - 3 * 3600e3), jours = Math.ceil((t - Date.now()) / 864e5);
+    if (jours < 0) return "";
+    const date = t.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long" });
+    return jours <= 0 ? "dernier jour" : jours <= 3 ? `jusqu'au ${date}, plus que ${jours} jour${jours > 1 ? "s" : ""}` : `jusqu'au ${date}`;
+  };
+  const finTag = p => { const f = finPromo(p); return f ? `<span class="promo-end${/plus que|dernier/.test(f) ? " soon" : ""}">${f}</span>` : ""; };
   const prixJson = root => fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null);
 
   const prixEl = $("[data-prix]");
@@ -323,9 +535,22 @@
       const promo = rows.some(([, p]) => p.remise);
       prixEl.innerHTML = `<p class="wp-title">Prix du jour${promo ? " <span class=\"wp-flag\">Promo en cours</span>" : ""}</p><table class="wp-table"><tbody>` +
         rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row">${shop(root, k, p)}</th>` +
-          `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>` : ""}</td></tr>`).join("") +
+          `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>${finTag(p)}` : ""}</td></tr>`).join("") +
         `</tbody></table><p class="wp-src">Prix vérifiés quatre fois par jour, dernier changement le ${quandMaj(d)}. <a href="${root}promos/">Toutes les promos du moment</a></p>`;
       prixEl.hidden = false;
+    }).catch(() => {});
+  }
+
+  // pages par console : prix du jour du jeu sur la boutique de cette console
+  const consPrix = $$("[data-prix-store]");
+  if (consPrix.length) {
+    prixJson(document.documentElement.dataset.root || "../../").then(d => {
+      if (!d || !d.jeux) return;
+      consPrix.forEach(el => {
+        const p = d.jeux[el.dataset.prixOf] && d.jeux[el.dataset.prixOf][el.dataset.prixStore];
+        if (!p || !p.prix) return;
+        el.innerHTML = p.remise ? `<b>${p.prix}</b><span class="wp-off">-${p.remise} %</span>${p.initial ? `<s>${p.initial}</s>` : ""}${finTag(p)}` : (p.gratuit ? "Gratuit" : p.prix);
+      });
     }).catch(() => {});
   }
 
@@ -351,7 +576,7 @@
       const shops = Object.keys(NOMS).filter(k => jeux.some(g => g.rows.some(([b, p]) => b === k && p.remise)));
       const cover = g => g.e.coverUrl ? `<img src="${root}${esc(g.e.coverUrl)}" alt="" width="100" height="150" loading="lazy" decoding="async">` : "";
       const ligne = (k, p) => `<li${p.remise ? ' class="is-off"' : ""}>${shop(root, k, p)}` +
-        (p.remise ? `<span class="promo-price"><b>${p.prix}</b>${p.initial ? `<s>${p.initial}</s>` : ""}</span><span class="wp-off">-${p.remise} %</span>`
+        (p.remise ? `<span class="promo-price"><b>${p.prix}</b>${p.initial ? `<s>${p.initial}</s>` : ""}</span><span class="wp-off">-${p.remise} %</span>${finTag(p)}`
                   : `<span class="promo-price">${p.prix}</span><span class="promo-normal">prix normal</span>`) + `</li>`;
       promosEl.innerHTML = `<p class="promos-count">${quand}</p>` +
         (shops.length > 1 ? `<div class="plays-list promos-filter" role="group" aria-label="Promos sur"><button type="button" aria-pressed="true" data-shop="">Toutes les boutiques</button>` +

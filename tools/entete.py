@@ -1,0 +1,120 @@
+"""En-tête commun à toutes les pages : logo, menu, recherche, Discord.
+
+Le menu s'écrit ici une seule fois, puis ce script le recopie dans chaque page de www/
+(avec les bons chemins relatifs et le lien de la page en cours marqué).
+python tools/entete.py          → met à jour les pages
+python tools/entete.py --check  → échoue si une page n'a pas l'en-tête à jour
+"""
+import re
+import sys
+from pathlib import Path
+
+WWW = Path(__file__).resolve().parent.parent / "www"
+CHECK = "--check" in sys.argv
+
+# (libellé, chemin depuis la racine, rubrique)
+MENU = [
+    ("Nos traductions", "#traductions", "traductions"),
+    ("Catalogue", "jeux/", "catalogue"),
+    ("Promos", "promos/", "promos"),
+    ("Patcher", "patcher/", "patcher"),
+    ("FAQ", "faq.html", "aide"),
+]
+# liens de plus : sous les rubriques sur téléphone, dans le menu « Plus » sur ordinateur
+PLUS = [
+    ("Guide PPSSPP", "guide-ppsspp/"),
+    ("Covers FR dans Persona", "iqc-covers/"),
+    ("Vidéos", "videos.html"),
+    ("Partenaires", "partenaires.html"),
+    ("Jeux par console", "consoles/switch/"),
+    ("Changelog", "changelog.html"),
+]
+
+DISCORD = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>')
+LOUPE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+BURGER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+
+
+def rubrique(rel):
+    """rubrique du menu à marquer pour une page (chemin depuis www/)"""
+    if rel.startswith(("jeux/", "consoles/")):
+        return "catalogue"
+    if rel.startswith(("p2is/", "p1/", "iqc-covers/")):
+        return "traductions"
+    if rel.startswith("promos/"):
+        return "promos"
+    if rel.startswith("patcher/"):
+        return "patcher"
+    if rel.startswith("guide-ppsspp/") or rel == "faq.html":
+        return "aide"
+    return ""
+
+
+def entete(rel, logo, nl):
+    depth = rel.count("/")
+    r = "../" * depth
+    home = r or "./"
+    on = rubrique(rel)
+    lignes = [
+        '<header class="top">',
+        '  <div class="wrap">',
+        f'    <a class="brand" href="{home}" aria-label="Le Grimoire du Cœur, accueil"><img src="{logo}" alt="" width="36" height="36"><span>Le Grimoire du Cœur</span></a>',
+        '    <nav class="nav" id="siteNav" aria-label="Navigation principale">',
+    ]
+    for nom, chemin, cle in MENU:
+        if chemin.startswith("#"):  # une partie de l'accueil
+            href = chemin if rel == "index.html" else home + chemin
+        else:
+            href = r + chemin
+        cur = ' aria-current="page"' if cle == on else ""
+        lignes.append(f'      <a class="nav-main" href="{href}" data-sec="{cle}"{cur}>{nom}</a>')
+    lignes.append('      <button class="nav-more" type="button" aria-expanded="false" aria-controls="navPlus">Plus<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>')
+    lignes.append('      <div class="nav-plus" id="navPlus">' + "".join(f'<a href="{r}{c}">{n}</a>' for n, c in PLUS) +
+                  '<a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>')
+    lignes += [
+        f'      <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">{DISCORD} Rejoindre le Discord</a>',
+        '    </nav>',
+        f'    <button class="nav-search" type="button" data-search="{r}data.min.js" aria-label="Chercher un jeu, un manga, un animé">{LOUPE}<span>Chercher un jeu</span><kbd>/</kbd></button>',
+        f'    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">{BURGER}</button>',
+        '  </div>',
+        '</header>',
+    ]
+    return nl.join(lignes)
+
+
+BLOC = re.compile(r'([ \t]*)<header class="top">.*?</header>', re.S)
+VSEARCH = re.compile(r'data-search="[^"]*data\.min\.js\?v=([0-9a-f]+)"')
+LOGO = re.compile(r'<a class="brand"[^>]*><img src="([^"]+)"')
+
+def main():
+    a_refaire = []
+    for f in sorted(WWW.rglob("*.html")):
+        rel = f.relative_to(WWW).as_posix()
+        s = f.read_bytes().decode("utf-8")
+        m = BLOC.search(s)
+        if not m:
+            continue
+        nl = "\r\n" if "\r\n" in s else "\n"
+        logo = LOGO.search(m.group(0))
+        logo = logo.group(1) if logo else "../" * rel.count("/") + "images/logo.svg"
+        ind = m.group(1)
+        neuf = ind + entete(rel, logo, nl).replace(nl, nl + ind)
+        # finition.py ajoute ensuite les empreintes ?v= : on garde celle déjà en place
+        v = VSEARCH.search(m.group(0))
+        if v:
+            neuf = neuf.replace('data.min.js"', f'data.min.js?v={v.group(1)}"', 1)
+        if neuf != m.group(0):
+            a_refaire.append(rel)
+            if not CHECK:
+                f.write_bytes((s[:m.start()] + neuf + s[m.end():]).encode("utf-8"))
+    if CHECK:
+        if a_refaire:
+            print("En-tête à refaire avec « python tools/entete.py » :", *a_refaire, sep="\n  ")
+            sys.exit(1)
+        print("En-têtes à jour.")
+    else:
+        print(f"{len(a_refaire)} page(s) mise(s) à jour.")
+
+
+if __name__ == "__main__":
+    main()

@@ -47,7 +47,7 @@ for f in sorted(WWW.rglob("*.html")):
         rel = f.relative_to(WWW).as_posix()
         if not t.exists():
             problems.append(f"{rel} : fichier introuvable « {u} »")
-        elif anchor and t.suffix == ".html" and t != (WWW / "index.html").resolve() and anchor not in page_ids(t):  # sur l'accueil, #slug ouvre la fiche en JavaScript
+        elif anchor and t.suffix == ".html" and anchor not in page_ids(t) and not (t == (WWW / "jeux" / "index.html").resolve() and (WWW / "jeux" / anchor).is_dir()):  # sur /jeux/, #slug ouvre la fiche en JavaScript
             problems.append(f"{rel} : ancre introuvable « {u} »")
 
 for p in problems:

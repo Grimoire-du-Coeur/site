@@ -10,9 +10,9 @@
   "resources": [
     {
       "name": "Universo Atlus FR",
-      "description": "Catalogue interactif recensant plus de 50 traductions et localisations françaises de jeux, mangas, animés et romans Atlus (dont Persona, SMT, Etrian Odyssey I, II et III HD, Metaphor, Catherine).",
+      "description": "Toutes les œuvres de l'univers Atlus disponibles en français (jeux, mangas, romans, animés), officielles ou traduites par des fans, avec support, éditeur et statut.",
       "type": "dataset",
-      "url": "https://personalegrimoireducoeur.fr/data.min.js"
+      "url": "https://personalegrimoireducoeur.fr/data.js"
     },
     {
       "name": "Patcher Web Universel",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Documentation Persona 2 Innocent Sin",
-      "description": "Hub et documentation complète du patch de traduction française pour Persona 2: Innocent Sin sur PSP.",
+      "description": "Patch de traduction française de Persona 2: Innocent Sin sur PSP. La v1.0 est sortie le 12 décembre 2026 : jouable en français du début à la fin.",
       "type": "documentation",
       "url": "https://personalegrimoireducoeur.fr/p2is/"
     },
@@ -37,6 +37,48 @@
       "description": "Questions et réponses sur l'installation des patchs Persona 2 et Persona 1 et sur le site.",
       "type": "documentation",
       "url": "https://personalegrimoireducoeur.fr/faq.html"
+    },
+    {
+      "name": "Catalogue Universo Atlus FR",
+      "description": "Une page par œuvre Atlus disponible en français : support, type de traduction, boutiques ou patch.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/jeux/"
+    },
+    {
+      "name": "Jeux Atlus en français par console",
+      "description": "Listes par console : Switch, PlayStation, PC, Xbox, PSP et PS Vita, anciennes consoles.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/consoles/switch/"
+    },
+    {
+      "name": "Promos du moment",
+      "description": "Prix et promos des jeux Atlus en français sur Steam, PlayStation, Xbox et Nintendo eShop, avec la date de fin.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/promos/"
+    },
+    {
+      "name": "Prix des jeux (JSON)",
+      "description": "Prix relevés quatre fois par jour, remise et date de fin de chaque promo.",
+      "type": "dataset",
+      "url": "https://personalegrimoireducoeur.fr/prix.json"
+    },
+    {
+      "name": "Guide PPSSPP",
+      "description": "Installer et régler l'émulateur PSP PPSSPP pas à pas.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/guide-ppsspp/"
+    },
+    {
+      "name": "Notes de version du patch Persona 2",
+      "description": "Toutes les versions du patch Persona 2: Innocent Sin FR.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/p2is/patch-notes.html"
+    },
+    {
+      "name": "Changelog du site",
+      "description": "Historique des versions du site.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/changelog.html"
     }
   ]
 }

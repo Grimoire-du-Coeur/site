@@ -1,7 +1,8 @@
-name: Prix des jeux
+name: Prix des jeux et nouveautés
 
 # Quatre fois par jour, relève les prix des jeux du catalogue sur Steam, PlayStation, Xbox et Nintendo (www/prix.json).
-# Si un prix ou une promo a changé, le fichier est commité sur main, puis la mise en ligne
+# Relève aussi les versions du patch Persona 2 sur GitHub et tient à jour le bandeau de nouveautés de l'accueil
+# (tools/sorties.py). Si un prix, une promo ou une nouvelle version a changé une page, c'est commité sur main, puis la mise en ligne
 # est lancée (un commit fait par le robot ne la déclenche pas tout seul). Sinon, rien ne se passe.
 on:
   schedule:
@@ -34,19 +35,29 @@ jobs:
         with:
           python-version: '3.12'
 
+      - run: pip install rcssmin==1.1.2 rjsmin==1.2.2
+
       - name: Relever les prix
         run: python tools/prix.py
 
-      - name: Commiter si un prix a changé
+      - name: Versions du patch et bandeau de nouveautés
+        run: python tools/sorties.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Empreintes des fichiers
+        run: python tools/finition.py
+
+      - name: Commiter si quelque chose a changé
         run: |
-          if git diff --quiet -- www/prix.json; then
+          if git diff --quiet -- www tools/sorties.json; then
             echo "Pas de changement."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add www/prix.json
-          git commit -m "Prix des jeux du $(date -u +%d/%m/%Y)"
+          git add www tools/sorties.json
+          git commit -m "Prix et nouveautés du $(date -u +%d/%m/%Y)"
           git push
           gh workflow run deploy.yml --ref main
         env:

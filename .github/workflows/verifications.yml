@@ -27,6 +27,15 @@ jobs:
       - name: Fiches /jeux/ alignées sur data.js (vidéos, titres, sections vides)
         run: python tools/fiches.py --check
 
+      - name: Même en-tête sur toutes les pages
+        run: python tools/entete.py --check
+
+      - name: Pages par console à jour
+        run: python tools/consoles.py --check
+
+      - name: Chiffres et statuts de l'accueil à jour
+        run: python tools/accueil.py --check
+
       - name: Liens internes, images et ancres
         run: python tools/verifier_liens.py
 

@@ -225,13 +225,19 @@
     const capT = $(".cat-cap-t"), capM = $(".cat-cap-m");
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, petit = matchMedia("(max-width: 760px)");
     let items = [], n = 0, pas = 1, premier = 0, centre = null, iCentre = 0, actifs = new Set(), raf = 0, fin = 0;
-    let promos = null, tir = null, survol = false, vu = false, dernier = 0, pause = calme;
+    let promos = null, tir = null, survol = false, vu = false, dernier = 0, pause = calme, doigt = false, portee = 8;
 
-    const mesurer = () => { pas = items[1].offsetLeft - items[0].offsetLeft; premier = items[0].offsetLeft + items[0].offsetWidth / 2; };
+    const mesurer = () => {
+      pas = items[1].offsetLeft - items[0].offsetLeft;
+      premier = items[0].offsetLeft + items[0].offsetWidth / 2;
+      portee = Math.ceil(flow.clientWidth / 2 / pas) + 2;  // au-delà, les jaquettes sont hors de l'écran : on ne les dessine pas
+    };
     const ici = () => (flow.scrollLeft + flow.clientWidth / 2 - premier) / pas;
     const aller = (i, doux = true) => flow.scrollTo({ left: premier + i * pas - flow.clientWidth / 2, behavior: doux && !calme ? "smooth" : "auto" });
     const regler = (li, d) => {
-      const a = Math.min(Math.abs(d), 4);
+      const a = Math.min(Math.abs(d), 4), ad = Math.abs(d);
+      li.classList.toggle("loin", ad > portee);
+      li.classList.toggle("proche", ad < 3.5);
       li.style.setProperty("--d", Math.max(-1, Math.min(1, d)).toFixed(3));
       li.style.setProperty("--a", a.toFixed(3));
       li.style.zIndex = 100 - Math.round(a * 10);
@@ -290,8 +296,8 @@
     const place = tout => {
       raf = 0;
       const c = ici(), i0 = Math.max(0, Math.min(items.length - 1, Math.round(c))), neuf = new Set();
-      const lo = tout ? 0 : Math.max(0, i0 - 7), hi = tout ? items.length - 1 : Math.min(items.length - 1, i0 + 7);
-      for (let i = lo; i <= hi; i++) { regler(items[i], i - c); if (Math.abs(i - i0) <= 7) neuf.add(items[i]); }
+      const r = portee + 1, lo = tout ? 0 : Math.max(0, i0 - r), hi = tout ? items.length - 1 : Math.min(items.length - 1, i0 + r);
+      for (let i = lo; i <= hi; i++) { regler(items[i], i - c); if (Math.abs(i - i0) <= r) neuf.add(items[i]); }
       actifs.forEach(li => { if (!neuf.has(li)) regler(li, items.indexOf(li) - c); });
       actifs = neuf;
       if (items[i0] !== centre) changer(items[i0], i0);
@@ -301,9 +307,13 @@
     // sans fin : la liste est copiée de part et d'autre ; une fois arrêté, on revient sans bruit dans la copie du milieu
     let copies = 3;
     const recaler = () => {
-      if (tir) return;
+      if (tir || doigt) return;  // jamais sous le doigt ni pendant qu'on tire à la souris
       const i = Math.round(ici()), m = (copies - 1) >> 1, cible = m * n + ((i % n) + n) % n;
-      if (cible !== i) { flow.scrollLeft += (cible - i) * pas; place(true); }
+      if (cible === i) return;
+      const focus = flow.contains(document.activeElement);
+      flow.scrollLeft += (cible - i) * pas;
+      place(true);
+      if (focus) items[cible].querySelector(".cf-front").focus({ preventScroll: true });
     };
     const rendre = (liste, depart) => {
       n = liste.length;
@@ -340,7 +350,10 @@
     io.observe(boite);
     new IntersectionObserver(es => { vu = es[0].isIntersecting; }, { threshold: .35 }).observe(boite);
 
-    flow.addEventListener("scroll", () => { queue(); clearTimeout(fin); fin = setTimeout(recaler, 160); }, { passive: true });
+    flow.addEventListener("scroll", () => { queue(); clearTimeout(fin); fin = setTimeout(recaler, 200); }, { passive: true });
+    flow.addEventListener("touchstart", () => { doigt = true; }, { passive: true });
+    addEventListener("touchend", () => { if (!doigt) return; doigt = false; clearTimeout(fin); fin = setTimeout(recaler, 400); }, { passive: true });
+    addEventListener("touchcancel", () => { doigt = false; }, { passive: true });
     addEventListener("resize", () => { if (!items.length) return; mesurer(); aller(iCentre, false); place(true); });
 
     // les séries
@@ -391,18 +404,23 @@
       if (oui && e.detail === 0) li.querySelector(".cf-link").focus({ preventScroll: true });
     });
 
-    // l'inclinaison suit la souris sur la jaquette du centre
+    // l'inclinaison suit la souris sur la jaquette du centre (une fois par image affichée)
+    let incl = null, inclRaf = 0;
     flow.addEventListener("pointermove", e => {
       if (e.pointerType !== "mouse" || calme || tir) return;
-      const cf = e.target.closest(".is-centre .cf");
-      if (!cf) return;
-      const r = cf.getBoundingClientRect();
-      cf.style.setProperty("--tx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
-      cf.style.setProperty("--ty", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      const t = e.target.closest(".is-centre .cf-tilt");
+      if (!t) return;
+      incl = { t, x: e.clientX, y: e.clientY };
+      if (!inclRaf) inclRaf = requestAnimationFrame(() => {
+        inclRaf = 0;
+        const r = incl.t.parentNode.getBoundingClientRect();
+        incl.t.style.setProperty("--tx", Math.max(-.5, Math.min(.5, (incl.x - r.left) / r.width - .5)).toFixed(3));
+        incl.t.style.setProperty("--ty", Math.max(-.5, Math.min(.5, (incl.y - r.top) / r.height - .5)).toFixed(3));
+      });
     });
     flow.addEventListener("pointerout", e => {
-      const cf = e.target.closest(".cf");
-      if (cf && !cf.contains(e.relatedTarget)) { cf.style.removeProperty("--tx"); cf.style.removeProperty("--ty"); }
+      const t = e.target.closest(".cf-tilt");
+      if (t && !t.contains(e.relatedTarget)) { t.style.removeProperty("--tx"); t.style.removeProperty("--ty"); }
     });
 
     // à la souris, on attrape le carrousel et on le fait tourner

@@ -553,3 +553,120 @@ a.entry:hover .t { text-decoration: underline; }
 .promo-end.soon { color: var(--s-wip); font-weight: 700; }
 .promo-shops .promo-end { grid-column: 1 / -1; margin-top: -4px; text-align: right; }
 .wp-table .promo-end { text-align: right; }
+
+/* Covers FR : carrousel des vidéos YouTube (.yt-car) */
+.yt-car { margin-top: 8px; }
+.yt-car-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.yt-car-head h3 { font: 900 clamp(24px, 2.6vw, 32px)/1.1 var(--display); color: var(--white); margin: 0; }
+.yt-car-nav { display: flex; gap: 8px; margin-left: auto; }
+.yt-car-nav button { width: 48px; height: 48px; display: grid; place-items: center; background: none; border: 1px solid rgba(255,255,255,.3); border-radius: 2px; color: var(--white); cursor: pointer; transition: border-color .15s, opacity .15s; }
+.yt-car-nav button:hover:not(:disabled) { border-color: var(--white); }
+.yt-car-nav button:disabled { opacity: .28; cursor: default; }
+.yt-car-list { --side: max(var(--pad), calc((100vw - 1280px) / 2)); list-style: none; margin: 0 calc(50% - 50vw); padding: 0 var(--side) 6px; display: flex; gap: clamp(14px, 1.6vw, 22px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; overscroll-behavior-x: contain; }
+.yt-car-list::-webkit-scrollbar { display: none; }
+.yt-car-list > li { flex: 0 0 clamp(264px, 30vw, 400px); scroll-snap-align: start; }
+.yt-card { display: block; height: 100%; color: var(--text); text-decoration: none; }
+.yt-shot { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); border: 1px solid var(--rule); transition: border-color .2s; }
+.yt-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.yt-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
+.yt-play { position: absolute; z-index: 1; left: 14px; bottom: 14px; transition: transform .2s; }
+.yt-card strong { display: block; margin-top: 14px; font: 900 clamp(19px, 1.7vw, 23px)/1.2 var(--display); color: var(--white); text-wrap: balance; }
+.yt-game { display: block; margin-top: 4px; color: var(--dim); font-size: 14.5px; line-height: 1.45; }
+.yt-card:hover .yt-shot, .yt-card:focus-visible .yt-shot { border-color: var(--white); }
+.yt-card:hover .yt-shot img { transform: scale(1.04); }
+.yt-card:hover .yt-play { transform: scale(1.1); }
+.yt-card:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.yt-card:focus-visible { outline-offset: 6px; }
+.yt-car-bar { height: 2px; margin-top: 18px; background: var(--rule); position: relative; overflow: hidden; }
+.yt-car-bar span { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; background: var(--white); transform-origin: 0 50%; }
+.yt-car.fits .yt-car-nav, .yt-car.fits .yt-car-bar { display: none; }
+.yt-sep { border-top: 1px solid var(--rule); margin: clamp(40px, 5vw, 64px) 0 clamp(28px, 3vw, 36px); }
+@media (max-width: 700px) { .yt-car-nav { display: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .yt-car-list { cursor: grab; }
+  .yt-car-list.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .yt-car-list.dragging a { pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .yt-shot img, .yt-play { transition: none; } .yt-card:hover .yt-shot img, .yt-card:hover .yt-play { transform: none; } }
+
+/* Guide PPSSPP : les trois étapes en liste à filets (.pas) */
+.pas { list-style: none; margin: 0; padding: 0; counter-reset: pas; border-top: 1px solid var(--rule); }
+.pas > li { counter-increment: pas; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(24px, 5vw, 72px); padding: 28px 0 30px; border-bottom: 1px solid var(--rule); }
+.pas h3 { font: 900 clamp(22px, 2.2vw, 28px)/1.15 var(--display); color: var(--white); margin: 0; }
+.pas h3::before { content: counter(pas) ". "; color: var(--dim); font-weight: 400; }
+.pas p { margin: 0 0 12px; color: var(--text); max-width: 62ch; }
+.pas p:last-child { margin-bottom: 0; }
+.pas code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #17161a; padding: 1px 6px; border-radius: 2px; color: var(--white); }
+@media (max-width: 800px) { .pas > li { grid-template-columns: minmax(0, 1fr); padding: 22px 0 24px; } }
+
+/* promos : liste à filets, une ligne par jeu (couverture, titre et langue, prix par boutique) */
+.promos-count { margin: 0 0 20px; font-size: 15px; }
+.promos-filter { margin: 0 0 8px; }
+.promo-list { display: block; border-top: 1px solid var(--rule); margin-top: 24px; }
+.promo { display: grid; grid-template-columns: 84px minmax(200px, 300px) minmax(0, 1fr); column-gap: 32px; align-items: start; padding: 26px 0; border: 0; border-bottom: 1px solid var(--rule); }
+.promo-head { min-width: 0; }
+.promo h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: 0; }
+.promo h2 a { color: var(--white); text-decoration: none; }
+.promo h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.promo-lang, .promo-plat { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; color: var(--text); }
+.promo-lang.is-warn { color: var(--s-done); }
+.promo-plat { color: var(--dim); }
+.promo-shops { max-width: 560px; border-bottom: 1px solid var(--rule); }
+.promo-shops li { grid-template-columns: minmax(0, 1fr) 96px 80px; gap: 12px; padding: 10px 0; align-items: start; }
+.promo-shops li:first-child { border-top: 0; }
+.promo-shop { min-width: 0; }
+.promo-shops .promo-shop .promo-end { grid-column: auto; margin: 3px 0 0 24px; text-align: left; white-space: normal; font-size: 13px; }
+.promo-shops li > .promo-price, .promo-shops li > .wp-off, .promo-shops li > .promo-normal { margin-top: 1px; }
+.promo-price { text-align: right; font-variant-numeric: tabular-nums; }
+.promo-normal { color: var(--dim); }
+.promo-shops .wp-off { justify-self: end; }
+@media (max-width: 820px) {
+  .promo { grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; row-gap: 16px; padding: 22px 0; }
+  .promo-cover img { width: 64px; height: 96px; }
+  .promo-shops { grid-column: 1 / -1; max-width: none; }
+}
+@media (max-width: 600px) {
+  .promo-shops li { grid-template-columns: minmax(0, 1fr) 84px 54px; gap: 8px; }
+  .promo-normal { display: none; }
+}
+
+/* Covers FR : créateurs, installation, autre cover */
+.makers { border-top: 1px solid var(--rule); }
+.maker { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px clamp(20px, 3vw, 40px); align-items: center; padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--rule); }
+.maker img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--ink); }
+.maker h3 { font: 900 clamp(32px, 4vw, 52px)/1 var(--display); color: var(--white); margin: 0 0 6px; letter-spacing: -.01em; }
+.maker-role { margin: 0 0 14px; color: var(--dim); font-weight: 700; font-size: 15px; }
+.maker-body p:last-child { margin: 0; max-width: 62ch; }
+.maker-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; justify-content: flex-end; }
+@media (max-width: 860px) {
+  .maker { grid-template-columns: 72px minmax(0, 1fr); }
+  .maker img { width: 72px; height: 72px; }
+  .maker-links { grid-column: 1 / -1; justify-content: flex-start; }
+}
+.inst > li > div > ul { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 62ch; }
+.inst > li > div > ul li { padding: 11px 0; border-bottom: 1px solid var(--rule); color: var(--white); }
+.inst-games span { color: var(--dim); }
+.inst-modes li strong { font-weight: 700; }
+.yt-other h3 { font: 900 clamp(24px, 2.6vw, 32px)/1.1 var(--display); color: var(--white); margin: 0 0 20px; }
+.yt-other .yt-solo { margin: 0; padding: 0; overflow: visible; display: block; }
+.yt-other .yt-solo > li { max-width: 400px; flex: none; }
+.yt-more { margin: clamp(32px, 4vw, 48px) 0 0; padding-top: 24px; border-top: 1px solid var(--rule); max-width: 70ch; }
+.creators .band-head h2 { font-size: clamp(34px, 4.6vw, 64px); hyphens: none; overflow-wrap: normal; }
+/* fiches : prix du jour v2 */
+.wp-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.wp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--rule); }
+.wp-shop { min-width: 0; }
+.wp-shop a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+.wp-shop a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.wp-shop img { flex: none; display: block; }
+.wp-row .wp-now { color: var(--white); font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 0; }
+.wp-row.wp-best .wp-now { color: #5fd38d; }
+.wp-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; padding-left: 24px; font-size: 13px; line-height: 1.35; min-width: 0; }
+.wp-sub .wp-off { font-size: 12.5px; }
+.wp-was { color: var(--dim); font-variant-numeric: tabular-nums; }
+.wp-cheap { color: #5fd38d; }
+.wp-sub .promo-end { display: inline; margin: 0; text-align: left; white-space: normal; font-size: 13px; }
+@media (max-width: 420px) { .wp-sub { padding-left: 0; } }
+.inst-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+@media (max-width: 560px) { .inst-games { grid-template-columns: minmax(0, 1fr); } }
+.inst > li > div > ul.inst-games { max-width: 80ch; }

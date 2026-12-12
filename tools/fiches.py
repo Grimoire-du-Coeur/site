@@ -3,7 +3,7 @@
 Sources :
 - www/data.js : pour chaque œuvre, le champ facultatif "videos"
   (liste de {"id": <id YouTube>, "titre": <légende>}) produit le bloc « En vidéo ».
-  Une boutique Steam, PlayStation, Xbox ou Switch dans "stores" ajoute
+  Une boutique Steam, PlayStation, Xbox, Switch ou Switch 2 dans "stores" ajoute
   l'emplacement du tableau des prix, rempli par le navigateur à partir de
   www/prix.json (mis à jour chaque jour par tools/prix.py).
 - tools/comparatifs.json : les tableaux « Quelle version choisir ? ».
@@ -147,7 +147,7 @@ def traiter(e, comparatifs, ecrire, problemes):
     vs = comparatifs.get(slug)
     neuf = poser(neuf, "comparatif", bloc_comparatif(slug, vs, nl) if vs else "",
                  ["<!-- videos -->", '<p class="work-src">', fin_texte], nl)
-    vendu = any(st.get("icon") in ("steam", "playstation", "xbox", "switch") for st in e.get("stores") or [])
+    vendu = any(st.get("icon") in ("steam", "playstation", "xbox", "switch", "switch2") for st in e.get("stores") or [])
     neuf = poser(neuf, "prix", bloc_prix(slug, nl) if vendu else "",
                  ['<p class="work-report">'], nl)
 

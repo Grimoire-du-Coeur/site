@@ -1,5 +1,5 @@
 """Relève chaque matin le prix des jeux du catalogue sur Steam, le PlayStation
-Store, le Microsoft Store (Xbox) et le Nintendo eShop, en France, et l'écrit
+Store, le Microsoft Store (Xbox) et le Nintendo eShop (Switch et Switch 2, deux fiches distinctes), en France, et l'écrit
 dans www/prix.json. Les fiches /jeux/ affichent ces prix dans un petit tableau,
 avec les promos.
 
@@ -182,7 +182,7 @@ def nintendo(url, titre):
     return None
 
 
-BOUTIQUES = {"steam": steam, "playstation": playstation, "xbox": xbox, "switch": nintendo}
+BOUTIQUES = {"steam": steam, "playstation": playstation, "xbox": xbox, "switch": nintendo, "switch2": nintendo}
 
 
 def jeux():

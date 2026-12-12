@@ -43,6 +43,20 @@ def resume(t, n=150):
     return t[:n].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
 
 
+DOS = {k: v for k, v in json.loads((Path(__file__).with_name("dos_jaquettes.json")).read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def dos_texte(t, n=330):
+    """Le dos de la jaquette : les premières phrases du résumé, jamais plus de n signes, coupées proprement."""
+    t = re.sub(r"\s+", " ", t).strip()
+    phrases, garde = re.split(r"(?<=[.!?…])\s+", t), ""
+    for p in phrases:
+        if len(garde) + len(p) + 1 > n:
+            break
+        garde = (garde + " " + p).strip()
+    return garde or resume(t, n)
+
+
 def carte(e):
     slug, esc = e["folder_name"], lambda t: html.escape(t, quote=True)
     cls, nom = STATUT[e["status"]]
@@ -55,7 +69,7 @@ def carte(e):
             f'<a class="cf-front" href="jeux/{slug}/"><img src="{e["coverUrl"]}" alt="{esc(e["title"])}" width="200" height="300" loading="lazy" decoding="async"></a>'
             f'<div class="cf-back" style="--cover:url({e["coverUrl"]})">'
             f'<div class="cf-shot"><img data-src="{shot}" alt="" width="800" height="258" decoding="async"></div>'
-            f'<div class="cf-body"><p class="cf-syn">{esc(re.sub(r"\\s+", " ", e["notes"]).strip())}</p>'
+            f'<div class="cf-body"><p class="cf-syn">{esc(DOS.get(slug) or dos_texte(e["notes"]))}</p>'
             f'<a class="cf-link" href="jeux/{slug}/" tabindex="-1">Voir la fiche</a></div></div>'
             '</div></div></div></li>')
 

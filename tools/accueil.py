@@ -21,9 +21,11 @@ CHECK = "--check" in sys.argv
 STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
 
 
-MUR = ["persona-3-reload-fr", "persona-5-royal-fr", "metaphor-refantazio-fr", "shin-megami-tensei-v-vengeance-fr",
-       "persona-4-golden-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "persona-2-innocent-sin-psp-fr", "soul-hackers-2-fr",
-       "catherine-full-body-fr", "persona-q2-new-cinema-labyrinth-fr", "etrian-odyssey-1-hd-fr", "tokyo-mirage-sessions-fe-encore-fr"]
+MUR = ["tokyo-mirage-sessions-fe-encore-fr", "etrian-odyssey-1-hd-fr", "catherine-full-body-fr", "soul-hackers-2-fr",
+       "persona-2-innocent-sin-psp-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "persona-4-golden-fr",
+       "persona-5-royal-fr",  # au centre au chargement
+       "persona-3-reload-fr", "metaphor-refantazio-fr", "shin-megami-tensei-v-vengeance-fr", "persona-5-tactica-fr",
+       "persona-5-scramble-the-phantom-strikers-fr", "raidou-remastered-the-mystery-of-the-soulless-army-fr", "persona-q2-new-cinema-labyrinth-fr"]
 
 
 def sid(nom):  # même règle que grimoire.js : « serie- » + nom sans accents ni signes

@@ -215,6 +215,86 @@
 
   /* accueil : rubrique du menu soulignée selon la partie de la page à l'écran */
   const secLinks = $$(".nav-main[data-sec]").filter(a => document.getElementById(a.dataset.sec));
+  /* mur de jaquettes de l'accueil : un carrousel en 3D. Chaque jaquette reçoit sa place par rapport au centre ;
+     celle du centre s'incline sous la souris, un clic sur une autre l'amène au centre. */
+  const flow = $(".cat-wall");
+  if (flow && flow.children.length > 1) {
+    const items = [...flow.children], cap = $(".cat-cap");
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let centre = null, raf = 0;
+    const pas = () => items[1].offsetLeft - items[0].offsetLeft;
+    const milieu = li => li.offsetLeft + li.offsetWidth / 2;
+    const place = () => {
+      raf = 0;
+      const c = flow.scrollLeft + flow.clientWidth / 2, p = pas();
+      let best = null, bestA = 1e9;
+      items.forEach(li => {
+        const d = (milieu(li) - c) / p, a = Math.min(Math.abs(d), 4);
+        li.style.setProperty("--d", Math.max(-1, Math.min(1, d)).toFixed(3));
+        li.style.setProperty("--a", a.toFixed(3));
+        li.style.zIndex = 100 - Math.round(a * 10);
+        if (a < bestA) { bestA = a; best = li; }
+      });
+      if (best !== centre) {
+        if (centre) centre.classList.remove("is-centre");
+        centre = best;
+        centre.classList.add("is-centre");
+        if (cap) cap.textContent = centre.querySelector("img").alt;
+      }
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+    const aller = (li, doux = true) => flow.scrollTo({ left: milieu(li) - flow.clientWidth / 2, behavior: doux && !calme ? "smooth" : "auto" });
+    flow.addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    aller(items[Math.floor(items.length / 2)], false);
+    place();
+    $$("[data-flow]").forEach(b => b.addEventListener("click", () => {
+      const i = items.indexOf(centre) + Number(b.dataset.flow);
+      aller(items[(i + items.length) % items.length]);
+    }));
+    flow.addEventListener("click", e => {
+      const li = e.target.closest("li");
+      if (li && li !== centre) { e.preventDefault(); aller(li); }
+    });
+    flow.addEventListener("focusin", e => { const li = e.target.closest("li"); if (li && li !== centre) aller(li); });
+    // l'inclinaison suit la souris sur la jaquette du centre
+    flow.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse" || calme) return;
+      const a = e.target.closest(".is-centre a");
+      if (!a) return;
+      const r = a.getBoundingClientRect();
+      a.style.setProperty("--tx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      a.style.setProperty("--ty", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    flow.addEventListener("pointerout", e => {
+      const a = e.target.closest("a");
+      if (a && !a.contains(e.relatedTarget)) { a.style.removeProperty("--tx"); a.style.removeProperty("--ty"); }
+    });
+    // à la souris, on attrape le carrousel et on le fait tourner
+    let tir = null;
+    flow.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest(".is-centre")) return;
+      tir = { x: e.clientX, left: flow.scrollLeft, bouge: false };
+    });
+    addEventListener("pointermove", e => {
+      if (!tir) return;
+      const dx = e.clientX - tir.x;
+      if (!tir.bouge && Math.abs(dx) > 6) { tir.bouge = true; flow.classList.add("dragging"); }
+      if (tir.bouge) flow.scrollLeft = tir.left - dx * 1.4;
+    });
+    addEventListener("pointerup", () => {
+      if (!tir) return;
+      const bouge = tir.bouge;
+      tir = null;
+      if (!bouge) return;
+      flow.classList.remove("dragging");
+      place();
+      aller(centre);
+      flow.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+    });
+    flow.addEventListener("dragstart", e => e.preventDefault());
+  }
+
   if (secLinks.length && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) secLinks.forEach(a => a.classList.toggle("on", a.dataset.sec === e.target.id));

@@ -90,5 +90,19 @@
       {"nom": "Etrian Odyssey II HD", "consoles": "PC, Switch", "francais": true, "fiche": "etrian-odyssey-2-hd-fr", "note": "Le deuxième jeu remis à jour."},
       {"nom": "Etrian Odyssey III HD", "consoles": "PC, Switch", "francais": true, "fiche": "etrian-odyssey-3-hd-fr", "note": "Le troisième jeu remis à jour."}
     ]
+  },
+  "smt-v": {
+    "fiches": ["shin-megami-tensei-v-fr", "shin-megami-tensei-v-vengeance-fr"],
+    "versions": [
+      {"nom": "Shin Megami Tensei V", "consoles": "Switch", "francais": true, "fiche": "shin-megami-tensei-v-fr", "note": "Le jeu d'origine, sorti en 2021."},
+      {"nom": "Shin Megami Tensei V: Vengeance", "consoles": "Switch, Switch 2, PS4, PS5, Xbox, PC", "francais": true, "fiche": "shin-megami-tensei-v-vengeance-fr", "note": "La version complète, sortie en 2024 : l'histoire d'origine, plus une seconde histoire au choix."}
+    ]
+  },
+  "trauma-center": {
+    "fiches": ["trauma-center-under-the-knife-ds-fr", "trauma-center-second-opinion-wii-fr"],
+    "versions": [
+      {"nom": "Trauma Center: Under the Knife", "consoles": "DS", "francais": true, "fiche": "trauma-center-under-the-knife-ds-fr", "note": "Le jeu d'origine, au stylet."},
+      {"nom": "Trauma Center: Second Opinion", "consoles": "Wii", "francais": true, "fiche": "trauma-center-second-opinion-wii-fr", "note": "Le remake sur Wii, à la Wiimote, avec un chapitre en plus."}
+    ]
   }
 }

@@ -61,7 +61,7 @@
   </script>
   <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.min.css?v=cdcceab9">
+  <link rel="stylesheet" href="site.min.css?v=1965d963">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -100,8 +100,12 @@
     </section>
     <section class="band" style="border-top:0;padding-top:40px">
       <div class="wrap"><h2 class="sr-only">Toutes les versions du site</h2><ol class="timeline">
+        <li id="v15-1">
+          <div class="when"><b>v15.1</b><time datetime="2026-12-12">12 déc. 2026</time><span class="by">Par chenetulipe</span><span class="latest">Version actuelle</span></div>
+          <div class="body"><h3>Les promos du moment et deux comparatifs de plus</h3><ul class="tags"><li>Nouvelles pages</li><li>Fiches</li><li>Catalogue</li></ul><ul><li><strong>Promos du moment :</strong> <a href="promos/">une nouvelle page</a> liste les jeux du catalogue en réduction aujourd'hui, avec l'ancien prix, le nouveau et le pourcentage, puis tous les jeux à leur meilleur prix. Le lien est en bas de chaque page et sous le tableau des prix des fiches.</li><li><strong>Prix barrés sur PlayStation :</strong> certaines promos PlayStation passaient pour des prix normaux (Shin Megami Tensei V: Vengeance à 17,99 € au lieu de 59,99 €). La réduction est maintenant détectée.</li><li><strong>Quelle version choisir :</strong> deux comparatifs de plus, Shin Megami Tensei V ou Vengeance, et Trauma Center sur DS ou Wii.</li><li><strong>Persona: Crime et Châtiment :</strong> la fiche du manga donne maintenant le bon auteur (Naotsugu Matsueda) et le bon résumé.</li></ul></div>
+        </li>
         <li id="v15">
-          <div class="when"><b>v15</b><time datetime="2026-12-11">11 déc. 2026</time><span class="by">Par chenetulipe</span><span class="latest">Version actuelle</span></div>
+          <div class="when"><b>v15</b><time datetime="2026-12-11">11 déc. 2026</time><span class="by">Par chenetulipe</span></div>
           <div class="body"><h3>Prix du jour, versions des jeux et patcher pour tous les jeux</h3><ul class="tags"><li>Fiches</li><li>Catalogue</li><li>Patcher</li><li>F.A.Q</li></ul><ul><li><strong>Prix du jour :</strong> les fiches des 20 jeux vendus en boutique affichent un petit tableau des prix sur Steam, PlayStation, Xbox et Switch. Une promo s&#x27;affiche en jaune, avec le pourcentage de réduction, et la boutique la moins chère en vert. Un robot relève les prix chaque matin et remet le site en ligne.</li><li><strong>Quelle version choisir :</strong> 17 fiches comparent les versions d&#x27;un jeu (consoles, et si elles sont en français) : Persona 1, 2, 3, 4, 5, Persona 4 Arena, Catherine, Nocturne, Raidou, Tokyo Mirage Sessions et Etrian Odyssey.</li><li><strong>Sans spoil :</strong> les textes de Persona 5 Royal et de Catherine: Full Body ne nomment plus les nouveaux personnages de ces versions.</li><li><strong>Je joue sur… :</strong> une rangée de boutons au-dessus du catalogue filtre les jeux par console : Switch, PS4 et PS5, PC, PSP…</li><li><strong>Recherche :</strong> la recherche accepte les fautes de frappe (« persna 5 ») et les surnoms courants : p4g, p3r, smt 3, tms, eo…</li><li><strong>Copier un titre :</strong> on peut de nouveau sélectionner et copier le titre d&#x27;une carte du catalogue : la sélection n&#x27;ouvre plus la fiche par erreur.</li><li><strong>Patcher pour tous les jeux :</strong> en plus de .xdelta et .ips, le patcher applique les patchs .bps, .ups, .ppf et .aps, pour n&#x27;importe quel jeu. Il vérifie le fichier de départ et prévient quand un fichier est trop gros pour un téléphone.</li><li><strong>F.A.Q :</strong> les questions en double ont été fusionnées : 75 réponses au lieu de 96. Les anciens liens mènent toujours à la bonne réponse. L&#x27;identifiant de la version américaine de Persona 2 est corrigé (ULUS-10584).</li><li><strong>Liens :</strong> le lien du patch de Persona Q mène à la nouvelle page de son traducteur. Deux liens PlayStation Store menaient au mauvais jeu (Persona 5 Strikers, Persona 4 Arena Ultimax) : corrigés.</li><li><strong>English :</strong> une page en anglais présente la traduction de Persona 2 et le patcher.</li><li><strong>Accueil et Google :</strong> nouveau titre et nouvelle description de l&#x27;accueil, plus proches de ce que les gens cherchent : traduction Persona en français, patchs FR et jeux Atlus.</li><li><strong>Coulisses :</strong> l&#x27;envoi des fichiers sur le serveur est plus sûr : un envoi raté ne retire plus de page du site, et il est relancé tout seul. Chaque lundi, un robot vérifie les liens vers les autres sites et ouvre une issue s&#x27;il en trouve un mort.</li></ul></div>
         </li>
         <li id="v14-6">
@@ -308,6 +312,7 @@
           <li><a href="patcher/">Patcher web (.xdelta, .ips)</a></li>
           <li><a href="./#universo">Universo Atlus FR</a></li>
           <li><a href="jeux/">Toutes les œuvres</a></li>
+          <li><a href="promos/">Promos du moment</a></li>
           <li><a href="videos.html">Vidéos</a></li>
           <li><a href="partenaires.html">Partenaires</a></li>
           <li><a href="kit-presse.html">Kit presse</a></li>
@@ -329,6 +334,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="pages.min.js?v=ba373037" defer></script>
+  <script src="pages.min.js?v=90501e89" defer></script>
 </body>
 </html>

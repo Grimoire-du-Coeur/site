@@ -426,7 +426,7 @@ const megatenData = [
     "subcategory": "Mangas & Comics Persona",
     "title": "Persona: Crime et Châtiment",
     "platform": "Manga",
-    "notes": "Dans la ville de Mikage-cho, les lycéens Kazumi et Naoya voient leurs démons intérieurs prendre forme après un rituel interdit. Un manga dessiné par Shiro Amano, publié en français par Delcourt. Persona France lui consacre un dossier complet.",
+    "notes": "Au lycée Seven Sisters de Sumaru City, Kazumi Kiba voit son ami d'enfance Rihito disparaître après la visite d'une étrange boutique de masques, puis le retrouve entouré de démons. Un manga de Naotsugu Matsueda, qui se passe quelques mois avant Persona 2: Eternal Punishment, publié en français par Delcourt. Persona France lui consacre un dossier complet.",
     "traduction": "Éditions Delcourt",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona:_Tsumi_to_Batsu",
     "links": "",
@@ -445,7 +445,7 @@ const megatenData = [
         "icon": "mangacollec"
       }
     ],
-    "developer": "Shiro Amano (Dessinateur)",
+    "developer": "Naotsugu Matsueda (Auteur)",
     "publisher": "Éditions Delcourt",
     "localization": "Éditions Delcourt"
   },

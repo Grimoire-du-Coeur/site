@@ -78,7 +78,12 @@ def playstation(url, titre):
     prix = (ld.get("offers") or {}).get("price")
     # prix de base de cette édition-là (pas d'une édition Deluxe)
     initial = None
-    for m in re.finditer(re.escape(ld.get("sku", "\0")), h):
+    # d'abord la paire « prix de base / prix réduit » dont le prix réduit est celui payé
+    for b, r in re.findall(r'"basePrice":"([^"]*)","discountedPrice":"([^"]*)"', h):
+        if prix is not None and nombre(r) == float(prix) and nombre(b):
+            initial = nombre(b)
+            break
+    for m in (() if initial else re.finditer(re.escape(ld.get("sku", "\0")), h)):
         b = re.search(r'"basePrice":"([^"]*)"', h[m.start():m.start() + 1500])
         if b:
             initial = nombre(b.group(1))

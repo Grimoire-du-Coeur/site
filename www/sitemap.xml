@@ -609,4 +609,9 @@
     <loc>https://personalegrimoireducoeur.fr/en/</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/promos/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
 </urlset>

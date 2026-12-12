@@ -299,25 +299,59 @@
     cats.forEach(c => obs.observe(c));
   }
 
-  // prix des fiches, relevés chaque matin par tools/prix.py sur quatre boutiques
+  // prix relevés chaque matin par tools/prix.py sur quatre boutiques (fiches et page des promos)
+  const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"] };
+  const val = p => p.gratuit ? 0 : parseFloat(String(p.prix).replace(/[^\d,.]/g, "").replace(",", "."));
+  const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  const shop = (root, k, p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16"><span class="shop-name">${NOMS[k][0]}</span></a>`;
+  const prixJson = root => fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null);
+
   const prixEl = $("[data-prix]");
   if (prixEl) {
     const root = document.documentElement.dataset.root || "../../";
-    const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"] };
-    const val = p => p.gratuit ? 0 : parseFloat(String(p.prix).replace(",", "."));
-    fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+    prixJson(root).then(d => {
       const j = d && d.jeux && d.jeux[prixEl.dataset.prix];
       if (!j) return;
       const rows = Object.keys(NOMS).filter(k => j[k]).map(k => [k, j[k]]);
       if (!rows.length) return;
       const min = Math.min(...rows.map(([, p]) => val(p))), max = Math.max(...rows.map(([, p]) => val(p)));
-      const quand = new Date(d.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
       const promo = rows.some(([, p]) => p.remise);
       prixEl.innerHTML = `<p class="wp-title">Prix du jour${promo ? " <span class=\"wp-flag\">Promo en cours</span>" : ""}</p><table class="wp-table"><tbody>` +
-        rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row"><a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</a></th>` +
+        rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row">${shop(root, k, p)}</th>` +
           `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>` : ""}</td></tr>`).join("") +
-        `</tbody></table><p class="wp-src">Relevé le ${quand}. Les prix peuvent changer dans la journée.</p>`;
+        `</tbody></table><p class="wp-src">Prix vérifiés chaque matin, dernier changement le ${jour(d.date)}. <a href="${root}promos/">Toutes les promos du moment</a></p>`;
       prixEl.hidden = false;
     }).catch(() => {});
+  }
+
+  // page des promos : les jeux en réduction, puis tous les jeux au meilleur prix
+  const promosEl = $("[data-promos]");
+  if (promosEl) {
+    const root = document.documentElement.dataset.root || "../";
+    const fiches = {};
+    (typeof megatenData !== "undefined" ? megatenData : []).forEach(e => { fiches[e.folder_name] = e; });
+    const esc = s => String(s ?? "").replace(/[&<>\x22\x27]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fiche = slug => `${root}jeux/${slug}/`;
+    prixJson(root).then(d => {
+      if (!d || !d.jeux) throw 0;
+      const jeux = Object.entries(d.jeux).filter(([slug]) => fiches[slug]).map(([slug, j]) => {
+        const rows = Object.keys(NOMS).filter(k => j[k]).map(k => [k, j[k]]);
+        return { slug, e: fiches[slug], rows, best: Math.max(0, ...rows.map(([, p]) => p.remise || 0)) };
+      }).filter(g => g.rows.length);
+      const enPromo = jeux.filter(g => g.best > 0).sort((a, b) => b.best - a.best || a.e.title.localeCompare(b.e.title, "fr"));
+      const cover = g => g.e.coverUrl ? `<img src="${root}${esc(g.e.coverUrl)}" alt="" width="100" height="150" loading="lazy" decoding="async">` : "";
+      promosEl.innerHTML = (enPromo.length
+        ? `<p class="promos-count">${enPromo.length === 1 ? "Un jeu en promo" : enPromo.length + " jeux en promo"}. Prix vérifiés chaque matin, dernier changement le ${jour(d.date)}.</p><ul class="promo-list">` + enPromo.map(g => `<li class="promo">` +
+            `<a class="promo-cover" href="${fiche(g.slug)}" tabindex="-1" aria-hidden="true">${cover(g)}</a><div class="promo-body"><h3><a href="${fiche(g.slug)}">${esc(g.e.title)}</a></h3><ul class="promo-shops">` +
+            g.rows.filter(([, p]) => p.remise).sort((a, b) => val(a[1]) - val(b[1])).map(([k, p]) => `<li>${shop(root, k, p)}<span class="promo-price">${p.initial ? `<s>${p.initial}</s> ` : ""}<b>${p.prix}</b></span><span class="wp-off">-${p.remise} %</span></li>`).join("") +
+            `</ul></div></li>`).join("") + `</ul>`
+        : `<p class="promos-none">Aucun jeu du catalogue n'est en promo en ce moment. Les promos reviennent souvent pendant les soldes Steam, PlayStation et Nintendo.</p>`);
+      const tous = $("[data-prix-tous]");
+      if (tous) tous.innerHTML = `<table class="wp-table promos-all"><thead><tr><th scope="col">Jeu</th><th scope="col">Meilleur prix</th><th scope="col">Boutique</th></tr></thead><tbody>` +
+        jeux.map(g => { const [k, p] = g.rows.slice().sort((a, b) => val(a[1]) - val(b[1]))[0]; return { g, k, p }; })
+          .sort((a, b) => a.g.e.title.localeCompare(b.g.e.title, "fr"))
+          .map(({ g, k, p }) => `<tr><th scope="row"><a href="${fiche(g.slug)}">${esc(g.e.title)}</a></th><td class="wp-now">${p.prix}${p.remise ? ` <span class="wp-off">-${p.remise} %</span>` : ""}</td><td>${shop(root, k, p)}</td></tr>`).join("") +
+        `</tbody></table>`;
+    }).catch(() => { promosEl.innerHTML = `<p class="promos-none">Les prix n'ont pas pu être chargés. Ils sont aussi sur la fiche de chaque jeu.</p>`; });
   }
 })();

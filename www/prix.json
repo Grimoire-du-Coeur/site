@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -204,8 +204,8 @@
    },
    "playstation": {
     "prix": "17,99 €",
-    "initial": null,
-    "remise": 0,
+    "initial": "59,99 €",
+    "remise": 70,
     "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000"
    },
    "switch": {

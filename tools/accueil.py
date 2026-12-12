@@ -8,6 +8,7 @@ est écrit dans la page par ce script.
 python tools/accueil.py          → met l'accueil à jour
 python tools/accueil.py --check  → échoue si l'accueil n'est plus à jour
 """
+import html
 import json
 import re
 import sys
@@ -21,11 +22,39 @@ CHECK = "--check" in sys.argv
 STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
 
 
-MUR = ["tokyo-mirage-sessions-fe-encore-fr", "etrian-odyssey-1-hd-fr", "catherine-full-body-fr", "soul-hackers-2-fr",
-       "persona-2-innocent-sin-psp-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "persona-4-golden-fr",
-       "persona-5-royal-fr",  # au centre au chargement
-       "persona-3-reload-fr", "metaphor-refantazio-fr", "shin-megami-tensei-v-vengeance-fr", "persona-5-tactica-fr",
-       "persona-5-scramble-the-phantom-strikers-fr", "raidou-remastered-the-mystery-of-the-soulless-army-fr", "persona-q2-new-cinema-labyrinth-fr"]
+# carrousel de l'accueil : tous les jeux du catalogue. Ceux-ci viennent en premier (le premier est au centre),
+# ceux de FIN juste à sa gauche ; les autres entre les deux, dans l'ordre du catalogue.
+DEBUT = ["persona-5-royal-fr", "persona-3-reload-fr", "metaphor-refantazio-fr", "shin-megami-tensei-v-vengeance-fr",
+         "persona-4-golden-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "persona-2-innocent-sin-psp-fr", "soul-hackers-2-fr"]
+FIN = ["raidou-remastered-the-mystery-of-the-soulless-army-fr", "persona-5-scramble-the-phantom-strikers-fr", "persona-5-tactica-fr",
+       "tokyo-mirage-sessions-fe-encore-fr", "etrian-odyssey-1-hd-fr", "catherine-full-body-fr", "persona-q2-new-cinema-labyrinth-fr"]
+FAMILLE_SMT = {"Shin Megami Tensei", "Devil Summoner", "Digital Devil Story", "Last Bible", "Majin Tensei"}
+LISIBLE = {"NS": "Switch", "NS2": "Switch 2", "XB1": "Xbox One", "XSX": "Xbox Series", "PSX": "PS1"}
+
+
+def famille(e):
+    return "persona" if e["series"] == "Persona" else "smt" if e["series"] in FAMILLE_SMT else "autres"
+
+
+def resume(t, n=150):
+    t = re.sub(r"\s+", " ", t).strip()
+    if len(t) <= n:
+        return t
+    return t[:n].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+
+
+def carte(e):
+    slug, esc = e["folder_name"], lambda t: html.escape(t, quote=True)
+    cls, nom = STATUT[e["status"]]
+    consoles = ", ".join(LISIBLE.get(c.strip(), c.strip()) for c in e["platform"].split(",") if c.strip())
+    hero = (WWW / "images/heroes" / f"{slug}.webp").exists()
+    return (f'<li data-serie="{famille(e)}" data-slug="{slug}" data-statut="{cls}" data-statut-nom="{nom}" data-consoles="{esc(consoles)}"'
+            + (' data-hero=""' if hero else "") + '>'
+            f'<div class="cf"><div class="cf-in">'
+            f'<a class="cf-front" href="jeux/{slug}/"><img src="{e["coverUrl"]}" alt="{esc(e["title"])}" width="200" height="300" loading="lazy" decoding="async"></a>'
+            f'<div class="cf-back"><p class="cf-t">{esc(e["title"])}</p><p class="cf-syn">{esc(resume(e["notes"]))}</p>'
+            f'<a class="cf-link" href="jeux/{slug}/" tabindex="-1">Voir la fiche</a></div>'
+            '</div></div></li>')
 
 
 def sid(nom):  # même règle que grimoire.js : « serie- » + nom sans accents ni signes
@@ -63,9 +92,11 @@ def main():
     items = "".join(f'<li><a href="jeux/#{sid(n)}">{n}<span class="n">{k}</span></a></li>' for n, k in ordre)
     s = re.sub(r'(<ul class="cat-series" data-accueil="series">).*?(</ul>)', lambda m: m.group(1) + items + m.group(2), s, flags=re.S)
 
-    # mur de jaquettes : des œuvres connues de chaque série, chacune vers sa page
-    mur = [m for m in MUR if m in par_slug]
-    lis = "".join(f'<li><a href="jeux/{m}/"><img src="{par_slug[m]["coverUrl"]}" alt="{par_slug[m]["title"].replace(chr(34), "&quot;")}" width="200" height="300" loading="lazy" decoding="async"></a></li>' for m in mur)
+    # carrousel : tous les jeux, ceux de DEBUT puis les autres, ceux de FIN pour finir (la boucle les met à gauche)
+    jeux = [e for e in data if re.match(r"Jeux|Spin-offs", e["subcategory"]) and e.get("coverUrl")]
+    rang = {sl: i for i, sl in enumerate(DEBUT)} | {sl: 1000 + i for i, sl in enumerate(FIN)}
+    jeux.sort(key=lambda e: rang.get(e["folder_name"], 500))
+    lis = "".join(carte(e) for e in jeux)
     s = re.sub(r'(<ul class="cat-wall" data-accueil="mur"[^>]*>).*?(</ul>)', lambda m: m.group(1) + lis + m.group(2), s, flags=re.S)
     s = re.sub(r'(<a [^>]*data-accueil="bouton-catalogue">)[^<]*', lambda m: m.group(1) + f"Ouvrir le catalogue ({len(data)} œuvres)", s)
 

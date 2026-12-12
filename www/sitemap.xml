@@ -614,4 +614,28 @@
     <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
   </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/consoles/switch/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/consoles/playstation/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/consoles/pc/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/consoles/xbox/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/consoles/psp/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/consoles/retro/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

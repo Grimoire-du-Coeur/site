@@ -117,6 +117,9 @@ Listes à filets (une ligne fine entre chaque élément) plutôt que des cartes 
 ### Catalogue (Universo Atlus)
 Grille de jaquettes 2:3 sous un grand bandeau par série, sur `/jeux/` seulement. L'accueil n'en montre qu'une entrée (recherche + liste des séries) : ses chiffres et statuts sont écrits par `tools/accueil.py`.
 
+### Pages par console
+`/consoles/<console>/`, écrites par `tools/consoles.py` depuis `data.js` : liste à filets (jaquette, titre, plateformes, statut, prix du jour de la boutique de la console). Les liens « par console » de l'accueil et de `/jeux/` sont remplis par le même script.
+
 ### Affiches (accueil)
 Nos traductions autres que Persona 2 : une rangée d'affiches en hauteur qu'on fait glisser, image recadrée en 4:5 dans `images/affiches/`.
 

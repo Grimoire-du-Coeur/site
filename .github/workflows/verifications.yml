@@ -30,6 +30,9 @@ jobs:
       - name: Même en-tête sur toutes les pages
         run: python tools/entete.py --check
 
+      - name: Pages par console à jour
+        run: python tools/consoles.py --check
+
       - name: Chiffres et statuts de l'accueil à jour
         run: python tools/accueil.py --check
 

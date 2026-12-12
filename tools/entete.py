@@ -36,7 +36,7 @@ BURGER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="cu
 
 def rubrique(rel):
     """rubrique du menu à marquer pour une page (chemin depuis www/)"""
-    if rel.startswith("jeux/"):
+    if rel.startswith(("jeux/", "consoles/")):
         return "catalogue"
     if rel.startswith(("p2is/", "p1/", "iqc-covers/")):
         return "traductions"

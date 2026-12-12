@@ -499,6 +499,19 @@
     }).catch(() => {});
   }
 
+  // pages par console : prix du jour du jeu sur la boutique de cette console
+  const consPrix = $$("[data-prix-store]");
+  if (consPrix.length) {
+    prixJson(document.documentElement.dataset.root || "../../").then(d => {
+      if (!d || !d.jeux) return;
+      consPrix.forEach(el => {
+        const p = d.jeux[el.dataset.prixOf] && d.jeux[el.dataset.prixOf][el.dataset.prixStore];
+        if (!p || !p.prix) return;
+        el.innerHTML = p.remise ? `<b>${p.prix}</b><span class="wp-off">-${p.remise} %</span>${p.initial ? `<s>${p.initial}</s>` : ""}` : (p.gratuit ? "Gratuit" : p.prix);
+      });
+    }).catch(() => {});
+  }
+
   // page des promos : seulement les jeux en réduction, avec le prix sur chaque boutique où il est vendu
   const promosEl = $("[data-promos]");
   if (promosEl) {

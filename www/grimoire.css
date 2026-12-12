@@ -836,3 +836,15 @@ input, textarea { caret-color: var(--heart); }
   @view-transition { navigation: none; }
 }
 .find-field input::-webkit-search-cancel-button, .cat-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+.cat-h { font: 700 16px/1.3 var(--ui); color: var(--white); margin: 34px 0 12px; }
+.cat .cons-nav { max-width: 920px; }
+.cat-h + .cat-series { margin-top: 0; }
+
+/* ---------- Accueil sur téléphone : une affiche, le titre posé sur l'illustration ---------- */
+@media (max-width: 760px) {
+  .hero-media img { aspect-ratio: auto; height: 56svh; min-height: 340px; max-height: 560px; }
+  .hero-media::after { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.7) 26%, rgba(0,0,0,.08) 58%, transparent 100%); }
+  .hero .wrap { margin-top: -170px; }
+  .hero h1 { font-size: clamp(58px, 17.5vw, 92px); line-height: .9; margin-bottom: 20px; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+}

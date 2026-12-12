@@ -61,7 +61,7 @@
   </script>
   <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.min.css?v=93811d76">
+  <link rel="stylesheet" href="site.min.css?v=87ec4523">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -97,8 +97,12 @@
     </section>
     <section class="band" style="border-top:0;padding-top:40px">
       <div class="wrap"><h2 class="sr-only">Toutes les versions du site</h2><ol class="timeline">
+        <li id="v16-1">
+          <div class="when"><b>v16.1</b><time datetime="2026-12-12">12 déc. 2026</time><span class="by">Par chenetulipe</span><span class="latest">Version actuelle</span></div>
+          <div class="body"><h3>Le catalogue s&#x27;ouvre sur un carrousel en 3D</h3><ul class="tags"><li>Accueil</li><li>Catalogue</li></ul><ul><li><strong>Carrousel de jaquettes :</strong> sur l&#x27;accueil, quinze jaquettes tournent en 3D autour de celle du centre, qui grandit et s&#x27;incline en suivant la souris. On le fait tourner au doigt, à la souris, aux flèches ou en cliquant sur une jaquette ; un clic sur celle du centre ouvre sa page.</li></ul></div>
+        </li>
         <li id="v16">
-          <div class="when"><b>v16</b><time datetime="2026-12-12">12 déc. 2026</time><span class="by">Par chenetulipe</span><span class="latest">Version actuelle</span></div>
+          <div class="when"><b>v16</b><time datetime="2026-12-12">12 déc. 2026</time><span class="by">Par chenetulipe</span></div>
           <div class="body"><h3>Persona 2 en v1.0, un menu clair et une recherche partout</h3><ul class="tags"><li>Persona 2</li><li>Navigation</li><li>Accueil</li><li>Mobile</li><li>Recherche</li><li>Nouvelles pages</li></ul><ul><li><strong>Persona 2 en v1.0 :</strong> la <a href="p2is/">page du patch</a>, ses <a href="p2is/patch-notes.html">notes de version</a>, la FAQ et la fiche du jeu annoncent la v1.0, jouable en français du début à la fin. Le site se met maintenant à jour tout seul à chaque nouvelle version : lien de téléchargement, taille, date, notes et bandeau de l&#x27;accueil.</li><li><strong>Nouveautés automatiques :</strong> le bandeau en haut de l&#x27;accueil affiche toujours la dernière version du patch, la dernière version du site et la plus grosse promo du moment, relevés quatre fois par jour.</li><li><strong>Jeux par console :</strong> six nouvelles pages répondent à « quels Persona et SMT en français sur ma console ? » : <a href="consoles/switch/">Switch</a>, <a href="consoles/playstation/">PS4 et PS5</a>, <a href="consoles/pc/">PC</a>, <a href="consoles/xbox/">Xbox</a>, <a href="consoles/psp/">PSP et Vita</a> et <a href="consoles/retro/">les anciennes consoles</a>. Officiels d&#x27;abord, fan-trads ensuite, avec le prix du jour sur la boutique de la console. On y accède depuis l&#x27;accueil et le catalogue.</li><li><strong>Menu :</strong> cinq entrées au lieu de neuf (Nos traductions, Catalogue, Promos, Patcher, FAQ), les mêmes sur toutes les pages, avec la rubrique en cours soulignée. Sur ordinateur, un menu « Plus » donne le Guide PPSSPP, les covers, les vidéos, les partenaires et ce changelog. Sur téléphone, le menu prend tout l&#x27;écran, en grosses lettres, avec le Guide PPSSPP, les covers, les vidéos et le Discord à portée de pouce.</li><li><strong>Recherche :</strong> le bouton loupe en haut de chaque page (ou la touche <kbd>/</kbd>) trouve un jeu, un manga ou un animé pendant qu&#x27;on tape, même avec un surnom comme « p5r » ou une faute de frappe, et ouvre directement sa page.</li><li><strong>Accueil :</strong> sur téléphone, l&#x27;illustration remplit l&#x27;écran comme une affiche et le titre se pose dessus. Persona 2 et Persona 1 gardent leur grand bloc ; les quatre autres traductions deviennent des affiches qu&#x27;on fait glisser au doigt ou à la souris, avec de nouvelles images pour Shin Megami Tensei II et Jack Bros. L&#x27;entrée du catalogue montre un mur de jaquettes et son grand bouton. Le catalogue complet a quitté l&#x27;accueil pour sa page <a href="jeux/">/jeux/</a> : à sa place, une recherche et la liste des séries. Les anciens liens vers le catalogue de l&#x27;accueil mènent automatiquement au bon endroit.</li><li><strong>Fin des promos :</strong> chaque promo indique jusqu&#x27;à quand elle dure, et prévient quand il ne reste que quelques jours, sur la <a href="promos/">page des promos</a>, les fiches et les pages par console.</li><li><strong>Plus léger :</strong> l&#x27;accueil ne télécharge plus le catalogue ni son script (près de 100 Ko de moins), les affiches ont des images recadrées pour le téléphone, et le fond de Persona 2 pèse 81 Ko au lieu de 122 sur mobile. Le style a été débarrassé de 80 règles qui ne servaient plus.</li><li><strong>Retouches :</strong> les grands titres du catalogue, des promos et de la page anglaise passent dans la police des titres, la page Vidéos a sa propre illustration, la page d&#x27;erreur renvoie vers le catalogue, et le bouton « Page complète » de la fiche du catalogue respire un peu plus. Les fichiers lus par les moteurs de recherche et les IA (plan du site, llms.txt) ont été remis à jour.</li></ul></div>
         </li>
         <li id="v15-1">
@@ -334,6 +338,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="pages.min.js?v=432faf8e" defer></script>
+  <script src="pages.min.js?v=32128060" defer></script>
 </body>
 </html>

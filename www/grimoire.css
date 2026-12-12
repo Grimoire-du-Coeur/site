@@ -871,13 +871,36 @@ input, textarea { caret-color: var(--heart); }
 }
 
 /* entrée du catalogue : un mur de jaquettes, puis le gros bouton */
-.cat-wall { list-style: none; margin: 34px 0 30px; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; max-width: 1100px; }
-.cat-wall a { display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--ink); box-shadow: 0 14px 30px rgba(0,0,0,.55); transition: transform .3s var(--ease); }
-.cat-wall li:nth-child(odd) a { transform: translateY(14px); }
-.cat-wall a:hover { transform: translateY(-6px); }
-.cat-wall img { width: 100%; height: 100%; object-fit: cover; }
 .cat-go { margin: 0 0 30px; }
 .cat-go .btn-heart { font-size: 17px; padding: 17px 30px; }
-@media (max-width: 900px) { .cat-wall { grid-template-columns: repeat(6, minmax(0, 1fr)); } .cat-wall li:nth-child(n+7) { display: none; } }
 @media (max-width: 760px) { .cat-go .btn-heart { width: 100%; justify-content: center; } }
-@media (prefers-reduced-motion: reduce) { .cat-wall a { transition: none; } }
+
+/* le mur de jaquettes : un carrousel en 3D. Celle du centre est grande et s'incline sous la souris,
+   les autres pivotent sur les côtés. pages.js donne à chaque jaquette sa place (--d de -1 à 1, --a sa distance). */
+.cat-flow { position: relative; margin: 18px 0 26px; --cw: 200px; }
+.cat-flow::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); background: radial-gradient(ellipse 55% 62% at 50% 42%, rgba(0,0,0,.82), transparent 78%); pointer-events: none; }
+.cat-wall { position: relative; list-style: none; margin: 0 calc(50% - 50vw); padding: 46px calc(50vw - var(--cw) * .22) 70px; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; perspective: 1200px; outline: none; }
+.cat-wall::-webkit-scrollbar { display: none; }
+.cat-wall li { flex: 0 0 var(--cw); margin: 0 calc(var(--cw) * -.28); scroll-snap-align: center; transform-style: preserve-3d; }
+.cat-wall a { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 3px; background: var(--ink); box-shadow: 0 22px 44px rgba(0,0,0,.7);
+  transform: translateX(calc(var(--d, 0) * 64px)) rotateY(calc(var(--d, 0) * -50deg)) scale(calc(1.16 - var(--a, 0) * .1)) rotateX(calc(var(--ty, 0) * -16deg)) rotateY(calc(var(--tx, 0) * 20deg)) scale(var(--zoom, 1)); transition: box-shadow .35s var(--ease);
+  -webkit-box-reflect: below 8px linear-gradient(transparent 72%, rgba(255,255,255,.16)); }
+.cat-wall img { width: 100%; height: 100%; object-fit: cover; }
+.cat-wall a::before { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--a, 0) * .2); pointer-events: none; z-index: 1; }
+.cat-wall a::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at calc(50% + var(--tx, 0) * 100%) calc(50% + var(--ty, 0) * 100%), rgba(255,255,255,.32), transparent 55%); }
+.cat-wall li.is-centre a { cursor: pointer; }
+.cat-wall li.is-centre a:hover, .cat-wall li.is-centre a:focus-visible { --zoom: 1.1; box-shadow: 0 34px 70px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.18); transition: transform .12s linear, box-shadow .35s var(--ease); }
+.cat-wall li.is-centre a:hover::after { opacity: 1; }
+.cat-wall.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.cat-wall.dragging a { pointer-events: none; }
+.cat-cap { min-height: 1.6em; margin: -30px 0 0; text-align: center; font-family: var(--display); font-weight: 900; font-size: 21px; color: var(--white); }
+.cat-flow-btn { position: absolute; top: calc(46px + var(--cw) * .75); z-index: 200; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: rgba(0,0,0,.55); color: var(--white); cursor: pointer; transition: background .2s, border-color .2s; }
+.cat-flow-btn:hover { background: rgba(0,0,0,.85); border-color: var(--white); }
+.cat-flow-btn[data-flow="-1"] { left: 0; }
+.cat-flow-btn[data-flow="1"] { right: 0; }
+@media (hover: hover) and (pointer: fine) { .cat-wall { cursor: grab; } }
+@media (max-width: 760px) { .cat-flow { --cw: 150px; } .cat-flow-btn { display: none; } .cat-cap { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) {
+  .cat-wall a { transition: none; transform: scale(calc(1.16 - var(--a, 0) * .1)); }
+}

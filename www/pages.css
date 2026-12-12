@@ -547,3 +547,9 @@ a.entry:hover .t { text-decoration: underline; }
   .cons-price { grid-column: 2; text-align: left; }
   .cons-price s { display: inline; margin-left: 8px; }
 }
+
+/* fin d'une promo, quand la boutique la donne */
+.promo-end { display: block; margin-top: 3px; color: var(--dim); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.promo-end.soon { color: var(--s-wip); font-weight: 700; }
+.promo-shops .promo-end { grid-column: 1 / -1; margin-top: -4px; text-align: right; }
+.wp-table .promo-end { text-align: right; }

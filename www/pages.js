@@ -39,6 +39,14 @@
     nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
     addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); } });
     matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+    // ordinateur : le menu « Plus » (guide, vidéos, partenaires, changelog…)
+    const more = $(".nav-more"), plus = $("#navPlus");
+    if (more && plus) {
+      const setPlus = open => { plus.classList.toggle("open", open); more.setAttribute("aria-expanded", open); };
+      more.addEventListener("click", e => { e.stopPropagation(); setPlus(!plus.classList.contains("open")); });
+      document.addEventListener("click", e => { if (!e.target.closest("#navPlus")) setPlus(false); });
+      addEventListener("keydown", e => { if (e.key === "Escape" && plus.classList.contains("open")) { setPlus(false); more.focus(); } });
+    }
   }
 
   /* recherche, sur toutes les pages : le bouton loupe de l'en-tête, la touche « / » ou Ctrl+K.
@@ -175,6 +183,32 @@
     };
     btns.forEach(b => b.addEventListener("click", () => projs.scrollBy({ left: step() * Number(b.dataset.projs), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
     projs.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    // à la souris : on attrape la rangée et on la fait glisser (au doigt, le navigateur le fait déjà)
+    let drag = null;
+    projs.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, left: projs.scrollLeft, moved: false };
+    });
+    addEventListener("pointermove", e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; projs.classList.add("dragging"); }
+      if (drag.moved) projs.scrollLeft = drag.left - dx;
+    });
+    addEventListener("pointerup", () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      // on se recale sur l'affiche la plus proche, puis le défilement aimanté reprend
+      const step = projs.firstElementChild.getBoundingClientRect().width + 16;
+      const left = Math.round(projs.scrollLeft / step) * step;
+      projs.classList.remove("dragging");
+      projs.scrollTo({ left, behavior: "smooth" });
+      // le clic qui suit un glissé n'ouvre pas la fiche
+      projs.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+    });
+    projs.addEventListener("dragstart", e => e.preventDefault());
     addEventListener("resize", sync);
     sync();
   }
@@ -479,6 +513,14 @@
     return t.toLocaleDateString("fr-FR", { ...o, day: "numeric", month: "long" }) + " à " + t.toLocaleString("fr-FR", { ...o, hour: "numeric", hour12: false }).replace(/\D/g, "") + " h";
   };
   const shop = (root, k, p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16"><span class="shop-name">${NOMS[k][0]}</span></a>`;
+  const finPromo = p => {
+    if (!p || !p.remise || !p.fin) return "";
+    const t = new Date(new Date(p.fin).getTime() - 3 * 3600e3), jours = Math.ceil((t - Date.now()) / 864e5);
+    if (jours < 0) return "";
+    const date = t.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long" });
+    return jours <= 0 ? "dernier jour" : jours <= 3 ? `jusqu'au ${date}, plus que ${jours} jour${jours > 1 ? "s" : ""}` : `jusqu'au ${date}`;
+  };
+  const finTag = p => { const f = finPromo(p); return f ? `<span class="promo-end${/plus que|dernier/.test(f) ? " soon" : ""}">${f}</span>` : ""; };
   const prixJson = root => fetch(root + "prix.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null);
 
   const prixEl = $("[data-prix]");
@@ -493,7 +535,7 @@
       const promo = rows.some(([, p]) => p.remise);
       prixEl.innerHTML = `<p class="wp-title">Prix du jour${promo ? " <span class=\"wp-flag\">Promo en cours</span>" : ""}</p><table class="wp-table"><tbody>` +
         rows.map(([k, p]) => `<tr${val(p) === min && min < max ? ' class="wp-best"' : ""}><th scope="row">${shop(root, k, p)}</th>` +
-          `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>` : ""}</td></tr>`).join("") +
+          `<td class="wp-now">${p.gratuit ? "Gratuit" : p.prix}</td><td>${p.remise ? `<span class="wp-off">-${p.remise} %</span>${finTag(p)}` : ""}</td></tr>`).join("") +
         `</tbody></table><p class="wp-src">Prix vérifiés quatre fois par jour, dernier changement le ${quandMaj(d)}. <a href="${root}promos/">Toutes les promos du moment</a></p>`;
       prixEl.hidden = false;
     }).catch(() => {});
@@ -507,7 +549,7 @@
       consPrix.forEach(el => {
         const p = d.jeux[el.dataset.prixOf] && d.jeux[el.dataset.prixOf][el.dataset.prixStore];
         if (!p || !p.prix) return;
-        el.innerHTML = p.remise ? `<b>${p.prix}</b><span class="wp-off">-${p.remise} %</span>${p.initial ? `<s>${p.initial}</s>` : ""}` : (p.gratuit ? "Gratuit" : p.prix);
+        el.innerHTML = p.remise ? `<b>${p.prix}</b><span class="wp-off">-${p.remise} %</span>${p.initial ? `<s>${p.initial}</s>` : ""}${finTag(p)}` : (p.gratuit ? "Gratuit" : p.prix);
       });
     }).catch(() => {});
   }
@@ -534,7 +576,7 @@
       const shops = Object.keys(NOMS).filter(k => jeux.some(g => g.rows.some(([b, p]) => b === k && p.remise)));
       const cover = g => g.e.coverUrl ? `<img src="${root}${esc(g.e.coverUrl)}" alt="" width="100" height="150" loading="lazy" decoding="async">` : "";
       const ligne = (k, p) => `<li${p.remise ? ' class="is-off"' : ""}>${shop(root, k, p)}` +
-        (p.remise ? `<span class="promo-price"><b>${p.prix}</b>${p.initial ? `<s>${p.initial}</s>` : ""}</span><span class="wp-off">-${p.remise} %</span>`
+        (p.remise ? `<span class="promo-price"><b>${p.prix}</b>${p.initial ? `<s>${p.initial}</s>` : ""}</span><span class="wp-off">-${p.remise} %</span>${finTag(p)}`
                   : `<span class="promo-price">${p.prix}</span><span class="promo-normal">prix normal</span>`) + `</li>`;
       promosEl.innerHTML = `<p class="promos-count">${quand}</p>` +
         (shops.length > 1 ? `<div class="plays-list promos-filter" role="group" aria-label="Promos sur"><button type="button" aria-pressed="true" data-shop="">Toutes les boutiques</button>` +

@@ -18,14 +18,15 @@ MENU = [
     ("Catalogue", "jeux/", "catalogue"),
     ("Promos", "promos/", "promos"),
     ("Patcher", "patcher/", "patcher"),
-    ("Aide", "faq.html", "aide"),
+    ("FAQ", "faq.html", "aide"),
 ]
-# liens de plus, seulement dans le menu ouvert sur téléphone
+# liens de plus : sous les rubriques sur téléphone, dans le menu « Plus » sur ordinateur
 PLUS = [
     ("Guide PPSSPP", "guide-ppsspp/"),
     ("Covers FR dans Persona", "iqc-covers/"),
     ("Vidéos", "videos.html"),
     ("Partenaires", "partenaires.html"),
+    ("Jeux par console", "consoles/switch/"),
     ("Changelog", "changelog.html"),
 ]
 
@@ -67,7 +68,8 @@ def entete(rel, logo, nl):
             href = r + chemin
         cur = ' aria-current="page"' if cle == on else ""
         lignes.append(f'      <a class="nav-main" href="{href}" data-sec="{cle}"{cur}>{nom}</a>')
-    lignes.append('      <div class="nav-plus">' + "".join(f'<a href="{r}{c}">{n}</a>' for n, c in PLUS) +
+    lignes.append('      <button class="nav-more" type="button" aria-expanded="false" aria-controls="navPlus">Plus<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>')
+    lignes.append('      <div class="nav-plus" id="navPlus">' + "".join(f'<a href="{r}{c}">{n}</a>' for n, c in PLUS) +
                   '<a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>')
     lignes += [
         f'      <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">{DISCORD} Rejoindre le Discord</a>',

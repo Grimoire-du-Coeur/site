@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "maj": "2026-12-12T13:22Z",
+ "maj": "2026-12-12T17:46Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -65,7 +65,8 @@
     "prix": "17,99 €",
     "initial": "59,99 €",
     "remise": 70,
-    "url": "https://store.playstation.com/fr-fr/concept/10002771"
+    "url": "https://store.playstation.com/fr-fr/concept/10002771",
+    "fin": "2026-12-21T23:59:00Z"
    },
    "xbox": {
     "prix": "59,99 €",
@@ -91,7 +92,8 @@
     "prix": "20,99 €",
     "initial": "59,99 €",
     "remise": 65,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA10873_00-APPLICATION00000"
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA10873_00-APPLICATION00000",
+    "fin": "2026-12-14T23:59:00Z"
    },
    "xbox": {
     "prix": "59,99 €",
@@ -131,7 +133,8 @@
     "prix": "17,99 €",
     "initial": "59,99 €",
     "remise": 70,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA16196_00-P5TPS5EU00000000"
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA16196_00-P5TPS5EU00000000",
+    "fin": "2026-12-21T23:59:00Z"
    },
    "xbox": {
     "prix": "59,99 €",
@@ -213,7 +216,8 @@
     "prix": "17,99 €",
     "initial": "59,99 €",
     "remise": 70,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000"
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000",
+    "fin": "2026-12-21T23:59:00Z"
    },
    "xbox": {
     "prix": "59,99 €",

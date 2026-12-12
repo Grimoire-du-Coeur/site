@@ -74,7 +74,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=3664e502">
+  <link rel="stylesheet" href="../site.min.css?v=93811d76">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -86,8 +86,9 @@
         <a class="nav-main" href="../jeux/" data-sec="catalogue">Catalogue</a>
         <a class="nav-main" href="../promos/" data-sec="promos">Promos</a>
         <a class="nav-main" href="../patcher/" data-sec="patcher">Patcher</a>
-        <a class="nav-main" href="../faq.html" data-sec="aide">Aide</a>
-        <div class="nav-plus"><a href="../guide-ppsspp/">Guide PPSSPP</a><a href="../iqc-covers/">Covers FR dans Persona</a><a href="../videos.html">Vidéos</a><a href="../partenaires.html">Partenaires</a><a href="../changelog.html">Changelog</a><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <a class="nav-main" href="../faq.html" data-sec="aide">FAQ</a>
+        <button class="nav-more" type="button" aria-expanded="false" aria-controls="navPlus">Plus<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-plus" id="navPlus"><a href="../guide-ppsspp/">Guide PPSSPP</a><a href="../iqc-covers/">Covers FR dans Persona</a><a href="../videos.html">Vidéos</a><a href="../partenaires.html">Partenaires</a><a href="../consoles/switch/">Jeux par console</a><a href="../changelog.html">Changelog</a><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre le Discord</a>
       </nav>
       <button class="nav-search" type="button" data-search="../data.min.js?v=7d2a7ba8" aria-label="Chercher un jeu, un manga, un animé"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Chercher un jeu</span><kbd>/</kbd></button>
@@ -102,7 +103,7 @@
       <div class="wrap">
         <div>
           <h1>Notes <br>de version</h1>
-          <p class="lead">Dernière version : <span data-release="version">v0.3.4 bêta</span>. Chaque version publiée du patch, de la première bêta jouable de juillet 2026 à la v0.3.4 bêta, avec ce qu'elle corrige. Les notes viennent directement des versions publiées sur GitHub.</p>
+          <p class="lead">Dernière version : <span data-release="version">v1.0</span>. Chaque version publiée du patch, de la première bêta jouable de juillet 2026 à la v1.0, avec ce qu'elle corrige. Les notes viennent directement des versions publiées sur GitHub.</p>
           
         </div>
       </div>
@@ -110,8 +111,41 @@
     <section class="band" style="border-top:0;padding-top:40px">
       <div class="wrap">
         <h2 class="sr-only">Toutes les versions du patch</h2><ol class="timeline" data-releases>
+        <li id="v1-0">
+          <div class="when"><b>v1.0</b><time datetime="2026-12-12">12 décembre 2026</time><span class="latest">Dernière version</span></div>
+          <div class="body">
+            <h3>Profils, écran du nom, chargements &amp; avertissement en français</h3>
+            <p><strong>La V1 est là !</strong> Après de longs mois de bêta, Persona 2 : Innocent Sin est maintenant <strong>jouable en français du début à la fin</strong>. Cette version reprend tout le travail des bêtas et corrige les derniers textes et images restés en anglais repérés pendant une partie complète de test.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS-HD-FR-v1.0.zip">P2IS-HD-FR-v1.0.zip</a>, <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS_FR_v1.0.xdelta">P2IS_FR_v1.0.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p><strong>La V1 est là !</strong> Après de longs mois de bêta, Persona 2 : Innocent Sin est maintenant <strong>jouable en français du début à la fin</strong>. Cette version reprend tout le travail des bêtas et corrige les derniers textes et images restés en anglais repérés pendant une partie complète de test.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_v1.0.xdelta</code></strong> – Patch à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><strong><code>P2IS-HD-FR-v1.0.zip</code></strong> – Pack HD FR pour PPSSPP, mis à jour pour la V1 (optionnel).</li></ul>
+<h4>Nouveautés de la v1.0</h4>
+<h4>1. Des textes encore en anglais, traduits</h4>
+<ul><li><strong>Les profils de personnages</strong> : deux fiches de présentation qui s'affichent à la première rencontre étaient restées en anglais. Elles sont traduites.</li><li><strong>L'écran de saisie du nom</strong> : le <em>Yes / No</em> de « Confirmer ces noms? » devient <em>Oui / Non</em>.</li><li><strong>Le menu Config</strong> : des descriptions d'options étaient en anglais ou coupées (<em>« Ajuster volume mu »</em>...). Elles sont réécrites pour tenir en entier (<em>Volume musique, Style musical, Difficulté des combats...</em>).</li></ul>
+<h4>2. Des images encore en anglais, traduites</h4>
+<ul><li><strong>L'avertissement du démarrage</strong> (le texte sur fond rouge avant l'écran-titre) est en français.</li><li><strong>Les écrans de chargement</strong> affichent <em>CHARGEMENT</em> au lieu de <em>LOADING</em>.</li><li>Comme les autres images traduites, elles sont directement dans l'ISO : <strong>sur vraie PSP comme sur émulateur</strong>, avec ou sans Pack HD.</li></ul>
+<h4>3. Pack HD v1.0</h4>
+<ul><li>Le Pack HD reconnaît le nouvel avertissement français et l'affiche en haute définition.</li><li>Il reste <strong>optionnel</strong> et ne sert que sur PPSSPP.</li></ul>
+<h4>4. Outils du projet</h4>
+<ul><li>Les ateliers du dépôt (textes, images, audio et un nouvel <strong>atelier vidéo</strong>) ont été remis d'aplomb : n'importe qui peut maintenant <strong>refaire l'ISO française complète</strong> à partir du dépôt, images et cinématique sous-titrée comprises.</li></ul>
+<p><em>Tous les correctifs des bêtas sont inclus (cinématique sous-titrée, descriptions des démons, plantage au Ramen Shiraishi...).</em></p>
+<h4>Problèmes connus</h4>
+<ul><li><strong>Climax Theater (mode Quête)</strong> : toujours en anglais. Il sera traduit plus tard, avec les quêtes DLC.</li><li><strong>Le poème de la cinématique de l'écran-titre</strong> et le générique de l'ouverture sont encore en anglais.</li><li><strong>Quelques équipements</strong> portent le même nom (plusieurs « Chapeau » différents).</li><li><strong>Conversations avec les démons (<code>TM_EVE</code>)</strong> : une quinzaine de réponses restent en anglais.</li><li><strong>Ne lancez pas « Données inst. » (Install Data)</strong> sur l'ISO patchée : le jeu repasserait en anglais.</li></ul>
+<h4>« La ROM ne se lance pas » / « ISO corrompu » ?</h4>
+<p>Le patch a presque toujours été appliqué sur la mauvaise ISO, ou il a été interrompu :</p>
+<ul><li>Votre ISO d'origine doit être l'européenne <strong>non modifiée</strong> : <code>ULES01557</code>, <strong>1 131 184 128 octets</strong>, CRC32 <strong><code>1B2E13FF</code></strong>.</li><li>Le fichier patché doit faire <strong>exactement 1 134 483 456 octets</strong> (CRC32 <code>72DF3E22</code>). S'il est plus petit, refaites le patch, de préférence sur PC.</li><li>Une ISO américaine (<code>ULUS10584</code>), un <code>.cso</code> ou une ISO déjà patchée ne fonctionneront pas : repartez toujours de l'ISO originale.</li></ul>
+<h4>Remerciements</h4>
+<ul><li>Un grand merci à toute la commu du Discord pour vos parties, vos captures et vos retours tout au long des bêtas : cette V1, c'est aussi la vôtre !</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v1.0.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Jouer) :</strong> l'ISO patchée se joue telle quelle sur PPSSPP, PSP et PS Vita : les accents sont dans le jeu. Un caractère japonais à la place d'une lettre accentuée est un bug, signalez-le.</li><li><strong>Étape 3 (Pack HD - Optionnel pour PPSSPP) :</strong></li></ul>
+<p>1. Téléchargez le pack HD anglais de <strong>Karasu</strong> sur GameBanana (version <code>ULUS10584</code>) et renommez son dossier <code>ULUS10584</code> en <code>ULES01557</code>. 2. Placez-le dans <code>PSP/TEXTURES/</code> de PPSSPP. 3. Décompressez <code>P2IS-HD-FR-v1.0.zip</code> au même endroit et <strong>remplacez les fichiers</strong> (images françaises + <code>textures.ini</code>). 4. Activez l'option <em>"Remplacer les textures"</em> dans les paramètres graphiques de PPSSPP.</p>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez un plantage, une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
         <li id="v0-3-4-beta">
-          <div class="when"><b>v0.3.4 bêta</b><time datetime="2026-12-05">5 décembre 2026</time><span class="latest">Dernière version</span></div>
+          <div class="when"><b>v0.3.4 bêta</b><time datetime="2026-12-05">5 décembre 2026</time></div>
           <div class="body">
             <h3>Cinématique sous-titrée &amp; descriptions des démons</h3>
             <p>Nouvelle version ! Cette <strong>0.3.4-beta</strong> sous-titre en français <strong>la seule cinématique doublée du jeu</strong>, et termine la traduction de <strong>75 descriptions de démons et de Personae</strong> qui étaient restées à moitié en anglais.</p>
@@ -679,6 +713,6 @@ Si vous aviez rencontré des caractères étranges (comme des "È", des "C" tran
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=7e9d3306" defer></script>
+  <script src="../pages.min.js?v=432faf8e" defer></script>
 </body>
 </html>

@@ -21,6 +21,11 @@ CHECK = "--check" in sys.argv
 STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
 
 
+MUR = ["persona-3-reload-fr", "persona-5-royal-fr", "metaphor-refantazio-fr", "shin-megami-tensei-v-vengeance-fr",
+       "persona-4-golden-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "persona-2-innocent-sin-psp-fr", "soul-hackers-2-fr",
+       "catherine-full-body-fr", "persona-q2-new-cinema-labyrinth-fr", "etrian-odyssey-1-hd-fr", "tokyo-mirage-sessions-fe-encore-fr"]
+
+
 def sid(nom):  # même règle que grimoire.js : « serie- » + nom sans accents ni signes
     t = unicodedata.normalize("NFD", nom.lower())
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
@@ -56,7 +61,14 @@ def main():
     items = "".join(f'<li><a href="jeux/#{sid(n)}">{n}<span class="n">{k}</span></a></li>' for n, k in ordre)
     s = re.sub(r'(<ul class="cat-series" data-accueil="series">).*?(</ul>)', lambda m: m.group(1) + items + m.group(2), s, flags=re.S)
 
-    if s == raw:
+    # mur de jaquettes : des œuvres connues de chaque série, chacune vers sa page
+    mur = [m for m in MUR if m in par_slug]
+    lis = "".join(f'<li><a href="jeux/{m}/"><img src="{par_slug[m]["coverUrl"]}" alt="{par_slug[m]["title"].replace(chr(34), "&quot;")}" width="200" height="300" loading="lazy" decoding="async"></a></li>' for m in mur)
+    s = re.sub(r'(<ul class="cat-wall" data-accueil="mur"[^>]*>).*?(</ul>)', lambda m: m.group(1) + lis + m.group(2), s, flags=re.S)
+    s = re.sub(r'(<a [^>]*data-accueil="bouton-catalogue">)[^<]*', lambda m: m.group(1) + f"Ouvrir le catalogue ({len(data)} œuvres)", s)
+
+    sans_v = lambda t: re.sub(r"\?v=[0-9a-f]{8}", "", t)  # finition.py ajoute les empreintes après coup
+    if sans_v(s) == sans_v(raw):
         print("Accueil à jour.")
         return
     if CHECK:

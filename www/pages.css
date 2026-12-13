@@ -197,10 +197,14 @@
 .patcher-progress-bar-wrap { height: 6px; background: #1c1b20; overflow: hidden; }
 .patcher-progress-bar-fill { height: 100%; width: 0; background: var(--heart); transition: width .2s; }
 .patcher-progress-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--dim); font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.patcher-alert { display: none; gap: 14px; padding: 18px 20px; border-left: 3px solid var(--white); background: var(--ink); margin: 18px 0; }
-.patcher-alert.alert-success { border-left-color: #3ddc84; }
-.patcher-alert.alert-error { border-left-color: var(--heart); }
-.patcher-alert strong { display: block; color: var(--white); font: 900 20px/1.2 var(--display); margin-bottom: 4px; }
+.patcher-alert { display: none; gap: 14px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 4px; background: var(--ink); margin: 18px 0; }
+.patcher-alert.alert-success { border-color: #2c3b31; }
+.patcher-alert.alert-error { border-color: #5a1f2a; }
+.patcher-alert #patcherAlertTitle { display: block; color: var(--white); font: 900 22px/1.2 var(--display); margin-bottom: 10px; }
+.patcher-alert .pa-fichier { display: block; color: var(--white); font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.patcher-alert .pa-meta { display: block; color: var(--dim); font-size: 14.5px; margin-top: 2px; }
+.patcher-alert .pa-btn { margin-top: 16px; }
+.patcher-alert .pa-suite { display: block; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--text); font-size: 15px; line-height: 1.6; }
 .patcher-alert a { color: var(--white); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 700px) {

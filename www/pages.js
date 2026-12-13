@@ -912,6 +912,20 @@
       });
     }).catch(() => { promosEl.innerHTML = `<p class="promos-none">Les prix n'ont pas pu être chargés. Ils sont aussi sur la fiche de chaque jeu.</p>`; });
   }
+  /* pages de traduction : un lien du tuto éclaire la ligne du panneau des fichiers qui lui correspond */
+  $$("[data-vise]").forEach(a => {
+    const cible = document.getElementById(a.dataset.vise);
+    if (!cible) return;
+    const panneau = cible.closest(".fichiers");
+    a.addEventListener("mouseenter", () => cible.classList.add("vise"));
+    a.addEventListener("mouseleave", () => cible.classList.remove("vise"));
+    a.addEventListener("click", e => {
+      if (panneau && getComputedStyle(panneau).position === "sticky") {
+        e.preventDefault(); cible.focus({ preventScroll: true }); cible.classList.add("vise");
+        setTimeout(() => cible.classList.remove("vise"), 1200);
+      }
+    });
+  });
   /* Covers FR : carrousel des vidéos (flèches, glisser à la souris, clavier) */
   $$("[data-yt-car]").forEach(car => {
     const list = $(".yt-car-list", car), btns = $$(".yt-car-nav button", car), bar = $(".yt-car-bar span", car);

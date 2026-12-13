@@ -39,7 +39,7 @@
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../images/series/persona-2-boxart.webp?v=2250f6b3" as="image">
-  <link rel="stylesheet" href="../site.min.css?v=d48e4afe">
+  <link rel="stylesheet" href="../site.min.css?v=537a9195">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -60,77 +60,79 @@
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
-  <nav class="subnav" aria-label="Pages du patch Persona 2"><div class="wrap"><a href="./" aria-current="page">Le patch</a><a href="./#installer">Installer</a><a href="../guide-ppsspp/">PPSSPP</a><a href="../faq.html#persona-2">F.A.Q</a><a href="patch-notes.html">Notes de version</a></div></nav>
+  <nav class="subnav" aria-label="Pages du patch Persona 2"><div class="wrap"><a href="./" aria-current="page">Le patch</a><a href="#installer">Installer</a><a href="#captures">Captures</a><a href="../guide-ppsspp/">PPSSPP</a><a href="../faq.html#persona-2">F.A.Q</a><a href="patch-notes.html">Notes de version</a></div></nav>
   <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Persona 2: Innocent Sin</li></ol></div></nav>
   <main id="contenu">
-    <section class="page-hero tall" style="--pc:#ff4d64">
+    <section class="page-hero" style="--pc:#ff4d64">
       <img width="1920" height="1764" src="../images/series/persona-2-boxart.webp?v=2250f6b3" srcset="../images/series/m/persona-2-boxart-800.webp?v=3e1aa5c8 800w, ../images/series/persona-2-boxart.webp?v=2250f6b3 1920w" sizes="100vw" alt="" style="object-position:72% 30%" fetchpriority="high">
       <div class="wrap">
         <div>
           <h1>Persona 2: <br>Innocent Sin <br>en français</h1>
-          <p class="lead">Le patch de traduction française du jeu PSP. <strong>Tout le texte du jeu est traduit</strong> : scénario, menus, objets, combats, conversations avec les démons. La v1.0 est sortie : le jeu est jouable en français du début à la fin, et l'équipe corrige ce que les joueurs signalent.</p>
-          <div class="actions" id="telecharger">
-            <a class="btn btn-heart" data-release="link" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS_FR_v1.0.xdelta"><span>Télécharger le patch (<span data-release="size">32 Mo</span>)</span></a>
-            <a class="btn btn-line" href="../patcher/">Patcher mon ISO en ligne</a>
-            <a class="btn btn-line" href="#installer">Comment l'installer</a>
+          <p class="lead">Le patch de traduction française du jeu PSP : scénario, menus, objets, combats et conversations avec les démons. La v1.0 se joue en français du début à la fin.</p>
+          <div class="actions">
+            <a class="btn btn-heart" href="#installer">Installer le patch</a>
+            <a class="btn btn-line" href="#captures">Voir le jeu en français</a>
           </div>
-          <p class="facts"><span><b data-release="version">v1.0</b>sortie le <span data-release="date">12 décembre 2026</span></span><span><b>100 %</b>du texte traduit</span><span><b data-release="downloads">1 211</b>téléchargements</span><span><b>ULES01557</b>version européenne</span></p>
         </div>
       </div>
     </section>
 
-    <section class="band" id="installer">
+    <section class="kit" id="installer">
       <div class="wrap">
-        <div class="band-head">
+        <div>
           <h2>Installer le patch</h2>
-          <p>Quatre étapes, une dizaine de minutes. Le patch ne contient aucun fichier du jeu : il modifie votre propre copie, et rien n'est envoyé sur Internet.</p>
-        </div>
-        <div class="videos">
+          <p class="kit-intro">Une dizaine de minutes. Le patch modifie votre propre copie du jeu : il ne contient aucun fichier d'Atlus, et le patcher travaille dans votre navigateur, sans rien envoyer.</p>
+          <ol class="etapes">
+            <li>
+              <h3>Vérifiez votre jeu</h3>
+              <p>Il faut le jeu PSP <strong>européen</strong>, identifiant <code>ULES01557</code>, en <code>.iso</code> extrait de votre UMD. Les versions japonaise et américaine ne sont pas compatibles.</p>
+              <p>Pour lire l'identifiant, faites un clic droit sur la jaquette dans PPSSPP (appui long sur téléphone). Un fichier <code>.cso</code> doit d'abord être <a class="renvoi" href="../faq.html#q16">décompressé</a>.</p>
+            </li>
+            <li>
+              <h3>Patchez l'ISO</h3>
+              <p>Téléchargez <a class="renvoi" href="#f-patch" data-vise="f-patch">le patch</a>, puis ouvrez <a class="renvoi" href="#f-patcher" data-vise="f-patcher">le patcher</a> : déposez l'ISO dans la première case, le <code>.xdelta</code> dans la seconde. Il vous rend l'ISO en français, aussi sur téléphone.</p>
+              <figure><img src="../images/tutos/patcher.webp?v=318968b5" alt="Le patcher du site : une case pour le jeu, une case pour le patch" loading="lazy" width="754" height="314"><figcaption>Le patcher du site. Rien n'est envoyé sur Internet : tout se passe dans votre navigateur.</figcaption></figure>
+              <p>Gardez l'ISO d'origine de côté : les prochaines versions du patch s'appliqueront sur elle.</p>
+            </li>
+            <li>
+              <h3>Lancez le jeu dans PPSSPP</h3>
+              <p>Installez <a class="renvoi" href="#f-ppsspp" data-vise="f-ppsspp">PPSSPP</a>, gratuit sur PC, Mac, Android et iPhone, puis <em>Charger…</em> et choisissez l'ISO traduite. Sur une vraie PSP ou une PS Vita, l'ISO patchée marche aussi.</p>
+              <figure><img src="../images/guide-ppsspp/accueil.webp?v=0c0cf1c8" alt="Écran d'accueil de PPSSPP 2.0 : Charger, Récemment et Paramètres" loading="lazy" width="960" height="570"><figcaption>PPSSPP 2.0 : <em>Charger…</em> en haut à droite. Les réglages sont expliqués dans le <a href="../guide-ppsspp/">guide PPSSPP</a>.</figcaption></figure>
+            </li>
+            <li>
+              <h3>Ajoutez les textures HD <small>(facultatif)</small></h3>
+              <p>Copiez <a class="renvoi" href="#f-hd" data-vise="f-hd">le pack HD d'origine</a> dans <code>PSP/TEXTURES/ULES01557/</code>, puis <a class="renvoi" href="#f-hdfr" data-vise="f-hdfr">le pack FR</a> par-dessus en remplaçant les fichiers. Cochez ensuite <em>Remplacer les textures</em> dans Paramètres, Graphismes.</p>
+            </li>
+          </ol>
+          <div class="aide">
+            <h3>Ça bloque ?</h3>
+            <details><summary>Le patcher refuse le jeu et parle de « checksum »</summary><p>Ce n'est pas la version européenne, ou l'ISO a déjà été modifiée. Repartez d'une copie propre de votre UMD. <a href="../faq.html#q5">Plus de détails dans la FAQ</a>.</p></details>
+            <details><summary>Un caractère japonais à la place d'un accent</summary><p>C'est un bug du patch : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/issues/new/choose" target="_blank" rel="noopener noreferrer">signalez-le</a> avec une capture et l'endroit où vous étiez.</p></details>
+            <details><summary>Des textes repassent en anglais</summary><p>L'option <em>Install Data</em> du jeu recopie les fichiers d'origine. Désactivez-la, puis relancez le jeu.</p></details>
+            <details><summary>Autre chose</summary><p>Toutes les réponses sont dans <a href="../faq.html#persona-2">la FAQ de Persona 2</a>, et le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> répond vite.</p></details>
+          </div>
+          <div class="videos">
           <a href="https://youtu.be/_MAqA4xnxDQ" data-yt="_MAqA4xnxDQ" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/_MAqA4xnxDQ.webp?v=1783039d" alt="Tutoriel d'installation du patch FR Persona 2: Innocent Sin" loading="lazy" width="480" height="360"></div><span>Tutoriel d'installation en vidéo</span></a>
           <a href="https://youtu.be/rGHRMPw-bbo" data-yt="rGHRMPw-bbo" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="../images/videos/rGHRMPw-bbo.webp?v=ef67dd85" alt="Aperçu de Persona 2: Innocent Sin traduit en français" loading="lazy" width="480" height="360"></div><span>Aperçu du jeu en français</span></a>
         </div>
-        <ol class="steps steps-4">
-          <li>
-            <h3>Vérifier votre jeu</h3>
-            <p>Il faut la version <strong>européenne</strong> du jeu PSP, identifiant <code>ULES01557</code>, en <code>.iso</code> extraite de votre propre UMD. Un <code>.cso</code> doit d'abord être décompressé.</p>
-            <p>Pour lire l'identifiant : dans PPSSPP, clic droit sur la jaquette (appui long sur téléphone). Les versions japonaise et américaine ne marchent pas.</p>
-          </li>
-          <li>
-            <h3>Patcher</h3>
-            <p>Téléchargez le <code>.xdelta</code>, ouvrez le <a href="../patcher/">patcher en ligne</a>, déposez l'ISO et le patch : vous récupérez l'ISO en français. Ça marche aussi sur téléphone.</p>
-            <p><a class="btn btn-heart" data-release="link" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS_FR_v1.0.xdelta">Télécharger le .xdelta</a></p>
-            <p>Gardez l'ISO d'origine : les prochaines versions du patch s'appliqueront sur elle.</p>
-          </li>
-          <li>
-            <h3>Installer PPSSPP</h3>
-            <p>L'émulateur gratuit, sur <a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">ppsspp.org</a> pour PC et Mac, sur le Play Store ou l'App Store pour téléphone. Le <a href="../guide-ppsspp/">guide PPSSPP</a> détaille les réglages.</p>
-            <p>Vous avez une vraie PSP ou une PS Vita ? L'ISO patchée y marche aussi, passez à la suite.</p>
-          </li>
-          <li>
-            <h3>Jouer</h3>
-            <p>Dans PPSSPP, <em>Charger…</em> puis choisissez l'ISO traduite. Les accents et les menus en français sont déjà dans le jeu.</p>
-            <p>En bonus sur PPSSPP, un pack de textures HD rend l'interface plus nette :</p>
-            <ul>
-              <li>le pack de base <a href="https://gamebanana.com/mods/308752" target="_blank" rel="noopener noreferrer">HD UI for Persona 2</a> dans <code>TEXTURES/ULES01557/</code> ;</li>
-              <li>par-dessus, le <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS-HD-FR-v1.0.zip">pack de textures FR</a> du projet ;</li>
-              <li>puis cochez <em>Remplacer les textures</em> dans les réglages de PPSSPP.</li>
-            </ul>
-          </li>
-        </ol>
-        <p class="warn"><strong>Un caractère japonais à la place d'une lettre accentuée ?</strong> C'est un bug : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/issues/new/choose" target="_blank" rel="noopener noreferrer">signalez-le</a> avec une capture et l'endroit où vous étiez. Évitez aussi l'option <em>Install Data</em> du jeu, qui remet les fichiers d'origine en anglais.</p>
-        <div class="stuck">
-          <h3>Ça bloque ?</h3>
-          <ul>
-            <li><a href="../faq.html#q5">Le patcher refuse le jeu (« checksum »)</a></li>
-            <li><a href="../faq.html#q16">Mon jeu est en .cso</a></li>
-            <li><a href="../faq.html#q36">Des caractères japonais à la place des accents</a></li>
-            <li><a href="../faq.html#persona-2">Toutes les questions sur Persona 2</a></li>
-          </ul>
         </div>
+
+        <aside class="fichiers" id="telecharger" aria-label="Fichiers à télécharger">
+          <h3>Les fichiers</h3>
+          <p class="requis">Il vous faut aussi <b>votre ISO européenne</b> <code>ULES01557</code>.</p>
+          <a class="btn btn-heart" id="f-patch" data-release="link" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS_FR_v1.0.xdelta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>Télécharger le patch <span data-release="version">v1.0</span></span></a>
+          <span class="sous"><span data-release="size">32 Mo</span>, sorti le <span data-release="date">12 décembre 2026</span></span>
+          <ul>
+            <li><a id="f-patcher" href="../patcher/"><b><span class="etape-n">2.</span>Patcher en ligne</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg><small>Dans le navigateur, rien à installer</small></a></li>
+            <li><a id="f-ppsspp" href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer"><b><span class="etape-n">3.</span>PPSSPP</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>ppsspp.org, gratuit</small></a></li>
+            <li><a id="f-hd" href="https://gamebanana.com/mods/308752" target="_blank" rel="noopener noreferrer"><b><span class="etape-n">4.</span>Pack HD d'origine</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>GameBanana, par racawr</small></a></li>
+            <li><a id="f-hdfr" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS-HD-FR-v1.0.zip"><b><span class="etape-n">4.</span>Pack de textures FR</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><small>GitHub, 2,7 Mo</small></a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <section class="band">
+<section class="band">
       <div class="wrap story">
         <div>
           <div class="band-head" style="grid-template-columns:1fr;margin-bottom:24px"><h2>Sumaru City</h2></div>
@@ -146,7 +148,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2>En jeu</h2>
-          <p>Captures du patch sur PPSSPP. Cliquez pour agrandir, puis passez de l'une à l'autre avec les flèches ou en glissant le doigt.</p>
+          <p>Captures du patch sur PPSSPP. Cliquez pour agrandir, puis passez de l'une à l'autre avec les flèches.</p>
         </div>
         <div class="gallery" data-lb-actions="&lt;a class=&quot;btn btn-heart&quot; href=&quot;#telecharger&quot;&gt;Télécharger le patch&lt;/a&gt;&lt;a class=&quot;btn btn-line&quot; href=&quot;#installer&quot;&gt;Comment l&#x27;installer&lt;/a&gt;">
           <a href="../images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp?v=047e7f7b" data-lb="p2"><img src="../images/captures/mini/persona-2-innocent-sin-fr-02-ecran-titre.webp?v=b721f9bb" alt="Écran titre de Persona 2: Innocent Sin en français" loading="lazy" decoding="async" width="960" height="539"></a>
@@ -169,14 +171,12 @@
       </div>
     </section>
 
-    <section class="band" id="avancement">
+    <section class="band" id="versions">
       <div class="wrap">
         <div class="band-head">
-          <h2>Où en est le patch</h2>
-          <p>La traduction est terminée et la v1.0 est sortie. Tout ce qui reste en anglais, qui dépasse d'une boîte ou qui sonne faux peut encore être signalé.</p>
+          <h2>Versions</h2>
+          <p>Un texte resté en anglais, qui déborde ou qui sonne faux ? Signalez-le, il sera corrigé dans la version suivante.</p>
         </div>
-        <div class="live-progress" data-suivi="Grimoire-du-Coeur/P2-IS-FR-PSP" data-kind="svg"><ul><li><span class="lp-name">Scripts d&#x27;évènement</span><span class="lp-bar"><i style="width:100.0%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">11 466 entrées</span></li><li><span class="lp-name">Menus &amp; système</span><span class="lp-bar"><i style="width:99.9%"></i></span><span class="lp-pct">99,9 %</span><span class="lp-n">6 570 entrées</span></li><li><span class="lp-name">Dialogues de carte</span><span class="lp-bar"><i style="width:100.0%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">1 511 entrées</span></li><li><span class="lp-name">Cinématiques</span><span class="lp-bar"><i style="width:100.0%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">127 entrées</span></li><li><span class="lp-name">Répliques de combat</span><span class="lp-bar"><i style="width:100.0%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">65 entrées</span></li><li><span class="lp-name">Boutique de CD</span><span class="lp-bar"><i style="width:100.0%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">29 entrées</span></li></ul><p class="lp-total">Total : <b>99,9 %</b>, 19 768 / 19 772 entrées</p><p class="lp-src">Mis à jour automatiquement depuis <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP" target="_blank" rel="noopener noreferrer">le dépôt du projet</a>.</p></div>
-        <p class="lp-releases"><b>19</b> versions publiées depuis juillet 2026.</p>
         <ol class="releases">
           <li><time datetime="2026-12-12">12 décembre 2026</time><a href="patch-notes.html#v1-0">v1.0</a><p>Profils, écran du nom, chargements &amp; avertissement en français</p></li>
           <li><time datetime="2026-12-05">5 décembre 2026</time><a href="patch-notes.html#v0-3-4-beta">v0.3.4 bêta</a><p>Cinématique sous-titrée &amp; descriptions des démons</p></li>
@@ -184,8 +184,9 @@
           <li><time datetime="2026-11-26">26 novembre 2026</time><a href="patch-notes.html#v0-3-2-beta">v0.3.2 bêta</a><p>Correctifs des plantages, PC de Baofu, Contacts &amp; répliques coupées</p></li>
         </ol>
         <div class="actions">
-          <a class="btn btn-heart" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/issues/new/choose" target="_blank" rel="noopener noreferrer">Signaler une erreur de traduction</a>
           <a class="btn btn-line" href="patch-notes.html">Toutes les notes de version</a>
+          <a class="btn btn-line" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/issues/new/choose" target="_blank" rel="noopener noreferrer">Signaler une erreur</a>
+          <a class="btn btn-line" href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP" target="_blank" rel="noopener noreferrer">Le projet sur GitHub</a>
         </div>
       </div>
     </section>
@@ -194,13 +195,13 @@
       <div class="wrap">
         <div class="band-head">
           <h2>L'équipe</h2>
-          <p>Trois personnes au cœur du projet, et 26 autres contributeurs sur GitHub pour la traduction, la relecture et les tests.</p>
+          <p>chenetulipe, Hamza et Garloulou, avec 26 autres personnes sur GitHub pour la traduction, la relecture et les tests.</p>
         </div>
         <div class="people">
           <article class="person"><img src="../images/avatars/chenetulipe.webp?v=5e596f29" alt="Avatar de chenetulipe" loading="lazy" width="64" height="64"><div><h3>chenetulipe</h3><p class="role">Chef de projet</p><p>Créateur du projet : reverse-engineering du moteur Atlus, outils d'extraction et de réinjection (texte, images, audio), patcher et coordination.</p><p class="links"><a href="https://github.com/chenetulipe" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
           <article class="person"><img src="../images/avatars/codebyhaamza.webp?v=ac350bfb" alt="Avatar de Hamza" loading="lazy" width="64" height="64"><div><h3>Hamza</h3><p class="role">Développeur et traducteur principal</p><p>A mené la traduction des scripts jusqu'à 100 % de l'histoire et harmonisé la terminologie de tout le jeu.</p><p class="links"><a href="https://github.com/CodeByHaamza" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
           <article class="person"><img src="../images/avatars/garloulou.webp?v=7aaa6fa6" alt="Avatar de Garloulou" loading="lazy" width="64" height="64"><div><h3>Garloulou</h3><p class="role">Support et intégration</p><p>A intégré les contributions de la communauté pendant les premières semaines du projet.</p><p class="links"><a href="https://github.com/Garloulou" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
-        </div>
+        
         <h3 class="sub-title">Contributeurs GitHub</h3>
         <ul class="contributors"><li><a href="https://github.com/chenetulipe" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/chenetulipe.webp?v=5e596f29" alt="" loading="lazy" width="36" height="36"><span>chenetulipe<small>713 contributions</small></span></a></li><li><a href="https://github.com/CodeByHaamza" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/codebyhaamza.webp?v=ac350bfb" alt="" loading="lazy" width="36" height="36"><span>CodeByHaamza<small>449 contributions</small></span></a></li><li><a href="https://github.com/Garloulou" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/garloulou.webp?v=7aaa6fa6" alt="" loading="lazy" width="36" height="36"><span>Garloulou<small>242 contributions</small></span></a></li><li><a href="https://github.com/Bicyclarv" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/bicyclarv.webp?v=21652289" alt="" loading="lazy" width="36" height="36"><span>Bicyclarv<small>46 contributions</small></span></a></li><li><a href="https://github.com/gc-ultimate117" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/gc-ultimate117.webp?v=97d2c109" alt="" loading="lazy" width="36" height="36"><span>gc-ultimate117<small>26 contributions</small></span></a></li><li><a href="https://github.com/Fan2Shrek" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/fan2shrek.webp?v=7beb377d" alt="" loading="lazy" width="36" height="36"><span>Fan2Shrek<small>22 contributions</small></span></a></li><li><a href="https://github.com/ZePhyrOmZy" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/zephyromzy.webp?v=5a9d5ad0" alt="" loading="lazy" width="36" height="36"><span>ZePhyrOmZy<small>19 contributions</small></span></a></li><li><a href="https://github.com/megidooo" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/megidooo.webp?v=300bf2e0" alt="" loading="lazy" width="36" height="36"><span>megidooo<small>18 contributions</small></span></a></li><li><a href="https://github.com/Gyotre" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/gyotre.webp?v=f3f8f0c8" alt="" loading="lazy" width="36" height="36"><span>Gyotre<small>17 contributions</small></span></a></li><li><a href="https://github.com/LeSoupeur" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/lesoupeur.webp?v=a410f659" alt="" loading="lazy" width="36" height="36"><span>LeSoupeur<small>15 contributions</small></span></a></li><li><a href="https://github.com/ArsenetheIV" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/arsenetheiv.webp?v=effa0933" alt="" loading="lazy" width="36" height="36"><span>ArsenetheIV<small>14 contributions</small></span></a></li><li><a href="https://github.com/Tausc0" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/tausc0.webp?v=6796615e" alt="" loading="lazy" width="36" height="36"><span>Tausc0<small>12 contributions</small></span></a></li><li><a href="https://github.com/Seb180212" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/seb180212.webp?v=1001fb95" alt="" loading="lazy" width="36" height="36"><span>Seb180212<small>10 contributions</small></span></a></li><li><a href="https://github.com/FrankoPaulo" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/frankopaulo.webp?v=2879f7be" alt="" loading="lazy" width="36" height="36"><span>FrankoPaulo<small>9 contributions</small></span></a></li><li><a href="https://github.com/vkt2rii" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/vkt2rii.webp?v=a9ca2bc3" alt="" loading="lazy" width="36" height="36"><span>vkt2rii<small>9 contributions</small></span></a></li><li><a href="https://github.com/IssaPagi" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/issapagi.webp?v=3f65d018" alt="" loading="lazy" width="36" height="36"><span>IssaPagi<small>9 contributions</small></span></a></li><li><a href="https://github.com/Ethan-LDS" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/ethan-lds.webp?v=efd5f925" alt="" loading="lazy" width="36" height="36"><span>Ethan-LDS<small>7 contributions</small></span></a></li><li><a href="https://github.com/Overlowd" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/overlowd.webp?v=31ccf2dd" alt="" loading="lazy" width="36" height="36"><span>Overlowd<small>7 contributions</small></span></a></li><li><a href="https://github.com/All4nRL" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/all4nrl.webp?v=be482865" alt="" loading="lazy" width="36" height="36"><span>All4nRL<small>6 contributions</small></span></a></li><li><a href="https://github.com/IovWLordWarth" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/iovwlordwarth.webp?v=aa14292d" alt="" loading="lazy" width="36" height="36"><span>IovWLordWarth<small>5 contributions</small></span></a></li><li><a href="https://github.com/chaytheninja" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/chaytheninja.webp?v=86ea4959" alt="" loading="lazy" width="36" height="36"><span>chaytheninja<small>5 contributions</small></span></a></li><li><a href="https://github.com/aurelien30" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/aurelien30.webp?v=3fe58956" alt="" loading="lazy" width="36" height="36"><span>aurelien30<small>4 contributions</small></span></a></li><li><a href="https://github.com/MBG-May" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/mbg-may.webp?v=48981406" alt="" loading="lazy" width="36" height="36"><span>MBG-May<small>4 contributions</small></span></a></li><li><a href="https://github.com/Kain-Highwind" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/kain-highwind.webp?v=7c097911" alt="" loading="lazy" width="36" height="36"><span>Kain-Highwind<small>4 contributions</small></span></a></li><li><a href="https://github.com/Desseday" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/desseday.webp?v=0bd18818" alt="" loading="lazy" width="36" height="36"><span>Desseday<small>4 contributions</small></span></a></li><li><a href="https://github.com/Acanoff" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/acanoff.webp?v=7c924065" alt="" loading="lazy" width="36" height="36"><span>Acanoff<small>4 contributions</small></span></a></li><li><a href="https://github.com/Astakoune" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/astakoune.webp?v=56daf382" alt="" loading="lazy" width="36" height="36"><span>Astakoune<small>3 contributions</small></span></a></li><li><a href="https://github.com/Shrenpai" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/shrenpai.webp?v=ca38d6dc" alt="" loading="lazy" width="36" height="36"><span>Shrenpai<small>3 contributions</small></span></a></li><li><a href="https://github.com/ZeldarioGitHub" target="_blank" rel="noopener noreferrer"><img src="../images/avatars/zeldariogithub.webp?v=842f1d59" alt="" loading="lazy" width="36" height="36"><span>ZeldarioGitHub<small>3 contributions</small></span></a></li></ul>
         <p class="thanks">Merci aussi à @racawr pour le pack HD d'origine, à John-K pour le déchiffrement de l'EBOOT, à clalancette (pycdlib) et à XyLe-GBP (ATRACTool-Reloaded).</p>
@@ -220,7 +221,7 @@
           <li><a href="../p2is/">Patch FR Persona 2: Innocent Sin</a></li>
           <li><a href="../p2is/patch-notes.html">Notes de version de Persona 2</a></li>
           <li><a href="../p1/">Traduction FR Persona 1 (PSP)</a></li>
-          <li><a href="../#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="../jack-bros/">Patch FR Jack Bros.</a></li><li><a href="../synchronicity/">Patch FR Synchronicity Prologue</a></li><li><a href="../smt2/">Traduction FR Shin Megami Tensei II</a></li>
           <li><a href="../iqc-covers/">IQC Covers - Persona</a></li>
           <li><a href="../faq.html">F.A.Q et installation</a></li>
           <li><a href="../guide-ppsspp/">Guide PPSSPP (jeux PSP)</a></li>
@@ -248,6 +249,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=e3e2795e" defer></script>
+  <script src="../pages.min.js?v=1a2bb5c9" defer></script>
 </body>
 </html>

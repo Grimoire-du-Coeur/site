@@ -670,3 +670,58 @@ a.entry:hover .t { text-decoration: underline; }
 .inst-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 @media (max-width: 560px) { .inst-games { grid-template-columns: minmax(0, 1fr); } }
 .inst > li > div > ul.inst-games { max-width: 80ch; }
+/* pages de traduction (P1, P2, SMT II, Synchronicity, Jack Bros.) : le tuto se lit à gauche, les fichiers restent à droite */
+.kit { padding: clamp(56px, 8vw, 104px) 0; border-bottom: 1px solid var(--rule); }
+.kit .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.kit h2 { font: 900 clamp(34px, 3.6vw, 48px)/1.05 var(--display); color: var(--white); margin: 0 0 16px; letter-spacing: -.01em; }
+.kit-intro { font-size: 18px; line-height: 1.6; color: var(--text); max-width: 60ch; margin: 0 0 40px; }
+.kit-intro strong { color: var(--white); }
+.etapes { list-style: none; margin: 0; padding: 0; counter-reset: e; }
+.etapes > li { counter-increment: e; position: relative; padding: 0 0 40px 56px; }
+.etapes > li::before { content: counter(e); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; font: 900 17px/1 var(--display); color: var(--white); background: #000; }
+.etapes > li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 6px; width: 1px; background: var(--rule); }
+.etapes h3 { font: 900 24px/1.2 var(--display); color: var(--white); margin: 2px 0 10px; }
+.etapes h3 small { font: 400 15px/1.2 var(--ui); color: var(--dim); }
+.etapes p, .etapes ul { font-size: 17px; line-height: 1.65; color: var(--text); margin: 0 0 12px; max-width: 62ch; }
+.etapes ul { padding-left: 20px; }
+.etapes li li { margin-bottom: 4px; }
+.etapes p:last-child { margin-bottom: 0; }
+.etapes strong { color: var(--white); }
+.etapes code, .fichiers code, .aide code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #17161a; padding: 1px 6px; border-radius: 3px; color: var(--white); overflow-wrap: anywhere; }
+.etapes .renvoi { color: var(--white); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--heart); }
+.etapes figure { margin: 18px 0 4px; max-width: 560px; }
+.etapes figure img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--rule); }
+.etapes figcaption { font-size: 14px; color: var(--dim); margin-top: 8px; }
+.etapes figcaption a { color: var(--text); }
+.fichiers { position: sticky; top: calc(var(--top-h, 64px) + 64px); border: 1px solid var(--rule); border-radius: 6px; background: #0c0c0d; padding: 24px; }
+.fichiers h3 { font: 900 20px/1.2 var(--display); color: var(--white); margin: 0 0 4px; }
+.fichiers .requis { font-size: 14px; color: var(--dim); margin: 0 0 20px; line-height: 1.5; }
+.fichiers .requis b { color: var(--white); font-weight: 700; }
+.fichiers .btn { width: 100%; justify-content: center; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
+.fichiers .sous { display: block; text-align: center; font-size: 13px; color: var(--dim); margin: 8px 0 18px; font-variant-numeric: tabular-nums; }
+.fichiers ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.fichiers li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 14px; padding: 14px 4px; border-bottom: 1px solid var(--rule); color: var(--white); text-decoration: none; transition: background-color .2s, padding .2s; }
+.fichiers li a:hover, .fichiers li a:focus-visible { background: #151417; padding-left: 10px; }
+.fichiers li a.vise { background: #1b1418; padding-left: 10px; }
+.fichiers li b { font-size: 15px; font-weight: 700; }
+.fichiers li small { grid-column: 1; font-size: 13px; color: var(--dim); }
+.fichiers li .ico { grid-row: 1 / span 2; grid-column: 2; }
+.fichiers .etape-n { color: var(--dim); font-weight: 400; margin-right: 6px; }
+.ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.aide { margin-top: 8px; padding-left: 56px; }
+.aide h3 { font: 900 22px/1.2 var(--display); color: var(--white); margin: 0 0 12px; }
+.aide details { border-top: 1px solid var(--rule); }
+.aide details:last-child { border-bottom: 1px solid var(--rule); }
+.aide summary { cursor: pointer; list-style: none; padding: 15px 0; font-size: 16px; color: var(--white); display: flex; justify-content: space-between; gap: 16px; }
+.aide summary::-webkit-details-marker { display: none; }
+.aide summary::after { content: "+"; color: var(--dim); font-size: 20px; line-height: 1; transition: transform .25s; }
+.aide details[open] summary::after { transform: rotate(45deg); }
+.aide details p { margin: 0 0 16px; color: var(--text); font-size: 16px; line-height: 1.6; max-width: 60ch; }
+.aide a { color: var(--white); text-underline-offset: 3px; }
+.kit .videos { margin: 56px 0 0; padding-left: 56px; }
+@media (max-width: 960px) {
+  .kit .wrap { grid-template-columns: minmax(0, 1fr); }
+  .fichiers { position: static; order: -1; }
+  .aide, .kit .videos { padding-left: 0; }
+}
+@media (max-width: 520px) { .etapes > li { padding-left: 46px; } .etapes > li::before { width: 32px; height: 32px; } .etapes > li:not(:last-child)::after { left: 16px; } }

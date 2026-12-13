@@ -638,4 +638,16 @@
     <loc>https://personalegrimoireducoeur.fr/consoles/retro/</loc>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/jack-bros/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/synchronicity/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/smt2/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

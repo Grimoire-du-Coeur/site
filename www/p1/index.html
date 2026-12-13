@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="has-subnav">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,7 +34,7 @@
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../images/series/persona-1-main.webp?v=25c14cf9" as="image">
-  <link rel="stylesheet" href="../site.min.css?v=d48e4afe">
+  <link rel="stylesheet" href="../site.min.css?v=537a9195">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -56,57 +56,69 @@
     </div>
   </header>
 
+  <nav class="subnav" aria-label="Pages de la traduction de Persona 1"><div class="wrap"><a href="./" aria-current="page">Le projet</a><a href="#installer">Installer</a><a href="#captures">Captures</a><a href="https://grimoire-du-coeur.github.io/p1-relecture/" target="_blank" rel="noopener noreferrer">Relire en ligne</a><a href="https://github.com/Grimoire-du-Coeur/P1-FR-PSP" target="_blank" rel="noopener noreferrer">GitHub</a></div></nav>
+
   <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Persona 1</li></ol></div></nav>
   <main id="contenu">
-    <section class="page-hero tall" style="--pc:#8fd14f">
+    <section class="page-hero" style="--pc:#8fd14f">
       <img width="1600" height="2215" src="../images/series/persona-1-main.webp?v=25c14cf9" srcset="../images/series/m/persona-1-main-800.webp?v=16c4caa5 800w, ../images/series/persona-1-main.webp?v=25c14cf9 1600w" sizes="100vw" alt="" style="object-position:50% 48%" fetchpriority="high">
       <div class="wrap">
         <div>
           <h1>Persona 1 <br>en français</h1>
-          <p class="lead">La traduction française de <strong>Shin Megami Tensei: Persona</strong> sur PSP, le tout premier Persona, jamais sorti en français. <strong>Le patch n'est pas encore sorti.</strong> Tout le texte est traduit, accents compris : l'équipe relit et teste avant de le publier. Rejoignez le Discord pour être prévenu de la sortie.</p>
+          <p class="lead">La traduction française de <strong>Shin Megami Tensei: Persona</strong> sur PSP, le tout premier Persona. Tout le texte est traduit, accents compris : l'équipe relit et teste avant de publier le patch.</p>
           <div class="actions">
-            <a class="btn btn-heart" href="https://github.com/Grimoire-du-Coeur/P1-FR-PSP" target="_blank" rel="noopener noreferrer">Suivre le projet sur GitHub</a>
-            <a class="btn btn-line" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Être prévenu de la sortie</a>
+            <a class="btn btn-heart" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Être prévenu de la sortie</a>
+            <a class="btn btn-line" href="#installer">Comment ça s'installera</a>
           </div>
-          <p class="facts"><span><b>100 %</b>du texte traduit</span><span><b>24 584</b>textes en français</span><span><b>ULUS-10432</b>version américaine</span></p>
         </div>
       </div>
     </section>
 
-    <section class="band" id="avancement">
+    <section class="kit" id="installer">
       <div class="wrap">
-        <div class="band-head">
-          <h2>Où en est la traduction</h2>
-          <p>Les cinq parties du jeu sont traduites. Il reste la relecture, script par script, et les tests en jeu : le patch sortira quand le texte sera propre de bout en bout.</p>
-        </div>
-        <div class="live-progress" data-suivi="Grimoire-du-Coeur/P1-FR-PSP" data-kind="md"><ul><li><span class="lp-name">Relecture</span><span class="lp-bar"><i style="width:4%"></i></span><span class="lp-pct">4 %</span><span class="lp-n">10 / 284 scripts relus</span></li><li><span class="lp-name">Dialogues</span><span class="lp-bar"><i style="width:100%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">8 560 / 8 572 textes</span></li><li><span class="lp-name">EBOOT</span><span class="lp-bar"><i style="width:100%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">2 956 / 2 956 textes</span></li><li><span class="lp-name">Donjons</span><span class="lp-bar"><i style="width:100%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">130 / 130 textes</span></li><li><span class="lp-name">Négociations</span><span class="lp-bar"><i style="width:100%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">12 487 / 12 487 textes</span></li><li><span class="lp-name">Noms</span><span class="lp-bar"><i style="width:100%"></i></span><span class="lp-pct">100 %</span><span class="lp-n">439 / 439 textes</span></li></ul><p class="lp-total">Total : <b>100 %</b>, 24 572 / 24 584 textes</p><p class="lp-src">Mis à jour automatiquement depuis <a href="https://github.com/Grimoire-du-Coeur/P1-FR-PSP" target="_blank" rel="noopener noreferrer">le dépôt du projet</a>.</p></div>
-        <p class="warn">Le jeu américain n'avait <strong>aucune lettre accentuée</strong> : les cases de sa police étaient vides. L'équipe a dessiné un par un les vingt-cinq caractères accentués du français dans les planches de textures, puis réglé leurs espacements.</p>
-        <p style="margin-top:20px"><img src="../images/captures/shin-megami-tensei-persona-psp-fr-accents.webp?v=71b74020" alt="Texte français accentué en jeu : les accents ont été dessinés dans la police" loading="lazy" width="1200" height="148" style="width:100%;max-width:900px;height:auto"></p>
-      </div>
-    </section>
+        <div>
+          <h2>Jouer en français</h2>
+          <p class="kit-intro">Le patch n'est pas encore sorti. Voici déjà ce qu'il faudra, pour être prêt le jour J. Le patch ne contiendra aucun fichier d'Atlus : il modifiera votre propre copie du jeu.</p>
+          <ol class="etapes">
+            <li>
+              <h3>Préparez votre jeu</h3>
+              <p>Le patch vise le jeu PSP <strong>américain</strong>, identifiant <code>ULUS-10432</code>, en <code>.iso</code> extrait de votre UMD. Pour lire l'identifiant, faites un clic droit sur la jaquette dans PPSSPP.</p>
+            </li>
+            <li>
+              <h3>Patchez l'ISO, à la sortie</h3>
+              <p>Le patch n'est pas encore sorti : <a class="renvoi" href="#f-patch" data-vise="f-patch">le Discord</a> préviendra dès qu'il le sera. Il s'appliquera comme celui de Persona 2, dans <a class="renvoi" href="#f-patcher" data-vise="f-patcher">le patcher</a> du site.</p>
+              <figure><img src="../images/tutos/patcher.webp?v=318968b5" alt="Le patcher du site : une case pour le jeu, une case pour le patch" loading="lazy" width="754" height="314"><figcaption>Le patcher du site : l'ISO dans la première case, le patch dans la seconde.</figcaption></figure>
+            </li>
+            <li>
+              <h3>Jouez dans PPSSPP</h3>
+              <p><a class="renvoi" href="#f-ppsspp" data-vise="f-ppsspp">PPSSPP</a> est gratuit sur PC, Mac, Android et iPhone : <em>Charger…</em>, puis l'ISO traduite. Les réglages sont dans le <a class="renvoi" href="../guide-ppsspp/">guide PPSSPP</a>.</p>
+            </li>
+            <li>
+              <h3>Ajoutez le rendu HD <small>(recommandé)</small></h3>
+              <p>La traduction est faite pour fonctionner avec <a class="renvoi" href="#f-hd" data-vise="f-hd">le pack HD de Ryuubu</a>. Elle marche aussi très bien sans, en résolution d'origine.</p>
+            </li>
+          </ol>
+          <div class="aide">
+            <h3>Ça bloque ?</h3>
+            <details><summary>Quand sort le patch ?</summary><p>Quand la relecture et les tests seront finis : tout le texte est traduit, l'équipe relit script par script avant de publier. Pas de date annoncée.</p></details>
+            <details><summary>Je peux aider ?</summary><p>Oui : <a href="https://grimoire-du-coeur.github.io/p1-relecture/" target="_blank" rel="noopener noreferrer">l'outil de relecture</a> ouvre les scripts dans le navigateur et vérifie chaque proposition. On en parle sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a>.</p></details>
+            <details><summary>Ma version est européenne</summary><p>Le patch vise uniquement la version américaine <code>ULUS-10432</code>. Une autre version sera refusée par le patcher.</p></details>
+          </div>
 
-    <section class="band" id="captures">
-      <div class="wrap">
-        <div class="band-head"><h2>En jeu</h2><p>Captures de la traduction avec le pack HD de Ryuubu. Cliquez pour agrandir.</p></div>
-        <div class="gallery three">
-          <a href="../images/captures/shin-megami-tensei-persona-psp-fr-menu-titre.webp?v=093bdff8" data-lb="p1"><img src="../images/captures/mini/shin-megami-tensei-persona-psp-fr-menu-titre.webp?v=453d6375" alt="Menu titre de Shin Megami Tensei: Persona en français (PSP)" loading="lazy" decoding="async" width="1280" height="720"></a>
-          <a href="../images/captures/shin-megami-tensei-persona-psp-fr-dialogue-eleve-arrogant.webp?v=f9fcbc48" data-lb="p1"><img src="../images/captures/mini/shin-megami-tensei-persona-psp-fr-dialogue-eleve-arrogant.webp?v=94ef3018" alt="Dialogue en français : « Héhéhé… Y a plus là-dedans qu&#x27;une simple blague ! »" loading="lazy" decoding="async" width="1280" height="720"></a>
-          <a href="../images/captures/shin-megami-tensei-persona-psp-fr-citation-papillon.webp?v=d82807d5" data-lb="p1"><img src="../images/captures/mini/shin-megami-tensei-persona-psp-fr-citation-papillon.webp?v=3c6e4dcc" alt="Citation d&#x27;ouverture : « Jadis, je rêvai être un papillon. »" loading="lazy" decoding="async" width="1280" height="720"></a>
         </div>
-      </div>
-    </section>
 
-    <section class="band" id="installer">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>À la sortie du patch</h2>
-          <p>L'installation se fera comme pour Persona 2 : rien à installer sur l'ordinateur, tout passe par le patcher du site.</p>
-        </div>
-        <ol class="steps">
-          <li><h3>Votre ISO américaine</h3><p>Le patch vise la version américaine du jeu PSP, identifiant <code>ULUS-10432</code>, extraite de votre propre UMD en <code>.iso</code>.</p></li>
-          <li><h3>Appliquer le patch</h3><p>Déposez l'ISO et le fichier de patch dans le <a href="../patcher/">patcher en ligne</a> : il fonctionne dans le navigateur, même sur téléphone.</p></li>
-          <li><h3>Le rendu HD, recommandé</h3><p>La traduction est faite pour fonctionner avec le <a href="https://gamebanana.com/mods/309876" target="_blank" rel="noopener noreferrer">pack HD de Ryuubu</a> sur PPSSPP (207 Mo). Elle marche aussi très bien sans, en résolution d'origine.</p></li>
-        </ol>
+        <aside class="fichiers" aria-label="Fichiers à télécharger">
+          <h3>Les fichiers</h3>
+          <p class="requis">Le patch <b>n'est pas encore sorti</b>. Il faudra <b>votre ISO américaine</b> <code>ULUS-10432</code>.</p>
+          <a class="btn btn-heart" id="f-patch" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><span>Être prévenu de la sortie</span></a>
+          <span class="sous">L'annonce sera faite sur le Discord</span>
+          <ul>
+            <li><a id="f-patcher" href="../patcher/"><b><span class="etape-n">2.</span>Patcher en ligne</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg><small>Dans le navigateur, rien à installer</small></a></li>
+            <li><a id="f-ppsspp" href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer"><b><span class="etape-n">3.</span>PPSSPP</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>ppsspp.org, gratuit</small></a></li>
+            <li><a id="f-hd" href="https://gamebanana.com/mods/309876" target="_blank" rel="noopener noreferrer"><b><span class="etape-n">4.</span>Pack HD de Ryuubu</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>GameBanana, 207 Mo</small></a></li>
+            <li><a id="f-relire" href="https://grimoire-du-coeur.github.io/p1-relecture/" target="_blank" rel="noopener noreferrer"><b>Aider à relire</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>Outil de relecture en ligne</small></a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -117,17 +129,40 @@
           <p>À l'académie Saint Hermelin de Mikage-cho, une bande de lycéens teste le rituel « Persona » et perd connaissance. À leur réveil, l'entité <strong>Philémon</strong> leur a donné le pouvoir d'invoquer leur Persona.</p>
           <p>La ville est coupée du monde et envahie de démons après une expérience de la corporation <strong>SEBEC</strong>. Le jeu propose deux histoires : la route SEBEC, et la route cachée de la Reine des Neiges.</p>
           <p>Sorti en 1996 sur PlayStation puis refait sur PSP en 2009, avec une nouvelle interface et des musiques réorchestrées, le jeu n'a jamais été traduit en français.</p>
+          <p>Le jeu américain n'avait aucune lettre accentuée : les cases de sa police étaient vides. L'équipe a dessiné un par un les vingt-cinq caractères accentués du français dans les planches de textures, puis réglé leurs espacements.</p>
         </div>
         <img src="../images/series/persona-1-psp.webp?v=83249297" srcset="../images/series/m/persona-1-psp-800.webp?v=14a91079 800w, ../images/series/persona-1-psp.webp?v=83249297 1200w" sizes="100vw" alt="Jaquette de Shin Megami Tensei: Persona sur PSP (2009)" loading="lazy" width="1200" height="1800">
       </div>
     </section>
 
+    <section class="band" id="captures">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>En jeu</h2>
+          <p>Captures de la traduction avec le pack HD de Ryuubu. Cliquez pour agrandir.</p>
+        </div>
+        <div class="gallery three">
+          <a href="../images/captures/shin-megami-tensei-persona-psp-fr-menu-titre.webp?v=093bdff8" data-lb="p1"><img src="../images/captures/mini/shin-megami-tensei-persona-psp-fr-menu-titre.webp?v=453d6375" alt="Menu titre de Shin Megami Tensei: Persona en français (PSP)" loading="lazy" decoding="async" width="1280" height="720"></a>
+          <a href="../images/captures/shin-megami-tensei-persona-psp-fr-dialogue-eleve-arrogant.webp?v=f9fcbc48" data-lb="p1"><img src="../images/captures/mini/shin-megami-tensei-persona-psp-fr-dialogue-eleve-arrogant.webp?v=94ef3018" alt="Dialogue en français : « Héhéhé… Y a plus là-dedans qu&#x27;une simple blague ! »" loading="lazy" decoding="async" width="1280" height="720"></a>
+          <a href="../images/captures/shin-megami-tensei-persona-psp-fr-citation-papillon.webp?v=d82807d5" data-lb="p1"><img src="../images/captures/mini/shin-megami-tensei-persona-psp-fr-citation-papillon.webp?v=3c6e4dcc" alt="Citation d&#x27;ouverture : « Jadis, je rêvai être un papillon. »" loading="lazy" decoding="async" width="1280" height="720"></a>
+        </div>
+        <p style="margin-top:20px"><img src="../images/captures/shin-megami-tensei-persona-psp-fr-accents.webp?v=71b74020" alt="Texte français accentué en jeu : les accents ont été dessinés dans la police" loading="lazy" width="1200" height="148" style="width:100%;max-width:900px;height:auto"></p>
+      </div>
+    </section>
+
     <section class="band" id="equipe">
       <div class="wrap">
-        <div class="band-head"><h2>L'équipe</h2><p>Une traduction du Grimoire du Cœur, menée par Hamza avec les membres du serveur.</p></div>
+        <div class="band-head">
+          <h2>L'équipe</h2>
+          <p>Une traduction du Grimoire du Cœur, menée par Hamza avec les membres du serveur.</p>
+        </div>
         <div class="people">
           <article class="person"><img src="../images/avatars/codebyhaamza.webp?v=ac350bfb" alt="Avatar de Hamza" loading="lazy" width="64" height="64"><div><h3>Hamza</h3><p class="role">Traduction et outils</p><p>Mène la traduction et a écrit les outils d'extraction, de vérification et de réinjection du projet.</p><p class="links"><a href="https://github.com/CodeByHaamza" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
           <article class="person"><img src="../images/avatars/chenetulipe.webp?v=5e596f29" alt="Avatar de chenetulipe" loading="lazy" width="64" height="64"><div><h3>chenetulipe</h3><p class="role">Le Grimoire du Cœur</p><p>Fondateur du site et chef de projet de Persona 2, il héberge le projet dans l'organisation du Grimoire.</p><p class="links"><a href="https://github.com/chenetulipe" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></article>
+        
+        <div class="actions" style="margin-top:32px">
+          <a class="btn btn-line" href="https://grimoire-du-coeur.github.io/p1-relecture/" target="_blank" rel="noopener noreferrer">Aider à relire</a>
+          <a class="btn btn-line" href="https://github.com/Grimoire-du-Coeur/P1-FR-PSP" target="_blank" rel="noopener noreferrer">Le projet sur GitHub</a>
         </div>
       </div>
     </section>
@@ -145,7 +180,7 @@
           <li><a href="../p2is/">Patch FR Persona 2: Innocent Sin</a></li>
           <li><a href="../p2is/patch-notes.html">Notes de version de Persona 2</a></li>
           <li><a href="../p1/">Traduction FR Persona 1 (PSP)</a></li>
-          <li><a href="../#traductions">Jack Bros., Synchronicity, SMT II</a></li>
+          <li><a href="../jack-bros/">Patch FR Jack Bros.</a></li><li><a href="../synchronicity/">Patch FR Synchronicity Prologue</a></li><li><a href="../smt2/">Traduction FR Shin Megami Tensei II</a></li>
           <li><a href="../iqc-covers/">IQC Covers - Persona</a></li>
           <li><a href="../faq.html">F.A.Q et installation</a></li>
           <li><a href="../guide-ppsspp/">Guide PPSSPP (jeux PSP)</a></li>
@@ -173,6 +208,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=e3e2795e" defer></script>
+  <script src="../pages.min.js?v=1a2bb5c9" defer></script>
 </body>
 </html>

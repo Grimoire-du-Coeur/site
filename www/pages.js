@@ -172,79 +172,96 @@
     $$("[data-find]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); open(); if (b.dataset.find) { input.value = b.dataset.find; render(); } }));
   }
 
-  /* accueil : les affiches des autres traductions. Plus de défilement natif : les affiches sont posées
-     autour de celle du centre et glissent en transform (fluide, sans fin, sans copies). Flèches, clavier,
-     clic sur une affiche de côté, glisser à la souris ou au doigt. */
+  /* accueil : les affiches des autres traductions. Chaque affiche a une position continue autour du centre
+     (0 = au centre, 1 = à droite…) : pendant un glisser, tout suit le doigt ou la souris image par image,
+     l'assombrissement et la taille compris ; au lâcher, l'élan choisit l'affiche et tout se recale en douceur.
+     Une affiche qui passe d'un bord à l'autre le fait hors de l'écran, sans animation. */
   const projs = $("#projsList");
   if (projs && projs.children.length > 1) {
     const cartes = [...projs.children], n = cartes.length;
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = 0, tir = null, bloque = 0;
+    let pos = 0, tir = null, bloque = 0;
+    const avant = new Array(n).fill(null);
     projs.classList.add("pile");
     projs.tabIndex = 0;
     const pas = () => cartes[0].offsetWidth + (innerWidth < 761 ? 14 : 26);
-    const place = (dx = 0) => {
-      const p = pas();
+    const rang = () => ((Math.round(pos) % n) + n) % n;
+    const place = (anime) => {
+      const p = pas(), c = rang();
       projs.scrollLeft = 0;
+      projs.classList.toggle("anime", !!anime && !calme);
       cartes.forEach((li, k) => {
-        let o = ((k - i) % n + n) % n;
-        if (o > n / 2) o -= n;
-        const loin = Math.abs(o) >= 2, avant = li.dataset.o !== undefined ? Math.abs(Number(li.dataset.o)) >= 2 : true;
-        li.style.transition = tir ? "none" : (loin || avant ? "opacity .3s" : "");
-        li.dataset.o = o;
-        li.style.transform = `translateX(${o * p + dx}px) scale(${o === 0 ? 1 : .92})`;
-        li.classList.toggle("is-centre", o === 0);
-        li.classList.toggle("loin", loin);
-        li.setAttribute("aria-hidden", String(o !== 0));
-        li.querySelectorAll("a").forEach(x => { x.tabIndex = o === 0 ? 0 : -1; });
+        let f = ((k - pos) % n + n) % n;
+        if (f >= n / 2) f -= n;
+        const saut = avant[k] !== null && Math.abs(f - avant[k]) > n / 2;
+        avant[k] = f;
+        const d = Math.min(1, Math.abs(f));
+        li.style.transition = saut ? "none" : "";
+        li.style.transform = `translateX(${f * p}px) scale(${1 - d * .08})`;
+        li.style.setProperty("--d", d.toFixed(3));
+        li.style.zIndex = String(10 - Math.round(Math.abs(f) * 2));
+        const centre = k === c;
+        li.classList.toggle("is-centre", centre);
+        li.setAttribute("aria-hidden", String(!centre));
+        li.querySelectorAll("a").forEach(x => { x.tabIndex = centre ? 0 : -1; });
       });
     };
-    const aller = d => { i = ((i + d) % n + n) % n; place(); };
-    place();
-    $$("[data-projs]").forEach(bt => bt.addEventListener("click", () => aller(Number(bt.dataset.projs))));
+    const aller = cible => { pos = Math.round(cible); place(true); };
+    place(false);
+    $$("[data-projs]").forEach(bt => bt.addEventListener("click", () => aller(Math.round(pos) + Number(bt.dataset.projs))));
     projs.addEventListener("keydown", e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      e.preventDefault(); aller(e.key === "ArrowRight" ? 1 : -1);
+      e.preventDefault(); aller(Math.round(pos) + (e.key === "ArrowRight" ? 1 : -1));
     });
     projs.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
-      tir = { x: e.clientX, y: e.clientY, dx: 0, bouge: false, id: e.pointerId, carte: e.target.closest(".proj") };
+      tir = { x: e.clientX, y: e.clientY, depart: pos, bouge: false, id: e.pointerId, hist: [[e.timeStamp, e.clientX]] };
     });
     projs.addEventListener("pointermove", e => {
       if (!tir || e.pointerId !== tir.id) return;
-      const dx = e.clientX - tir.x;
+      const dx = e.clientX - tir.x, dy = e.clientY - tir.y;
       if (!tir.bouge) {
-        if (Math.abs(e.clientY - tir.y) > Math.abs(dx) && Math.abs(e.clientY - tir.y) > 8) { tir = null; return; }  // on fait défiler la page
-        if (Math.abs(dx) < 8) return;
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { tir = null; return; }  // la page défile
+        if (Math.abs(dx) < 6) return;
         tir.bouge = true; projs.classList.add("dragging");
         try { projs.setPointerCapture(tir.id); } catch (_) {}
       }
-      tir.dx = dx;
-      place(calme ? 0 : dx);
+      e.preventDefault();
+      tir.hist.push([e.timeStamp, e.clientX]);
+      if (tir.hist.length > 6) tir.hist.shift();
+      pos = tir.depart - dx / pas();
+      place(false);
     });
-    const lacher = () => {
-      if (!tir) return;
+    const lacher = e => {
+      if (!tir || (e && e.pointerId !== undefined && e.pointerId !== tir.id)) return;
       const t = tir; tir = null;
       projs.classList.remove("dragging");
-      if (!t.bouge) { place(); return; }
-      const sauts = Math.abs(t.dx) > 50 ? Math.max(1, Math.round(Math.abs(t.dx) / pas())) * (t.dx < 0 ? 1 : -1) : 0;
-      aller(sauts);
+      if (!t.bouge) return;
       bloque = Date.now();
+      // vitesse sur les derniers instants du geste (px par ms), pour l'élan
+      const h = t.hist, a0 = h[0], a1 = h[h.length - 1];
+      const v = a1[0] > a0[0] ? (a1[1] - a0[1]) / (a1[0] - a0[0]) : 0;
+      let cible = pos - Math.max(-1.2, Math.min(1.2, v * 180 / pas()));
+      // un geste net passe au moins à l'affiche voisine
+      if (Math.round(cible) === Math.round(t.depart) && Math.abs(pos - t.depart) > .12) cible = t.depart + Math.sign(pos - t.depart);
+      aller(cible);
     };
     projs.addEventListener("pointerup", lacher);
     projs.addEventListener("pointercancel", lacher);
     projs.addEventListener("lostpointercapture", lacher);
-    // un clic sur une affiche de côté la ramène au centre
+    // un clic sur une affiche de côté la ramène au centre ; pas de clic juste après un glisser
     projs.addEventListener("click", e => {
-      if (Date.now() - bloque < 400) { e.preventDefault(); e.stopPropagation(); return; }
+      if (Date.now() - bloque < 350) { e.preventDefault(); e.stopPropagation(); return; }
       const li = e.target.closest(".proj");
       if (!li || li.classList.contains("is-centre")) return;
       e.preventDefault(); e.stopPropagation();
-      aller(Number(li.dataset.o));
+      let f = ((cartes.indexOf(li) - pos) % n + n) % n;
+      if (f >= n / 2) f -= n;
+      aller(pos + f);
     }, { capture: true });
     projs.addEventListener("dragstart", e => e.preventDefault());
     projs.addEventListener("scroll", () => { if (projs.scrollLeft) projs.scrollLeft = 0; });
-    addEventListener("resize", () => place());
+    addEventListener("resize", () => place(false));
   }
 
   /* accueil : les nouveautés passent l'une après l'autre dans la ligne sous le menu */

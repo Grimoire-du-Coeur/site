@@ -901,11 +901,10 @@ input, textarea { caret-color: var(--heart); }
 .cf-tilt { transform-style: preserve-3d; transform: rotateX(calc(var(--ty, 0) * -16deg)) rotateY(calc(var(--tx, 0) * 20deg)) scale(var(--zoom, 1)); transition: transform .28s cubic-bezier(.2, .7, .3, 1); }
 .cat-wall li.loin { visibility: hidden; }
 .cat-wall li.loin .cf { transform: none; }
-.cat-wall li:not(.proche) .cf-front { -webkit-box-reflect: none; }
 .cf-in { position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d; transition: transform .75s var(--ease); }
 .cat-wall li.flip .cf-in { transform: rotateY(180deg); }
-.cf-front, .cf-back { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 22px 44px rgba(0,0,0,.7); }
-.cf-front { display: block; background: var(--ink); -webkit-box-reflect: below 8px linear-gradient(transparent 72%, rgba(255,255,255,.16)); }
+.cf-front, .cf-back { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cf-front { display: block; background: var(--ink); }
 .cf-front img { width: 100%; height: 100%; object-fit: cover; }
 .cf-front::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: calc(var(--a, 0) * .2); pointer-events: none; }
 .cf-front::after { content: ""; position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; transition: opacity .3s;
@@ -1073,19 +1072,20 @@ p + .cons-nav { margin-top: 26px; }
 .cat-wall { padding-top: 72px; }
 .cat-flow-btn { top: calc(72px + var(--cw) * .75); }
 /* v16.5 : nos autres traductions, affiches posées autour de celle du centre (pages.js), plus de défilement natif */
-.projs-list.pile { --cartew: min(520px, 86vw); position: relative; display: block; overflow: hidden; height: clamp(480px, 64vh, 580px); padding: 0; margin: 0; touch-action: pan-y; outline: none; cursor: grab; }
-.projs-list.pile.dragging { cursor: grabbing; user-select: none; }
-.projs-list.pile .proj { position: absolute; top: 0; left: 50%; width: var(--cartew); margin-left: calc(var(--cartew) / -2); height: 100%; min-height: 0;
-  transition: transform .6s cubic-bezier(.2, .75, .2, 1), filter .6s, opacity .3s; will-change: transform; }
-.projs-list.pile .proj.loin { opacity: 0; pointer-events: none; }
-.projs-list.pile.dragging a { pointer-events: none; }
+.projs-list.pile { --cartew: min(520px, 86vw); position: relative; display: block; overflow: hidden; height: clamp(480px, 64vh, 580px); padding: 0; margin: 0; touch-action: pan-y; outline: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.projs-list.pile.dragging { cursor: grabbing; }
+.projs-list.pile .proj { --d: 0; position: absolute; top: 0; left: 50%; width: var(--cartew); margin-left: calc(var(--cartew) / -2); height: 100%; min-height: 0; filter: none !important; will-change: transform; }
+.projs-list.pile.anime .proj { transition: transform .55s cubic-bezier(.22, .8, .24, 1); }
+.projs-list.pile .proj::after { content: ""; position: absolute; inset: -1px; background: #000; opacity: calc(var(--d) * .64); pointer-events: none; z-index: 3; }
+.projs-list.pile.anime .proj::after, .projs-list.pile.anime .proj .proj-in { transition: opacity .55s cubic-bezier(.22, .8, .24, 1); }
+.projs-list.pile .proj .proj-in { opacity: calc(1 - var(--d) * 1.6); }
+.projs-list.pile .proj:not(.is-centre) { cursor: pointer; }
+.projs-list.pile.dragging a, .projs-list.pile.dragging img { pointer-events: none; }
 .projs-list.pile:focus-visible .proj.is-centre { outline: 2px solid var(--white); outline-offset: 4px; }
 @media (max-width: 760px) { .projs-list.pile { --cartew: 80vw; height: 520px; } }
 /* v16.5 : bandeau des nouveautés, texte centré, sans point ni flèche */
 .news-bar .news-kind::before, .news-bar .news-item.is-new .news-kind::before { display: none !important; }
 .news-bar .news-item::after { display: none; }
 .news-bar .news-item { justify-content: center; text-align: center; }
-.projs-list.pile .proj:not(.is-centre) { filter: brightness(.38) saturate(.75); cursor: pointer; }
-.projs-list.pile .proj .proj-in { transition: opacity .35s; }
-.projs-list.pile .proj:not(.is-centre) .proj-in { opacity: 0; }
-.projs-list.pile .proj:not(.is-centre):hover { filter: brightness(.55) saturate(.85); }
+/* v16.6 : plus d'ombre portée sur les jaquettes en 3D (elle se projetait de travers sous les voisines) ; une ombre douce seulement sous celle du centre */
+.cat-wall li.is-centre .cf-front, .cat-wall li.is-centre .cf-back { box-shadow: 0 16px 34px -10px rgba(0,0,0,.75); }

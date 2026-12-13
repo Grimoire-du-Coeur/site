@@ -469,17 +469,15 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         const isP2 = fileName.toLowerCase().includes("p2") || 
                      (romFile && romFile.name.toLowerCase().includes("p2")) || 
                      (patchFile && patchFile.name.toLowerCase().includes("p2"));
-        let msg = `Votre fichier <strong>${escapeHtml(fileName)}</strong> (${formatSize(size)}) a été généré et le téléchargement a été initié.`;
+        let msg = `<span class="pa-fichier">${escapeHtml(fileName)}</span>` +
+                  `<span class="pa-meta">${formatSize(size)}. Le téléchargement a démarré : le fichier est dans vos téléchargements.</span>`;
         if (downloadUrl) {
-            msg += `<br><div style="margin-top: 0.75rem;"><a href="${downloadUrl}" download="${escapeHtml(fileName)}" class="btn btn-crimson" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1.1rem; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 700; color: #fff; background: #e60012;"><span>⬇️ Télécharger à nouveau</span></a></div>`;
+            msg += `<a class="btn btn-line pa-btn" href="${downloadUrl}" download="${escapeHtml(fileName)}">Télécharger à nouveau</a>`;
         }
         if (isP2) {
-            msg += `<br><div style="background: rgba(255, 184, 0, 0.08); border: 1px solid rgba(255, 184, 0, 0.28); border-radius: 8px; padding: 0.85rem 1rem; margin-top: 0.5rem; text-align: left;">` +
-                   `<strong style="color: #fbbf24; font-size: 0.95rem;">Votre jeu est prêt</strong><br>` +
-                   `<span style="color: #cbd5e1; font-size: 0.86rem; line-height: 1.5; display: inline-block; margin-top: 0.25rem;">L'ISO patchée se joue telle quelle sur PPSSPP, sur PSP et sur PS Vita : les accents et les menus en français sont dans le jeu. En bonus sur PPSSPP, le <a href="../p2is/#installer" style="color:#fbbf24">pack de textures HD</a> rend l'interface plus nette.</span>` +
-                   `</div>`;
+            msg += `<span class="pa-suite">Pour jouer, ouvrez cette ISO dans PPSSPP (<em>Charger…</em>) ou copiez-la sur votre PSP ou PS Vita. Sur PPSSPP, vous pouvez ajouter <a href="../p2is/#f-hd">le pack de textures HD</a>.</span>`;
         }
-        showAlert("Patch appliqué avec succès", msg, "success");
+        showAlert("Patch appliqué", msg, "success");
     }
 
     function hideAlert() {

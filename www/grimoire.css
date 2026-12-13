@@ -1076,8 +1076,10 @@ p + .cons-nav { margin-top: 26px; }
 .projs-list.pile.dragging { cursor: grabbing; }
 .projs-list.pile .proj { --d: 0; position: absolute; top: 0; left: 50%; width: var(--cartew); margin-left: calc(var(--cartew) / -2); height: 100%; min-height: 0; filter: none !important; will-change: transform; }
 .projs-list.pile.anime .proj { transition: transform .55s cubic-bezier(.22, .8, .24, 1); }
-.projs-list.pile .proj::after { content: ""; position: absolute; inset: -1px; background: #000; opacity: calc(var(--d) * .64); pointer-events: none; z-index: 3; }
-.projs-list.pile.anime .proj::after, .projs-list.pile.anime .proj .proj-in { transition: opacity .55s cubic-bezier(.22, .8, .24, 1); }
+/* v16.7 : l'affiche elle-même s'assombrit sur fond noir (un voile posé dessus laissait un liseré clair sur les bords) */
+.projs-list.pile .proj { background: #000; }
+.projs-list.pile .proj .proj-bg { opacity: calc(1 - var(--d) * .64); }
+.projs-list.pile.anime .proj .proj-bg, .projs-list.pile.anime .proj .proj-in { transition: opacity .55s cubic-bezier(.22, .8, .24, 1), transform 1s var(--ease); }
 .projs-list.pile .proj .proj-in { opacity: calc(1 - var(--d) * 1.6); }
 .projs-list.pile .proj:not(.is-centre) { cursor: pointer; }
 .projs-list.pile.dragging a, .projs-list.pile.dragging img { pointer-events: none; }

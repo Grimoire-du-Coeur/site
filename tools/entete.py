@@ -39,7 +39,7 @@ def rubrique(rel):
     """rubrique du menu à marquer pour une page (chemin depuis www/)"""
     if rel.startswith(("jeux/", "consoles/")):
         return "catalogue"
-    if rel.startswith(("p2is/", "p1/", "iqc-covers/")):
+    if rel.startswith(("p2is/", "p1/", "smt2/", "synchronicity/", "jack-bros/", "iqc-covers/")):
         return "traductions"
     if rel.startswith("promos/"):
         return "promos"

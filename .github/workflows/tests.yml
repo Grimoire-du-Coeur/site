@@ -1,0 +1,47 @@
+# Tests automatiques : moteurs du patcher web et garde d'accès de sync_discord_icon.php.
+# Rien n'est déployé ici.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  patcher:
+    name: Patcher web (IPS, BPS, UPS, PPF, APS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Node est présent (sans lui, la moitié JavaScript des tests serait sautée)
+        run: node --version
+      - name: Tests du patcher (décodeur Python de référence + vrai patcher.js sous Node)
+        run: |
+          set -o pipefail
+          python tools/tests_patcher/test_patcher.py | tee "$RUNNER_TEMP/patcher.txt"
+          grep -q 'JS : OK' "$RUNNER_TEMP/patcher.txt" || { echo "::error::La partie JavaScript des tests du patcher n'a pas tourné."; exit 1; }
+
+  garde-php:
+    name: Garde d'accès de sync_discord_icon.php
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Syntaxe PHP
+        run: php --version && php -l www/sync_discord_icon.php
+      - name: Sans jeton valable, tout appel HTTP est refusé
+        run: python tools/tests_sync_discord/test_garde.py --exiger-php

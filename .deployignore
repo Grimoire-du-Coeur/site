@@ -20,3 +20,6 @@ images/.discord_icon_hash
 # rsync --delete les supprimerait au premier deploiement.
 p2is/patch/
 p2is/original/
+
+# Jeton de sync_discord_icon.php, posé à la main SUR le serveur : jamais dans le dépôt, et sans cette ligne --delete l'effacerait à chaque déploiement.
+.sync_discord_icon.token.php

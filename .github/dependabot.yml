@@ -1,0 +1,15 @@
+# Dependabot propose une pull request quand une action GitHub épinglée a une nouvelle version.
+# Pas de bloc « pip » : le dépôt n'a pas de fichier requirements.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:30'
+      timezone: Europe/Paris
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ['*']

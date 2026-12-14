@@ -1,4 +1,4 @@
-# Rien a ignorer dans www/ : ce qui est la est ce qui part en ligne.
+# Presque rien a ignorer dans www/ : ce qui est la part en ligne (sauf le jeton ci-dessous).
 # (.htaccess et .well-known/ sont volontairement versionnes)
 
 # Artefacts locaux
@@ -10,3 +10,10 @@ Thumbs.db
 .claude/
 .agent/
 .agents/
+
+# Jeton secret de www/sync_discord_icon.php : posé à la main sur le serveur, jamais dans le dépôt
+.sync_discord_icon.token.php
+
+# Caches Python
+__pycache__/
+*.pyc

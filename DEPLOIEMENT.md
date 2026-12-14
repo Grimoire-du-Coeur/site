@@ -152,6 +152,8 @@ La liste est dans [`.deployignore`](.deployignore). En résumé :
   lisibles par tout le monde : `https://personalegrimoireducoeur.fr/.agents/skills/…/SKILL.md`
   répond `200`. Après le premier déploiement avec `--delete`, elles disparaîtront.
 - **`p2is/FAQ.md`**, **`sync_discord_icon.py`** — sources qui doublonnent ce qui est publié.
+- **`.sync_discord_icon.token.php`** — le jeton de `sync_discord_icon.php`, créé à la main sur
+  le serveur, jamais dans le dépôt. L'exclusion le préserve : `rsync --delete` et `lftp` n'y touchent pas.
 - **`images/discord_icon.webp`** et son `.discord_icon_hash` — écrits *par* la tâche cron
   sur le serveur. La copie du dépôt est toujours plus vieille, on ne l'écrase pas.
 - **`p2is/patch/`** et **`p2is/original/`** — les captures de comparaison des textures HD,
@@ -159,6 +161,10 @@ La liste est dans [`.deployignore`](.deployignore). En résumé :
   effacerait au premier passage. (Elles manquent aussi en production : voir le README.)
 
 ## Ce qui part bien, malgré l'apparence
+
+`sync_discord_icon.php` est déployé exprès : la tâche planifiée OVH en a besoin. Il est protégé par
+une garde d'accès (ligne de commande, ou en-tête `X-Sync-Token` en HTTP) :
+[voir le README](README.md#icône-discord--sync_discord_iconphp-et-son-jeton).
 
 `.htaccess` et `.well-known/discord` commencent par un point mais **sont déployés** —
 `rsync` et `lftp` ne les ignorent pas. Seul Git les cacherait, d'où l'absence de

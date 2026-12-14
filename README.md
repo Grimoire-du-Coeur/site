@@ -58,7 +58,7 @@ python tools/accueil.py    # chiffres et statuts de l'accueil, tirés de data.js
 python tools/finition.py   # data.min.js, site.min.css, *.min.js et les ?v= des liens
 ```
 
-Puis vérifier (la CI refait ces contrôles, sauf les tests du patcher) :
+Puis vérifier (la CI refait tous ces contrôles : `verifications.yml` pour les vérifications, `tests.yml` pour les tests du patcher) :
 
 ```bash
 python tools/finition.py --check
@@ -78,10 +78,49 @@ python tools/tests_patcher/test_patcher.py
 | Workflow | Quand | Ce qu'il fait |
 |---|---|---|
 | `verifications.yml` | chaque pull request | les vérifications ci-dessus, plus `node --check` sur les scripts |
+| `tests.yml` | chaque pull request et chaque arrivée sur `main` | tests du patcher (Python + vrai `patcher.js` sous Node) et garde d'accès de `sync_discord_icon.php` |
 | `deploy.yml` | merge sur `main` | envoie `www/` sur l'hébergement OVH |
 | `prix.yml` | plusieurs fois par jour | relève les prix (Steam, PlayStation, Xbox, eShop) et la dernière version du patch Persona 2 |
 | `liens-externes.yml` | chaque lundi | ouvre une issue si des liens externes sont morts |
 | `rapport-search-console.yml` | le 1er et le 15 du mois | ouvre une issue avec les recherches Google qui amènent des visiteurs ([pas à pas](docs/rapport-search-console.md)) |
+
+Les actions tierces sont épinglées par leur commit SHA complet, la version restant en commentaire
+à côté. `.github/dependabot.yml` propose chaque semaine les mises à jour (`github-actions`).
+
+## Icône Discord : `sync_discord_icon.php` et son jeton
+
+`www/sync_discord_icon.php` rafraîchit `images/grimoire-du-coeur-icone-discord.webp`. Son accès
+est gardé : en ligne de commande, il passe ; en HTTP, il répond `403` sauf si l'en-tête
+`X-Sync-Token` correspond au jeton. Sans jeton configuré, tout appel HTTP est refusé. Un jeton de
+moins de 32 caractères est ignoré, et `?token=` dans l'adresse n'est jamais accepté.
+
+Le jeton est cherché dans cet ordre : la variable d'environnement `SYNC_DISCORD_TOKEN`, puis le
+fichier `.sync_discord_icon.token.php` dans le dossier au-dessus de la racine du site
+(recommandé), puis le même fichier à la racine du site. Il contient :
+`<?php return 'LE_JETON';`. Ce fichier est ignoré par Git et exclu des déploiements
+(`.deployignore`) : `lftp` et `rsync --delete` ne le suppriment donc pas.
+
+### Mode 1 (recommandé) : la tâche planifiée OVH, sans jeton
+
+Dans le manager OVH → Hébergement → Tâches planifiées, la tâche pointe sur
+`sync_discord_icon.php` à la racine du site et s'exécute en ligne de commande, sans jeton. Après
+le premier déploiement, lis le rapport d'exécution de la tâche : un JSON avec `"success": true`
+signifie que ça marche ; « Accès refusé » signifie que la tâche ne tourne pas en ligne de
+commande, passe alors au mode 2.
+
+### Mode 2 : appel HTTP depuis un planificateur externe capable d'envoyer un en-tête
+
+1. Génère un jeton : `python -c "import secrets; print(secrets.token_hex(32))"`.
+2. Par SFTP, crée `.sync_discord_icon.token.php` contenant `<?php return 'LE_JETON';` dans le
+   dossier au-dessus de la racine du site (à défaut, à la racine du site), ou définis
+   `SYNC_DISCORD_TOKEN` si l'hébergeur le permet ailleurs que dans `.htaccess`.
+3. Appelle : `curl -fsS -H "X-Sync-Token: LE_JETON" https://personalegrimoireducoeur.fr/sync_discord_icon.php`
+
+### À retenir
+
+- Le jeton ne va jamais dans l'adresse, le dépôt, une issue ni Discord.
+- Un jeton de moins de 32 caractères est ignoré.
+- Pour le révoquer ou le renouveler, remplace le fichier.
 
 ## Règles de la maison
 
@@ -95,7 +134,8 @@ python tools/tests_patcher/test_patcher.py
 - **Fins de ligne** : `.gitattributes` laisse chaque fichier comme il est. On garde
   celles du fichier qu'on modifie, pour que les diffs restent lisibles.
 - **Aucune clé dans le dépôt** : elles vivent dans les secrets GitHub (`GSC_CLE_JSON`,
-  accès SSH du déploiement).
+  accès SSH du déploiement). Le jeton de `sync_discord_icon.php` ne vit que sur le serveur
+  ([voir plus haut](#icône-discord--sync_discord_iconphp-et-son-jeton)).
 
 ## Droits
 

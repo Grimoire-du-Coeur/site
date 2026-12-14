@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Verifier que les secrets sont en place
         env:
@@ -199,13 +199,30 @@ jobs:
 
       - name: Verifier que le site repond
         if: ${{ !inputs.essai_a_blanc && !inputs.lister_seulement }}
+        timeout-minutes: 20
         run: |
+          # Jusqu'a 5 essais par adresse, attente doublee entre deux essais (5, 10, 20, 40 s).
+          # Le controle reste aussi strict : chaque adresse doit finir par repondre 200.
+          # (Le 13/12/2026, un seul delai depasse de curl -- code 28 -- avait fait echouer le job.)
+          verifier_url() {
+            local url="$1" essai code rc attente=5
+            for essai in 1 2 3 4 5; do
+              rc=0
+              code=$(curl -sS -o /dev/null -w '%{http_code}' --connect-timeout 15 --max-time 45 \
+                     "https://personalegrimoireducoeur.fr/$url") || rc=$?
+              if [ "$rc" = 0 ] && [ "$code" = "200" ]; then
+                echo "  200  /$url  (essai $essai)"
+                return 0
+              fi
+              echo "  /$url : code HTTP ${code:-aucun}, curl $rc (essai $essai sur 5)"
+              if [ "$essai" != 5 ]; then sleep "$attente"; attente=$((attente * 2)); fi
+            done
+            echo "::error::/$url ne renvoie pas 200 apres 5 essais (dernier code HTTP : ${code:-aucun}, curl : $rc)"
+            return 1
+          }
           sleep 5
           for url in "" "p2is/" "patcher/" "faq.html" "changelog.html" "jeux/" "site.min.css" "pages.min.js" "grimoire.min.js" "data.min.js" "sw.js" "favicon.ico"; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
-                   "https://personalegrimoireducoeur.fr/$url")
-            echo "  $code  /$url"
-            [ "$code" = "200" ] || { echo "::error::/$url renvoie $code"; exit 1; }
+            verifier_url "$url" || exit 1
           done
 
       - name: Nettoyer la cle

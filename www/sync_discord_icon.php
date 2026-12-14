@@ -6,12 +6,56 @@
  * Ce script interroge l'API officielle publique de Discord pour récupérer
  * la dernière photo de profil du serveur Discord et mettre à jour images/grimoire-du-coeur-icone-discord.webp
  *
- * Utilisation :
- * 1. Manuelle : Ouvrir https://personalegrimoireducoeur.fr/sync_discord_icon.php dans un navigateur.
- * 2. Tâche Cron OVH : Planifier l'exécution de ce script (ex: 1 fois par jour ou toutes les 6h).
+ * Accès :
+ * - Ligne de commande (tâche planifiée OVH) : autorisé sans jeton.
+ * - HTTP : refusé (403) sauf en-tête « X-Sync-Token » égal au jeton secret, lu dans la
+ *   variable d'environnement SYNC_DISCORD_TOKEN ou dans le fichier
+ *   .sync_discord_icon.token.php (hors dépôt, voir README.md). Sans jeton configuré, tout
+ *   appel HTTP est refusé.
  */
 
+// --- Garde d'accès : rien n'est fait tant qu'elle n'est pas passée -------------
+function sdiJetonConfigure() {
+    $sources = array();
+    $env = getenv('SYNC_DISCORD_TOKEN');
+    if (is_string($env)) { $sources[] = $env; }
+    $fichiers = array(
+        dirname(__DIR__) . '/.sync_discord_icon.token.php', // au-dessus de la racine web (préféré)
+        __DIR__ . '/.sync_discord_icon.token.php',          // dans la racine web (exclu du dépôt et du déploiement)
+    );
+    foreach ($fichiers as $f) {
+        if (@is_file($f) && @is_readable($f)) {
+            ob_start();
+            $v = null;
+            try { $v = include $f; } catch (Exception $e) { $v = null; } catch (Throwable $e) { $v = null; }
+            ob_end_clean();
+            if (is_string($v)) { $sources[] = $v; }
+        }
+    }
+    foreach ($sources as $s) {
+        $s = trim($s);
+        if (strlen($s) >= 32) { return $s; }
+    }
+    return null; // pas de jeton valable : tout appel HTTP sera refusé
+}
+
+if (PHP_SAPI !== 'cli') {
+    $sdiAttendu = sdiJetonConfigure();
+    $sdiFourni = (isset($_SERVER['HTTP_X_SYNC_TOKEN']) && is_string($_SERVER['HTTP_X_SYNC_TOKEN']))
+        ? trim($_SERVER['HTTP_X_SYNC_TOKEN']) : '';
+    if ($sdiAttendu === null || $sdiFourni === '' || !hash_equals($sdiAttendu, $sdiFourni)) {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        header('X-Robots-Tag: noindex');
+        echo json_encode(array('success' => false, 'message' => 'Accès refusé.'), JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
 header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Robots-Tag: noindex');
 
 // Configuration
 $inviteCode = 'personafr';

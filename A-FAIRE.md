@@ -20,6 +20,12 @@ Tout le reste est automatique. Ce fichier dit, simplement, ce qui demande ta mai
 
 ---
 
+## 2. Vérifier la tâche planifiée OVH (une fois, après le merge)
+
+À présent, un appel HTTP anonyme à `sync_discord_icon.php` reçoit `403`. Ouvre une fois le rapport d'exécution de la tâche planifiée OVH. S'il affiche « Accès refusé », suis le mode 2 du [README](README.md#icône-discord--sync_discord_iconphp-et-son-jeton). En attendant, la seule conséquence est que l'icône Discord ne se rafraîchit plus ; rien ne casse.
+
+---
+
 ## Plus tard
 
 Le formulaire « Signaler un bug » et le rapport Search Console sont mis de côté : voir l'issue #25. Leur code est gardé sur la branche `idees/signaler-et-search-console`.

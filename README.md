@@ -55,6 +55,7 @@ Lancer dans cet ordre (Python 3, depuis la racine du dépôt) :
 python tools/consoles.py   # pages par console, si data.js ou prix.json a changé
 python tools/entete.py     # même en-tête et même menu sur toutes les pages
 python tools/accueil.py    # chiffres et statuts de l'accueil, tirés de data.js
+python tools/sitemap.py    # sitemap.xml : dates (lastmod) à jour et pages ajoutées
 python tools/finition.py   # data.min.js, site.min.css, *.min.js et les ?v= des liens
 ```
 
@@ -66,10 +67,13 @@ python tools/fiches.py --check
 python tools/entete.py --check
 python tools/consoles.py --check
 python tools/accueil.py --check
+python tools/sitemap.py --check     # sitemap complet, sans doublon, URL = canonical
 python tools/verifier_liens.py      # liens internes, images, ancres
 python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
 ```
+
+Le détail de l'audit SEO et ce qui reste à faire côté Search Console : [docs/SEO.md](docs/SEO.md).
 
 `finition.py` a besoin de `rcssmin` et `rjsmin` (`pip install rcssmin rjsmin`).
 

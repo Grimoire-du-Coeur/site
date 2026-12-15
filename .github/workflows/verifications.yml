@@ -33,6 +33,9 @@ jobs:
       - name: Pages par console à jour
         run: python tools/consoles.py --check
 
+      - name: Sitemap complet et bien formé
+        run: python tools/sitemap.py --check
+
       - name: Chiffres et statuts de l'accueil à jour
         run: python tools/accueil.py --check
 

@@ -43,14 +43,20 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
     off = [e for e in jeux if e["status"] == "green"]
     fan = [e for e in jeux if e["status"] != "green"]
     titre = f"Persona et Shin Megami Tensei en français sur {TITRE.get(slug, court)}"
-    if not off:
-        phrase = f"{len(jeux)} jeux de l'univers Atlus se jouent en français sur {nom}, tous grâce à des traductions de fans."
-    elif not fan:
-        phrase = f"{len(jeux)} jeux de l'univers Atlus sont sortis en français sur {nom}, tous traduits officiellement."
-    else:
-        phrase = (f"{len(jeux)} jeux de l'univers Atlus se jouent en français sur {nom} : {len(off)} en version officielle, "
-                  f"{len(fan)} grâce à une traduction de fans.")
-    desc = phrase + " La liste complète, avec le prix du jour." if boutique else phrase + " La liste complète, avec les patchs."
+    def fabrique(n):
+        if not off:
+            return f"{len(jeux)} jeux de l'univers Atlus se jouent en français sur {n}, tous grâce à des traductions de fans."
+        if not fan:
+            return f"{len(jeux)} jeux de l'univers Atlus sont sortis en français sur {n}, tous traduits officiellement."
+        return (f"{len(jeux)} jeux de l'univers Atlus se jouent en français sur {n} : {len(off)} en version officielle, "
+                f"{len(fan)} grâce à une traduction de fans.")
+    phrase = fabrique(nom)
+    # la méta description garde le nom court de la console (≈160 caractères), le chapeau visible le nom long
+    court_desc = TITRE["retro"] if slug == "retro" else nom
+    base = fabrique(court_desc)
+    desc = base + " La liste complète, avec le prix du jour." if boutique else base + " La liste complète, avec les patchs."
+    if len(desc) > 160:
+        desc = base
 
     def item(e):
         s = e["folder_name"]
@@ -80,7 +86,7 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
           'Une réduction en cours ? Elle est aussi sur <a href="../../promos/">la page des promos</a>.</p>\n'
         '      </div>\n    </section>\n  </main>'
     )
-    s = tpl
+    s = re.sub(r'[ \t]*<script type="application/ld\+json">.*?</script>\r?\n?', "", tpl, flags=re.S)
     url = f"{SITE}consoles/{slug}/"
     s = re.sub(r"<title>.*?</title>", f"<title>{e_(titre)} | Grimoire du Cœur</title>", s)
     for attr in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
@@ -95,7 +101,17 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
                f'<nav class="crumbs" aria-label="Fil d\'Ariane"><div class="wrap"><ol><li><a href="../../">Accueil</a></li>'
                f'<li><a href="../../jeux/">Catalogue</a></li><li aria-current="page">Sur {e_(TITRE.get(slug, court))}</li></ol></div></nav>', s, flags=re.S)
     s = re.sub(r"  <main id=\"contenu\">.*?</main>", lambda m: main, s, flags=re.S)
-    return s
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
+        {"@type": "ListItem", "position": 2, "name": "Catalogue", "item": SITE + "jeux/"},
+        {"@type": "ListItem", "position": 3, "name": "Sur " + TITRE.get(slug, court), "item": url}]}
+    liste = {"@context": "https://schema.org", "@type": "ItemList", "name": titre, "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": e["title"], "url": f'{SITE}jeux/{e["folder_name"]}/'}
+        for i, e in enumerate(off + fan, 1)]}
+    nl = "\r\n" if "\r\n" in tpl else "\n"
+    ld = "".join(f'  <script type="application/ld+json">{json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>{nl}'
+                 for o in (crumb, liste))
+    return s.replace("</head>", ld + "</head>", 1)
 
 
 def main():
@@ -108,11 +124,11 @@ def main():
         f = WWW / "consoles" / slug / "index.html"
         neuf = page(tpl, slug, court, nom, k, boutique, data, toutes)
         if f.exists():
-            # l'en-tête et les ?v= sont ensuite posés par entete.py et finition.py : on compare le <main> et le <head> utile
+            # l'en-tête et les ?v= sont ensuite posés par entete.py et finition.py : on compare le <main> et tout le <head> (sans les ?v=)
             ancien = f.read_bytes().decode("utf-8")
             def cle(t):
                 t = re.sub(r"\?v=[0-9a-f]+", "", t)
-                return (re.search(r"<main.*?</main>", t, re.S).group(0), re.search(r"<title>.*?</title>", t).group(0))
+                return (re.search(r"<main.*?</main>", t, re.S).group(0), re.search(r"<head>.*?</head>", t, re.S).group(0))
             if cle(ancien) == cle(neuf):
                 continue
         a_refaire.append(slug)

@@ -4,7 +4,8 @@ L'accueil ne charge plus le catalogue (59 Ko de moins sur téléphone) : ce qu'i
 est écrit dans la page par ce script.
   - la phrase sous le titre (« 57 œuvres recensées, dont… ») ;
   - le statut de chaque projet maison (data-status-of) ;
-  - la phrase et la liste des séries du bloc « Universo Atlus FR ».
+  - la phrase et la liste des séries du bloc « Universo Atlus FR » ;
+  - le JSON-LD ItemList du catalogue (script data-accueil="catalogue-ld"), une entrée par œuvre dans l'ordre de data.js.
 python tools/accueil.py          → met l'accueil à jour
 python tools/accueil.py --check  → échoue si l'accueil n'est plus à jour
 """
@@ -19,6 +20,7 @@ from pathlib import Path
 WWW = Path(__file__).resolve().parent.parent / "www"
 PAGE = WWW / "index.html"
 CHECK = "--check" in sys.argv
+SITE = "https://personalegrimoireducoeur.fr/"
 STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
 
 
@@ -116,6 +118,17 @@ def main():
     lis = "".join(carte(e) for e in jeux)
     s = re.sub(r'(<ul class="cat-wall" data-accueil="mur"[^>]*>).*?(</ul>)', lambda m: m.group(1) + lis + m.group(2), s, flags=re.S)
     s = re.sub(r'(<a [^>]*data-accueil="bouton-catalogue">)[^<]*', lambda m: m.group(1) + f"Ouvrir le catalogue ({len(data)} œuvres)", s)
+
+    # JSON-LD du catalogue : ItemList compacte, « </ » protégé pour ne jamais fermer le script
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "@id": SITE + "#catalogue",
+          "name": "Universo Atlus FR : les œuvres Atlus en français", "numberOfItems": len(data),
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": e["title"], "url": f'{SITE}jeux/{e["folder_name"]}/'}
+                              for i, e in enumerate(data, 1)]}
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    marque = re.compile(r'(<script type="application/ld\+json" data-accueil="catalogue-ld">).*?(</script>)', re.S)
+    if not marque.search(s):
+        sys.exit('accueil : script JSON-LD data-accueil="catalogue-ld" introuvable dans www/index.html')
+    s = marque.sub(lambda m: m.group(1) + ld_json + m.group(2), s, count=1)
 
     sans_v = lambda t: re.sub(r"\?v=[0-9a-f]{8}", "", t)  # finition.py ajoute les empreintes après coup
     if sans_v(s) == sans_v(raw):

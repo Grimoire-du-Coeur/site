@@ -152,7 +152,7 @@ for n in ("grimoire", "pages"):
 
 # 3. empreintes : d'abord les fichiers cités, puis ceux qui les citent
 attr = re.compile(r'\b(src|href|data-src|data-mob|data-search|content|poster)="([^"]+)"')
-srcset = re.compile(r'\bsrcset="([^"]+)"')
+srcset = re.compile(r'\b((?:data-|image)?srcset)="([^"]+)"')
 cssurl = re.compile(r'url\((["\']?)([^)"\']+)\1\)')
 jsstr = re.compile(r'(["\'`])((?:\.\./)*(?:images|covers|fonts)/[^"\'`?]+\.(?:webp|png|jpe?g|svg|gif))(?:\?v=[0-9a-f]{8})?\1')
 
@@ -169,8 +169,8 @@ for f in sorted(WWW.rglob("*.html")):
     d = f.parent
     s = current(f)
     s = attr.sub(lambda m: f'{m.group(1)}="{versioned(m.group(2), d)}"', s)
-    s = srcset.sub(lambda m: 'srcset="' + ", ".join(
-        " ".join([versioned(p.split()[0], d)] + p.split()[1:]) for p in m.group(1).split(",")) + '"', s)
+    s = srcset.sub(lambda m: m.group(1) + '="' + ", ".join(
+        " ".join([versioned(p.split()[0], d)] + p.split()[1:]) for p in m.group(2).split(",")) + '"', s)
     s = cssurl.sub(lambda m: f"url({m.group(1)}{versioned(m.group(2), d)}{m.group(1)})", s)
     put(f, s)
 

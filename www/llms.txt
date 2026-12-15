@@ -7,7 +7,7 @@ Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur 
 ## Nos traductions
 
 - [Persona 2: Innocent Sin en français (PSP)](https://personalegrimoireducoeur.fr/p2is/): la v1.0 du patch est sortie le 12 décembre 2026. Le jeu est jouable en français du début à la fin, sur PPSSPP, PSP et PS Vita. Téléchargement, installation et pack de textures HD.
-- [Notes de version du patch Persona 2](https://personalegrimoireducoeur.fr/p2is/patch-notes.html): toutes les versions, de la première bêta de juillet 2026 à la v1.0.
+- [Notes de version du patch Persona 2](https://personalegrimoireducoeur.fr/p2is/patch-notes.html): toutes les versions, de la première bêta de juillet 2026 à la v1.1.
 - [Shin Megami Tensei: Persona en français (PSP)](https://personalegrimoireducoeur.fr/p1/): texte traduit, relecture en cours, patch pas encore sorti.
 - [Jack Bros. en français (Virtual Boy)](https://personalegrimoireducoeur.fr/jack-bros/): patch FR v1.0, à appliquer sur la ROM américaine. Téléchargement, patcher en ligne et émulateurs.
 - [Shin Megami Tensei: Synchronicity Prologue en français (PC)](https://personalegrimoireducoeur.fr/synchronicity/): patch FR v1.0 pour Windows, installation pas à pas.
@@ -31,16 +31,17 @@ Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur 
 
 ## Aide
 
-- [Patcher en ligne](https://personalegrimoireducoeur.fr/patcher/): applique un patch .xdelta, .ips, .bps ou .ppf dans le navigateur, sans rien envoyer en ligne.
+- [Patcher en ligne](https://personalegrimoireducoeur.fr/patcher/): applique un patch .xdelta, .ips, .bps, .ups, .ppf ou .aps dans le navigateur (online xdelta patcher), sans rien envoyer en ligne.
 - [Guide PPSSPP](https://personalegrimoireducoeur.fr/guide-ppsspp/): installer et régler l'émulateur PSP pas à pas.
 - [FAQ](https://personalegrimoireducoeur.fr/faq.html): appliquer un patch, Persona 2, Persona 1, Jack Bros., Shin Megami Tensei II, Synchronicity Prologue et le site.
-- [Covers FR dans Persona](https://personalegrimoireducoeur.fr/iqc-covers/): les jaquettes françaises faites par la communauté.
+- [Covers FR dans Persona](https://personalegrimoireducoeur.fr/iqc-covers/): Mod PC Reloaded-II et outil Covers Lab pour jouer avec les covers françaises d'IQC et de MegaTraducteur FR dans les jeux Persona.
 
 ## Le site
 
 - [Changelog](https://personalegrimoireducoeur.fr/changelog.html): l'historique des versions du site.
 - [Partenaires](https://personalegrimoireducoeur.fr/partenaires.html): les vidéastes et créateurs qui travaillent avec nous.
 - [Vidéos](https://personalegrimoireducoeur.fr/videos.html)
+- [Kit presse](https://personalegrimoireducoeur.fr/kit-presse.html)
 - [English summary](https://personalegrimoireducoeur.fr/en/)
 - [Mentions légales et crédits](https://personalegrimoireducoeur.fr/mentions-legales.html)
 - [Serveur Discord](https://discord.gg/personafr)

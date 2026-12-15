@@ -16,7 +16,7 @@
     },
     {
       "name": "Patcher Web Universel",
-      "description": "Outil client de patchage xdelta3 / IPS dans le navigateur sans téléversement serveur.",
+      "description": "Outil de patchage dans le navigateur (xdelta3, IPS, BPS, UPS, PPF, APS), sans téléversement.",
       "type": "tool",
       "url": "https://personalegrimoireducoeur.fr/patcher/"
     },
@@ -79,6 +79,36 @@
       "description": "Historique des versions du site.",
       "type": "webpage",
       "url": "https://personalegrimoireducoeur.fr/changelog.html"
+    },
+    {
+      "name": "Jack Bros. en français (Virtual Boy)",
+      "description": "Patch FR v1.0, à appliquer sur la ROM américaine. Téléchargement, patcher en ligne et émulateurs.",
+      "type": "documentation",
+      "url": "https://personalegrimoireducoeur.fr/jack-bros/"
+    },
+    {
+      "name": "Shin Megami Tensei: Synchronicity Prologue en français (PC)",
+      "description": "Patch FR v1.0 pour Windows, installation pas à pas.",
+      "type": "documentation",
+      "url": "https://personalegrimoireducoeur.fr/synchronicity/"
+    },
+    {
+      "name": "Shin Megami Tensei II en français (PlayStation)",
+      "description": "Traduction en cours, patch pas encore sorti.",
+      "type": "documentation",
+      "url": "https://personalegrimoireducoeur.fr/smt2/"
+    },
+    {
+      "name": "Covers FR dans Persona",
+      "description": "Mod PC Reloaded-II et outil Covers Lab pour jouer avec les covers françaises d'IQC et de MegaTraducteur FR dans les jeux Persona.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/iqc-covers/"
+    },
+    {
+      "name": "English summary",
+      "description": "Summary in English: the Persona 2: Innocent Sin French patch and the online xdelta patcher.",
+      "type": "webpage",
+      "url": "https://personalegrimoireducoeur.fr/en/"
     }
   ]
 }

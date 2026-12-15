@@ -4,18 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Patcher xdelta, IPS, BPS, UPS, PPF en ligne | Le Grimoire du Cœur</title>
-  <meta name="description" content="Appliquez un patch xdelta, IPS, BPS, UPS, PPF ou APS à la ROM ou à l'ISO de n'importe quel jeu, dans le navigateur, sans rien installer, même sur téléphone. Le fichier ne quitte pas votre appareil.">
-  <meta name="keywords" content="web patcher xdelta ips bps ups ppf aps, patcher rom en ligne, appliquer un patch, patch persona 2 innocent sin fr, terminus traduction patch, majin tensei fr, last bible fr, jack bros fr, romhack fr">
+  <title>Patcher xdelta en ligne (online xdelta patcher) : IPS, BPS, UPS, PPF</title>
+  <meta name="description" content="Patcher xdelta en ligne : appliquez un patch .xdelta, IPS, BPS, UPS, PPF ou APS à votre jeu dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
   <meta name="author" content="Le Grimoire du Cœur">
   <link rel="canonical" href="https://personalegrimoireducoeur.fr/patcher/">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
-  <meta property="og:title" content="Patcher xdelta, IPS, BPS, UPS, PPF en ligne | Le Grimoire du Cœur">
-  <meta property="og:description" content="Appliquez un patch xdelta, IPS, BPS, UPS, PPF ou APS à la ROM ou à l'ISO de n'importe quel jeu, dans le navigateur, sans rien installer, même sur téléphone. Le fichier ne quitte pas votre appareil.">
+  <meta property="og:title" content="Patcher xdelta en ligne (online xdelta patcher) : IPS, BPS, UPS, PPF">
+  <meta property="og:description" content="Patcher xdelta en ligne : appliquez un patch .xdelta, IPS, BPS, UPS, PPF ou APS à votre jeu dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/patcher/">
   <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
   <meta property="og:image:type" content="image/jpeg">
@@ -26,10 +25,12 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Patcher xdelta, IPS, BPS, UPS, PPF en ligne | Le Grimoire du Cœur">
-  <meta name="twitter:description" content="Appliquez un patch xdelta, IPS, BPS, UPS, PPF ou APS à la ROM ou à l'ISO de n'importe quel jeu, dans le navigateur, sans rien installer, même sur téléphone. Le fichier ne quitte pas votre appareil.">
+  <meta name="twitter:title" content="Patcher xdelta en ligne (online xdelta patcher) : IPS, BPS, UPS, PPF">
+  <meta name="twitter:description" content="Patcher xdelta en ligne : appliquez un patch .xdelta, IPS, BPS, UPS, PPF ou APS à votre jeu dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
   <meta name="twitter:image:alt" content="Le Grimoire du Cœur : Persona et Shin Megami Tensei en français">
   <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
+
+  <meta name="theme-color" content="#000000">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="../images/logo.svg?v=b2542802">
@@ -37,15 +38,21 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png?v=9c0756f1">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png?v=03a84b69">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png?v=01bdcdf5">
+  <link rel="manifest" href="../favicon/site.webmanifest?v=fd3c805c">
 
   <!-- Données Structurées Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Web Patcher Universel - Le Grimoire du Cœur",
+    "name": "Patcher xdelta en ligne",
+    "alternateName": ["Online xdelta patcher", "Patcher Web Universel"],
+    "inLanguage": "fr",
+    "isAccessibleForFree": true,
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "All modern web browsers",
+    "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+    "browserRequirements": "Navigateur récent avec WebAssembly",
+    "featureList": ["xdelta (VCDIFF)", "IPS", "BPS", "UPS", "PPF", "APS"],
     "description": "Outil web de patch de ROM et ISO en ligne 100% local, pour n'importe quel jeu, compatible avec les formats xdelta3, IPS, BPS, UPS, PPF et APS. Conçu et développé par chenetulipe pour la communauté Atlus FR.",
     "url": "https://personalegrimoireducoeur.fr/patcher/",
     "author": {
@@ -74,7 +81,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Patcher Web Universel",
+        "name": "Patcher web",
         "item": "https://personalegrimoireducoeur.fr/patcher/"
       }
     ]
@@ -121,6 +128,7 @@
         <p class="patcher-intro">Le Grimoire du Cœur n'héberge ni ne distribue aucun jeu. Il vous faut votre propre copie et le fichier de patch du projet qui vous intéresse.</p>
         <ul class="patcher-notes">
           <li><strong>Exemple, Persona 2: Innocent Sin</strong> : uniquement l'ISO européenne <code>ULES01557</code>. Les versions japonaise et américaine échouent avec l'erreur -17712. <a href="../p2is/#installer">Guide d'installation</a>.</li>
+          <li><strong>Persona 1 (PSP)</strong> : le patch n'est pas encore sorti. Il s'appliquera ici, sur l'ISO américaine <code>ULUS-10432</code>. <a href="../p1/">Où en est la traduction</a>.</li>
           <li><strong>Sur téléphone</strong> (iOS, Android) : les ISO d'1 Go passent avec xdelta sans saturer la mémoire. Au-delà de 2 Go, préférez un ordinateur.</li>
           <li><strong>Sur PPSSPP, PSP ou PS Vita</strong> : les accents sont déjà dans le patch. Le pack de textures HD est un bonus pour PPSSPP.</li>
         </ul>
@@ -169,7 +177,25 @@
           <p><strong>Une erreur de « checksum » ou de fichier source ?</strong> Le jeu n'est pas la bonne version, ou il a déjà été modifié. Repartez d'une copie propre. Les autres cas sont dans la <a href="../faq.html#q5">F.A.Q</a>.</p>
           <p>Le patcher fonctionne sur ordinateur, sur Android et sur iPhone. Les patchs <code>.xdelta</code> (VCDIFF) passent par xdelta3, compilé pour le navigateur ; les autres formats sont lus par le code du site. Le format est reconnu à son contenu, pas seulement à l'extension.</p>
           <p><strong>Quel format pour quelle console ?</strong> Le <code>.bps</code> sert surtout pour la SNES et la GBA. Le <code>.ppf</code> vient de la PlayStation 1. Le <code>.ips</code> est le plus ancien (NES, SNES, Mega Drive). Le <code>.ups</code> est son successeur, avec un contrôle CRC32. Le <code>.aps</code> existe en version N64 et GBA. Le <code>.xdelta</code> sert pour les gros jeux (ISO de PSP, PS2, GameCube, DS).</p>
-          <p lang="en"><strong>In English:</strong> a free online xdelta patcher and ROM patcher for any game, supporting xdelta (VCDIFF), IPS, BPS, UPS, PPF and APS patches. Drop your original ISO or ROM, then the <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> or <code>.aps</code> file, and download the patched game. Everything runs in your browser: no file is uploaded, and it works on phones too.</p>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="xdelta-en-ligne">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Un patcher xdelta en ligne, sans rien installer</h2>
+          <p>Pour appliquer un patch <code>.xdelta</code>, on passe d'habitude par un logiciel comme Delta Patcher ou xdeltaUI. Ce patcher fait la même chose directement dans votre navigateur.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li><strong>Gratuit.</strong> Aucun compte, aucune installation.</li>
+            <li><strong>Rien n'est envoyé.</strong> Le jeu et le patch restent sur votre appareil : le calcul se fait dans le navigateur, avec xdelta3 compilé en WebAssembly.</li>
+            <li><strong>Sur ordinateur et sur téléphone.</strong> Windows, macOS, Linux, Android et iPhone.</li>
+            <li><strong>Même sans connexion.</strong> Une fois la page chargée, le patcher continue de marcher hors ligne.</li>
+            <li><strong>Pour n'importe quel jeu.</strong> Il lit les patchs <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> et <code>.aps</code>, pas seulement ceux du Grimoire.</li>
+          </ul>
+          <p>Le jeu n'est pas fourni : il vous faut votre propre copie de l'ISO ou de la ROM, et le fichier de patch du projet qui vous intéresse.</p>
+          <p lang="en"><strong>In English:</strong> a free online xdelta patcher and ROM patcher for any game, supporting xdelta (VCDIFF), IPS, BPS, UPS, PPF and APS patches. Drop your original ISO or ROM, then the <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> or <code>.aps</code> file, and download the patched game. Everything runs in your browser: no file is uploaded, and it works on phones too. <a href="../en/" hreflang="en">Step-by-step guide in English</a>.</p>
         </div>
       </div>
     </section>

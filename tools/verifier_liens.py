@@ -9,7 +9,7 @@ from urllib.parse import unquote
 WWW = Path(__file__).resolve().parent.parent / "www"
 SITE = "https://personalegrimoireducoeur.fr/"
 ref = re.compile(r'\b(?:href|src|data-src|data-mob|poster)="([^"]+)"')
-srcset = re.compile(r'\b(?:srcset|data-srcset)="([^"]+)"')
+srcset = re.compile(r'\b(?:imagesrcset|srcset|data-srcset)="([^"]+)"')
 ids = {}
 
 

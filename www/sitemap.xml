@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://personalegrimoireducoeur.fr/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp</image:loc></image:image>
@@ -121,7 +121,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/faq.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.85</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-2-promo.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-1-psp-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-2-innocent-sin-psp-fr.webp</image:loc></image:image>
@@ -238,13 +238,13 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/persona-2-innocent-sin-psp-fr/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-2-innocent-sin-psp-fr.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/persona-2-eternal-punishment-psp-fr/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/persona-2-eternal-punishment-psp-fr.webp</image:loc></image:image>
   </url>
@@ -603,11 +603,11 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/guide-ppsspp/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/en/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/promos/</loc>
@@ -636,7 +636,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/consoles/psp/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>

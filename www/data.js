@@ -25,7 +25,7 @@ const megatenData = [
     "traduction": "chenetulipe & équipe",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_2%3A_Innocent_Sin",
     "links": "p2is/index.html",
-    "status": "orange",
+    "status": "yellow",
     "folder_name": "persona-2-innocent-sin-psp-fr",
     "coverUrl": "covers/persona-2-innocent-sin-psp-fr.webp",
     "stores": [],

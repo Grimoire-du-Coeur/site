@@ -6,7 +6,7 @@ Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur 
 
 ## Nos traductions
 
-- [Persona 2: Innocent Sin en français (PSP)](https://personalegrimoireducoeur.fr/p2is/): la v1.0 du patch est sortie le 12 décembre 2026. Le jeu est jouable en français du début à la fin, sur PPSSPP, PSP et PS Vita. Téléchargement, installation et pack de textures HD.
+- [Persona 2: Innocent Sin en français (PSP)](https://personalegrimoireducoeur.fr/p2is/): le patch est sorti le 12 décembre 2026 (v1.0), la page donne toujours la dernière version. Le jeu est jouable en français du début à la fin, sur PPSSPP, PSP et PS Vita. Téléchargement, installation et pack de textures HD.
 - [Notes de version du patch Persona 2](https://personalegrimoireducoeur.fr/p2is/patch-notes.html): toutes les versions, de la première bêta de juillet 2026 à la v1.1.
 - [Shin Megami Tensei: Persona en français (PSP)](https://personalegrimoireducoeur.fr/p1/): texte traduit, relecture en cours, patch pas encore sorti.
 - [Jack Bros. en français (Virtual Boy)](https://personalegrimoireducoeur.fr/jack-bros/): patch FR v1.0, à appliquer sur la ROM américaine. Téléchargement, patcher en ligne et émulateurs.

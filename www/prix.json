@@ -1,6 +1,6 @@
 {
- "date": "2026-12-15",
- "maj": "2026-12-15T09:41Z",
+ "date": "2026-12-16",
+ "maj": "2026-12-16T20:53Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -69,10 +69,11 @@
     "fin": "2026-12-21T23:59:00Z"
    },
    "xbox": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.xbox.com/fr-FR/games/store/p/9NZDHXL9SJJ8"
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9NZDHXL9SJJ8",
+    "fin": "2027-01-07T09:59:59Z"
    },
    "switch": {
     "prix": "59,99 €",
@@ -95,10 +96,11 @@
     "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA10873_00-APPLICATION00000"
    },
    "xbox": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.xbox.com/fr-FR/games/store/p/9NKK6Z0K3RH2"
+    "prix": "20,99 €",
+    "initial": "59,99 €",
+    "remise": 65,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9NKK6Z0K3RH2",
+    "fin": "2027-01-07T09:59:59Z"
    },
    "switch2": {
     "prix": "69,99 €",
@@ -225,10 +227,11 @@
     "fin": "2026-12-21T23:59:00Z"
    },
    "xbox": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.xbox.com/fr-FR/games/store/p/9PF2Q5NMRDQF"
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9PF2Q5NMRDQF",
+    "fin": "2027-01-07T09:59:59Z"
    },
    "switch": {
     "prix": "59,99 €",
@@ -285,10 +288,11 @@
     "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/RAIDOU-Remastered-The-Mystery-of-the-Soulless-Army-2777747.html"
    },
    "xbox": {
-    "prix": "49,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.xbox.com/fr-FR/games/store/p/9NB58STJ848G"
+    "prix": "24,99 €",
+    "initial": "49,99 €",
+    "remise": 50,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9NB58STJ848G",
+    "fin": "2027-01-07T09:59:59Z"
    },
    "switch2": {
     "prix": "49,99 €",
@@ -311,10 +315,11 @@
     "url": "https://store.playstation.com/fr-fr/concept/10001029"
    },
    "xbox": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.xbox.com/fr-FR/games/store/p/9N5DV8310XP7"
+    "prix": "25,99 €",
+    "initial": "39,99 €",
+    "remise": 35,
+    "url": "https://www.xbox.com/fr-FR/games/store/p/9N5DV8310XP7",
+    "fin": "2027-01-07T09:59:59Z"
    },
    "switch2": {
     "prix": "39,99 €",

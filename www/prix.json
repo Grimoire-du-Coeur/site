@@ -1,12 +1,12 @@
 {
- "date": "2026-12-16",
- "maj": "2026-12-16T20:53Z",
+ "date": "2026-12-17",
+ "maj": "2026-12-17T22:23Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
-    "prix": "19,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "9,99 €",
+    "initial": "19,99 €",
+    "remise": 50,
     "url": "https://store.steampowered.com/app/1113000/Persona_4_Golden/"
    },
    "playstation": {
@@ -30,9 +30,9 @@
   },
   "persona-3-portable-p3p-fr": {
    "steam": {
-    "prix": "19,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "9,99 €",
+    "initial": "19,99 €",
+    "remise": 50,
     "url": "https://store.steampowered.com/app/1809700/Persona_3_Portable/"
    },
    "playstation": {
@@ -56,9 +56,9 @@
   },
   "persona-5-royal-fr": {
    "steam": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/1687950/Persona_5_Royal/"
    },
    "playstation": {
@@ -84,9 +84,9 @@
   },
   "persona-3-reload-fr": {
    "steam": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/2161700/Persona_3_Reload/"
    },
    "playstation": {
@@ -111,9 +111,9 @@
   },
   "persona-5-scramble-the-phantom-strikers-fr": {
    "steam": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/1382330/Persona_5_Strikers/"
    },
    "playstation": {
@@ -131,9 +131,9 @@
   },
   "persona-5-tactica-fr": {
    "steam": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/2254740/Persona_5_Tactica/"
    },
    "playstation": {
@@ -158,9 +158,9 @@
   },
   "persona-4-arena-ultimax-fr": {
    "steam": {
-    "prix": "29,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "8,99 €",
+    "initial": "29,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/1602010/Persona_4_Arena_Ultimax/"
    },
    "playstation": {
@@ -194,9 +194,9 @@
   },
   "shin-megami-tensei-iii-nocturne-hd-remaster-fr": {
    "steam": {
-    "prix": "49,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "14,99 €",
+    "initial": "49,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/1413480/Shin_Megami_Tensei_III_Nocturne_HD_Remaster/"
    },
    "playstation": {
@@ -214,9 +214,9 @@
   },
   "shin-megami-tensei-v-vengeance-fr": {
    "steam": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/1875830/Shin_Megami_Tensei_V_Vengeance/"
    },
    "playstation": {
@@ -250,9 +250,9 @@
   },
   "soul-hackers-2-fr": {
    "steam": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "11,99 €",
+    "initial": "59,99 €",
+    "remise": 80,
     "url": "https://store.steampowered.com/app/1777620/Soul_Hackers_2/"
    },
    "playstation": {
@@ -270,9 +270,9 @@
   },
   "raidou-remastered-the-mystery-of-the-soulless-army-fr": {
    "steam": {
-    "prix": "49,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "24,99 €",
+    "initial": "49,99 €",
+    "remise": 50,
     "url": "https://store.steampowered.com/app/2288350/RAIDOU_Remastered_The_Mystery_of_the_Soulless_Army/"
    },
    "playstation": {
@@ -303,9 +303,9 @@
   },
   "metaphor-refantazio-fr": {
    "steam": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "31,99 €",
+    "initial": "39,99 €",
+    "remise": 20,
     "url": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/"
    },
    "playstation": {
@@ -344,17 +344,17 @@
   },
   "catherine-classic-fr": {
    "steam": {
-    "prix": "19,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "4,99 €",
+    "initial": "19,99 €",
+    "remise": 75,
     "url": "https://store.steampowered.com/app/893180/Catherine_Classic/"
    }
   },
   "etrian-odyssey-1-hd-fr": {
    "steam": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "11,99 €",
+    "initial": "39,99 €",
+    "remise": 70,
     "url": "https://store.steampowered.com/app/1868180/Etrian_Odyssey_HD/"
    },
    "switch": {
@@ -366,9 +366,9 @@
   },
   "etrian-odyssey-2-hd-fr": {
    "steam": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "13,99 €",
+    "initial": "39,99 €",
+    "remise": 65,
     "url": "https://store.steampowered.com/app/1868170/Etrian_Odyssey_II_HD/"
    },
    "switch": {
@@ -380,9 +380,9 @@
   },
   "etrian-odyssey-3-hd-fr": {
    "steam": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
+    "prix": "13,99 €",
+    "initial": "39,99 €",
+    "remise": 65,
     "url": "https://store.steampowered.com/app/1810820/Etrian_Odyssey_III_HD/"
    },
    "switch": {

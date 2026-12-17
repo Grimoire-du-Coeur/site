@@ -23,7 +23,7 @@
 .subnav .wrap::-webkit-scrollbar { display: none; }
 .subnav a { flex: none; padding: 13px 12px; color: var(--dim); text-decoration: none; font-size: 14.5px; white-space: nowrap; }
 .subnav a:hover { color: var(--white); }
-.subnav a[aria-current="page"] { color: var(--white); box-shadow: inset 0 -2px 0 var(--heart); }
+.subnav a[aria-current] { color: var(--white); box-shadow: inset 0 -2px 0 var(--heart); }
 .has-subnav { scroll-padding-top: calc(var(--top-h) + 58px); }
 /* ---------- Blocs ---------- */
 .band { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--rule); }
@@ -490,8 +490,10 @@ a.entry:hover .t { text-decoration: underline; }
 .promos-lead { max-width: 760px; }
 .promos-count { color: var(--dim); margin: 0 0 18px; }
 .promos-none { max-width: 760px; padding: 18px 20px; border: 1px solid var(--rule); }
-.promos-filter { margin: 0 0 22px; flex-wrap: wrap; overflow: visible; }
-.promos-filter img { display: block; }
+.promos-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.promos-filter .btn { padding: 9px 14px; font-size: 14px; }
+.promos-filter .btn[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
+.promos-filter img, .promo-shops a img, .wp-shop img { display: block; flex: none; width: 16px; height: 16px; object-fit: contain; }
 .promo-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; }
 .promo { display: flex; gap: 16px; padding: 14px; border: 1px solid var(--rule); }
 .promo[hidden] { display: none; }
@@ -566,12 +568,14 @@ a.entry:hover .t { text-decoration: underline; }
 .yt-car-nav button { width: 48px; height: 48px; display: grid; place-items: center; background: none; border: 1px solid rgba(255,255,255,.3); border-radius: 2px; color: var(--white); cursor: pointer; transition: border-color .15s, opacity .15s; }
 .yt-car-nav button:hover:not(:disabled) { border-color: var(--white); }
 .yt-car-nav button:disabled { opacity: .28; cursor: default; }
-.yt-car-list { --side: max(var(--pad), calc((100vw - 1280px) / 2)); list-style: none; margin: 0 calc(50% - 50vw); padding: 0 var(--side) 6px; display: flex; gap: clamp(14px, 1.6vw, 22px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; overscroll-behavior-x: contain; }
+.yt-car-list { position: relative; --side: max(var(--pad), calc((100vw - 1280px) / 2)); list-style: none; margin: 0 calc(50% - 50vw); padding: 0 var(--side) 6px; display: flex; gap: clamp(14px, 1.6vw, 22px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; overscroll-behavior-x: contain; }
 .yt-car-list::-webkit-scrollbar { display: none; }
 .yt-car-list > li { flex: 0 0 clamp(264px, 30vw, 400px); scroll-snap-align: start; }
 .yt-card { display: block; height: 100%; color: var(--text); text-decoration: none; }
 .yt-shot { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); border: 1px solid var(--rule); transition: border-color .2s; }
 .yt-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.yt-shot iframe { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; }
+.yt-shot.playing::after { display: none; }
 .yt-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
 .yt-play { position: absolute; z-index: 1; left: 14px; bottom: 14px; transition: transform .2s; }
 .yt-card strong { display: block; margin-top: 14px; font: 900 clamp(19px, 1.7vw, 23px)/1.2 var(--display); color: var(--white); text-wrap: balance; }
@@ -605,7 +609,6 @@ a.entry:hover .t { text-decoration: underline; }
 
 /* promos : liste à filets, une ligne par jeu (couverture, titre et langue, prix par boutique) */
 .promos-count { margin: 0 0 20px; font-size: 15px; }
-.promos-filter { margin: 0 0 8px; }
 .promo-list { display: block; border-top: 1px solid var(--rule); margin-top: 24px; }
 .promo { display: grid; grid-template-columns: 84px minmax(200px, 300px) minmax(0, 1fr); column-gap: 32px; align-items: start; padding: 26px 0; border: 0; border-bottom: 1px solid var(--rule); }
 .promo-head { min-width: 0; }

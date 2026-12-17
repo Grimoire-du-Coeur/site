@@ -747,23 +747,41 @@
     let box = $(".thumb", a);
     if (!box) { box = document.createElement("span"); box.className = "thumb"; $("img", a).replaceWith(box); }
     if (box.classList.contains("playing")) return;
+    if (a.classList.contains("yt-card")) $$(".yt-shot.playing").forEach(b => { b.classList.remove("playing"); b.replaceChildren(...b._avant); });
+    box._avant = [...box.childNodes];
     box.classList.add("playing");
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
-    f.title = a.textContent.trim();
+    f.title = ($("strong", a) || a).textContent.trim();
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     box.replaceChildren(f);
+    // dans le carrousel, la carte lue reste en vue (le lecteur apparaît sur place)
+    if (a.classList.contains("yt-card")) a.closest("li").scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
   }));
 
-  /* sous-menu du patch : « Installer » s'allume quand sa section est à l'écran */
-  const inst = document.getElementById("installer");
-  const subPatch = $('.subnav a[href="index.html"]'), subInst = $('.subnav a[href="index.html#installer"]');
-  if (inst && subPatch && subInst) {
-    new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { subInst.setAttribute("aria-current", "page"); subPatch.removeAttribute("aria-current"); }
-      else if (e.boundingClientRect.top > 0) { subPatch.setAttribute("aria-current", "page"); subInst.removeAttribute("aria-current"); }
-    }), { rootMargin: "-30% 0px -60% 0px" }).observe(inst);
+  /* sous-menu du patch : le lien de la section à l'écran s'allume (aria-current="location") */
+  const sub = $(".subnav");
+  const ici = sub && $('a[aria-current="page"]', sub);
+  const liens = sub ? $$('a[href^="#"]', sub).map(a => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(([, t]) => t) : [];
+  if (ici && liens.length && "IntersectionObserver" in window) {
+    const vus = new Set();
+    let actif;
+    const allumer = a => {
+      if (a === actif) return;
+      actif = a;
+      liens.forEach(([l]) => l.removeAttribute("aria-current"));
+      if (a) { a.setAttribute("aria-current", "location"); ici.removeAttribute("aria-current"); }
+      else ici.setAttribute("aria-current", "page");
+      const on = a || ici, row = $(".wrap", sub);
+      if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: on.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 16, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target));
+      const l = liens.find(([, t]) => vus.has(t));
+      allumer(l ? l[0] : null);
+    }, { rootMargin: "-35% 0px -64% 0px" });
+    liens.forEach(([, t]) => io.observe(t));
   }
 
   /* F.A.Q : recherche, catégorie active, ouverture depuis un lien #question */
@@ -898,8 +916,8 @@
         return "Pas de version française connue.";
       };
       promosEl.innerHTML = `<p class="promos-count">${quand}</p>` +
-        (shops.length > 1 ? `<div class="plays-list promos-filter" role="group" aria-label="Promos sur"><button type="button" aria-pressed="true" data-shop="">Toutes les boutiques</button>` +
-          shops.map(k => `<button type="button" aria-pressed="false" data-shop="${k}"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</button>`).join("") + `</div>` : "") +
+        (shops.length > 1 ? `<div class="promos-filter" role="group" aria-label="Promos sur"><button type="button" class="btn btn-line" aria-pressed="true" data-shop="">Toutes les boutiques</button>` +
+          shops.map(k => `<button type="button" class="btn btn-line" aria-pressed="false" data-shop="${k}"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</button>`).join("") + `</div>` : "") +
         `<ul class="promo-list">` + jeux.map(g => `<li class="promo" data-off="${g.rows.filter(([, p]) => p.remise).map(([k]) => k).join(" ")}">` +
           `<a class="promo-cover" href="${fiche(g.slug)}" tabindex="-1" aria-hidden="true">${cover(g)}</a><div class="promo-head"><h2><a href="${fiche(g.slug)}">${esc(g.e.title)}</a></h2><p class="promo-lang${g.e.status === "green" ? "" : " is-warn"}">${esc(langue(g.e))}</p><p class="promo-plat">Sur ${esc(sur(g.e))}</p></div><ul class="promo-shops">` +
           g.rows.slice().sort((a, b) => (b[1].remise ? 1 : 0) - (a[1].remise ? 1 : 0) || val(a[1]) - val(b[1])).map(([k, p]) => ligne(k, p)).join("") +

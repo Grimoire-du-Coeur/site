@@ -645,6 +645,7 @@ html { scrollbar-color: #3a3940 #000; }
 }
 /* V13 : « Nouveau » en simple mot après le titre (la pastille rouge sur la jaquette faisait « IA ») */
 .new-tag { margin-left: 4px; color: var(--heart); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.entry .t .new-tag { display: block; margin: 2px 0 0; }
 /* déc. 2026 : covers d'IQC en bande pleine largeur sous Discord / PersonaDLE, vignette YouTube tirée au sort en fond */
 .duo > .duo-wide { grid-column: 1 / -1; position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--rule); }
 .duo > .duo-wide + div, .duo > div + .duo-wide { border-left: 0; }
@@ -773,14 +774,6 @@ input, textarea { caret-color: var(--heart); }
   .foot .wrap > div:nth-child(2) ul { columns: 1; }
 }
 /* catalogue complet : lien sous la liste de l accueil */
-/* boutons-pastilles de filtre (page des promos) */
-.plays-list { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
-.plays-list::-webkit-scrollbar { display: none; }
-.plays-list button { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--rule); background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; border-radius: 999px; }
-.plays-list button:hover { border-color: var(--faint); color: var(--white); }
-.plays-list button[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
-.plays-list .n { color: var(--dim); font-size: 13px; }
-.plays-list button[aria-pressed="true"] .n { color: #555; }
 /* ---------- Accueil : nos autres traductions, en affiches qu'on fait glisser ---------- */
 .projs { padding: clamp(44px, 6vw, 80px) 0 clamp(56px, 8vw, 104px); border-top: 1px solid var(--rule); }
 .projs-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
@@ -795,7 +788,6 @@ input, textarea { caret-color: var(--heart); }
 .proj-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .proj-bg.pixel { image-rendering: pixelated; }
 .proj::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.84) 40%, rgba(0,0,0,.15) 78%, rgba(0,0,0,.05) 100%); }
-.proj:hover .proj-bg { transform: scale(1.04); }
 .proj-in { padding: clamp(20px, 2.4vw, 28px); }
 .proj h3 { font: 900 clamp(30px, 3vw, 40px)/1 var(--display); letter-spacing: -.01em; margin: 0 0 14px; }
 .proj h3 a { color: var(--white); text-decoration: none; }
@@ -812,7 +804,6 @@ input, textarea { caret-color: var(--heart); }
 }
 @media (prefers-reduced-motion: reduce) {
   .proj-bg { transition: none; }
-  .proj:hover .proj-bg { transform: none; }
 }
 /* ---------- Accueil : l'entrée du catalogue ---------- */
 .cat { position: relative; overflow: hidden; isolation: isolate; border-top: 1px solid var(--rule); }
@@ -1089,5 +1080,7 @@ p + .cons-nav { margin-top: 26px; }
 .news-bar .news-kind::before, .news-bar .news-item.is-new .news-kind::before { display: none !important; }
 .news-bar .news-item::after { display: none; }
 .news-bar .news-item { justify-content: center; text-align: center; }
-/* v16.6 : plus d'ombre portée sur les jaquettes en 3D (elle se projetait de travers sous les voisines) ; une ombre douce seulement sous celle du centre */
-.cat-wall li.is-centre .cf-front, .cat-wall li.is-centre .cf-back { box-shadow: 0 16px 34px -10px rgba(0,0,0,.75); }
+/* Mur 3D : la jaquette retournee grandit vers le haut, jamais coupee */
+.cf-in { transform-origin: 50% 100%; }
+.cat-wall { padding-top: 104px; }
+.cat-flow-btn { top: calc(104px + var(--cw) * .75); }

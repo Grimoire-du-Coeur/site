@@ -10,13 +10,13 @@
     "nom": "P2IS-HD-FR-v1.2.zip",
     "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2/P2IS-HD-FR-v1.2.zip",
     "taille": 2702649,
-    "dl": 14
+    "dl": 15
    },
    {
     "nom": "P2IS_FR_v1.2.xdelta",
     "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2/P2IS_FR_v1.2.xdelta",
     "taille": 33855635,
-    "dl": 37
+    "dl": 44
    }
   ]
  },
@@ -52,13 +52,13 @@
     "nom": "P2IS-HD-FR-v1.0.zip",
     "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS-HD-FR-v1.0.zip",
     "taille": 2702628,
-    "dl": 38
+    "dl": 41
    },
    {
     "nom": "P2IS_FR_v1.0.xdelta",
     "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.0/P2IS_FR_v1.0.xdelta",
     "taille": 33648516,
-    "dl": 54
+    "dl": 56
    }
   ]
  },

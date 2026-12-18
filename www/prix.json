@@ -1,6 +1,6 @@
 {
- "date": "2026-12-17",
- "maj": "2026-12-17T22:23Z",
+ "date": "2026-12-18",
+ "maj": "2026-12-18T17:30Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -103,10 +103,11 @@
     "fin": "2027-01-07T09:59:59Z"
    },
    "switch2": {
-    "prix": "69,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Persona-3-Reload-2882297.html"
+    "prix": "34,99 €",
+    "initial": "89,99 €",
+    "remise": 61,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Persona-3-Reload-2882297.html",
+    "fin": "2026-12-31T22:59:59Z"
    }
   },
   "persona-5-scramble-the-phantom-strikers-fr": {
@@ -206,10 +207,11 @@
     "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA24920_00-SMT3NOCTURNEHDRE"
    },
    "switch": {
-    "prix": "49,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Shin-Megami-Tensei-III-Nocturne-HD-Remaster-1943312.html"
+    "prix": "14,99 €",
+    "initial": "49,99 €",
+    "remise": 70,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Shin-Megami-Tensei-III-Nocturne-HD-Remaster-1943312.html",
+    "fin": "2026-12-31T22:59:59Z"
    }
   },
   "shin-megami-tensei-v-vengeance-fr": {

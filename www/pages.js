@@ -860,7 +860,7 @@
   }
 
   // prix relevés quatre fois par jour par tools/prix.py sur quatre boutiques (fiches et page des promos)
-  const NOMS = { steam: ["Steam", "steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "playstation.webp?v=ff1b9de3"], xbox: ["Xbox", "xbox.webp?v=b98b50c3"], switch: ["Switch", "switch.webp?v=723c24a1"], switch2: ["Switch 2", "switch.webp?v=723c24a1"] };
+  const NOMS = { steam: ["Steam", "images/platforms/steam.webp?v=0cdf3cc4"], playstation: ["PlayStation", "images/platforms/playstation.webp?v=dabb2e3c"], xbox: ["Xbox", "images/platforms/xbox.webp?v=b98b50c3"], switch: ["Switch", "images/platforms/switch.webp?v=723c24a1"], switch2: ["Switch 2", "images/platforms/switch.webp?v=723c24a1"] };
   const val = p => p.gratuit ? 0 : parseFloat(String(p.prix).replace(/[^\d,.]/g, "").replace(",", "."));
   const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
   const quandMaj = d => {
@@ -868,7 +868,7 @@
     const t = new Date(d.maj), o = { timeZone: "Europe/Paris" };
     return t.toLocaleDateString("fr-FR", { ...o, day: "numeric", month: "long" }) + " à " + t.toLocaleString("fr-FR", { ...o, hour: "numeric", hour12: false }).replace(/\D/g, "") + " h";
   };
-  const shop = (root, k, p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16"><span class="shop-name">${NOMS[k][0]}</span></a>`;
+  const shop = (root, k, p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${root}${NOMS[k][1]}" alt="" width="16" height="16"><span class="shop-name">${NOMS[k][0]}</span></a>`;
   const finPromo = p => {
     if (!p || !p.remise || !p.fin) return "";
     const t = new Date(new Date(p.fin).getTime() - 3 * 3600e3), jours = Math.ceil((t - Date.now()) / 864e5);
@@ -949,7 +949,7 @@
       };
       promosEl.innerHTML = `<p class="promos-count">${quand}</p>` +
         (shops.length > 1 ? `<div class="promos-filter" role="group" aria-label="Promos sur"><button type="button" class="btn btn-line" aria-pressed="true" data-shop="">Toutes les boutiques</button>` +
-          shops.map(k => `<button type="button" class="btn btn-line" aria-pressed="false" data-shop="${k}"><img src="${root}images/platforms/${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</button>`).join("") + `</div>` : "") +
+          shops.map(k => `<button type="button" class="btn btn-line" aria-pressed="false" data-shop="${k}"><img src="${root}${NOMS[k][1]}" alt="" width="16" height="16">${NOMS[k][0]}</button>`).join("") + `</div>` : "") +
         `<ul class="promo-list">` + jeux.map(g => `<li class="promo" data-off="${g.rows.filter(([, p]) => p.remise).map(([k]) => k).join(" ")}">` +
           `<a class="promo-cover" href="${fiche(g.slug)}" tabindex="-1" aria-hidden="true">${cover(g)}</a><div class="promo-head"><h2><a href="${fiche(g.slug)}">${esc(g.e.title)}</a></h2><p class="promo-lang${g.e.status === "green" ? "" : " is-warn"}">${esc(langue(g.e))}</p><p class="promo-plat">Sur ${esc(sur(g.e))}</p></div><ul class="promo-shops">` +
           g.rows.slice().sort((a, b) => (b[1].remise ? 1 : 0) - (a[1].remise ? 1 : 0) || val(a[1]) - val(b[1])).map(([k, p]) => ligne(k, p)).join("") +

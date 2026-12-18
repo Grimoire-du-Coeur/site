@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "maj": "2026-12-18T17:30Z",
+ "maj": "2026-12-18T22:18Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -76,10 +76,11 @@
     "fin": "2027-01-07T09:59:59Z"
    },
    "switch": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-5-Royal-2232781.html"
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-5-Royal-2232781.html",
+    "fin": "2026-12-31T22:59:59Z"
    }
   },
   "persona-3-reload-fr": {
@@ -151,10 +152,11 @@
     "url": "https://www.xbox.com/fr-FR/games/store/p/9P07F616XR9R"
    },
    "switch": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Persona-5-Tactica-2401275.html"
+    "prix": "17,99 €",
+    "initial": "79,99 €",
+    "remise": 78,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Persona-5-Tactica-2401275.html",
+    "fin": "2026-12-31T22:59:59Z"
    }
   },
   "persona-4-arena-ultimax-fr": {
@@ -171,10 +173,11 @@
     "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA27210_00-P4ARENAULTIMWEST"
    },
    "switch": {
-    "prix": "29,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-4-Arena-Ultimax-2183661.html"
+    "prix": "8,99 €",
+    "initial": "29,99 €",
+    "remise": 70,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-4-Arena-Ultimax-2183661.html",
+    "fin": "2026-12-31T22:59:59Z"
    }
   },
   "persona-3-dancing-moon-night-fr": {

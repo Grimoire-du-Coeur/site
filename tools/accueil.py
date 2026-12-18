@@ -5,6 +5,7 @@ est écrit dans la page par ce script.
   - la phrase sous le titre (« 57 œuvres recensées, dont… ») ;
   - le statut de chaque projet maison (data-status-of) ;
   - la phrase et la liste des séries du bloc « Universo Atlus FR » ;
+  - le mur de jaquettes : à la une d'abord (DEBUT), puis l'ordre du catalogue : séries dans l'ordre de /jeux/, jeux dans l'ordre de data.js ; les onglets gardent cet ordre ;
   - le JSON-LD ItemList du catalogue (script data-accueil="catalogue-ld"), une entrée par œuvre dans l'ordre de data.js.
 python tools/accueil.py          → met l'accueil à jour
 python tools/accueil.py --check  → échoue si l'accueil n'est plus à jour
@@ -24,14 +25,23 @@ SITE = "https://personalegrimoireducoeur.fr/"
 STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
 
 
-# carrousel de l'accueil : tous les jeux du catalogue. Ceux-ci viennent en premier (le premier est au centre),
-# ceux de FIN juste à sa gauche ; les autres entre les deux, dans l'ordre du catalogue.
+# carrousel de l'accueil : à la une d'abord (DEBUT, le premier est au centre), puis l'ordre du catalogue :
+# séries dans l'ordre de /jeux/ (ORDER de grimoire.js), jeux dans l'ordre de data.js ; les onglets gardent cet ordre.
 DEBUT = ["persona-5-royal-fr", "persona-3-reload-fr", "metaphor-refantazio-fr", "shin-megami-tensei-v-vengeance-fr",
          "persona-4-golden-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "persona-2-innocent-sin-psp-fr", "soul-hackers-2-fr"]
-FIN = ["raidou-remastered-the-mystery-of-the-soulless-army-fr", "persona-5-scramble-the-phantom-strikers-fr", "persona-5-tactica-fr",
-       "tokyo-mirage-sessions-fe-encore-fr", "etrian-odyssey-1-hd-fr", "catherine-full-body-fr", "persona-q2-new-cinema-labyrinth-fr"]
 FAMILLE_SMT = {"Shin Megami Tensei", "Devil Summoner", "Digital Devil Story", "Last Bible", "Majin Tensei"}
 LISIBLE = {"NS": "Switch", "NS2": "Switch 2", "XB1": "Xbox One", "XSX": "Xbox Series", "PSX": "PS1"}
+
+
+def ordre_series():
+    """L'ordre des séries du catalogue : la constante ORDER de grimoire.js, seule source."""
+    m = re.search(r"const ORDER\s*=\s*(\[.*?\])\s*;", (WWW / "grimoire.js").read_text(encoding="utf-8"), re.S)
+    if not m:
+        sys.exit("accueil : « const ORDER = [...] » introuvable dans www/grimoire.js")
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        sys.exit("accueil : ORDER de www/grimoire.js n'est pas un tableau JSON lisible")
 
 
 def famille(e):
@@ -69,9 +79,10 @@ def carte(e):
             + (' data-hero=""' if hero else "") + '>'
             f'<div class="cf"><div class="cf-tilt"><div class="cf-in">'
             f'<a class="cf-front" href="jeux/{slug}/"><img src="{e["coverUrl"]}" alt="{esc(e["title"])}" width="200" height="300" loading="lazy" decoding="async"></a>'
-            f'<div class="cf-back" style="--cover:url({e["coverUrl"]})">'
+            f'<div class="cf-back">'
             f'<div class="cf-shot"><img data-src="{shot}" alt="" width="800" height="258" decoding="async"></div>'
-            f'<div class="cf-body"><p class="cf-syn">{esc(DOS.get(slug) or dos_texte(e["notes"]))}</p>'
+            f'<div class="cf-body"><p class="cf-t">{esc(e["title"])}</p>'
+            f'<p class="cf-syn">{esc(dos_texte(DOS.get(slug) or e["notes"], 140))}</p>'
             f'<a class="cf-link" href="jeux/{slug}/" tabindex="-1">Voir la fiche</a></div></div>'
             '</div></div></div></li>')
 
@@ -111,10 +122,12 @@ def main():
     items = "".join(f'<li><a href="jeux/#{sid(n)}">{n}<span class="n">{k}</span></a></li>' for n, k in ordre)
     s = re.sub(r'(<ul class="cat-series" data-accueil="series">).*?(</ul>)', lambda m: m.group(1) + items + m.group(2), s, flags=re.S)
 
-    # carrousel : tous les jeux, ceux de DEBUT puis les autres, ceux de FIN pour finir (la boucle les met à gauche)
+    # carrousel : tous les jeux, ceux de DEBUT d'abord, puis (rang de la série dans ORDER, place dans data.js)
     jeux = [e for e in data if re.match(r"Jeux|Spin-offs", e["subcategory"]) and e.get("coverUrl")]
-    rang = {sl: i for i, sl in enumerate(DEBUT)} | {sl: 1000 + i for i, sl in enumerate(FIN)}
-    jeux.sort(key=lambda e: rang.get(e["folder_name"], 500))
+    debut, serie_rang = {sl: i for i, sl in enumerate(DEBUT)}, {n: i for i, n in enumerate(ordre_series())}
+    place = {e["folder_name"]: i for i, e in enumerate(data)}
+    jeux.sort(key=lambda e: (debut[e["folder_name"]], 0, 0) if e["folder_name"] in debut
+              else (len(debut), serie_rang.get(e["series"], len(serie_rang)), place[e["folder_name"]]))
     lis = "".join(carte(e) for e in jeux)
     s = re.sub(r'(<ul class="cat-wall" data-accueil="mur"[^>]*>).*?(</ul>)', lambda m: m.group(1) + lis + m.group(2), s, flags=re.S)
     s = re.sub(r'(<a [^>]*data-accueil="bouton-catalogue">)[^<]*', lambda m: m.group(1) + f"Ouvrir le catalogue ({len(data)} œuvres)", s)

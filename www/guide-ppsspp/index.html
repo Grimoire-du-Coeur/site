@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="has-subnav">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -99,7 +99,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=d3d5435b">
+  <link rel="stylesheet" href="../site.min.css?v=5eb17d3d">
   <style>
     .guide-hero > img { object-position: 60% 30%; }
     .table-paths { width: 100%; border-collapse: collapse; margin: 8px 0 0; font-size: 15.5px; }
@@ -107,15 +107,22 @@
     .table-paths th { color: var(--white); font-weight: 700; white-space: nowrap; }
     .table-paths td code { word-break: break-all; }
     @media (max-width: 560px) { .table-paths, .table-paths tbody, .table-paths tr, .table-paths th, .table-paths td { display: block; } .table-paths th { white-space: normal; padding-bottom: 2px; border-bottom: 0; } .table-paths td { padding-top: 0; } }
-    .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 8px; }
     .guide-shot { display: block; border: 1px solid var(--rule); background: var(--ink); cursor: zoom-in; }
     .guide-shot img { width: 100%; height: auto; display: block; }
-    .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-    .guide-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
-    .guide-num { font: 900 26px/1 var(--display); color: var(--heart); text-align: right; padding-top: 1px; }
-    .guide-list strong { color: var(--white); }
     .guide-cap { margin: 10px 0 0; color: var(--dim); font-size: 14.5px; }
-    @media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
+    .vues { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+    .vues > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(24px, 5vw, 72px); align-items: start; padding: 28px 0 30px; border-bottom: 1px solid var(--rule); }
+    .vues p { margin: 0 0 12px; font-size: 17px; max-width: 62ch; }
+    .vues p:last-child { margin-bottom: 0; }
+    .vues strong { color: var(--white); }
+    .vues code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #17161a; padding: 1px 6px; border-radius: 2px; color: var(--white); }
+    .vue { margin: 0; }
+    .vue img { display: block; width: auto; max-width: 100%; height: auto; border: 1px solid var(--rule); }
+    .vue .guide-shot { display: inline-block; max-width: 100%; border: 0; }
+    .etapes figure.vue { margin: 18px 0 14px; max-width: 100%; }
+    .etapes figure.vue img { width: auto; max-width: 100%; border-radius: 0; }
+    #etapes .fichiers h3 { margin-bottom: 18px; }
+    @media (max-width: 800px) { .vues > li { grid-template-columns: minmax(0, 1fr); padding: 22px 0 24px; } }
     .soon { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 0; margin: 0; color: var(--text); font-size: 17px; }
   </style>
 </head>
@@ -138,7 +145,7 @@
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
-
+  <nav class="subnav" aria-label="Sections du guide"><div class="wrap"><a href="./" aria-current="page">Le guide</a><a href="#etapes">Pour jouer</a><a href="#versions">Version du jeu</a><a href="#reglages">Réglages</a><a href="#textures">Textures</a><a href="#sauvegardes">Sauvegardes</a><a href="#problemes">Si ça ne marche pas</a><a href="#jeux-fr">Jeux PSP en français</a></div></nav>
   <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Guide PPSSPP</li></ol></div></nav>
   <main id="contenu">
     <section class="page-hero guide-hero">
@@ -155,33 +162,137 @@
       </div>
     </section>
 
-    <section class="band" id="etapes">
+    <section class="kit" id="etapes">
+      <div class="wrap">
+        <div>
+          <h2>Pour jouer</h2>
+          <p class="kit-intro">Il faut votre propre copie du jeu : le site ne fournit ni ISO ni ROM, et le Discord non plus.</p>
+          <ol class="etapes">
+            <li>
+              <h3>Installer PPSSPP</h3>
+              <p>Sur <a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">ppsspp.org</a> pour Windows, macOS et Linux. Sur téléphone, dans le Play Store ou l'App Store. Sur Steam Deck, en Flatpak depuis Discover.</p>
+              <p>La version gratuite suffit. PPSSPP Gold est la même, payée pour soutenir son créateur.</p>
+            </li>
+            <li>
+              <h3>Préparer le jeu</h3>
+              <p>Copiez votre UMD en <code>.iso</code> avec une PSP modifiée (<a href="../faq.html">la F.A.Q explique comment</a>). Un fichier <code>.cso</code> ne marche pas : décompressez-le d'abord.</p>
+              <p>Déposez l'ISO et le patch <code>.xdelta</code> sur le <a href="../patcher/">patcher web</a>. Il crée l'ISO en français, et rien ne quitte votre appareil.</p>
+              <p>Un patch ne marche que sur une version précise du jeu : voyez <a class="renvoi" href="#versions">la bonne version du jeu</a>.</p>
+            </li>
+            <li>
+              <h3>Lancer le jeu</h3>
+              <p>Dans PPSSPP, cliquez sur <strong>Charger…</strong> et choisissez l'ISO traduite.</p>
+              <figure class="vue"><img src="../images/guide-ppsspp/accueil-menu.webp?v=1ee5f80a" width="226" height="290" alt="Écran d'accueil de PPSSPP 2.0 : Charger et Paramètres" loading="lazy" decoding="async"><figcaption><strong>Charger…</strong> ouvre l'ISO traduite, celle que le patcher vient de créer. <strong>Paramètres</strong> mène aux réglages expliqués plus bas.</figcaption></figure>
+              <figure class="vue"><img src="../images/guide-ppsspp/accueil-recemment.webp?v=dbbd1feb" width="380" height="54" alt="Écran d'accueil de PPSSPP 2.0 : l'onglet Récemment" loading="lazy" decoding="async"><figcaption>Le jeu reste dans <strong>Récemment</strong> : un clic le lance, un clic droit ouvre sa fiche (appui long sur téléphone).</figcaption></figure>
+              <p>Gardez l'ISO d'origine de côté : chaque nouvelle version du patch s'applique sur elle, pas sur l'ISO déjà traduite.</p>
+            </li>
+          </ol>
+        </div>
+        <aside class="fichiers" aria-label="Ce qu'il vous faut">
+          <h3>Ce qu'il vous faut</h3>
+          <ul>
+            <li><a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer"><b>PPSSPP</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>ppsspp.org, la version gratuite suffit</small></a></li>
+            <li><a href="../patcher/"><b>Patcher web</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg><small>Rien ne quitte votre appareil</small></a></li>
+            <li><a href="../p2is/"><b>Persona 2: Innocent Sin, le patch</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg><small>Version européenne, ULES-01557</small></a></li>
+            <li><a href="../p1/"><b>Persona 1, la traduction</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg><small>Version américaine, ULUS-10432</small></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band" id="versions">
       <div class="wrap">
         <div class="band-head">
-          <h2>Pour jouer</h2>
-          <p>Il faut votre propre copie du jeu : le site ne fournit ni ISO ni ROM, et le Discord non plus.</p>
+          <h2>La bonne version du jeu</h2>
+          <p>Un patch ne marche que sur une version précise du jeu. Sinon, le patcher refuse et parle de somme de contrôle.</p>
         </div>
-        <ol class="pas">
-          <li>
-            <h3>Installer PPSSPP</h3>
-            <div><p>Sur <a href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">ppsspp.org</a> pour Windows, macOS et Linux. Sur téléphone, dans le Play Store ou l'App Store. Sur Steam Deck, en Flatpak depuis Discover.</p>
-            <p>La version gratuite suffit. PPSSPP Gold est la même, payée pour soutenir son créateur.</p></div>
-          </li>
-          <li>
-            <h3>Préparer le jeu</h3>
-            <div><p>Copiez votre UMD en <code>.iso</code> avec une PSP modifiée (<a href="../faq.html">la F.A.Q explique comment</a>). Un fichier <code>.cso</code> ne marche pas : décompressez-le d'abord.</p>
-            <p>Déposez l'ISO et le patch <code>.xdelta</code> sur le <a href="../patcher/">patcher web</a>. Il crée l'ISO en français, et rien ne quitte votre appareil.</p></div>
-          </li>
-          <li>
-            <h3>Lancer le jeu</h3>
-            <div><p>Dans PPSSPP, cliquez sur <strong>Charger…</strong> et choisissez l'ISO traduite. Le jeu reste ensuite dans l'onglet <strong>Récemment</strong>.</p>
-            <p>Gardez l'ISO d'origine de côté : chaque nouvelle version du patch s'applique sur elle, pas sur l'ISO déjà traduite.</p></div>
-          </li>
-        </ol>
-        <div class="guide-grid" style="margin-top:56px">
-          <a class="guide-shot" href="../images/guide-ppsspp/accueil.webp?v=0c0cf1c8" data-lb="ppsspp"><img src="../images/guide-ppsspp/accueil.webp?v=0c0cf1c8" alt="Écran d'accueil de PPSSPP 2.0 : Charger, l'onglet Récemment et Paramètres" loading="lazy" width="960" height="570"></a>
-          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Charger…</strong> ouvre l'ISO traduite, celle que le patcher vient de créer.</div></li><li><span class="guide-num">2</span><div>Le jeu reste dans <strong>Récemment</strong> : un clic le lance, un clic droit ouvre sa fiche (appui long sur téléphone).</div></li><li><span class="guide-num">3</span><div><strong>Paramètres</strong> mène aux réglages expliqués plus bas.</div></li></ol>
+        <table class="table-paths">
+          <tr><th scope="row">Persona 2: Innocent Sin</th><td>Version européenne, <code>ULES-01557</code>. <a href="../p2is/">Le patch</a></td></tr>
+          <tr><th scope="row">Persona 1 (Shin Megami Tensei: Persona)</th><td>Version américaine, <code>ULUS-10432</code>. <a href="../p1/">La traduction</a></td></tr>
+        </table>
+        <p class="prose" style="margin-top:28px">Pour lire l'identifiant de votre copie, faites un clic droit sur sa jaquette dans PPSSPP (appui long sur téléphone) : sa fiche s'ouvre.</p>
+        <ul class="vues">
+          <li><div><p>L'identifiant : <code>ULES01557</code> pour Persona 2 en version européenne. Avec un autre identifiant, le patch ne s'applique pas.</p></div><figure class="vue"><img src="../images/guide-ppsspp/infos-identifiant.webp?v=c0f4b4a2" width="450" height="124" alt="Fiche de Persona 2: Innocent Sin dans PPSSPP, avec l'identifiant ULES01557" loading="lazy" decoding="async"></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="reglages">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Les réglages</h2>
+          <p>Tout se trouve dans <strong>Paramètres</strong>, depuis l'écran d'accueil de PPSSPP.</p>
         </div>
+        <ul class="vues">
+          <li><div><p><strong>Définition du rendu</strong> : PSP ×2 à ×4 selon la machine. Sur un téléphone modeste, restez à ×2.</p></div><figure class="vue"><a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=adea41e6" data-lb="ppsspp" aria-label="Agrandir la capture des réglages"><img src="../images/guide-ppsspp/reglages-definition.webp?v=0f46c9d0" width="706" height="82" alt="Paramètres de PPSSPP 2.0, onglet Graphismes : Définition du rendu" loading="lazy" decoding="async"></a></figure></li>
+          <li><div><p><strong>Remplacer les textures</strong> : à cocher seulement si vous installez un pack HD. Sur les anciennes versions de PPSSPP, l'option est dans <strong>Outils</strong>, <strong>Outils de développement</strong>.</p></div><figure class="vue"><a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=adea41e6" data-lb="ppsspp" aria-label="Agrandir la capture des réglages"><img src="../images/guide-ppsspp/reglages-textures.webp?v=01b64bff" width="706" height="86" alt="Paramètres de PPSSPP 2.0, onglet Graphismes : Remplacer les textures" loading="lazy" decoding="async"></a></figure></li>
+          <li><div><p><strong>Rendu back-end</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir. PPSSPP redémarre après ce changement.</p></div><figure class="vue"><a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=adea41e6" data-lb="ppsspp" aria-label="Agrandir la capture des réglages"><img src="../images/guide-ppsspp/reglages-moteur.webp?v=197d6a7d" width="706" height="84" alt="Paramètres de PPSSPP 2.0, onglet Graphismes : Rendu back-end, Vulkan" loading="lazy" decoding="async"></a></figure></li>
+          <li><div><p><strong>Paramètres du jeu</strong> : des réglages pour ce jeu seulement, sans changer ceux des autres.</p></div><figure class="vue"><img src="../images/guide-ppsspp/infos-parametres-jeu.webp?v=4048ba76" width="258" height="140" alt="Fiche du jeu dans PPSSPP : Paramètres du jeu" loading="lazy" decoding="async"></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="textures">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Le pack de textures</h2>
+          <p>Le pack est facultatif : les accents et les menus en français sont déjà dans l'ISO patchée, le pack rend juste l'interface plus nette sur un grand écran. Pour Persona 1, il existe aussi le pack HD de Ryuubu.</p>
+        </div>
+        <p class="prose">Le dossier s'appelle <code>ULES01557</code>, sans tiret, et se place dans le dossier <code>TEXTURES</code> de PPSSPP :</p>
+        <table class="table-paths">
+          <tr><th scope="row">Windows (zip)</th><td><code>ppsspp/memstick/PSP/TEXTURES/ULES01557/</code></td></tr>
+          <tr><th scope="row">Windows (installeur)</th><td><code>Documents/PPSSPP/PSP/TEXTURES/ULES01557/</code></td></tr>
+          <tr><th scope="row">Android</th><td><code>Mémoire interne/PSP/TEXTURES/ULES01557/</code></td></tr>
+          <tr><th scope="row">Linux, Steam Deck</th><td><code>~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/PSP/TEXTURES/ULES01557/</code></td></tr>
+        </table>
+        <p class="prose" style="margin-top:18px">Redémarrez PPSSPP après avoir copié le pack. Si l'interface reste floue, le pack n'est pas lu : vérifiez le nom du dossier et l'option « Remplacer les textures ».</p>
+        <div class="aide" style="padding-left:0">
+          <details><summary>Pack HD de Persona 2 : ralentissements</summary><p>La <a href="../faq.html#persona-2-ppsspp-textures-hd">F.A.Q</a> conseille aussi la mise en cache des textures dans la RAM, pour éviter les ralentissements.</p></details>
+        </div>
+        <figure style="margin:32px 0 0;max-width:640px">
+          <a class="guide-shot" href="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" data-lb="ppsspp"><img src="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" alt="Maya dans Persona 2: Innocent Sin en français, avec les accents" loading="lazy" width="960" height="539"></a>
+          <figcaption class="guide-cap">Le jeu patché, en jeu : « spécial » s'affiche avec son accent.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="sauvegardes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Les sauvegardes</h2>
+          <p>Elles sont dans <code>PSP/SAVEDATA</code>, à côté du dossier des textures.</p>
+        </div>
+        <div class="prose">
+          <p>Une sauvegarde reste valable d'une version du patch à l'autre. Une partie commencée sur la version anglaise européenne continue aussi en français.</p>
+        </div>
+        <div class="aide" style="padding-left:0">
+          <details><summary>Copier une sauvegarde entre appareils</summary><p>Le dossier se copie tel quel entre PPSSPP, une PSP et une PS Vita. Une sauvegarde de la version américaine de Persona 2, en revanche, n'est pas reconnue par la version européenne.</p></details>
+        </div>
+        <p class="prose" style="margin-top:28px">PPSSPP propose aussi des <strong>états de sauvegarde</strong> : une photo de la partie à l'instant près, dans le menu qui s'ouvre avec <kbd>Échap</kbd> (ou le bouton pause sur téléphone).</p>
+        <ul class="vues">
+          <li><div><p><strong>Sauvegarder état</strong> enregistre la partie dans l'emplacement choisi, n'importe où, même en plein combat.</p><p><strong>Charger état</strong> reprend exactement à cet instant.</p></div><figure class="vue"><img src="../images/guide-ppsspp/pause-etats.webp?v=8034b583" width="272" height="136" alt="Menu pause de PPSSPP : Sauvegarder état et Charger état" loading="lazy" decoding="async"></figure></li>
+        </ul>
+        <div class="aide" style="padding-left:0;margin-top:24px">
+          <details><summary>Les états ne remplacent pas la sauvegarde du jeu</summary><p>Après une mise à jour du patch, un état peut ramener l'ancien texte. Sauvegardez aussi en jeu de temps en temps.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="problemes">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Si ça ne marche pas</h2>
+          <p>Ce qu'on nous demande le plus souvent sur le Discord.</p>
+        </div>
+        <div class="aide" style="padding-left:0">
+          <details><summary>Le jeu est en anglais</summary><p>C'est l'ancienne ISO qui a été lancée. Le patcher crée un nouveau fichier, c'est lui qu'il faut ouvrir.</p></details>
+          <details><summary>Écran noir au lancement</summary><p>Changez de moteur graphique (Vulkan ou OpenGL) dans les paramètres.</p></details>
+          <details><summary>Le patcher refuse le jeu</summary><p>La version n'est pas la bonne, ou l'ISO a déjà été modifiée. Repartez d'une copie propre de la version indiquée plus haut.</p></details>
+        </div>
+        <div class="prose" style="margin-top:24px">
+          <p>Autre chose ? Voyez la <a href="../faq.html">F.A.Q</a>, ou demandez sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> (il y a un salon d'entraide).</p>
+        </div>
+        <p style="margin-top:40px">Vous préférez la vidéo ? chenetulipe montre l'installation de Persona 2 pas à pas : <a href="https://youtu.be/_MAqA4xnxDQ" target="_blank" rel="noopener noreferrer">à voir sur YouTube</a>, ou sur la page <a href="../videos.html">Vidéos</a>.</p>
       </div>
     </section>
 
@@ -200,94 +311,6 @@
           </ul>
           <p>La liste complète, avec les autres consoles, est dans le <a href="../consoles/psp/">catalogue des jeux PSP en français</a>.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="band" id="versions">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>La bonne version du jeu</h2>
-          <p>Un patch ne marche que sur une version précise du jeu. Sinon, le patcher refuse et parle de somme de contrôle.</p>
-        </div>
-        <table class="table-paths">
-          <tr><th scope="row">Persona 2: Innocent Sin</th><td>Version européenne, <code>ULES-01557</code>. <a href="../p2is/">Le patch</a></td></tr>
-          <tr><th scope="row">Persona 1 (Shin Megami Tensei: Persona)</th><td>Version américaine, <code>ULUS-10432</code>. <a href="../p1/">La traduction</a></td></tr>
-        </table>
-        <p class="prose" style="margin-top:28px">Pour lire l'identifiant de votre copie, faites un clic droit sur sa jaquette dans PPSSPP (appui long sur téléphone) : sa fiche s'ouvre.</p>
-        <div class="guide-grid">
-          <a class="guide-shot" href="../images/guide-ppsspp/infos.webp?v=8c8dbfd5" data-lb="ppsspp"><img src="../images/guide-ppsspp/infos.webp?v=8c8dbfd5" alt="Fiche de Persona 2: Innocent Sin dans PPSSPP, avec l'identifiant ULES01557" loading="lazy" width="960" height="570"></a>
-          <ol class="guide-list"><li><span class="guide-num">1</span><div>L'identifiant : <code>ULES01557</code> pour Persona 2 en version européenne. Avec un autre identifiant, le patch ne s'applique pas.</div></li><li><span class="guide-num">2</span><div><strong>Paramètres du jeu</strong> : des réglages pour ce jeu seulement, sans changer ceux des autres.</div></li></ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="reglages">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Les réglages</h2>
-          <p>Tout se trouve dans <strong>Paramètres</strong>, depuis l'écran d'accueil de PPSSPP.</p>
-        </div>
-        <div class="guide-grid">
-          <a class="guide-shot" href="../images/guide-ppsspp/reglages.webp?v=adea41e6" data-lb="ppsspp"><img src="../images/guide-ppsspp/reglages.webp?v=adea41e6" alt="Paramètres de PPSSPP 2.0, onglet Graphismes : définition du rendu, Remplacer les textures et Vulkan" loading="lazy" width="960" height="570"></a>
-          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Définition du rendu</strong> : PSP ×2 à ×4 selon la machine. Sur un téléphone modeste, restez à ×2.</div></li><li><span class="guide-num">2</span><div><strong>Remplacer les textures</strong> : à cocher seulement si vous installez un pack HD. Sur les anciennes versions de PPSSPP, l'option est dans <strong>Outils</strong>, <strong>Outils de développement</strong>.</div></li><li><span class="guide-num">3</span><div><strong>Rendu back-end</strong> : Vulkan, ou OpenGL si le jeu reste sur un écran noir. PPSSPP redémarre après ce changement.</div></li></ol>
-        </div>
-        <p class="prose" style="margin-top:24px">Avec le pack HD de Persona 2, la <a href="../faq.html#persona-2-ppsspp-textures-hd">F.A.Q</a> conseille aussi la mise en cache des textures dans la RAM, pour éviter les ralentissements.</p>
-      </div>
-    </section>
-
-    <section class="band" id="textures">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Le pack de textures</h2>
-          <p>Le pack est facultatif : les accents et les menus en français sont déjà dans l'ISO patchée, le pack rend juste l'interface plus nette sur un grand écran. Pour Persona 1, il existe aussi le pack HD de Ryuubu.</p>
-        </div>
-        <p class="prose">Le dossier s'appelle <code>ULES01557</code>, sans tiret, et se place dans le dossier <code>TEXTURES</code> de PPSSPP :</p>
-        <table class="table-paths">
-          <tr><th scope="row">Windows (zip)</th><td><code>ppsspp/memstick/PSP/TEXTURES/ULES01557/</code></td></tr>
-          <tr><th scope="row">Windows (installeur)</th><td><code>Documents/PPSSPP/PSP/TEXTURES/ULES01557/</code></td></tr>
-          <tr><th scope="row">Android</th><td><code>Mémoire interne/PSP/TEXTURES/ULES01557/</code></td></tr>
-          <tr><th scope="row">Linux, Steam Deck</th><td><code>~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/PSP/TEXTURES/ULES01557/</code></td></tr>
-        </table>
-        <p class="prose" style="margin-top:18px">Redémarrez PPSSPP après avoir copié le pack. Si l'interface reste floue, le pack n'est pas lu : vérifiez le nom du dossier et l'option « Remplacer les textures ».</p>
-        <figure style="margin:32px 0 0;max-width:640px">
-          <a class="guide-shot" href="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" data-lb="ppsspp"><img src="../images/captures/persona-2-innocent-sin-fr-04-maya-amano.webp?v=454e6063" alt="Maya dans Persona 2: Innocent Sin en français, avec les accents" loading="lazy" width="960" height="539"></a>
-          <figcaption class="guide-cap">Le jeu patché, en jeu : « spécial » s'affiche avec son accent.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band" id="sauvegardes">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Les sauvegardes</h2>
-          <p>Elles sont dans <code>PSP/SAVEDATA</code>, à côté du dossier des textures.</p>
-        </div>
-        <div class="prose">
-          <p>Une sauvegarde reste valable d'une version du patch à l'autre. Une partie commencée sur la version anglaise européenne continue aussi en français.</p>
-          <p>Le dossier se copie tel quel entre PPSSPP, une PSP et une PS Vita. Une sauvegarde de la version américaine de Persona 2, en revanche, n'est pas reconnue par la version européenne.</p>
-        </div>
-        <p class="prose" style="margin-top:28px">PPSSPP propose aussi des <strong>états de sauvegarde</strong> : une photo de la partie à l'instant près, dans le menu qui s'ouvre avec <kbd>Échap</kbd> (ou le bouton pause sur téléphone).</p>
-        <div class="guide-grid">
-          <a class="guide-shot" href="../images/guide-ppsspp/pause.webp?v=f143b9cb" data-lb="ppsspp"><img src="../images/guide-ppsspp/pause.webp?v=f143b9cb" alt="Menu pause de PPSSPP avec cinq emplacements d'état de sauvegarde" loading="lazy" width="960" height="570"></a>
-          <ol class="guide-list"><li><span class="guide-num">1</span><div><strong>Sauvegarder état</strong> enregistre la partie dans l'emplacement choisi, n'importe où, même en plein combat.</div></li><li><span class="guide-num">2</span><div><strong>Charger état</strong> reprend exactement à cet instant.</div></li></ol>
-        </div>
-        <p class="prose" style="margin-top:24px">Un état ne remplace pas la sauvegarde du jeu : après une mise à jour du patch, il peut ramener l'ancien texte. Sauvegardez aussi en jeu de temps en temps.</p>
-      </div>
-    </section>
-
-    <section class="band" id="problemes">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Si ça ne marche pas</h2>
-          <p>Ce qu'on nous demande le plus souvent sur le Discord.</p>
-        </div>
-        <div class="prose">
-          <p><strong>Le jeu est en anglais</strong> : c'est l'ancienne ISO qui a été lancée. Le patcher crée un nouveau fichier, c'est lui qu'il faut ouvrir.</p>
-          <p><strong>Écran noir au lancement</strong> : changez de moteur graphique (Vulkan ou OpenGL) dans les paramètres.</p>
-          <p><strong>Le patcher refuse le jeu</strong> : la version n'est pas la bonne, ou l'ISO a déjà été modifiée. Repartez d'une copie propre de la version indiquée plus haut.</p>
-          <p>Autre chose ? Voyez la <a href="../faq.html">F.A.Q</a>, ou demandez sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> (il y a un salon d'entraide).</p>
-        </div>
-        <p style="margin-top:40px">Vous préférez la vidéo ? chenetulipe montre l'installation de Persona 2 pas à pas : <a href="https://youtu.be/_MAqA4xnxDQ" target="_blank" rel="noopener noreferrer">à voir sur YouTube</a>, ou sur la page <a href="../videos.html">Vidéos</a>.</p>
       </div>
     </section>
   </main>

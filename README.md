@@ -59,6 +59,8 @@ python tools/sitemap.py    # sitemap.xml : dates (lastmod) à jour et pages ajou
 python tools/finition.py   # data.min.js, site.min.css, *.min.js et les ?v= des liens
 ```
 
+Chaque mise à jour du site ajoute une entrée en haut de `www/changelog.html`, et « Version actuelle » passe à cette entrée. Le bandeau de l'accueil reprend tout seul cette première entrée (`tools/sorties.py`, lancé par `prix.yml` quatre fois par jour) : rien à faire à la main. Une nouvelle page apparaît dans le bandeau par son entrée de changelog. Aucune adresse e-mail, aucun chemin de fichier, aucune clé dans le changelog : `test_sorties.py` les refuse.
+
 Puis vérifier (la CI refait tous ces contrôles : `verifications.yml` pour les vérifications, `tests.yml` pour les tests du patcher) :
 
 ```bash
@@ -72,7 +74,7 @@ python tools/verifier_liens.py      # liens internes, images, ancres
 python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
 node tools/tests_patcher/test_navigateur.mjs   # la vraie page du patcher dans Chrome headless (en local, hors CI ; variable CHROME si Chrome est ailleurs)
-python tools/tests_sorties/test_sorties.py   # choix de la version mise en avant (hors ligne)
+python tools/tests_sorties/test_sorties.py   # version mise en avant, bandeau de l'accueil, ordre et contenu du changelog (hors ligne)
 python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
 python tools/tests_p1_sortie/test_p1_sortie.py   # page préparée de Persona 1 (hors ligne)
 ```

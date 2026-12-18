@@ -95,14 +95,20 @@ def egal(obtenu, attendu, quoi):
 
 
 # ---------- exécution d'un scénario ----------
-def lancer(mod, liste):
-    """Retourne (index p2is, patch-notes) après main() hors ligne sur la liste fabriquée."""
+def lancer(mod, liste, prepare=None, avec_accueil=False):
+    """Retourne (index p2is, patch-notes) après main() hors ligne sur la liste fabriquée.
+
+    prepare : fonction appliquée au texte de la copie temporaire de changelog.html avant main().
+    avec_accueil : retourne aussi le texte de la copie temporaire de index.html (3-uplet)."""
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         for p in PAGES:
             dest = tmp / "www" / p
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REEL_WWW / p, dest)
+        if prepare is not None:
+            ch = tmp / "www" / "changelog.html"
+            ch.write_bytes(prepare(ch.read_bytes().decode("utf-8")).encode("utf-8"))
         cache = tmp / "sorties.json"
         import json
         cache.write_text(json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -118,6 +124,8 @@ def lancer(mod, liste):
         finally:
             mod.WWW, mod.CACHE, sys.argv, urllib.request.urlopen = ancien
         lire = lambda p: (tmp / "www" / p).read_bytes().decode("utf-8")
+        if avec_accueil:
+            return lire("p2is/index.html"), lire("p2is/patch-notes.html"), lire("index.html")
         return lire("p2is/index.html"), lire("p2is/patch-notes.html")
 
 
@@ -194,6 +202,129 @@ def falsifier_resumes(mod):
               f"résumé {t!r} de {v['tag']} absent des données de la version")
 
 
+# ---------- bandeau « Le site » et journal des versions ----------
+ENTREE = re.compile(r'<li id="([^"]+)">\s*<div class="when"><b>([^<]+)</b><time datetime="([^"]+)".*?<h3>(.*?)</h3>', re.S)
+
+
+def bloc_timeline(ch):
+    """De <ol class="timeline"> au </ol> qui suit le dernier <li id="v."""
+    debut = ch.index('<ol class="timeline">')
+    dernier = ch.rindex('<li id="v')
+    return ch[debut:ch.index("</ol>", dernier) + len("</ol>")]
+
+
+def entrees(ch):
+    """Liste de (id, label, date, h3 brut) dans l'ordre de la page."""
+    return [m.groups() for m in ENTREE.finditer(bloc_timeline(ch))]
+
+
+def morceaux(bloc):
+    """(id, texte) de chaque entrée du bloc, pour désigner l'entrée fautive."""
+    reperes = [(m.start(), m.group(1)) for m in re.finditer(r'<li id="(v[^"]*)">', bloc)]
+    fins = [r[0] for r in reperes[1:]] + [len(bloc)]
+    return [(ident, bloc[d:f]) for (d, ident), f in zip(reperes, fins)]
+
+
+def nouvelle_site(accueil):
+    """(href, texte) de l'élément du bandeau qui pointe vers changelog.html#..."""
+    m = re.search(r'<a class="news-item[^"]*" href="(changelog\.html#[^"]*)"[^>]*>.*?<span class="news-text"[^>]*>(.*?)</span>',
+                  accueil, re.S)
+    return (m.group(1), html.unescape(m.group(2))) if m else (None, None)
+
+
+def cle(label):
+    m = re.fullmatch(r"v(\d+(?:\.\d+)*)", label)
+    exige(m, f"libellé de version illisible : {label!r}")
+    return tuple(int(x) for x in m.group(1).split("."))
+
+
+MOTIFS_FUITES = [
+    re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+|mailto:"),
+    re.compile(r"(?<![A-Za-z])[A-Za-z]:(?:\\|/(?!/))"),
+    re.compile(r"(?<![\w.:/-])/(?:home|homez\.\d+|var|etc|usr|root|srv|opt|tmp|mnt|www|kunden|Users)/"),
+    re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b"),
+    re.compile(r"(?:ghp_|gho_|github_pat_|sk-|xox[bap]-|AKIA)[A-Za-z0-9_-]{8,}"),
+    re.compile(r"\b[0-9a-fA-F]{32,}\b"),
+    re.compile(r"(?i)\b(?:token|secret|password|passwd|api[_-]?key)\b|key="),
+]
+# sans « / » : un chemin d'URL (dépôt/organisation/nom) n'est pas un secret
+SUITE_LONGUE = re.compile(r"[A-Za-z0-9+_=-]{32,}")
+
+
+def fuites(t):
+    """Textes qui ressemblent à une adresse e-mail, un chemin absolu, une IP ou un secret."""
+    trouves = [m.group(0) for p in MOTIFS_FUITES for m in p.finditer(t)]
+    trouves += [m.group(0) for m in SUITE_LONGUE.finditer(t)
+                if re.search(r"[A-Z]", m.group(0)) and re.search(r"[a-z]", m.group(0)) and re.search(r"\d", m.group(0))]
+    return trouves
+
+
+def scenario_n1(mod):
+    ch = (REEL_WWW / "changelog.html").read_text(encoding="utf-8")
+    ent = entrees(ch)
+    exige(ent, "aucune entrée dans la frise de changelog.html")
+    ident, label, _, h3 = ent[0]
+    *_, accueil = lancer(mod, base(), avec_accueil=True)
+    href_, txt = nouvelle_site(accueil)
+    egal(href_, f"changelog.html#{ident}", "lien « Le site »")
+    egal(txt, f"{label} : {html.unescape(h3)}", "texte « Le site »")
+
+
+TITRE_FAUX = "L&#x27;été de l&#x27;équipe : «\u00a0test\u00a0» sans souci"
+
+
+def entree_fausse():
+    return ('<li id="v99-0">\n          <div class="when"><b>v99.0</b><time datetime="2020-01-01">1 janv. 2020</time>'
+            '<span class="by">Par test</span></div>\n          <div class="body"><h3>' + TITRE_FAUX + '</h3></div>\n        </li>\n        ')
+
+
+def scenario_n2(mod):
+    def prepare(ch):
+        i = ch.index('<li id="v', ch.index('<ol class="timeline">'))
+        return ch[:i] + entree_fausse() + ch[i:]
+    *_, accueil = lancer(mod, base(), prepare=prepare, avec_accueil=True)
+    href_, txt = nouvelle_site(accueil)
+    egal(href_, "changelog.html#v99-0", "lien « Le site » (entrée fabriquée)")
+    egal(txt, "v99.0 : " + html.unescape(TITRE_FAUX), "texte « Le site » (entrée fabriquée)")
+
+
+def scenario_n3(mod):
+    ch = (REEL_WWW / "changelog.html").read_text(encoding="utf-8")
+    ent = entrees(ch)
+    ids = [e[0] for e in ent]
+    exige(len(ent) == len(re.findall(r'<li id="v', bloc_timeline(ch))), "une entrée n'a pas la forme <li id> + div.when > b + time + h3")
+    for ident, label, _, _ in ent:
+        egal(ident, label.replace(".", "-"), f"id de l'entrée {label}")
+    cles = [cle(e[1]) for e in ent]
+    for (a, ka), (b, kb) in zip(zip(ids, cles), zip(ids[1:], cles[1:])):
+        exige(ka > kb, f"versions pas strictement décroissantes : {a} puis {b}")
+    dates = [e[2] for e in ent]
+    for (a, da), (b, db) in zip(zip(ids, dates), zip(ids[1:], dates[1:])):
+        exige(da >= db, f"dates qui remontent : {a} ({da}) puis {b} ({db})")
+    bloc = bloc_timeline(ch)
+    egal(bloc.count('class="latest"'), 1, 'nombre de class="latest"')
+    egal(max(cles), cles[0], "version la plus haute = première entrée")
+    exige('class="latest"' in morceaux(bloc)[0][1], 'class="latest" absent de la première entrée')
+    attendu = ["v16-9", "v16-8", "v16-7-3", "v16-7-2", "v16-7-1", "v16-7", "v16-6"]
+    exige(all(i in ids for i in attendu), f"ids manquants : {[i for i in attendu if i not in ids]}")
+    egal(ids[ids.index("v16-9"):ids.index("v16-6") + 1], attendu, "ordre de v16-9 à v16-6")
+
+
+def scenario_n4(mod):
+    ch = (REEL_WWW / "changelog.html").read_text(encoding="utf-8")
+    mauvais = [f"{ident} : {f!r}" for ident, t in morceaux(bloc_timeline(ch)) for f in fuites(t)]
+    exige(not mauvais, "informations sensibles dans changelog.html : " + " ; ".join(mauvais))
+
+
+def scenario_n5(mod):
+    for t in ["a@b.fr", "C:\\Users\\x", "C:/Users/x", "/home/u/www/", "/var/www/", "192.168.1.10",
+              "ghp_abcdefgh1234", "0123456789abcdef0123456789abcdef01234567"]:
+        exige(fuites(t), f"non détecté : {t!r}")
+    for t in ["jeux/persona-3-portable-comic-anthology-fr/", "images/series/metaphor.webp?v=55d66e57",
+              "la page /jeux/", "PSP/TEXTURES/ULES01557/", "ULUS-10584", "https://example.org/"]:
+        egal(fuites(t), [], f"faux positif sur {t!r}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--module", default=str(RACINE / "tools" / "sorties.py"))
@@ -221,8 +352,15 @@ def main():
         ("E4 sans parenthèses ni notes -> pas de <p>", scenario_e("v1.3 – Patch FR", "", None), nouveau),
         ("E5 résumés de sorties.json présents dans nom + notes", falsifier_resumes, nouveau),
     ]
+    bandeau = [
+        ("N1 bandeau « Le site » = première entrée du vrai changelog", scenario_n1),
+        ("N2 bandeau « Le site » = entrée fabriquée placée en tête", scenario_n2),
+        ("N3 structure du changelog : ids, ordre, dates, latest", scenario_n3),
+        ("N4 aucune fuite (e-mail, chemin, IP, secret) dans la frise", scenario_n4),
+        ("N5 garde-fou : motifs détectés / épargnés", scenario_n5),
+    ]
     echecs = 0
-    for nom, fn, *reste in scenarios + resumes:
+    for nom, fn, *reste in scenarios + resumes + bandeau:
         if reste and not reste[0]:
             print(f"SKIP {nom} (comportement absent du module)")
             continue

@@ -122,7 +122,10 @@
   <li><strong>Captures d'écran :</strong> réalisées par l'équipe à partir des patchs de traduction du Grimoire, et dans l'émulateur PPSSPP (versions 1.19 et 2.0) pour le guide PPSSPP.</li>
   <li><strong>Logo du Grimoire du Cœur :</strong> redessiné en vectoriel d'après une illustration officielle d'ATLUS publiée pour les 20 ans de Persona 3.</li>
   <li><strong>Polices :</strong> Zen Old Mincho et Zen Kaku Gothic New, de Google Fonts, sous licence SIL Open Font License 1.1, hébergées sur le site.</li>
-  <li><strong>Patcher web :</strong> le calcul des fichiers <code>.xdelta</code> repose sur xdelta3 (Joshua MacDonald, licence Apache 2.0), compilé en WebAssembly ; les fichiers <code>.ips</code> sont traités par le code du site.</li>
+  <li><strong>Patcher web :</strong> le calcul des fichiers <code>.xdelta</code> repose sur xdelta3 (Joshua MacDonald, licence Apache 2.0), compilé en WebAssembly avec Emscripten (licences MIT et University of Illinois/NCSA), avec la bibliothèque LZMA ; les fichiers <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> et <code>.aps</code> sont traités par le code du site.</li>
+  <li><strong>Logos de consoles et de boutiques :</strong> les logos de PlayStation, Nintendo Switch, Steam, Xbox, Mangacollec et Mana Books appartiennent à leurs propriétaires. Ils servent uniquement à indiquer où trouver chaque œuvre.</li>
+  <li><strong>Logo de PersonaDLE et logos des partenaires :</strong> ils appartiennent à leurs auteurs (PersonaDLE, IQC, MegaTraducteur FR, chenetulipe, Vikmor, Hamza, Gyotre, Arati, FreezyWeakBa, Arsenetheiv et Kana Likes), et sont affichés sur la page d'accueil et la page des partenaires.</li>
+  <li><strong>Prix et promotions :</strong> relevés plusieurs fois par jour sur les boutiques officielles (Steam, PlayStation Store, Microsoft Store / Xbox, Nintendo eShop). Le site n'a aucun lien commercial avec elles.</li>
   <li><strong>Avatars et vignettes vidéo :</strong> issus des profils GitHub et des chaînes YouTube des personnes concernées, enregistrés sur le site.</li>
 </ul>
 <p>Ces images sont utilisées à des fins d'illustration et d'information, sans but commercial. Tout ayant droit qui souhaite le retrait ou la modification d'une image peut écrire à l'adresse de contact : elle sera retirée sans discussion.</p>
@@ -166,7 +169,7 @@
 <p>Pour afficher certaines informations à jour, votre navigateur contacte directement ces services, qui reçoivent alors votre adresse IP et les informations techniques de votre navigateur :</p>
 <ul>
   <li><strong>Discord</strong> (discord.com, cdn.discordapp.com), sur l'accueil : nombre de membres et icône du serveur. <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Discord</a>.</li>
-  <li><strong>GitHub</strong> (api.github.com, raw.githubusercontent.com) : sur la page Persona 2, le numéro, la date, le lien et le nombre de téléchargements de la dernière version ; sur l'accueil et les pages Persona 1 et Persona 2, l'avancement des traductions, lu dans les dépôts des projets. Le téléchargement d'un patch se fait aussi depuis GitHub. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Déclaration de confidentialité de GitHub</a>.</li>
+  <li><strong>GitHub</strong> (api.github.com) : sur la page Persona 2, le numéro, la date, le lien et le nombre de téléchargements de la dernière version. Le téléchargement d'un patch se fait aussi depuis GitHub. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Déclaration de confidentialité de GitHub</a>.</li>
   <li><strong>Cloudflare</strong>, sur toutes les pages : les visites passent par ses serveurs, et un petit script de Cloudflare mesure la vitesse d'affichage des pages, sans cookie et sans vous identifier. <a href="https://www.cloudflare.com/fr-fr/privacypolicy/" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Cloudflare</a>.</li>
   <li><strong>YouTube</strong>, seulement si vous cliquez sur une vidéo : le lecteur est chargé depuis youtube-nocookie.com, le mode de YouTube qui ne dépose pas de cookie avant la lecture. <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a>.</li>
 </ul>
@@ -187,7 +190,7 @@
 
 <h2>10. Droit applicable</h2>
 <p>Les présentes mentions sont régies par le droit français. En cas de litige, et à défaut de solution amiable, les tribunaux français seront compétents.</p>
-<p><em>Dernière mise à jour : 6 décembre 2026.</em></p>
+<p><em>Dernière mise à jour : 18 décembre 2026.</em></p>
 </div></div>
     </section>
   </main>

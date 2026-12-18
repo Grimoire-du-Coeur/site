@@ -1,0 +1,83 @@
+<!--@ titre -->
+Patch FR Persona 1 PSP : télécharger la traduction française | Grimoire du Cœur
+<!--@ description -->
+Télécharger le patch de traduction française de Shin Megami Tensei: Persona (PSP) : pour le jeu américain ULUS-10432, à appliquer avec le patcher en ligne, puis à jouer dans PPSSPP.
+<!--@ hero -->
+          <p class="lead">La traduction française de <strong>Shin Megami Tensei: Persona</strong> sur PSP, le tout premier Persona. Tout le texte est traduit, accents compris : le patch s'applique sur votre propre copie du jeu américain.</p>
+          <div class="actions">
+            <a class="btn btn-heart" href="#telecharger">Télécharger le patch</a>
+            <a class="btn btn-line" href="#installer">Comment l'installer</a>
+          </div>
+<!--@ installer -->
+    <section class="kit" id="installer">
+      <div class="wrap">
+        <div>
+          <h2>Installer le patch</h2>
+          <p class="kit-intro">Le patch modifie votre propre copie du jeu : il ne contient aucun fichier d'Atlus, et le patcher travaille dans votre navigateur, sans rien envoyer.</p>
+          <ol class="etapes">
+            <li>
+              <h3>Vérifiez votre jeu</h3>
+              <p>Il faut le jeu PSP <strong>américain</strong>, identifiant <code>ULUS-10432</code>, en <code>.iso</code> extrait de votre UMD.</p>
+              <p>Pour lire l'identifiant, faites un clic droit sur la jaquette dans PPSSPP (appui long sur téléphone). Un fichier <code>.cso</code> doit d'abord être <a class="renvoi" href="../faq.html#q16">décompressé</a>.</p>
+              {{CRC_SOURCE}}
+            </li>
+            <li>
+              <h3>Patchez l'ISO</h3>
+              <p>Téléchargez <a class="renvoi" href="#f-patch" data-vise="f-patch">le patch</a>, puis ouvrez <a class="renvoi" href="#f-patcher" data-vise="f-patcher">le patcher</a> : déposez l'ISO dans la première case, le <code>.xdelta</code> dans la seconde. Il vous rend l'ISO en français, aussi sur téléphone.</p>
+              <figure><img src="../images/tutos/patcher.webp" alt="Le patcher du site : une case pour le jeu, une case pour le patch" loading="lazy" width="754" height="314"><figcaption>Le patcher du site : l'ISO dans la première case, le patch dans la seconde.</figcaption></figure>
+              <p>Gardez l'ISO d'origine de côté : le patch s'applique toujours sur elle.</p>
+              {{CRC_RESULTAT}}
+            </li>
+            <li>
+              <h3>Jouez dans PPSSPP</h3>
+              <p><a class="renvoi" href="#f-ppsspp" data-vise="f-ppsspp">PPSSPP</a> est gratuit sur PC, Mac, Android et iPhone : <em>Charger…</em>, puis l'ISO traduite. Les réglages sont dans le <a class="renvoi" href="../guide-ppsspp/">guide PPSSPP</a>.</p>
+              <p>Pour afficher les accents, activez l'option <em>Remplacement de textures</em> de PPSSPP : la marche à suivre accompagne chaque version, sur <a class="renvoi" href="{{URL_SORTIE}}" target="_blank" rel="noopener noreferrer">la page de la version</a>.</p>
+            </li>
+            <li>
+              <h3>Ajoutez le rendu HD <small>(facultatif)</small></h3>
+              <p>La traduction est faite pour fonctionner avec <a class="renvoi" href="#f-hd" data-vise="f-hd">le pack HD de Ryuubu</a>. Elle marche aussi très bien sans, en résolution d'origine.</p>
+              <p>La façon de l'installer avec la traduction est décrite sur <a class="renvoi" href="https://github.com/Grimoire-du-Coeur/P1-FR-PSP" target="_blank" rel="noopener noreferrer">la page du projet</a>.</p>
+            </li>
+          </ol>
+          <div class="aide">
+            <h3>Ça bloque ?</h3>
+            <details><summary>Les accents ne s'affichent pas</summary><p>Activez l'option <em>Remplacement de textures</em> de PPSSPP. La marche à suivre est sur <a href="{{URL_SORTIE}}" target="_blank" rel="noopener noreferrer">la page de la version</a>.</p></details>
+            <details><summary>Une erreur dans le texte ?</summary><p>Signalez-la avec <a href="https://grimoire-du-coeur.github.io/p1-relecture/" target="_blank" rel="noopener noreferrer">l'outil de relecture</a>, qui ouvre les scripts dans le navigateur et vérifie chaque proposition. On en parle aussi sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a>.</p></details>
+            <details><summary>Ma version est européenne</summary><p>Le patch vise uniquement la version américaine <code>ULUS-10432</code>. Une autre version sera refusée par le patcher.</p></details>
+            <details><summary>Où trouver l'ISO du jeu ?</summary><p>Le site ne donne aucune ISO, et le Discord non plus : il faut acheter le jeu, puis en extraire une copie de votre propre UMD. La marche à suivre est dans <a href="../faq.html#q3">la FAQ</a>.</p></details>
+            <details><summary>Et la version PlayStation, Revelations: Persona ?</summary><p>Elle n'est pas concernée : le patch vise uniquement le jeu PSP américain <code>ULUS-10432</code>.</p></details>
+          </div>
+
+        </div>
+
+        <aside class="fichiers" id="telecharger" aria-label="Fichiers à télécharger">
+          <h3>Les fichiers</h3>
+          <p class="requis">Il vous faut aussi <b>votre ISO américaine</b> <code>ULUS-10432</code>.</p>
+          <a class="btn btn-heart" id="f-patch" data-p1-sortie="lien" href="{{LIEN}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>Télécharger le patch <span data-p1-sortie="version">{{VERSION}}</span></span></a>
+          <span class="sous"><span data-p1-sortie="taille">{{TAILLE}}</span>, sorti le <span data-p1-sortie="date">{{DATE}}</span></span>
+          <ul>
+            <li><a id="f-patcher" href="../patcher/"><b><span class="etape-n">2.</span>Patcher en ligne</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg><small>Dans le navigateur, rien à installer</small></a></li>
+            <li><a id="f-ppsspp" href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer"><b><span class="etape-n">3.</span>PPSSPP</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>ppsspp.org, gratuit</small></a></li>
+            <li><a id="f-hd" href="https://gamebanana.com/mods/309876" target="_blank" rel="noopener noreferrer"><b><span class="etape-n">4.</span>Pack HD de Ryuubu</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>GameBanana, 207 Mo</small></a></li>
+            <li><a id="f-notes" href="{{URL_SORTIE}}" target="_blank" rel="noopener noreferrer"><b>Notes de la version</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>GitHub</small></a></li>
+            <li><a id="f-relire" href="https://grimoire-du-coeur.github.io/p1-relecture/" target="_blank" rel="noopener noreferrer"><b>Aider à relire</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg><small>Outil de relecture en ligne</small></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+<!--@ avancement -->
+    <section class="band" id="avancement">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Où en est le patch FR ?</h2>
+          <p>Le patch est sorti : la version <span data-p1-sortie="version">{{VERSION}}</span> date du <span data-p1-sortie="date">{{DATE}}</span>.</p>
+        </div>
+        <div class="story">
+          <div>
+            <p>Le texte est traduit à 100 % et le patch se télécharge dans <a href="#telecharger">les fichiers</a>. Les notes de la version sont sur <a href="{{URL_SORTIE}}" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+            <p>Une erreur dans le texte ? <a href="https://grimoire-du-coeur.github.io/p1-relecture/" target="_blank" rel="noopener noreferrer">L'outil de relecture en ligne</a> affiche les scripts comme un roman : vous pouvez y signaler ou corriger une erreur, et il vérifie chaque correction.</p>
+            <p>Le patch vise le jeu américain <a href="../jeux/persona-1-psp-fr/">Shin Megami Tensei: Persona</a>, un jeu <a href="../consoles/psp/">PSP</a> à jouer avec PPSSPP. La traduction de <a href="../p2is/">Persona 2: Innocent Sin</a> est aussi disponible.</p>
+          </div>
+        </div>
+      </div>
+    </section>

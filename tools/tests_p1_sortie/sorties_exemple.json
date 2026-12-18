@@ -1,0 +1,53 @@
+[
+  {
+    "tag_name": "v1.2",
+    "name": "EXEMPLE brouillon v1.2 (ignoré par l'outil)",
+    "draft": true,
+    "prerelease": false,
+    "published_at": "2027-03-01T10:00:00Z",
+    "html_url": "https://github.com/Grimoire-du-Coeur/P1-FR-PSP/releases/tag/v1.2",
+    "body": "Brouillon : doit être ignoré.\n\n* Votre ISO d'origine doit être l'américaine **non modifiée** : `ULUS-10432`, CRC32 **`CCCCCCCC`**.\n* Le fichier patché doit faire exactement la bonne taille (CRC32 `DDDDDDDD`).",
+    "assets": [
+      {
+        "name": "P1_FR_v1.2.xdelta",
+        "browser_download_url": "https://github.com/Grimoire-du-Coeur/P1-FR-PSP/releases/download/v1.2/P1_FR_v1.2.xdelta",
+        "size": 5662999,
+        "download_count": 0
+      }
+    ]
+  },
+  {
+    "tag_name": "v1.1-hd",
+    "name": "EXEMPLE v1.1-hd (zip seulement, ignoré par l'outil)",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2027-02-01T10:00:00Z",
+    "html_url": "https://github.com/Grimoire-du-Coeur/P1-FR-PSP/releases/tag/v1.1-hd",
+    "body": "Pack de textures : aucun patch xdelta.",
+    "assets": [
+      {
+        "name": "P1_FR_v1.1-hd.zip",
+        "browser_download_url": "https://github.com/Grimoire-du-Coeur/P1-FR-PSP/releases/download/v1.1-hd/P1_FR_v1.1-hd.zip",
+        "size": 1234567,
+        "download_count": 0
+      }
+    ]
+  },
+  {
+    "tag_name": "v1.0",
+    "name": "EXEMPLE (aperçu, pas une vraie sortie) v1.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2027-01-15T10:00:00Z",
+    "html_url": "https://github.com/Grimoire-du-Coeur/P1-FR-PSP/releases/tag/v1.0",
+    "body": "Première version de l'exemple.\n\n* Votre ISO d'origine doit être l'américaine **non modifiée** : `ULUS-10432`, CRC32 **`AAAAAAAA`**.\n* Le fichier patché doit faire exactement la bonne taille (CRC32 `BBBBBBBB`).\n* Appliquez le patch xdelta avec le patcheur du site.\n* Gardez une copie de votre ISO d'origine.",
+    "assets": [
+      {
+        "name": "P1_FR_v1.0.xdelta",
+        "browser_download_url": "https://github.com/Grimoire-du-Coeur/P1-FR-PSP/releases/download/v1.0/P1_FR_v1.0.xdelta",
+        "size": 5662310,
+        "download_count": 0
+      }
+    ]
+  }
+]

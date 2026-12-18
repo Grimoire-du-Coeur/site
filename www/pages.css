@@ -735,7 +735,7 @@ a.entry:hover .t { text-decoration: underline; }
 .aide details:last-child { border-bottom: 1px solid var(--rule); }
 .aide summary { cursor: pointer; list-style: none; padding: 15px 0; font-size: 16px; color: var(--white); display: flex; justify-content: space-between; gap: 16px; }
 .aide summary::-webkit-details-marker { display: none; }
-.aide summary::after { content: "+"; color: var(--dim); font-size: 20px; line-height: 1; transition: transform .25s; }
+.aide summary::after { content: "+"; color: var(--dim); font-size: 20px; line-height: 1; transition: transform .25s; flex: none; width: 20px; height: 20px; margin-right: 6px; display: grid; place-items: center; }
 .aide details[open] summary::after { transform: rotate(45deg); }
 .aide details p { margin: 0 0 16px; color: var(--text); font-size: 16px; line-height: 1.6; max-width: 60ch; }
 .aide a { color: var(--white); text-underline-offset: 3px; }
@@ -744,5 +744,9 @@ a.entry:hover .t { text-decoration: underline; }
   .kit .wrap { grid-template-columns: minmax(0, 1fr); }
   .fichiers { position: static; order: -1; }
   .aide, .kit .videos { padding-left: 0; }
+  #etapes .fichiers { order: 0; }
 }
+#etapes .etapes > li { padding-left: 0; }
+#etapes .etapes > li::before, #etapes .etapes > li:not(:last-child)::after { content: none; }
+#etapes .etapes h3::before { content: counter(e) ". "; color: var(--dim); font-weight: 400; }
 @media (max-width: 520px) { .etapes > li { padding-left: 46px; } .etapes > li::before { width: 32px; height: 32px; } .etapes > li:not(:last-child)::after { left: 16px; } }

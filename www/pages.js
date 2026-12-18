@@ -725,7 +725,7 @@
   /* dernière version du patch : lue sur GitHub, la page garde ses valeurs si l'appel échoue */
   const rel = $$("[data-release]");
   if (rel.length) {
-    const KEY = "p2is_latest_release_v2";
+    const KEY = "p2is_latest_release_v3";
     const apply = r => {
       if (!r || !r.tag) return;
       const date = new Date(r.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
@@ -742,12 +742,15 @@
     fetch("https://api.github.com/repos/Grimoire-du-Coeur/P2-IS-FR-PSP/releases?per_page=100")
       .then(r => r.ok ? r.json() : null)
       .then(list => {
-        const r = list && list[0];
+        if (!Array.isArray(list)) return;
+        // la plus récente des versions qui ont un .xdelta : une sortie réduite au pack HD n'est jamais annoncée
+        const r = [...list].sort((a, b) => new Date(b.published_at) - new Date(a.published_at))
+          .find(v => (v.assets || []).some(a => /\.xdelta$/i.test(a.name)));
         if (!r) return;
-        const x = (r.assets || []).find(a => /\.xdelta$/i.test(a.name));
+        const x = r.assets.find(a => /\.xdelta$/i.test(a.name));
         // téléchargements : les fichiers .xdelta de toutes les versions publiées
         const dl = list.reduce((n, v) => n + (v.assets || []).filter(a => /\.xdelta$/i.test(a.name)).reduce((m, a) => m + a.download_count, 0), 0);
-        const data = { tag: r.tag_name, date: r.published_at, asset: x ? x.browser_download_url : r.html_url, size: x ? x.size : 0, dl };
+        const data = { tag: r.tag_name, date: r.published_at, asset: x.browser_download_url, size: x.size, dl };
         apply(data);
         try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
         // notes de version : une version sortie après la génération de la page est ajoutée en tête

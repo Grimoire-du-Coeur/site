@@ -71,6 +71,7 @@ python tools/sitemap.py --check     # sitemap complet, sans doublon, URL = canon
 python tools/verifier_liens.py      # liens internes, images, ancres
 python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
+python tools/tests_sorties/test_sorties.py   # choix de la version mise en avant (hors ligne)
 ```
 
 Le détail de l'audit SEO et ce qui reste à faire côté Search Console : [docs/SEO.md](docs/SEO.md).

@@ -32,6 +32,18 @@ jobs:
           python tools/tests_patcher/test_patcher.py | tee "$RUNNER_TEMP/patcher.txt"
           grep -q 'JS : OK' "$RUNNER_TEMP/patcher.txt" || { echo "::error::La partie JavaScript des tests du patcher n'a pas tourné."; exit 1; }
 
+  sorties:
+    name: Dernières nouvelles (choix de la version du patch, hors ligne)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Le label de version et le lien .xdelta restent sur la même version
+        run: python tools/tests_sorties/test_sorties.py
+
   garde-php:
     name: Garde d'accès de sync_discord_icon.php
     runs-on: ubuntu-latest

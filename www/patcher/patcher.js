@@ -49,6 +49,21 @@ const PatcherEngine = (function () {
             ", trouvé " + hex8(found) + "). Repartez d'une copie propre de la bonne version.");
     }
 
+    function pasUnPatch(format) {
+        return new PatchError("Ce fichier n'est pas un patch " + format + " valide. Vérifiez que vous avez choisi le bon fichier, ou téléchargez-le à nouveau.");
+    }
+
+    function tailleMismatch(expected, found) {
+        return new PatchError("Ce patch attend une autre version du jeu (taille attendue " + expected +
+            " octets, trouvée " + found + " octets). Repartez d'une copie propre de la bonne version.");
+    }
+
+    // Refuse une taille annoncée démesurée (patch corrompu) avant toute allocation.
+    const MAX_GROWTH = 268435456;
+    function checkSize(size, src, format) {
+        if (!(size <= src.length + MAX_GROWTH)) throw badPatch(format);
+    }
+
     function badPatch(format) {
         return new PatchError("Le fichier de patch " + format + " est corrompu ou incomplet. Téléchargez-le à nouveau.");
     }
@@ -63,10 +78,11 @@ const PatcherEngine = (function () {
 
     // ---------- IPS ----------
     function applyIps(src, patch) {
-        if (!hasMagic(patch, "PATCH")) throw new PatchError("Format IPS invalide : en-tête PATCH manquant.");
+        if (!hasMagic(patch, "PATCH")) throw pasUnPatch("IPS");
         let pos = 5;
         const len = patch.length;
         let out = src.slice();
+        let sawEof = false;
 
         while (pos < len) {
             if (pos + 3 <= len && patch[pos] === 0x45 && patch[pos + 1] === 0x4F && patch[pos + 2] === 0x46) {
@@ -75,6 +91,7 @@ const PatcherEngine = (function () {
                     const trunc = (patch[pos] << 16) | (patch[pos + 1] << 8) | patch[pos + 2];
                     out = out.slice(0, trunc);
                 }
+                sawEof = true;
                 break;
             }
             if (pos + 5 > len) throw badPatch("IPS");
@@ -95,18 +112,20 @@ const PatcherEngine = (function () {
                 pos += size;
             }
         }
+        if (!sawEof) throw badPatch("IPS");
         return out;
     }
 
     // ---------- BPS (byuu / near) ----------
     function applyBps(src, patch) {
-        if (patch.length < 19 || !hasMagic(patch, "BPS1")) throw new PatchError("Format BPS invalide : en-tête BPS1 manquant.");
+        if (!hasMagic(patch, "BPS1")) throw pasUnPatch("BPS");
+        if (patch.length < 19) throw badPatch("BPS");
         const end = patch.length - 12;
         const srcCrc = u32(patch, end);
         const tgtCrc = u32(patch, end + 4);
         const patchCrc = u32(patch, end + 8);
         if (crc32(patch, 0, patch.length - 4) !== patchCrc) {
-            throw new PatchError("Le fichier de patch BPS est corrompu (CRC32 du patch incorrect). Téléchargez-le à nouveau.");
+            throw badPatch("BPS");
         }
 
         let pos = 4;
@@ -171,13 +190,14 @@ const PatcherEngine = (function () {
 
     // ---------- UPS ----------
     function applyUps(src, patch) {
-        if (patch.length < 18 || !hasMagic(patch, "UPS1")) throw new PatchError("Format UPS invalide : en-tête UPS1 manquant.");
+        if (!hasMagic(patch, "UPS1")) throw pasUnPatch("UPS");
+        if (patch.length < 18) throw badPatch("UPS");
         const end = patch.length - 12;
         const srcCrc = u32(patch, end);
         const tgtCrc = u32(patch, end + 4);
         const patchCrc = u32(patch, end + 8);
         if (crc32(patch, 0, patch.length - 4) !== patchCrc) {
-            throw new PatchError("Le fichier de patch UPS est corrompu (CRC32 du patch incorrect). Téléchargez-le à nouveau.");
+            throw badPatch("UPS");
         }
 
         let pos = 4;
@@ -239,9 +259,8 @@ const PatcherEngine = (function () {
 
     function applyPpf(src, patch, opts) {
         const warnings = (opts && opts.warnings) || [];
-        if (patch.length < 56 || !hasMagic(patch, "PPF") || patch[3] < 0x31 || patch[3] > 0x33) {
-            throw new PatchError("Format PPF invalide : en-tête PPF manquant.");
-        }
+        if (!hasMagic(patch, "PPF") || (patch.length > 3 && (patch[3] < 0x31 || patch[3] > 0x33))) throw pasUnPatch("PPF");
+        if (patch.length < 56) throw badPatch("PPF");
         const version = patch[3] - 0x30; // 1, 2 ou 3
         let pos;
         let wide = false; // offsets sur 64 bits (PPF3)
@@ -253,8 +272,7 @@ const PatcherEngine = (function () {
             if (patch.length < 1084) throw badPatch("PPF");
             const expected = u32(patch, 56);
             if (expected !== src.length) {
-                throw new PatchError("Ce patch attend une autre version du jeu (taille attendue " + expected +
-                    " octets, trouvée " + src.length + " octets). Repartez d'une copie propre de la bonne version.");
+                throw tailleMismatch(expected, src.length);
             }
             if (src.length >= 0x9320 + 1024 && !sameBytes(src, 0x9320, patch, 60, 1024)) {
                 warnings.push("Le contrôle de bloc du patch PPF ne correspond pas à votre image : ce n'est sans doute pas la bonne version du jeu.");
@@ -287,6 +305,7 @@ const PatcherEngine = (function () {
             const n = patch[pos + offSize];
             pos += offSize + 1;
             if (pos + n * (undo ? 2 : 1) > patch.length) throw badPatch("PPF");
+            checkSize(off + n, src, "PPF");
             out = grow(out, off + n);
             out.set(patch.subarray(pos, pos + n), off);
             pos += n * (undo ? 2 : 1);
@@ -303,7 +322,7 @@ const PatcherEngine = (function () {
     function applyAps(src, patch) {
         if (hasMagic(patch, "APS10")) return applyApsN64(src, patch);
         if (hasMagic(patch, "APS1")) return applyApsGba(src, patch);
-        throw new PatchError("Format APS invalide : en-tête APS manquant.");
+        throw pasUnPatch("APS");
     }
 
     function applyApsGba(src, patch) {
@@ -313,9 +332,9 @@ const PatcherEngine = (function () {
         const origSize = u32(patch, 4);
         const newSize = u32(patch, 8);
         if (src.length !== origSize) {
-            throw new PatchError("Ce patch attend une autre version du jeu (taille attendue " + origSize +
-                " octets, trouvée " + src.length + " octets). Repartez d'une copie propre de la bonne version.");
+            throw tailleMismatch(origSize, src.length);
         }
+        checkSize(newSize, src, "APS");
         const out = new Uint8Array(newSize);
         out.set(src.subarray(0, Math.min(src.length, newSize)));
         for (let pos = 12; pos < patch.length; pos += 0x10008) {
@@ -337,6 +356,7 @@ const PatcherEngine = (function () {
         if (pos + 4 > patch.length) throw badPatch("APS");
         const outSize = u32(patch, pos);
         pos += 4;
+        checkSize(outSize, src, "APS");
         let out = new Uint8Array(outSize);
         out.set(src.subarray(0, Math.min(src.length, outSize)));
         while (pos < patch.length) {
@@ -349,10 +369,12 @@ const PatcherEngine = (function () {
                 const val = patch[pos];
                 const rle = patch[pos + 1];
                 pos += 2;
+                checkSize(off + rle, src, "APS");
                 out = grow(out, off + rle);
                 out.fill(val, off, off + rle);
             } else {
                 if (pos + n > patch.length) throw badPatch("APS");
+                checkSize(off + n, src, "APS");
                 out = grow(out, off + n);
                 out.set(patch.subarray(pos, pos + n), off);
                 pos += n;
@@ -363,8 +385,12 @@ const PatcherEngine = (function () {
 
     // ---------- Détection du format ----------
     // head : premiers octets du patch (Uint8Array). Signature d'abord, extension en secours.
+    function isVcdiff(head) {
+        return !!head && head.length >= 3 && head[0] === 0xD6 && head[1] === 0xC3 && head[2] === 0xC4;
+    }
+
     function detectFormat(head, fileName) {
-        if (head.length >= 3 && head[0] === 0xD6 && head[1] === 0xC3 && head[2] === 0xC4) return "xdelta";
+        if (isVcdiff(head)) return "xdelta";
         if (hasMagic(head, "BPS1")) return "bps";
         if (hasMagic(head, "UPS1")) return "ups";
         if (hasMagic(head, "PPF") && head.length >= 5 && head[3] >= 0x31 && head[3] <= 0x33) return "ppf";
@@ -374,6 +400,77 @@ const PatcherEngine = (function () {
         if (ext === "xdelta" || ext === "vcdiff") return "xdelta";
         if (ext === "ips" || ext === "bps" || ext === "ups" || ext === "ppf" || ext === "aps") return ext;
         return null;
+    }
+
+    // Ce que le format permet de vérifier sur le jeu source : 'crc', 'taille', 'bloc' ou 'aucun'.
+    function sourceCheck(format, patch) {
+        const f = String(format || "").toLowerCase();
+        if (f === "bps" || f === "ups") return "crc";
+        if (f === "ppf") {
+            const v = patch && patch.length > 3 ? patch[3] - 0x30 : 0;
+            if (v === 2) return "taille";
+            if (v === 3 && patch.length > 57 && patch[57] === 1) return "bloc";
+            return "aucun";
+        }
+        if (f === "aps") return patch && hasMagic(patch, "APS10") ? "aucun" : "taille";
+        return "aucun";
+    }
+
+    const GAME_EXT = ["iso", "bin", "img", "cue", "chd", "pbp", "gba", "gb", "gbc", "nes", "sfc", "smc",
+        "n64", "z64", "v64", "nds", "3ds", "md", "gen", "sms", "gg", "pce", "vb", "ws", "ngp"];
+
+    // Type du fichier d'après sa signature puis son extension : 'archive', 'cso', 'jeu' ou null.
+    function sniff(head, fileName) {
+        const h = head || [];
+        const at = (...b) => h.length >= b.length && b.every((v, i) => h[i] === v);
+        if (at(0x50, 0x4B, 0x03, 0x04) || at(0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C) ||
+            at(0x52, 0x61, 0x72, 0x21) || at(0x1F, 0x8B)) return "archive";
+        if (at(0x43, 0x49, 0x53, 0x4F)) return "cso";
+        const name = String(fileName || "");
+        const ext = name.indexOf(".") >= 0 ? name.split(".").pop().toLowerCase() : "";
+        if (GAME_EXT.indexOf(ext) >= 0) return "jeu";
+        return null;
+    }
+
+    // Parcourt la chaîne de fenêtres d'un fichier VCDIFF sans le décoder.
+    // readBytes(offset, len) -> Uint8Array (ou promesse). Retourne { ok, windows, reason }.
+    async function vcdiffScan(readBytes, size) {
+        const fail = (reason) => ({ ok: false, windows: 0, reason });
+        if (size < 5) return fail("trop court");
+        const head = await readBytes(0, 5);
+        if (!isVcdiff(head) || head[3] !== 0 || (head[4] & ~0x07)) return fail("en-tête");
+        const hdr = head[4];
+        let pos = 5;
+        async function vint() {
+            const buf = await readBytes(pos, Math.min(10, size - pos));
+            let v = 0;
+            for (let i = 0; i < buf.length; i++) {
+                v = v * 128 + (buf[i] & 0x7F);
+                if (!(buf[i] & 0x80)) { pos += i + 1; return v; }
+            }
+            return -1;
+        }
+        if (hdr & 0x01) pos += 1;
+        if (hdr & 0x02) { const l = await vint(); if (l < 0) return fail("tronqué"); pos += l; }
+        if (hdr & 0x04) { const a = await vint(); if (a < 0) return fail("tronqué"); pos += a; }
+        if (pos > size) return fail("tronqué");
+        let windows = 0;
+        while (pos < size) {
+            const w = await readBytes(pos, 1);
+            if (!w.length) return fail("tronqué");
+            pos += 1;
+            if ((w[0] & ~0x07) || ((w[0] & 3) === 3)) return fail("fenêtre invalide");
+            if (w[0] & 3) {
+                if ((await vint()) < 0) return fail("tronqué");
+                if ((await vint()) < 0) return fail("tronqué");
+            }
+            const enc = await vint();
+            if (enc < 0) return fail("tronqué");
+            pos += enc;
+            if (pos > size) return { ok: false, windows, reason: "tronqué" };
+            windows++;
+        }
+        return { ok: windows > 0 && pos === size, windows, reason: windows ? "" : "aucune fenêtre" };
     }
 
     function applyPatch(format, src, patch, opts) {
@@ -409,7 +506,8 @@ const PatcherEngine = (function () {
 
     const api = {
         PatchError, crc32, applyIps, applyBps, applyUps, applyPpf, applyAps,
-        detectFormat, applyPatch, memoryAdvice
+        detectFormat, applyPatch, memoryAdvice,
+        checkSize, sourceCheck, sniff, isVcdiff, vcdiffScan, pasUnPatch, badPatch
     };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     return api;
@@ -465,7 +563,8 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function showSuccessAlert(fileName, size, downloadUrl) {
+    function showSuccessAlert(fileName, size, downloadUrl, opts) {
+        const o = opts || {};
         const isP2 = fileName.toLowerCase().includes("p2") || 
                      (romFile && romFile.name.toLowerCase().includes("p2")) || 
                      (patchFile && patchFile.name.toLowerCase().includes("p2"));
@@ -477,7 +576,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         if (isP2) {
             msg += `<span class="pa-suite">Pour jouer, ouvrez cette ISO dans PPSSPP (<em>Charger…</em>) ou copiez-la sur votre PSP ou PS Vita. Sur PPSSPP, vous pouvez ajouter <a href="../p2is/#f-hd">le pack de textures HD</a>.</span>`;
         }
-        showAlert("Patch appliqué", msg, "success");
+        (o.notes || []).forEach((n) => {
+            msg += `<span class="pa-suite">${escapeHtml(n)}</span>`;
+        });
+        showAlert(o.titre || "Patch appliqué", msg, o.type || "success");
     }
 
     function hideAlert() {
@@ -494,6 +596,34 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         progressBar.style.width = clamped + "%";
         progressPct.textContent = Math.floor(clamped) + "%";
         if (statusText) progressStatus.textContent = statusText;
+    }
+
+    const TXT_ILLISIBLE = "Le navigateur n'arrive plus à lire un des deux fichiers (déplacé, renommé ou supprimé ?). Choisissez-les à nouveau, puis réessayez.";
+    const TXT_MOTEUR = "Rechargez la page, puis réessayez. Si la page est ouverte depuis un fichier de votre ordinateur, ouvrez-la plutôt sur le site.";
+    const TXT_MEMOIRE = "Le navigateur n'a pas pu charger le fichier en mémoire. Fermez les autres onglets, ou appliquez le patch depuis un ordinateur.";
+    const TXT_ESPACE = "Il n'y a pas assez de place pour écrire le jeu patché. Libérez de l'espace, puis réessayez.";
+
+    async function lireTete(file, n) {
+        return new Uint8Array(await file.slice(0, n).arrayBuffer());
+    }
+
+    // Toute erreur passe par ici : plus de barre ni de spinner qui restent allumés.
+    function finErreur(titre, html) {
+        if (worker) {
+            worker.terminate();
+            worker = null;
+        }
+        updateProgress(null);
+        btnSpinner.style.display = "none";
+        btnApply.disabled = false;
+        btnText.textContent = "RÉESSAYER";
+        showAlert(titre, html, "error");
+    }
+
+    // Refus à la sélection : on garde l'ancienne sélection et on vide le champ pour pouvoir rechoisir le même fichier.
+    function refuser(input, titre, html) {
+        showAlert(titre, html, "error");
+        input.value = "";
     }
 
     function checkReady() {
@@ -550,26 +680,58 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         return /p2|persona ?2|innocent/i.test(names);
     }
 
+    let romSeq = 0;
+
     async function handleRomFile(file) {
         if (!file) return;
+        const seq = ++romSeq;
+        const nom = `<strong>${escapeHtml(file.name)}</strong>`;
+        if (file.size === 0) {
+            refuser(inputRom, "Fichier vide", `Le fichier ${nom} est vide (0 octet). Téléchargez-le à nouveau, puis choisissez-le ici.`);
+            return;
+        }
+        let head;
+        try {
+            head = await lireTete(file, 16);
+        } catch (e) {
+            console.error(e);
+            if (seq !== romSeq) return;
+            refuser(inputRom, "Fichier illisible", TXT_ILLISIBLE);
+            return;
+        }
+        if (seq !== romSeq) return;
+        if (PatcherEngine.detectFormat(head, file.name)) {
+            refuser(inputRom, "Ce n'est pas un jeu", `Le fichier ${nom} est un patch, pas un jeu. Mettez-le dans la case « 2. Le patch », et votre jeu ici.`);
+            return;
+        }
+        const genre = PatcherEngine.sniff(head, file.name);
+        if (genre === "archive") {
+            refuser(inputRom, "Archive à extraire", `Le fichier ${nom} est une archive. Extrayez-la, puis choisissez ici le jeu qu'elle contient.`);
+            return;
+        }
+        if (genre === "cso") {
+            refuser(inputRom, "ISO compressée", `Le fichier ${nom} est une ISO compressée (.cso). Convertissez-la en .iso, puis choisissez l'ISO ici.`);
+            return;
+        }
+
+        const meta = await detectRomInfo(file);
+        if (seq !== romSeq) return;
         romFile = file;
         zoneRom.classList.add("has-file");
         labelRom.textContent = "Fichier ROM sélectionné";
         hideAlert();
 
-        const meta = await detectRomInfo(file);
         let infoText = `${file.name} (${formatSize(file.size)})`;
         if (meta.gameId) {
-            infoText += ` • ID : ${meta.gameId} (${meta.region || "Région inconnue"})`;
+            infoText += `, ID : ${meta.gameId} (${meta.region || "Région inconnue"})`;
         }
         infoRom.textContent = infoText;
         infoRom.style.display = "inline-block";
 
         if (isP2Context() && meta.region && (meta.region.includes("Japon") || meta.region.includes("Amérique") || (meta.gameId && (meta.gameId.startsWith("ULJM") || meta.gameId.startsWith("ULUS"))))) {
-            showAlert("Attention : Édition de ROM potentiellement incompatible",
-                `Vous avez sélectionné une ROM <strong>${meta.region || meta.gameId}</strong> (identifiant : <code>${meta.gameId || "Inconnu"}</code>).\n` +
-                `Le patch français de Persona 2 Innocent Sin requiert impérativement la version <strong>Europe (ULES-01557)</strong>.\n` +
-                `Si vous tentez d'appliquer le patch sur cette ROM, l'opération échouera avec le code d'erreur <code>-17712</code>.`,
+            showAlert("Ce n'est pas la bonne version du jeu",
+                `Votre jeu est la version ${escapeHtml(meta.region)}${meta.gameId ? " (" + escapeHtml(meta.gameId) + ")" : ""}. ` +
+                `Le patch français de Persona 2: Innocent Sin ne marche que sur la version Europe (ULES-01557). Choisissez l'ISO européenne.`,
                 "error");
         }
 
@@ -578,17 +740,33 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
     async function handlePatchFile(file) {
         if (!file) return;
-        let format = null;
+        const nom = `<strong>${escapeHtml(file.name)}</strong>`;
+        if (file.size === 0) {
+            refuser(inputPatch, "Fichier vide", `Le fichier ${nom} est vide (0 octet). Téléchargez-le à nouveau, puis choisissez-le ici.`);
+            return;
+        }
+        let head;
         try {
-            const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
-            format = PatcherEngine.detectFormat(head, file.name);
+            head = await lireTete(file, 16);
         } catch (e) {
-            format = PatcherEngine.detectFormat(new Uint8Array(0), file.name);
+            head = new Uint8Array(0);
+        }
+        let format = PatcherEngine.detectFormat(head, "");
+        if (!format) {
+            const genre = PatcherEngine.sniff(head, file.name);
+            if (genre === "archive") {
+                refuser(inputPatch, "Archive à extraire", `Le fichier ${nom} est une archive. Extrayez-la, puis choisissez ici le fichier de patch qu'elle contient.`);
+                return;
+            }
+            if (genre === "cso" || genre === "jeu") {
+                refuser(inputPatch, "Ce n'est pas un patch", `Le fichier ${nom} ressemble à un jeu, pas à un patch. Mettez-le dans la case « 1. Votre jeu », et le fichier de patch ici.`);
+                return;
+            }
+            format = PatcherEngine.detectFormat(head, file.name);
         }
         if (!format) {
-            showAlert("Format de patch non reconnu",
-                `Le fichier <strong>${escapeHtml(file.name)}</strong> n'est pas un patch géré. Formats acceptés : <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>.\nSi vous avez téléchargé une archive (.zip, .7z, .rar), extrayez-la d'abord.`,
-                "error");
+            refuser(inputPatch, "Format de patch non reconnu",
+                `Le fichier ${nom} n'est pas un patch géré. Formats acceptés : <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>.\nSi vous avez téléchargé une archive (.zip, .7z, .rar), extrayez-la d'abord.`);
             return;
         }
         patchMode = format;
@@ -649,6 +827,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         if (advice) {
             showAlert("Fichier volumineux", escapeHtml(advice.message), "error");
             if (advice.mobile && !window.confirm(advice.message + "\n\nContinuer quand même ?")) {
+                btnSpinner.style.display = "none";
                 btnApply.disabled = false;
                 btnText.textContent = "APPLIQUER LE PATCH & TÉLÉCHARGER";
                 return;
@@ -669,6 +848,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
                 const warnings = [];
                 const patchedData = PatcherEngine.applyPatch(patchMode, romData, patchData, { warnings });
+                const verif = PatcherEngine.sourceCheck(patchMode, patchData);
 
                 updateProgress(95, "Préparation du fichier patché...");
                 const blob = new Blob([patchedData], { type: "application/octet-stream" });
@@ -684,9 +864,14 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                 setTimeout(() => URL.revokeObjectURL(url), 10000);
 
                 updateProgress(100, "Opération terminée");
-                showSuccessAlert(patchedName, blob.size);
                 if (warnings.length) {
-                    alertMsg.innerHTML += "<br><br>" + warnings.map(escapeHtml).join("<br>");
+                    showSuccessAlert(patchedName, blob.size, null,
+                        { titre: "Patch appliqué, mais le jeu semble différent", type: "info", notes: warnings });
+                } else if (verif === "aucun") {
+                    showSuccessAlert(patchedName, blob.size, null,
+                        { notes: [`Le format ${label} ne permet pas de vérifier que c'est le bon jeu. Si le jeu ne démarre pas, repartez d'une copie propre de la bonne version.`] });
+                } else {
+                    showSuccessAlert(patchedName, blob.size);
                 }
 
             } catch (err) {
@@ -694,11 +879,12 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                 updateProgress(null);
                 if (err instanceof PatcherEngine.PatchError) {
                     showAlert(`Patch ${label} impossible`, escapeHtml(err.message), "error");
-                } else if (err instanceof RangeError || /memory|allocation/i.test(err && err.message || "")) {
-                    showAlert("Mémoire saturée",
-                        "Le navigateur n'a pas pu charger le fichier en mémoire. Fermez les autres onglets, ou appliquez le patch depuis un ordinateur.", "error");
+                } else if (err instanceof RangeError || /memory|allocation|out of bounds/i.test(err && err.message || "")) {
+                    showAlert("Mémoire saturée", TXT_MEMOIRE, "error");
+                } else if (err && (err.name === "NotReadableError" || err.name === "NotFoundError")) {
+                    showAlert("Fichier illisible", TXT_ILLISIBLE, "error");
                 } else {
-                    showAlert(`Erreur lors de l'application du patch ${label}`, escapeHtml(err.message || "Erreur binaire inconnue."), "error");
+                    showAlert(`Patch ${label} impossible`, "Une erreur inattendue a empêché d'appliquer le patch. Rechargez la page, puis réessayez.", "error");
                 }
             } finally {
                 btnSpinner.style.display = "none";
@@ -709,6 +895,32 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         } else {
             updateProgress(5, "Initialisation du moteur xdelta3...");
 
+            const msgPas = escapeHtml(PatcherEngine.pasUnPatch("xdelta").message);
+            const msgCorrompu = escapeHtml(PatcherEngine.badPatch("xdelta").message);
+            const retirerTemp = () => {
+                try {
+                    navigator.storage.getDirectory().then(r => r.removeEntry("p2_patched_temp.bin")).catch(() => {});
+                } catch (_) {}
+            };
+
+            try {
+                const tete = await lireTete(patchFile, 5);
+                if (!PatcherEngine.isVcdiff(tete)) {
+                    finErreur("Patch xdelta impossible", msgPas);
+                    return;
+                }
+                const scan = await PatcherEngine.vcdiffScan(
+                    (o, l) => patchFile.slice(o, o + l).arrayBuffer().then(b => new Uint8Array(b)), patchFile.size);
+                if (!scan.ok) {
+                    finErreur("Patch xdelta impossible", msgCorrompu);
+                    return;
+                }
+            } catch (err) {
+                console.error("Lecture du patch xdelta:", err);
+                finErreur("Fichier illisible", TXT_ILLISIBLE);
+                return;
+            }
+
             try {
                 if (worker) {
                     worker.terminate();
@@ -717,13 +929,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                 worker = new Worker("./xdelta3.worker.js?v=10.7", { type: "module" });
             } catch (err) {
                 console.error("Worker error:", err);
-                updateProgress(null);
-                btnSpinner.style.display = "none";
-                btnApply.disabled = false;
-                btnText.textContent = "RÉESSAYER";
-                showAlert("Erreur d'accès au Web Worker", 
-                    "Le Web Worker a été bloqué par votre navigateur (sécurité du protocole local file://).\nPour tester xdelta3 en local, ouvrez la page via un serveur web (ex: Live Server ou python -m http.server).", 
-                    "error");
+                finErreur("Le moteur xdelta n'a pas démarré", TXT_MOTEUR);
                 return;
             }
 
@@ -751,33 +957,40 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                 }
 
                 if (data.error) {
-                    if (worker) {
-                        worker.terminate();
-                        worker = null;
-                    }
-                    updateProgress(null);
-                    btnSpinner.style.display = "none";
-                    btnApply.disabled = false;
-                    btnText.textContent = "RÉESSAYER";
-
-                    if ((data.errorCode === -17712 || data.errorCode === "-17712") && isP2Context()) {
-                        showAlert("Erreur xdelta3 : Incompatibilité de ROM (Code -17712)", 
-                            `Le fichier source sélectionné ne correspond pas au patch.\n\n` +
-                            `• <strong>Version requise :</strong> Persona 2: Innocent Sin - Édition Europe (identifiant <code>ULES-01557</code>).\n` +
-                            `• <strong>Causes fréquentes :</strong> Vous utilisez une version Japonaise (<code>ULJM-05807</code>), Américaine (<code>ULUS-10584</code>), ou une image ISO modifiée.\n` +
-                            `• <strong>Solution :</strong> Utilisez une copie ISO originale propre (Redump / No-Intro) de l'édition européenne.`, 
-                            "error");
+                    const brut = String(data.errorMessage || "");
+                    const code = data.errorCode;
+                    console.error("Erreur xdelta3:", code, brut);
+                    let titre = "Patch xdelta impossible";
+                    let html;
+                    if (/source file too short|checksum mismatch/i.test(brut)) {
+                        html = "Ce jeu ne correspond pas à ce patch : le patch attend une autre version, ou votre copie a été modifiée. " +
+                            "Repartez d'une copie propre de la bonne version. Si c'est déjà le cas, téléchargez le patch à nouveau.";
+                        if (isP2Context()) html += "\nLe patch français de Persona 2: Innocent Sin attend l'ISO européenne ULES-01557.";
+                        if (code) html += "\n(code xdelta " + escapeHtml(String(code)) + ")";
+                    } else if (/quota|space|storage/i.test(brut)) {
+                        titre = "Espace disque insuffisant";
+                        html = TXT_ESPACE;
+                    } else if (/memory|allocation|out of bounds|RangeError/i.test(brut)) {
+                        titre = "Mémoire saturée";
+                        html = TXT_MEMOIRE;
+                    } else if (code) {
+                        html = msgCorrompu;
                     } else {
-                        showAlert("Erreur de patch xdelta3", 
-                            `Le moteur a retourné une erreur (code ${data.errorCode || "?"}).\n` +
-                            `Ce patch attend une autre version du jeu, ou votre fichier a été modifié ou tronqué. Repartez d'une copie propre de la bonne version (No-Intro / Redump).`, 
-                            "error");
+                        titre = "Le moteur xdelta n'a pas démarré";
+                        html = TXT_MOTEUR;
                     }
+                    finErreur(titre, html);
+                    retirerTemp();
                     return;
                 }
 
                 // Succès via OPFS (streaming direct sur disque, optimisé mobile et fichiers > 1 Go)
                 if (data.opfs) {
+                    if (data.totalSize === 0) {
+                        finErreur("Patch xdelta impossible", msgCorrompu);
+                        retirerTemp();
+                        return;
+                    }
                     updateProgress(98, "Finalisation du fichier patché...");
                     if (worker) {
                         worker.terminate();
@@ -811,7 +1024,8 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
                         } catch (opfsReadErr) {
                             console.error("Erreur lecture OPFS:", opfsReadErr);
-                            showAlert("Erreur de sauvegarde", "Impossible de récupérer le fichier généré : " + (opfsReadErr.message || opfsReadErr), "error");
+                            finErreur("Jeu patché introuvable",
+                                "Le jeu patché n'a pas pu être récupéré. Vérifiez l'espace libre sur votre appareil, puis réessayez.");
                         } finally {
                             btnSpinner.style.display = "none";
                             btnApply.disabled = false;
@@ -822,6 +1036,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                 }
 
                 // Fallback mémoire vive classique avec libération anticipée du Web Worker
+                if (totalBytes === 0) {
+                    finErreur("Patch xdelta impossible", msgCorrompu);
+                    return;
+                }
                 updateProgress(98, "Assemblage final du fichier...");
                 if (worker) {
                     worker.terminate();
@@ -848,9 +1066,8 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
                     } catch (blobErr) {
                         console.error(blobErr);
-                        showAlert("Mémoire saturée", 
-                            "Votre navigateur n'a pas pu assembler le fichier final en mémoire (limite de RAM atteinte sur cet appareil).\nPour les images ISO volumineuses sur mobile, appliquez le patch depuis un ordinateur ou fermez les autres applications.", 
-                            "error");
+                        finErreur("Mémoire saturée",
+                            "Votre navigateur n'a pas pu assembler le fichier final en mémoire (limite de RAM atteinte sur cet appareil).\nPour les images ISO volumineuses sur mobile, appliquez le patch depuis un ordinateur ou fermez les autres applications.");
                     } finally {
                         btnSpinner.style.display = "none";
                         btnApply.disabled = false;
@@ -861,15 +1078,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
             worker.onerror = (err) => {
                 console.error("Worker fatal error:", err);
-                updateProgress(null);
-                btnSpinner.style.display = "none";
-                btnApply.disabled = false;
-                btnText.textContent = "RÉESSAYER";
-                showAlert("Erreur du moteur xdelta3", err.message || "Erreur interne du Web Worker.", "error");
-                if (worker) {
-                    worker.terminate();
-                    worker = null;
-                }
+                finErreur("Le moteur xdelta n'a pas démarré", TXT_MOTEUR);
             };
 
             worker.postMessage({

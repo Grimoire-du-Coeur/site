@@ -492,11 +492,129 @@ def build_cases():
     # Cas d'erreur : mauvaise source (doit lever une erreur « CRC32 attendu »)
     bad = bytearray(s)
     bad[5000] ^= 0xFF
+    M_CRC = r"attend une autre version du jeu \(CRC32"
     errors = [
-        ("bps_mauvaise_source", "bps", bytes(bad), enc_bps(s, t)),
-        ("ups_mauvaise_source", "ups", bytes(bad), enc_ups(s, t)),
+        ("bps_mauvaise_source", "bps", bytes(bad), enc_bps(s, t), M_CRC),
+        ("ups_mauvaise_source", "ups", bytes(bad), enc_ups(s, t), M_CRC),
     ]
-    return cases, errors
+    extras = build_extras(rng, s, t, s2, bytes(bad), gs, gt, ns, nt)
+    return cases, errors, extras
+
+
+M_TAILLE = r"attend une autre version du jeu \(taille"
+M_CORROMPU = r"corrompu ou incomplet"
+M_INCONNU = r"n.est pas un patch g[ée]r[ée]"
+M_ARCHIVE = r"est une archive"
+M_CSO = r"ISO compress[ée]e"
+M_VIDE = r"est vide \(0 octet\)"
+M_PATCH_EN_JEU = r"est un patch, pas un jeu"
+M_JEU_EN_PATCH = r"ressemble [àa] un jeu, pas [àa] un patch"
+M_PAS_UN_PATCH = r"n.est pas un patch .+ valide"
+
+
+def ips_records(patch):
+    """Positions de début des enregistrements IPS (avant EOF)."""
+    pos, out = 5, []
+    while patch[pos:pos + 3] != b"EOF":
+        out.append(pos)
+        n = int.from_bytes(patch[pos + 3:pos + 5], "big")
+        pos += 5 + (3 if n == 0 else n)
+    return out
+
+
+def build_extras(rng, s, t, s2, bad, gs, gt, ns, nt):
+    """Cas hors référence Python : (genre, nom, fmt, extra, {fichier: octets}).
+
+    Pour err et note : fichiers nom.src et nom.patch. Pour slot : le fichier
+    déposé s'appelle nom (avec sa vraie extension), plus nom.jeu pour patch-apply."""
+    ex = []
+
+    def err(name, fmt, src, patch):
+        ex.append(("err", name, fmt, M_CORROMPU, {name + ".src": src, name + ".patch": bytes(patch)}))
+
+    def note(name, fmt, src, patch, value):
+        ex.append(("note", name, fmt, value, {name + ".src": src, name + ".patch": bytes(patch)}))
+
+    # Mauvaise taille de source (PPF2, APS GBA)
+    ex.append(("err", "ppf2_mauvaise_taille", "ppf", M_TAILLE,
+               {"ppf2_mauvaise_taille.src": s[:60000], "ppf2_mauvaise_taille.patch": enc_ppf(2, s, t)}))
+    ex.append(("err", "aps_gba_mauvaise_taille", "aps", M_TAILLE,
+               {"aps_gba_mauvaise_taille.src": gs[:150000], "aps_gba_mauvaise_taille.patch": enc_aps_gba(gs, gt)}))
+
+    # Appliqué sans erreur mais source non vérifiable ou bloc différent
+    blk = bytearray(s)
+    blk[0x9400] ^= 0xFF
+    note("ppf3_bloc_mauvaise_source", "ppf", bytes(blk), enc_ppf(3, s, t, blockcheck=True), "bloc")
+    note("ips_source_inconnue", "ips", bad, enc_ips(s, t), "aucun")
+    note("ppf1_source_inconnue", "ppf", bad, enc_ppf(1, s, t), "aucun")
+    note("ppf3_source_inconnue", "ppf", bad, enc_ppf(3, s, t), "aucun")
+    note("aps_n64_source_inconnue", "aps", bad, enc_aps_n64(ns, nt), "aucun")
+
+    # Patchs tronqués
+    ips = enc_ips(s, t)
+    recs = ips_records(ips)
+    r = next(p for p in recs if int.from_bytes(ips[p + 3:p + 5], "big") >= 2)
+    err("ips_tronque_milieu", "ips", s, ips[:r + 6])
+    err("ips_tronque_frontiere", "ips", s, ips[:-3])
+    bps, ups = enc_bps(s, t), enc_ups(s, t)
+    err("bps_tronque_moitie", "bps", s, bps[:len(bps) // 2])
+    err("ups_tronque_moitie", "ups", s, ups[:len(ups) // 2])
+    err("ppf2_tronque_500", "ppf", s, enc_ppf(2, s, t)[:500])
+    p3 = enc_ppf(3, s, t)
+    n3 = p3[68]
+    err("ppf3_tronque_milieu", "ppf", s, p3[:60 + 9 + (1 if n3 >= 2 else -4)])
+    err("aps_gba_tronque_100", "aps", gs, enc_aps_gba(gs, gt)[:-100])
+    an = enc_aps_n64(ns, nt)
+    err("aps_n64_tronque_milieu", "aps", ns, an[:75 + 4 + 3])
+    err("bps_tronque_6", "bps", s, bps[:6])
+    err("ups_tronque_6", "ups", s, ups[:6])
+    err("ppf3_tronque_6", "ppf", s, p3[:6])
+
+    # Octets altérés
+    fb = bytearray(bps)
+    fb[len(fb) // 2] ^= 0xFF
+    err("bps_octet_altere", "bps", s, fb)
+    fu = bytearray(ups)
+    fu[len(fu) // 2] ^= 0xFF
+    err("ups_octet_altere", "ups", s, fu)
+    fp = bytearray(p3)
+    fp[64:68] = b"\xff\xff\xff\xff"
+    err("ppf3_offset_enorme", "ppf", s, fp)
+    fa = bytearray(an)
+    fa[75:79] = struct.pack("<I", 0xFFFFFFF0)
+    err("aps_n64_taille_enorme", "aps", ns, fa)
+    fg = bytearray(enc_aps_gba(gs, gt))
+    fg[8:12] = struct.pack("<I", 0xFFFFFFF0)
+    err("aps_gba_taille_enorme", "aps", gs, fg)
+
+    # Emplacement du patch (interface)
+    def slot(name, fmt, data, regex, companion=None):
+        files = {name: data}
+        if companion is not None:
+            files[name + ".jeu"] = companion
+        ex.append(("slot", name, fmt, regex, files))
+
+    slot("slot_notes.txt", "patch", b"Ceci est un simple fichier texte.\n" * 20, M_INCONNU)
+    slot("slot_archive.zip", "patch", b"PK\x03\x04" + rng.randbytes(2000), M_ARCHIVE)
+    slot("slot_jeu.iso", "patch", rng.randbytes(65536), M_JEU_EN_PATCH)
+    slot("slot_vide.ips", "patch", b"", M_VIDE)
+    slot("slot_faux.ips", "patch-apply", rng.randbytes(3000), M_PAS_UN_PATCH, companion=rng.randbytes(4096))
+    slot("slot_faux.xdelta", "patch-apply", rng.randbytes(3000), M_PAS_UN_PATCH, companion=rng.randbytes(4096))
+    slot("slot_tronque.xdelta", "patch-apply", b"\xD6\xC3\xC4\x00\x00" + b"\x00\x40" + b"\x11" * 20, M_CORROMPU, companion=rng.randbytes(4096))
+    # Emplacement du jeu
+    slot("slot_vide.bin", "jeu", b"", M_VIDE)
+    slot("slot_patch.bps", "jeu", bps, M_PATCH_EN_JEU)
+    slot("slot_jeu_archive.zip", "jeu", b"PK\x03\x04" + rng.randbytes(2000), M_ARCHIVE)
+    slot("slot_jeu.cso", "jeu", b"CISO" + rng.randbytes(2000), M_CSO)
+    return ex
+
+
+def write_extras(outdir, extras, manifest):
+    for kind, name, fmt, extra, files in extras:
+        for fname, data in files.items():
+            with open(os.path.join(outdir, fname), "wb") as f:
+                f.write(data)
+        manifest.append("%s\t%s\t%s\t%s" % (kind, name, fmt, extra))
 
 
 def detection_checks():
@@ -513,40 +631,58 @@ def detection_checks():
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    cases, errors = build_cases()
+    fixtures_dir = None
+    if "--fixtures" in sys.argv:
+        i = sys.argv.index("--fixtures")
+        if i + 1 >= len(sys.argv):
+            print("--fixtures demande un dossier.")
+            return 2
+        fixtures_dir = sys.argv[i + 1]
+    cases, errors, extras = build_cases()
     fails = 0
-    tmp = tempfile.mkdtemp(prefix="patcher_tests_")
+    if fixtures_dir:
+        os.makedirs(fixtures_dir, exist_ok=True)
+        tmp = fixtures_dir
+    else:
+        tmp = tempfile.mkdtemp(prefix="patcher_tests_")
     manifest = []
-    print("== Référence Python (encodeur -> décodeur, comparaison octet par octet) ==")
+    if not fixtures_dir:
+        print("== Référence Python (encodeur -> décodeur, comparaison octet par octet) ==")
     for name, fmt, src, patch, expected, ref in cases:
-        try:
-            got = ref(src, patch)
-            ok = got == expected
-            info = "" if ok else " (différence à l'octet %d)" % next(
-                (i for i, (x, y) in enumerate(zip(got, expected)) if x != y), min(len(got), len(expected)))
-        except Exception as e:  # noqa
-            ok, info = False, " (exception : %r)" % e
-        print("  [%s] %s : %d octets de patch, %d octets de sortie%s" % ("OK" if ok else "ECHEC", name, len(patch), len(expected), info))
-        fails += 0 if ok else 1
+        if not fixtures_dir:
+            try:
+                got = ref(src, patch)
+                ok = got == expected
+                info = "" if ok else " (différence à l'octet %d)" % next(
+                    (i for i, (x, y) in enumerate(zip(got, expected)) if x != y), min(len(got), len(expected)))
+            except Exception as e:  # noqa
+                ok, info = False, " (exception : %r)" % e
+            print("  [%s] %s : %d octets de patch, %d octets de sortie%s" % ("OK" if ok else "ECHEC", name, len(patch), len(expected), info))
+            fails += 0 if ok else 1
         for ext, data in (("src", src), ("patch", patch), ("exp", expected)):
             with open(os.path.join(tmp, name + "." + ext), "wb") as f:
                 f.write(data)
-        manifest.append("ok\t%s\t%s" % (name, fmt))
-    for name, fmt, src, patch in errors:
-        ref = {"bps": dec_bps, "ups": dec_ups}[fmt]
-        try:
-            ref(src, patch)
-            ok, msg = False, "aucune erreur"
-        except PatchError as e:
-            ok, msg = "CRC32 attendu" in str(e), str(e)
-        print("  [%s] %s : %s" % ("OK" if ok else "ECHEC", name, msg))
-        fails += 0 if ok else 1
+        manifest.append("ok\t%s\t%s\t" % (name, fmt))
+    for name, fmt, src, patch, regex in errors:
+        if not fixtures_dir:
+            ref = {"bps": dec_bps, "ups": dec_ups}[fmt]
+            try:
+                ref(src, patch)
+                ok, msg = False, "aucune erreur"
+            except PatchError as e:
+                ok, msg = "CRC32 attendu" in str(e), str(e)
+            print("  [%s] %s : %s" % ("OK" if ok else "ECHEC", name, msg))
+            fails += 0 if ok else 1
         for ext, data in (("src", src), ("patch", patch)):
             with open(os.path.join(tmp, name + "." + ext), "wb") as f:
                 f.write(data)
-        manifest.append("err\t%s\t%s" % (name, fmt))
+        manifest.append("err\t%s\t%s\t%s" % (name, fmt, regex))
+    write_extras(tmp, extras, manifest)
     with open(os.path.join(tmp, "manifest.txt"), "w", newline="\n") as f:
         f.write("\n".join(manifest))
+    if fixtures_dir:
+        print("%d fichiers de cas écrits dans %s (manifest.txt inclus)." % (len(manifest), tmp))
+        return 0
 
     node = shutil.which("node")
     print("\n== Code JS réel de patcher.js (node) ==")

@@ -39,7 +39,7 @@ www/
 ├── data.js                  le catalogue : la source de vérité des œuvres et de leurs statuts
 ├── grimoire.css  pages.css  styles ; les pages chargent site.min.css
 ├── grimoire.js  pages.js    scripts ; les pages chargent les .min.js
-├── prix.json                prix relevés chaque jour (tools/prix.py)
+├── prix.json                prix relevés chaque jour (tools/prix.py) ; liens_externes.py vérifie ses liens de boutiques
 ├── sitemap.xml  robots.txt  llms.txt
 └── .htaccess                HTTPS, redirections, cache, en-têtes de sécurité
 ```
@@ -72,6 +72,7 @@ python tools/verifier_liens.py      # liens internes, images, ancres
 python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
 python tools/tests_sorties/test_sorties.py   # choix de la version mise en avant (hors ligne)
+python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
 ```
 
 Le détail de l'audit SEO et ce qui reste à faire côté Search Console : [docs/SEO.md](docs/SEO.md).
@@ -86,7 +87,7 @@ Le détail de l'audit SEO et ce qui reste à faire côté Search Console : [docs
 | `tests.yml` | chaque pull request et chaque arrivée sur `main` | tests du patcher (Python + vrai `patcher.js` sous Node) et garde d'accès de `sync_discord_icon.php` |
 | `deploy.yml` | merge sur `main` | envoie `www/` sur l'hébergement OVH |
 | `prix.yml` | plusieurs fois par jour | relève les prix (Steam, PlayStation, Xbox, eShop) et la dernière version du patch Persona 2 |
-| `liens-externes.yml` | chaque lundi | ouvre une issue si des liens externes sont morts |
+| `liens-externes.yml` | chaque lundi | ouvre une issue si des liens externes et des liens des boutiques de prix.json sont morts |
 | `rapport-search-console.yml` | le 1er et le 15 du mois | ouvre une issue avec les recherches Google qui amènent des visiteurs ([pas à pas](docs/rapport-search-console.md)) |
 
 Les actions tierces sont épinglées par leur commit SHA complet, la version restant en commentaire

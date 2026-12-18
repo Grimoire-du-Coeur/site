@@ -71,9 +71,12 @@ python tools/sitemap.py --check     # sitemap complet, sans doublon, URL = canon
 python tools/verifier_liens.py      # liens internes, images, ancres
 python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
+node tools/tests_patcher/test_navigateur.mjs   # la vraie page du patcher dans Chrome headless (en local, hors CI ; variable CHROME si Chrome est ailleurs)
 python tools/tests_sorties/test_sorties.py   # choix de la version mise en avant (hors ligne)
 python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
 ```
+
+L'aller-retour sur une vraie ISO (`--iso`, `--xdelta`, `--mauvais-jeu`, `--travail`) se lance à la main avec sa propre ISO et ne va jamais dans la CI.
 
 Le détail de l'audit SEO et ce qui reste à faire côté Search Console : [docs/SEO.md](docs/SEO.md).
 

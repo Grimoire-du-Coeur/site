@@ -74,6 +74,7 @@ python tools/tests_patcher/test_patcher.py
 node tools/tests_patcher/test_navigateur.mjs   # la vraie page du patcher dans Chrome headless (en local, hors CI ; variable CHROME si Chrome est ailleurs)
 python tools/tests_sorties/test_sorties.py   # choix de la version mise en avant (hors ligne)
 python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
+python tools/tests_p1_sortie/test_p1_sortie.py   # page préparée de Persona 1 (hors ligne)
 ```
 
 L'aller-retour sur une vraie ISO (`--iso`, `--xdelta`, `--mauvais-jeu`, `--travail`) se lance à la main avec sa propre ISO et ne va jamais dans la CI.
@@ -82,12 +83,34 @@ Le détail de l'audit SEO et ce qui reste à faire côté Search Console : [docs
 
 `finition.py` a besoin de `rcssmin` et `rjsmin` (`pip install rcssmin rjsmin`).
 
+## Le jour de la sortie de Persona 1
+
+La page de Persona 1 est préparée dans `tools/p1_sortie_blocs.html`. Rien n'est publié tant qu'on ne lance pas `--publier`.
+
+```bash
+python tools/p1_sortie.py                          # dit si une release existe, ne change rien
+python tools/p1_sortie.py --apercu <dossier hors du dépôt>   # aperçu avec une release d'exemple
+python tools/p1_sortie.py --publier                # la commande qui publie
+```
+
+Après `--publier`, on lance les outils habituels (`python tools/finition.py`, `python tools/sitemap.py`), puis les vérifications ci-dessus. La version, la date, la taille, le lien et le CRC32 viennent de la release GitHub ; le CRC32 n'est repris que si les notes de la release l'indiquent, comme dans les notes de Persona 2.
+
+À faire à la main ensuite :
+
+- le statut de `persona-1-psp-fr` dans `www/data.js`, puis `fiches.py`, `accueil.py` et `consoles.py` ;
+- la carte de Persona 1 sur l'accueil (« Comment ça s'installera ») ;
+- la ligne de `llms.txt` ;
+- `ai-catalog.json` ;
+- la question `q70` de la FAQ ;
+- les mentions « en cours de traduction » sur `patcher/`, `guide-ppsspp/`, `smt2/` et `p2is/` ;
+- une entrée de changelog, ce jour-là seulement.
+
 ## Ce qui tourne tout seul (GitHub Actions)
 
 | Workflow | Quand | Ce qu'il fait |
 |---|---|---|
 | `verifications.yml` | chaque pull request | les vérifications ci-dessus, plus `node --check` sur les scripts |
-| `tests.yml` | chaque pull request et chaque arrivée sur `main` | tests du patcher (Python + vrai `patcher.js` sous Node) et garde d'accès de `sync_discord_icon.php` |
+| `tests.yml` | chaque pull request et chaque arrivée sur `main` | tests du patcher (Python + vrai `patcher.js` sous Node), test de la page préparée de Persona 1 et garde d'accès de `sync_discord_icon.php` |
 | `deploy.yml` | merge sur `main` | envoie `www/` sur l'hébergement OVH |
 | `prix.yml` | plusieurs fois par jour | relève les prix (Steam, PlayStation, Xbox, eShop) et la dernière version du patch Persona 2 |
 | `liens-externes.yml` | chaque lundi | ouvre une issue si des liens externes et des liens des boutiques de prix.json sont morts |

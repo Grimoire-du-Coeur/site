@@ -649,7 +649,7 @@ html { scrollbar-color: #3a3940 #000; }
 /* déc. 2026 : covers d'IQC en bande pleine largeur sous Discord / PersonaDLE, vignette YouTube tirée au sort en fond */
 .duo > .duo-wide { grid-column: 1 / -1; position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--rule); }
 .duo > .duo-wide + div, .duo > div + .duo-wide { border-left: 0; }
-.duo .duo-wide .duo-bg { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 56%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 35%; transition: opacity .7s ease; }
+.duo .duo-wide .duo-bg { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 56%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 35%; }
 .duo-wide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #000 44%, rgba(0,0,0,.75) 60%, rgba(0,0,0,.2) 100%); }
 .duo-wide .who { color: var(--text); font-size: 16px; margin-bottom: 12px; }
 .duo-wide .who b { color: var(--white); }
@@ -749,13 +749,21 @@ input, textarea { caret-color: var(--heart); }
 }
 /* Covers FR dans Persona : même principe que les panneaux des projets (Jack Bros.) : la vignette tirée au sort couvre toute la bande */
 .duo > .duo-wide { grid-template-columns: auto minmax(0, 620px); justify-content: start; align-items: start; min-height: clamp(340px, 46vw, 520px); align-content: end; }
-.duo .duo-wide .duo-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 40%; transition: opacity .7s ease; }
+.duo .duo-wide .duo-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 40%; }
 .duo-wide::before { display: block; content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,.1) 80%), linear-gradient(0deg, rgba(0,0,0,.9) 0%, transparent 45%); }
 @media (max-width: 860px) {
   .duo > .duo-wide { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 38vw; }
   .duo-wide::before { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.88) 55%, rgba(0,0,0,.2) 100%); }
   .duo .duo-wide .duo-bg { height: 56vw; max-height: 340px; }
 }
+.rot-next { opacity: 0; pointer-events: none; }
+.rot-next.on { animation: rotIn 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rotIn { from { opacity: 0; clip-path: polygon(0 0, 0 0, -22% 100%, -22% 100%); transform: scale(1.05); } to { opacity: 1; clip-path: polygon(0 0, 122% 0, 100% 100%, -22% 100%); transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rot-next.on { animation: none; } }
+.duo-now { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 2.4vw, 32px); margin: 0; width: min(40%, 480px); height: 64px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; overflow: hidden; text-align: left; color: var(--dim); font-size: 14.5px; }
+.duo-now b { display: block; font: 900 clamp(20px, 1.8vw, 26px)/1.15 var(--display); color: var(--white); }
+.duo-now b, .duo-now span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 860px) { .duo-now { display: none; } }
 /* panneaux des projets : des boutons de même taille, à la suite, sans case vide */
 @media (min-width: 861px) {
   .feature .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 640px; }

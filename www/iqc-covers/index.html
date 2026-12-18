@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="has-subnav">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,20 +70,7 @@
   </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.min.css?v=5eb17d3d">
-  <style>
-    .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
-    .guide-grid.modal-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
-    .guide-shot { display: block; border: 1px solid var(--rule); background: var(--ink); cursor: zoom-in; }
-    .guide-shot img { width: 100%; height: auto; display: block; }
-    .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-    .guide-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
-    .guide-num { font: 900 26px/1 var(--display); color: var(--heart); text-align: right; padding-top: 1px; }
-    .guide-list strong { color: var(--white); }
-    .guide-list code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: #17161a; padding: 1px 6px; border-radius: 2px; color: var(--white); }
-    #iqcHeroBg { transition: opacity .7s ease; }
-    @media (max-width: 860px) { .guide-grid, .guide-grid.modal-grid { grid-template-columns: minmax(0, 1fr); } .guide-grid.modal-grid .guide-shot { max-width: 420px; } }
-  </style>
+  <link rel="stylesheet" href="../site.min.css?v=e94773c9">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -105,17 +92,18 @@
     </div>
   </header>
 
+  <nav class="subnav" aria-label="Sections de la page"><div class="wrap"><a href="./" aria-current="page">Le mod</a><a href="#createurs">Créateurs</a><a href="#joueurs">Installer</a><a href="#outil">Covers Lab</a><a href="#covers">Les covers</a></div></nav>
   <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Covers FR dans Persona</li></ol></div></nav>
   <main id="contenu">
-    <section class="page-hero" style="--pc:#ff4d6d">
-      <img id="iqcHeroBg" width="1280" height="720" src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp?v=b38eb6b3" alt="" style="object-position:50% 35%" fetchpriority="high">
-      <script>(function(){var ids=["_xmnZBOSqXQ","d0rxFaeGnQQ","_-cKeDwmpm8","INKaq1IixY4","Z-zVLCdBzZA","iONwHNysP48","IiZ_qvOOE_4","Fi5-e67IbnE","MMhQiuX1hTs","-Hx-kpe9po4"],el=document.getElementById("iqcHeroBg");if(!el)return;var b="../images/iqc-covers/thumbs/",i=Math.floor(Math.random()*ids.length);el.src=b+ids[i]+".webp";if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;setInterval(function(){var j=Math.floor(Math.random()*(ids.length-1));i=j>=i?j+1:j;var n=new Image();n.src=b+ids[i]+".webp";n.decode().then(function(){el.style.opacity=0;setTimeout(function(){el.src=n.src;el.style.opacity=""},700)},function(){})},8000)})()</script>
+    <section class="page-hero">
+      <img id="iqcHeroBg" data-rot="_xmnZBOSqXQ d0rxFaeGnQQ _-cKeDwmpm8 INKaq1IixY4 Z-zVLCdBzZA iONwHNysP48 IiZ_qvOOE_4 Fi5-e67IbnE MMhQiuX1hTs -Hx-kpe9po4" width="1280" height="720" src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp?v=b38eb6b3" alt="" fetchpriority="high">
+      <script>(function(){var el=document.getElementById("iqcHeroBg");if(!el)return;var ids=el.getAttribute("data-rot").split(" ");el.src="../images/iqc-covers/thumbs/"+ids[Math.floor(Math.random()*ids.length)]+".webp"})()</script>
       <div class="wrap">
         <div>
           <h1>Covers FR <br>dans Persona</h1>
           <p class="lead">Entendre <em>Life Will Change</em> ou <em>Full Moon Full Life</em> chantées en français pendant la partie. Les reprises d'<strong>IQC</strong> et de <strong>MegaTraducteur FR</strong> remplacent les chansons d'origine dans les jeux Persona sur PC, grâce à un mod <strong>Reloaded-II</strong>.</p>
           <div class="actions">
-            <a class="btn btn-heart" href="https://github.com/chenetulipe/megatraducteur-covers-persona/archive/refs/heads/main.zip">Télécharger le projet (.zip)</a>
+            <a class="btn btn-heart" href="#joueurs">Installer le mod</a>
             <a class="btn btn-line" href="https://github.com/chenetulipe/megatraducteur-covers-persona" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a>
           </div>
         </div>
@@ -151,23 +139,19 @@
       </div>
     </section>
 
-    <section class="band" id="joueurs">
+    <section class="kit" id="joueurs">
       <div class="wrap">
-        <div class="band-head">
+        <div>
           <h2>Installer le mod</h2>
-          <p>Pour jouer avec les covers. Pas besoin de l'outil de création plus bas.</p>
-        </div>
-        <ol class="pas inst">
-          <li>
-            <h3>Ajouter le mod</h3>
-            <div>
+          <p class="kit-intro">Pour jouer avec les covers. Pas besoin de l'outil de création plus bas.</p>
+          <ol class="etapes">
+            <li>
+              <h3>Ajouter le mod</h3>
               <p>Glissez le <code>.zip</code> du mod directement dans la fenêtre de <strong>Reloaded-II</strong>.</p>
-              <p>Les dépendances nécessaires (<strong>BGME Framework</strong>, <strong>BGME Framework P3R</strong>, <strong>Universal Redirector</strong>, <strong>Ryo</strong>) sont téléchargées automatiquement par Reloaded-II.</p>
-            </div>
-          </li>
-          <li>
-            <h3>L'activer pour votre jeu</h3>
-            <div>
+              <details class="plus"><summary>Les dépendances</summary><p>Les dépendances nécessaires (<strong>BGME Framework</strong>, <strong>BGME Framework P3R</strong>, <strong>Universal Redirector</strong>, <strong>Ryo</strong>) sont téléchargées automatiquement par Reloaded-II.</p></details>
+            </li>
+            <li>
+              <h3>L'activer pour votre jeu</h3>
               <p>Activez ensuite le mod pour votre jeu. Il fonctionne avec ces jeux, dans leurs versions PC.</p>
               <ul class="inst-games">
                 <li>Persona 5 Royal</li>
@@ -178,20 +162,28 @@
                 <li>Persona 5 Tactica</li>
                 <li>Persona 5 Strikers</li>
               </ul>
-            </div>
-          </li>
-          <li>
-            <h3>Régler chaque cover</h3>
-            <div>
+              <figure class="haut"><a href="../images/iqc-covers/ui-reloaded.webp?v=0ebb1f8b" data-lb="iqc-inst"><img src="../images/iqc-covers/ui-reloaded.webp?v=0ebb1f8b" alt="Fenêtre Réglages du Covers Lab montrant l'état de Reloaded-II" loading="lazy" width="517" height="696"></a><figcaption>Dans le Covers Lab, l'outil présenté plus bas, la fenêtre Réglages montre les jeux où le mod est activé (repère 2).</figcaption></figure>
+            </li>
+            <li>
+              <h3>Régler chaque cover</h3>
               <p>Faites <strong>clic droit sur le mod, puis Configurer le mod</strong>, et choisissez pour chaque cover.</p>
               <ul class="inst-modes">
                 <li><strong>Remplace l'originale</strong></li>
                 <li><strong>Aléatoire avec l'originale</strong></li>
                 <li><strong>Désactivée</strong></li>
               </ul>
-            </div>
-          </li>
-        </ol>
+              <figure><a href="../images/iqc-covers/ui-accueil.webp?v=19ed046b" data-lb="iqc-inst"><img src="../images/iqc-covers/ui-accueil.webp?v=19ed046b" alt="Interface principale du Covers Lab avec repères numérotés" loading="lazy" width="1024" height="640"></a><figcaption>Les trois mêmes choix dans le Covers Lab (repère 3).</figcaption></figure>
+            </li>
+          </ol>
+        </div>
+        <aside class="fichiers" id="telecharger" aria-label="Fichiers à télécharger">
+          <h3>Les fichiers</h3>
+          <p class="requis">Il vous faut aussi <b>Reloaded-II</b> et l'un des jeux de la liste, en version PC.</p>
+          <a class="btn btn-heart" id="f-mod" href="https://github.com/chenetulipe/megatraducteur-covers-persona/archive/refs/heads/main.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>Télécharger le projet (.zip)</span></a>
+          <ul>
+            <li><a href="https://github.com/chenetulipe/megatraducteur-covers-persona" target="_blank" rel="noopener noreferrer"><b>Dépôt GitHub</b> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9"/></svg> <small>Le projet et le Covers Lab</small></a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -201,58 +193,48 @@
           <h2>Utiliser le Covers Lab</h2>
           <p>L'interface web locale pour ajouter des covers, convertir l'audio et fabriquer le mod. Cliquez sur une capture pour l'agrandir.</p>
         </div>
-        <div class="prose" style="margin-bottom:28px">
-          <p>Téléchargez l'archive du dépôt, dézippez-la puis lancez <code>start.bat</code>. Au premier démarrage, tout s'installe tout seul dans <code>tools/</code> sans droits administrateur (Python si besoin, ffmpeg, VGAudio, vgmstream et le SDK .NET 8), puis l'interface s'ouvre dans le navigateur sur <code>http://127.0.0.1:8006</code>. Gardez la fenêtre noire ouverte pendant l'utilisation.</p>
+        <div class="prose">
+          <p>Téléchargez <a href="https://github.com/chenetulipe/megatraducteur-covers-persona/archive/refs/heads/main.zip" title="Télécharger le projet (.zip)" aria-label="Télécharger le projet (.zip)">l'archive du dépôt</a>, dézippez-la puis lancez <code>start.bat</code>. Au premier démarrage, tout s'installe tout seul dans <code>tools/</code> sans droits administrateur (Python si besoin, ffmpeg, VGAudio, vgmstream et le SDK .NET 8), puis l'interface s'ouvre dans le navigateur sur <code>http://127.0.0.1:8006</code>. Gardez la fenêtre noire ouverte pendant l'utilisation.</p>
         </div>
-        <div class="guide-grid">
-          <a class="guide-shot" href="../images/iqc-covers/ui-accueil.webp?v=19ed046b" data-lb="iqc"><img src="../images/iqc-covers/ui-accueil.webp?v=19ed046b" alt="Interface principale du Covers Lab avec repères numérotés" loading="lazy" width="1024" height="640"></a>
-          <ol class="guide-list">
-            <li><span class="guide-num">1</span><div><strong>Liste des jeux :</strong> sélectionnez l'un des 7 jeux Persona pour voir ses covers et en ajouter avec <strong>+ Ajouter une cover</strong>.</div></li>
-            <li><span class="guide-num">2</span><div><strong>Fichier source :</strong> glissez un audio (<code>WAV</code>, <code>MP3</code>, <code>FLAC</code>…) sur la ligne. L'outil coupe les silences, cale le volume et convertit au format du jeu.</div></li>
-            <li><span class="guide-num">3</span><div><strong>Dans le jeu :</strong> choisissez <strong>Remplace</strong>, <strong>Aléatoire</strong> ou <strong>Désactivée</strong>. Le réglage est appliqué tout de suite dans Reloaded-II, même jeu lancé.</div></li>
-            <li><span class="guide-num">4</span><div><strong>Réglages :</strong> vérifiez que Reloaded-II est bien détecté et installez les dépendances manquantes.</div></li>
-            <li><span class="guide-num">5</span><div><strong>Exporter :</strong> générez le <code>.zip</code> final prêt à partager.</div></li>
+        <div class="lab-row">
+          <a class="lab-shot" href="../images/iqc-covers/ui-accueil.webp?v=19ed046b" data-lb="iqc"><img src="../images/iqc-covers/ui-accueil.webp?v=19ed046b" alt="Interface principale du Covers Lab avec repères numérotés" loading="lazy" width="1024" height="640"></a>
+          <ol class="lab-list">
+            <li><strong>Liste des jeux :</strong> sélectionnez l'un des 7 jeux Persona pour voir ses covers et en ajouter avec <strong>+ Ajouter une cover</strong>.</li>
+            <li><strong>Fichier source :</strong> glissez un audio (<code>WAV</code>, <code>MP3</code>, <code>FLAC</code>…) sur la ligne. L'outil coupe les silences, cale le volume et convertit au format du jeu.</li>
+            <li><strong>Dans le jeu :</strong> choisissez <strong>Remplace</strong>, <strong>Aléatoire</strong> ou <strong>Désactivée</strong>. Le réglage est appliqué tout de suite dans Reloaded-II, même jeu lancé.</li>
+            <li><strong>Réglages :</strong> vérifiez que Reloaded-II est bien détecté et installez les dépendances manquantes.</li>
+            <li><strong>Exporter :</strong> générez le <code>.zip</code> final prêt à partager.</li>
           </ol>
         </div>
-      </div>
-    </section>
-
-    <section class="band" id="connexion">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Connecter Reloaded-II</h2>
+        <div id="connexion">
+          <h3>Connecter Reloaded-II</h3>
           <p>Comment vérifier que l'outil est bien relié à Reloaded-II et que les dépendances sont prêtes.</p>
+          <div class="lab-row etroit">
+            <a class="lab-shot" href="../images/iqc-covers/ui-reloaded.webp?v=0ebb1f8b" data-lb="iqc"><img src="../images/iqc-covers/ui-reloaded.webp?v=0ebb1f8b" alt="Fenêtre Réglages du Covers Lab montrant l'état de Reloaded-II" loading="lazy" width="517" height="696"></a>
+            <ol class="lab-list">
+              <li><strong>Lien actif :</strong> les deux coches vertes <em>Reloaded-II trouvé</em> et <em>Mod relié à Reloaded-II</em> confirment que le mod est lié au dossier <code>Mods</code> de Reloaded-II (aucune copie manuelle à faire).</li>
+              <li><strong>Jeu prêt :</strong> quand un jeu est configuré, il passe en vert (<em>Tout est installé, mod activé</em>). S'il manque une dépendance, un bouton <strong>Installer et activer</strong> la télécharge et active le mod pour ce jeu.</li>
+              <li><strong>Jeu absent :</strong> si un jeu affiche <em>Ajoute &lt;Jeu&gt; dans Reloaded-II (bouton « + »)</em>, ajoutez simplement l'exécutable du jeu dans Reloaded-II : il apparaîtra ici automatiquement.</li>
+            </ol>
+          </div>
         </div>
-        <div class="guide-grid modal-grid">
-          <a class="guide-shot" href="../images/iqc-covers/ui-reloaded.webp?v=0ebb1f8b" data-lb="iqc"><img src="../images/iqc-covers/ui-reloaded.webp?v=0ebb1f8b" alt="Fenêtre Réglages du Covers Lab montrant l'état de Reloaded-II" loading="lazy" width="517" height="696"></a>
-          <ol class="guide-list">
-            <li><span class="guide-num">1</span><div><strong>Lien actif :</strong> les deux coches vertes <em>Reloaded-II trouvé</em> et <em>Mod relié à Reloaded-II</em> confirment que le mod est lié au dossier <code>Mods</code> de Reloaded-II (aucune copie manuelle à faire).</div></li>
-            <li><span class="guide-num">2</span><div><strong>Jeu prêt :</strong> quand un jeu est configuré, il passe en vert (<em>Tout est installé, mod activé</em>). S'il manque une dépendance, un bouton <strong>Installer et activer</strong> la télécharge et active le mod pour ce jeu.</div></li>
-            <li><span class="guide-num">3</span><div><strong>Jeu absent :</strong> si un jeu affiche <em>Ajoute &lt;Jeu&gt; dans Reloaded-II (bouton « + »)</em>, ajoutez simplement l'exécutable du jeu dans Reloaded-II : il apparaîtra ici automatiquement.</div></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="cover-export">
-      <div class="wrap">
-        <div class="band-head">
-          <h2>Configurer une cover &amp; exporter</h2>
+        <div id="cover-export">
+          <h3>Configurer une cover &amp; exporter</h3>
           <p>Associer plusieurs jeux, remplacer la bande-son des openings et créer l'archive du mod.</p>
-        </div>
-        <div class="guide-grid modal-grid">
-          <a class="guide-shot" href="../images/iqc-covers/ui-cover.webp?v=910b55fb" data-lb="iqc"><img src="../images/iqc-covers/ui-cover.webp?v=910b55fb" alt="Fenêtre Modifier une cover dans le Covers Lab" loading="lazy" width="517" height="696"></a>
-          <ol class="guide-list">
-            <li><span class="guide-num">1</span><div><strong>Multi-jeux :</strong> une même cover peut être liée à plusieurs jeux via les onglets du haut (recherche des musiques par nom ou ID).</div></li>
-            <li><span class="guide-num">2</span><div><strong>Opening (vidéo) :</strong> cochez la vidéo d'opening du jeu pour remplacer uniquement sa bande-son, sans réencodage de l'image.</div></li>
-            <li><span class="guide-num">3</span><div><strong>Boucle audio :</strong> détectée automatiquement par l'outil, ou réglable à la main (ex. <code>0:12-2:45</code> ou <code>non</code>).</div></li>
-          </ol>
-        </div>
-        <div class="guide-grid modal-grid" style="margin-top:48px">
-          <a class="guide-shot" href="../images/iqc-covers/ui-export.webp?v=d6d5970f" data-lb="iqc"><img src="../images/iqc-covers/ui-export.webp?v=d6d5970f" alt="Fenêtre Exporter le mod dans le Covers Lab" loading="lazy" width="517" height="696"></a>
-          <ol class="guide-list">
-            <li><span class="guide-num">1</span><div><strong>Créer le zip :</strong> vérifiez le nom, la version et les crédits, puis cliquez sur <strong>Créer le zip</strong>. L'archive générée dans <code>data/publish/</code> contient les métadonnées Reloaded-II et ses dépendances.</div></li>
-          </ol>
+          <div class="lab-row etroit">
+            <a class="lab-shot" href="../images/iqc-covers/ui-cover.webp?v=910b55fb" data-lb="iqc"><img src="../images/iqc-covers/ui-cover.webp?v=910b55fb" alt="Fenêtre Modifier une cover dans le Covers Lab" loading="lazy" width="517" height="696"></a>
+            <ol class="lab-list">
+              <li><strong>Multi-jeux :</strong> une même cover peut être liée à plusieurs jeux via les onglets du haut (recherche des musiques par nom ou ID).</li>
+              <li><strong>Opening (vidéo) :</strong> cochez la vidéo d'opening du jeu pour remplacer uniquement sa bande-son, sans réencodage de l'image.</li>
+              <li><strong>Boucle audio :</strong> détectée automatiquement par l'outil, ou réglable à la main (ex. <code>0:12-2:45</code> ou <code>non</code>).</li>
+            </ol>
+          </div>
+          <div class="lab-row etroit">
+            <a class="lab-shot" href="../images/iqc-covers/ui-export.webp?v=d6d5970f" data-lb="iqc"><img src="../images/iqc-covers/ui-export.webp?v=d6d5970f" alt="Fenêtre Exporter le mod dans le Covers Lab" loading="lazy" width="517" height="696"></a>
+            <ol class="lab-list">
+              <li><strong>Créer le zip :</strong> vérifiez le nom, la version et les crédits, puis cliquez sur <strong>Créer le zip</strong>. L'archive générée dans <code>data/publish/</code> contient les métadonnées Reloaded-II et ses dépendances.</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -266,25 +248,24 @@
         <div class="yt-car" data-yt-car>
           <div class="yt-car-head"><div class="yt-car-nav"><button type="button" data-dir="-1" aria-label="Chansons précédentes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Chansons suivantes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
           <ul class="yt-car-list" role="list" aria-label="Covers du mod">
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=Z-zVLCdBzZA" target="_blank" rel="noopener noreferrer" data-yt="Z-zVLCdBzZA"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp?v=b38eb6b3" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Life Will Change</strong><span class="yt-game">Persona 5 Royal</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=-Hx-kpe9po4" target="_blank" rel="noopener noreferrer" data-yt="-Hx-kpe9po4"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/-Hx-kpe9po4.webp?v=1f4f8cb0" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Your Affection</strong><span class="yt-game">Persona 4 Golden</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=Fi5-e67IbnE" target="_blank" rel="noopener noreferrer" data-yt="Fi5-e67IbnE"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/Fi5-e67IbnE.webp?v=678b5584" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Your Affection (version métal)</strong><span class="yt-game">Persona 4 Golden</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=MMhQiuX1hTs" target="_blank" rel="noopener noreferrer" data-yt="MMhQiuX1hTs"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/MMhQiuX1hTs.webp?v=dc31e716" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Signs of Love</strong><span class="yt-game">Persona 4 Golden</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=IiZ_qvOOE_4" target="_blank" rel="noopener noreferrer" data-yt="IiZ_qvOOE_4"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/IiZ_qvOOE_4.webp?v=e7dbaac7" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>It's Going Down Now</strong><span class="yt-game">Persona 3 Reload</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=iONwHNysP48" target="_blank" rel="noopener noreferrer" data-yt="iONwHNysP48"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/iONwHNysP48.webp?v=3c2a16e6" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Aria of the Soul</strong><span class="yt-game">Persona 3 Reload, Persona 3 Portable, Persona 5 Tactica</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=_-cKeDwmpm8" target="_blank" rel="noopener noreferrer" data-yt="_-cKeDwmpm8"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/_-cKeDwmpm8.webp?v=8a47ffaa" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Burn My Dread -Last Battle-</strong><span class="yt-game">Persona 3 Reload, Persona 3 Portable</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=INKaq1IixY4" target="_blank" rel="noopener noreferrer" data-yt="INKaq1IixY4"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/INKaq1IixY4.webp?v=4d69de32" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Full Moon Full Life</strong><span class="yt-game">Persona 3 Reload</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=_xmnZBOSqXQ" target="_blank" rel="noopener noreferrer" data-yt="_xmnZBOSqXQ"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/_xmnZBOSqXQ.webp?v=d4aa37b5" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>Last Surprise</strong><span class="yt-game">Persona 5, par Mporte et MegaTraducteur FR</span><span class="sr-only">Lire la vidéo</span></a></li>
-            <li><a class="yt-card" href="https://www.youtube.com/watch?v=d0rxFaeGnQQ" target="_blank" rel="noopener noreferrer" data-yt="d0rxFaeGnQQ"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/d0rxFaeGnQQ.webp?v=70370732" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>I Believe</strong><span class="yt-game">Persona 5, par Leratchomeur</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=Z-zVLCdBzZA" target="_blank" rel="noopener noreferrer" data-yt="Z-zVLCdBzZA"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/Z-zVLCdBzZA.webp?v=b38eb6b3" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Life Will Change</strong><span class="yt-game">Persona 5 Royal</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=-Hx-kpe9po4" target="_blank" rel="noopener noreferrer" data-yt="-Hx-kpe9po4"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/-Hx-kpe9po4.webp?v=1f4f8cb0" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Your Affection</strong><span class="yt-game">Persona 4 Golden</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=Fi5-e67IbnE" target="_blank" rel="noopener noreferrer" data-yt="Fi5-e67IbnE"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/Fi5-e67IbnE.webp?v=678b5584" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Your Affection (version métal)</strong><span class="yt-game">Persona 4 Golden</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=MMhQiuX1hTs" target="_blank" rel="noopener noreferrer" data-yt="MMhQiuX1hTs"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/MMhQiuX1hTs.webp?v=dc31e716" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Signs of Love</strong><span class="yt-game">Persona 4 Golden</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=IiZ_qvOOE_4" target="_blank" rel="noopener noreferrer" data-yt="IiZ_qvOOE_4"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/IiZ_qvOOE_4.webp?v=e7dbaac7" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>It's Going Down Now</strong><span class="yt-game">Persona 3 Reload</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=iONwHNysP48" target="_blank" rel="noopener noreferrer" data-yt="iONwHNysP48"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/iONwHNysP48.webp?v=3c2a16e6" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Aria of the Soul</strong><span class="yt-game">Persona 3 Reload, Persona 3 Portable, Persona 5 Tactica</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=_-cKeDwmpm8" target="_blank" rel="noopener noreferrer" data-yt="_-cKeDwmpm8"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/_-cKeDwmpm8.webp?v=8a47ffaa" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Burn My Dread -Last Battle-</strong><span class="yt-game">Persona 3 Reload, Persona 3 Portable</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=INKaq1IixY4" target="_blank" rel="noopener noreferrer" data-yt="INKaq1IixY4"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/INKaq1IixY4.webp?v=4d69de32" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Full Moon Full Life</strong><span class="yt-game">Persona 3 Reload</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=_xmnZBOSqXQ" target="_blank" rel="noopener noreferrer" data-yt="_xmnZBOSqXQ"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/_xmnZBOSqXQ.webp?v=d4aa37b5" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>Last Surprise</strong><span class="yt-game">Persona 5, par Mporte et MegaTraducteur FR</span><span class="sr-only">Lire la vidéo</span></a></li>
+            <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=d0rxFaeGnQQ" target="_blank" rel="noopener noreferrer" data-yt="d0rxFaeGnQQ"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/d0rxFaeGnQQ.webp?v=70370732" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>I Believe</strong><span class="yt-game">Persona 5, par Leratchomeur</span><span class="sr-only">Lire la vidéo</span></a></li>
           </ul>
-          <div class="yt-car-bar" aria-hidden="true"><span></span></div>
         </div>
 
         <div class="yt-sep"></div>
         <div class="yt-other">
           <h3>Autre cover</h3>
           <ul class="yt-car-list yt-solo" role="list">
-                        <li><a class="yt-card" href="https://www.youtube.com/watch?v=QfcxTExa6gU" target="_blank" rel="noopener noreferrer" data-yt="QfcxTExa6gU"><span class="yt-shot thumb"><img src="../images/iqc-covers/thumbs/QfcxTExa6gU.webp?v=21013950" alt="" loading="lazy" decoding="async" width="1280" height="720"><svg class="yt-play" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M18 14.5v15l12-7.5z" fill="#fff"/></svg></span><strong>YO (Acid Jazz Ver.)</strong><span class="yt-game">Catherine: Full Body, par MegaTraducteur FR</span><span class="sr-only">Lire la vidéo</span></a></li>
+                        <li><a class="yt-card" draggable="false" href="https://www.youtube.com/watch?v=QfcxTExa6gU" target="_blank" rel="noopener noreferrer" data-yt="QfcxTExa6gU"><span class="yt-shot thumb"><img draggable="false" src="../images/iqc-covers/thumbs/QfcxTExa6gU.webp?v=21013950" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span><strong>YO (Acid Jazz Ver.)</strong><span class="yt-game">Catherine: Full Body, par MegaTraducteur FR</span><span class="sr-only">Lire la vidéo</span></a></li>
           </ul>
         </div>
         <p class="yt-more">Toutes leurs reprises, Persona ou pas, sont sur les chaînes YouTube de <a href="https://www.youtube.com/@MegaTraducteurFR" target="_blank" rel="noopener noreferrer">MegaTraducteur FR</a> et d'<a href="https://youtube.com/@iqc.musique" target="_blank" rel="noopener noreferrer">IQC</a>.</p>
@@ -334,6 +315,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=d1d1abc6" defer></script>
+  <script src="../pages.min.js?v=1409378e" defer></script>
 </body>
 </html>

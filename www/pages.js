@@ -188,6 +188,7 @@
     const rang = () => ((Math.round(pos) % n) + n) % n;
     const place = (anime) => {
       const p = pas(), c = rang();
+      const x0 = Math.round((projs.clientWidth - cartes[0].offsetWidth) / 2);
       projs.scrollLeft = 0;
       projs.classList.toggle("anime", !!anime && !calme);
       cartes.forEach((li, k) => {
@@ -197,7 +198,7 @@
         avant[k] = f;
         const d = Math.min(1, Math.abs(f));
         li.style.transition = saut ? "none" : "";
-        li.style.transform = `translateX(${f * p}px) scale(${1 - d * .08})`;
+        li.style.transform = `translateX(${x0 + (tir && tir.bouge ? f * p : Math.round(f * p))}px) scale(${1 - d * .08})`;
         li.style.setProperty("--d", d.toFixed(3));
         li.style.zIndex = String(10 - Math.round(Math.abs(f) * 2));
         const centre = k === c;
@@ -295,7 +296,7 @@
     const capT = $(".cat-cap-t"), capM = $(".cat-cap-m");
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, petit = matchMedia("(max-width: 760px)");
     let items = [], n = 0, pas = 1, premier = 0, centre = null, iCentre = 0, actifs = new Set(), raf = 0, fin = 0;
-    let promos = null, tir = null, survol = false, vu = false, dernier = 0, pause = true, doigt = false, portee = 8;
+    let promos = null, tir = null, survol = false, vu = false, dernier = 0, pause = true, doigt = false, portee = 8, bloqueMur = 0, bougeT = 0;
 
     const mesurer = () => {
       pas = items[1].offsetLeft - items[0].offsetLeft;
@@ -325,11 +326,14 @@
       clearTimeout(ambT);
       ambT = setTimeout(() => {
         const slug = li.dataset.slug, hero = li.hasAttribute("data-hero");
-        const src = hero ? `images/heroes/${petit.matches ? "m/" + slug + "-800" : slug}.webp` : li.querySelector("img").getAttribute("src");
+        if (!hero) {  // sans illustration : le fond fixe .cat-bg reste visible
+          amb.forEach(a => { a.classList.remove("on"); delete a.dataset.src; });
+          return;
+        }
+        const src = `images/heroes/${petit.matches ? "m/" + slug + "-800" : slug}.webp`;
         if (amb[ambI].dataset.src === src) return;
         const im = amb[ambI ^ 1];
         im.onload = () => { if (im.dataset.src !== src) return; amb[ambI].classList.remove("on"); im.classList.add("on"); ambI ^= 1; };
-        im.classList.toggle("flou", !hero);
         im.dataset.src = src;
         im.src = src;
       }, 260);
@@ -378,13 +382,24 @@
 
     // sans fin : la liste est copiée de part et d'autre ; une fois arrêté, on revient sans bruit dans la copie du milieu
     let copies = 3;
+    const finBouge = () => { clearTimeout(bougeT); bougeT = setTimeout(() => flow.classList.remove("bouge"), 200); };
     const recaler = () => {
-      if (tir || doigt) return;  // jamais sous le doigt ni pendant qu'on tire à la souris
+      if (tir || doigt) { finBouge(); return; }  // jamais sous le doigt ni pendant qu'on tire à la souris
       const i = Math.round(ici()), m = (copies - 1) >> 1, cible = m * n + ((i % n) + n) % n;
-      if (cible === i) return;
+      if (cible === i) { finBouge(); return; }
       const focus = flow.contains(document.activeElement);
+      const retournee = !!centre && centre.classList.contains("flip");
+      clearTimeout(bougeT);
+      flow.classList.remove("bouge");
       flow.scrollLeft += (cible - i) * pas;
       place(true);
+      if (retournee) {
+        // la jaquette retournée suit dans la copie du milieu, sans animation
+        const cf = items[cible].querySelector(".cf-in");
+        if (cf) cf.style.transition = "none";
+        tourner(items[cible], true);
+        if (cf) { void cf.offsetWidth; requestAnimationFrame(() => { cf.style.transition = ""; }); }
+      }
       if (focus) items[cible].querySelector(".cf-front").focus({ preventScroll: true });
     };
     const rendre = (liste, depart) => {
@@ -422,7 +437,16 @@
     io.observe(boite);
     new IntersectionObserver(es => { vu = es[0].isIntersecting; }, { threshold: .35 }).observe(boite);
 
-    flow.addEventListener("scroll", () => { queue(); clearTimeout(fin); fin = setTimeout(recaler, 200); }, { passive: true });
+    flow.addEventListener("scroll", () => {
+      if (!flow.classList.contains("bouge")) {
+        flow.classList.add("bouge");
+        if (centre) { const t = centre.querySelector(".cf-tilt"); if (t) { t.style.removeProperty("--tx"); t.style.removeProperty("--ty"); } }
+      }
+      queue(); clearTimeout(fin); fin = setTimeout(recaler, 200);
+    }, { passive: true });
+    // pendant que la page défile sous une souris immobile, aucune transition d'inclinaison ni de reflet sur les jaquettes
+    let defT = 0;
+    addEventListener("scroll", () => { flow.classList.add("defile"); clearTimeout(defT); defT = setTimeout(() => flow.classList.remove("defile"), 350); }, { passive: true });
     flow.addEventListener("touchstart", () => { doigt = true; }, { passive: true });
     addEventListener("touchend", () => { if (!doigt) return; doigt = false; clearTimeout(fin); fin = setTimeout(recaler, 400); }, { passive: true });
     addEventListener("touchcancel", () => { doigt = false; }, { passive: true });
@@ -467,6 +491,7 @@
 
     // un clic sur une jaquette l'amène au centre ; sur celle du centre, il la retourne
     flow.addEventListener("click", e => {
+      if (Date.now() - bloqueMur < 350) { e.preventDefault(); e.stopPropagation(); return; }
       const li = e.target.closest("li");
       if (!li || e.target.closest(".cf-link")) return;
       e.preventDefault();
@@ -479,7 +504,7 @@
     // l'inclinaison suit la souris sur la jaquette du centre (une fois par image affichée)
     let incl = null, inclRaf = 0;
     flow.addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse" || calme || tir) return;
+      if (e.pointerType !== "mouse" || calme || tir || e.buttons || flow.classList.contains("bouge") || e.target.closest(".cf-link")) return;
       const t = e.target.closest(".is-centre .cf-tilt");
       if (!t) return;
       incl = { t, x: e.clientX, y: e.clientY };
@@ -498,6 +523,7 @@
     // à la souris, on attrape le carrousel et on le fait tourner
     flow.addEventListener("pointerdown", e => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (e.target.closest(".cf-link")) return;
       tir = { x: e.clientX, left: flow.scrollLeft, bouge: false };
     });
     addEventListener("pointermove", e => {
@@ -512,9 +538,12 @@
       tir = null;
       if (!bouge) return;
       flow.classList.remove("dragging");
+      bloqueMur = Date.now();
       aller(Math.round(ici()));
-      flow.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
     });
+    const abandon = () => { tir = null; flow.classList.remove("dragging"); };
+    addEventListener("pointercancel", abandon);
+    addEventListener("blur", abandon);
     flow.addEventListener("dragstart", e => e.preventDefault());
   }
 

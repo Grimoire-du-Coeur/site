@@ -978,7 +978,7 @@
   });
   /* Covers FR : carrousel des vidéos (flèches, glisser à la souris, clavier) */
   $$("[data-yt-car]").forEach(car => {
-    const list = $(".yt-car-list", car), btns = $$(".yt-car-nav button", car), bar = $(".yt-car-bar span", car);
+    const list = $(".yt-car-list", car), btns = $$(".yt-car-nav button", car);
     if (!list) return;
     const step = () => { const c = list.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 16) : 400; };
     const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
@@ -986,10 +986,6 @@
       const max = list.scrollWidth - list.clientWidth;
       car.classList.toggle("fits", max <= 4);
       btns.forEach(b => { b.disabled = Number(b.dataset.dir) < 0 ? list.scrollLeft <= 2 : list.scrollLeft >= max - 2; });
-      if (bar && max > 0) {
-        const share = list.clientWidth / list.scrollWidth;
-        bar.style.transform = `translateX(${(list.scrollLeft / max) * (1 - share) / share * 100}%) scaleX(${share})`;
-      }
     };
     btns.forEach(b => b.addEventListener("click", () => list.scrollBy({ left: step() * Number(b.dataset.dir) * Math.max(1, Math.floor(list.clientWidth / step())), behavior: smooth() })));
     list.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
@@ -1000,31 +996,102 @@
       const n = i < 0 ? null : a[i + (e.key === "ArrowRight" ? 1 : -1)];
       if (n) { e.preventDefault(); n.focus(); }
     });
-    // à la souris : on attrape la rangée et on la fait glisser (au doigt, le navigateur le fait déjà)
-    let drag = null;
-    list.addEventListener("pointerdown", e => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      drag = { x: e.clientX, left: list.scrollLeft, moved: false };
-    });
-    addEventListener("pointermove", e => {
+    // à la souris : on attrape la rangée et on la fait glisser (au doigt ou au stylet, le navigateur défile déjà)
+    let drag = null, glisse = false;
+    const lache = () => {
+      if (drag && drag.moved) {
+        list.classList.remove("dragging");
+        const x0 = list.getBoundingClientRect().left - list.scrollLeft;
+        let best = 0, dist = Infinity;
+        $$(":scope > li", list).forEach(li => {
+          const left = li.getBoundingClientRect().left - x0, d = Math.abs(left - list.scrollLeft);
+          if (d < dist) { dist = d; best = left; }
+        });
+        list.scrollTo({ left: best, behavior: smooth() });
+      }
+      drag = null;
+      setTimeout(() => { glisse = false; }, 0);
+    };
+    const bouge = e => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; list.classList.add("dragging"); }
+      if (!drag.moved && Math.abs(dx) > 6) {
+        drag.moved = true; glisse = true; list.classList.add("dragging");
+        try { list.setPointerCapture(drag.id); } catch {}
+      }
       if (drag.moved) list.scrollLeft = drag.left - dx;
+    };
+    list.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      glisse = false;
+      drag = { id: e.pointerId, x: e.clientX, left: list.scrollLeft, moved: false };
     });
-    addEventListener("pointerup", () => {
-      if (!drag) return;
-      const moved = drag.moved;
-      drag = null;
-      if (!moved) return;
-      const s = step();
-      list.classList.remove("dragging");
-      list.scrollTo({ left: Math.round(list.scrollLeft / s) * s, behavior: "smooth" });
-      // le clic qui suit un glissé n'ouvre pas la vidéo
-      list.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
-    });
+    list.addEventListener("pointermove", bouge);
+    addEventListener("pointermove", bouge);
+    ["pointerup", "pointercancel"].forEach(t => { list.addEventListener(t, lache); addEventListener(t, lache); });
+    list.addEventListener("lostpointercapture", lache);
+    // le clic qui suit un glissé n'ouvre pas la vidéo (écouteur permanent, rien ne reste armé)
+    list.addEventListener("click", e => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; } }, true);
     list.addEventListener("dragstart", e => e.preventDefault());
     addEventListener("resize", sync);
     sync();
+  });
+  /* Covers FR : la vignette de fond change (accueil #iqcCardBg, page #iqcHeroBg) */
+  const COVERS = {
+    "_xmnZBOSqXQ": ["Last Surprise","Persona 5, par Mporte et MegaTraducteur FR"],
+    "d0rxFaeGnQQ": ["I Believe","Persona 5, par Leratchomeur"],
+    "_-cKeDwmpm8": ["Burn My Dread -Last Battle-","Persona 3 Reload, Persona 3 Portable"],
+    "INKaq1IixY4": ["Full Moon Full Life","Persona 3 Reload"],
+    "Z-zVLCdBzZA": ["Life Will Change","Persona 5 Royal"],
+    "iONwHNysP48": ["Aria of the Soul","Persona 3 Reload, Persona 3 Portable, Persona 5 Tactica"],
+    "IiZ_qvOOE_4": ["It's Going Down Now","Persona 3 Reload"],
+    "Fi5-e67IbnE": ["Your Affection (version métal)","Persona 4 Golden"],
+    "MMhQiuX1hTs": ["Signs of Love","Persona 4 Golden"],
+    "-Hx-kpe9po4": ["Your Affection","Persona 4 Golden"]
+  };
+  $$("img[data-rot]").forEach(el => {
+    const ids = el.dataset.rot.split(" ").filter(Boolean);
+    if (ids.length < 2) return;
+    const url = id => el.getAttribute("src").replace(/[^/]+\.webp(\?.*)?$/, id + ".webp");
+    const cap = el.parentNode.querySelector("[data-rot-cap]");
+    const setCaption = id => {
+      const c = COVERS[id];
+      if (!cap || !c) return;
+      const b = cap.querySelector("b"), sp = cap.querySelector("span");
+      if (b) b.textContent = c[0];
+      if (sp) sp.textContent = c[1];
+    };
+    let i = Math.max(0, ids.findIndex(id => el.getAttribute("src").includes(id + ".webp")));
+    if (el.hasAttribute("data-rot-first")) {
+      i = Math.floor(Math.random() * ids.length);
+      el.src = url(ids[i]);
+      setCaption(ids[i]);
+    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const n = el.cloneNode();
+    ["id", "data-rot", "data-rot-first", "fetchpriority"].forEach(k => n.removeAttribute(k));
+    n.loading = "eager"; n.alt = ""; n.setAttribute("aria-hidden", "true"); n.classList.add("rot-next");
+    el.after(n);
+    let busy = false;
+    setInterval(() => {
+      if (document.hidden || busy) return;
+      busy = true;
+      let j;
+      do { j = Math.floor(Math.random() * ids.length); } while (j === i);
+      n.src = url(ids[j]);
+      n.decode().then(() => {
+        let fait = false;
+        const fin = () => {
+          if (fait) return;
+          fait = true;
+          el.src = n.src;
+          el.decode().catch(() => {}).finally(() => { n.classList.remove("on"); i = j; busy = false; });
+          setCaption(ids[j]);
+        };
+        n.classList.add("on");
+        n.addEventListener("animationend", fin, { once: true });
+        setTimeout(fin, 1500);
+      }).catch(() => { busy = false; });
+    }, 6000);
   });
 })();

@@ -1,6 +1,9 @@
 """Dernières nouvelles du site, tenues à jour toutes seules.
 
 1. Lit les versions du patch Persona 2 publiées sur GitHub.
+   Le patch est la version la plus récente qui a un fichier .xdelta ; le pack HD est la plus récente qui a un
+   HD*.zip. Une version qui n'a que le pack HD n'est pas une version du patch : elle n'apparaît ni dans
+   ol.releases ni dans la frise des notes de version, elle ne fait que déplacer le lien HD.
 2. Reporte la dernière dans le HTML (ce que lisent Google et les IA, sans attendre le JavaScript) :
    page du patch (version, date, taille, lien, données structurées), liens .xdelta et pack HD du site.
 3. Ajoute aux notes de version (p2is/patch-notes.html) les versions qui n'y sont pas encore.
@@ -55,10 +58,48 @@ def libelle(tag):
     return re.sub(r"^v\.?", "v", tag).replace("-beta", " bêta")
 
 
+def choisir(tout):
+    """Choix pur (sans entrée-sortie) des versions à mettre en avant."""
+    tri = sorted(tout, key=lambda v: v["date"], reverse=True)
+    vs = [v for v in tri if fichier(v, r"\.xdelta$")]
+    der = vs[0] if vs else None
+    x = fichier(der, r"\.xdelta$") if der else None
+    hd = next((fichier(v, r"HD.*\.zip$") for v in tri if fichier(v, r"HD.*\.zip$")), None)
+    dl = sum(a["dl"] for v in tout for a in v["fichiers"] if a["nom"].lower().endswith(".xdelta"))
+    return {"tri": tri, "vs": vs, "der": der, "x": x, "hd": hd, "dl": dl}
+
+
+def _texte(t):
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    t = t.replace("`", "").replace("**", "")
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?!\w)", r"\1", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def titre(v):
-    """« v1.0 – Patch FR (V1 - Profils, écran du nom…) » → « Profils, écran du nom… »"""
-    m = re.search(r"\((?:[^()-]*?) - (.+)\)\s*$", v["nom"])
-    return m.group(1) if m else "Patch FR"
+    """Résumé d'une version, tiré de ses données (nom, puis notes) ; « » si rien d'exploitable.
+    « v1.0 – Patch FR (V1 - Profils, écran du nom…) » → « Profils, écran du nom… »"""
+    m = re.search(r"\(([^()]*)\)\s*$", v["nom"])
+    if m:
+        dedans = m.group(1)
+        if " - " in dedans:
+            return dedans.split(" - ", 1)[1].strip()
+        if dedans.strip() and not re.match(r"^(hotfix\s+)?b[êe]ta$", dedans.strip(), re.I):
+            return dedans.strip()
+    for ligne in v.get("notes", "").replace("\r\n", "\n").split("\n"):
+        s = ligne.strip()
+        if not s or s == "---" or s.startswith("#") or re.match(r"[*-]\s+", s):
+            continue
+        t = _texte(s)
+        if not t or t.endswith(":"):
+            continue
+        fin = re.search(r"[.!?](?=\s|$)", t)
+        if fin:
+            t = t[:fin.end()]
+        if len(t) > 140:
+            t = t[:140].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+        return t
+    return ""
 
 
 def date_fr(iso, annee=True):
@@ -116,7 +157,7 @@ def entree_notes(v, derniere):
     return (f'        <li id="{v["tag"].replace(".", "-")}">\n'
             f'          <div class="when"><b>{libelle(v["tag"])}</b><time datetime="{v["date"][:10]}">{date_fr(v["date"])}</time>'
             + ('<span class="latest">Dernière version</span>' if derniere else "") + '</div>\n'
-            f'          <div class="body">\n            <h3>{e_(titre(v))}</h3>\n            {resume}\n'
+            f'          <div class="body">\n            <h3>{e_(titre(v) or v["nom"])}</h3>\n            {resume}\n'
             f'            <p>Fichiers : {fich}. <a href="{v["url"]}" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>\n'
             f'            <details><summary>Lire toutes les notes</summary><div class="more">' + "\n".join(blocs) + '</div></details>\n'
             '          </div>\n        </li>\n')
@@ -135,14 +176,10 @@ def ecrire(rel, fn):
 
 
 def main():
-    tout = versions()
-    vs = [v for v in tout if re.match(r"v\.?\d", v["tag"])]  # une vraie version du patch (pas le pack HD seul)
+    c = choisir(versions())
+    vs, der, x, hd, dl = c["vs"], c["der"], c["x"], c["hd"], c["dl"]
     if not vs:
         return
-    der = vs[0]
-    x = fichier(der, r"\.xdelta$")
-    hd = next((fichier(v, r"HD.*\.zip$") for v in tout if fichier(v, r"HD.*\.zip$")), None)
-    dl = sum(a["dl"] for v in tout for a in v["fichiers"] if a["nom"].lower().endswith(".xdelta"))
     lib = libelle(der["tag"])
     print(f"Dernière version du patch : {lib} ({der['date'][:10]})")
 
@@ -169,8 +206,15 @@ def main():
         s = re.sub(r"\(v[\d.]+(?: bêta)?\)", f"({lib})", s)
         # les quatre dernières versions et leur nombre
         s = re.sub(r"(<p class=\"lp-releases\"><b>)\d+(</b>)", lambda m: m.group(1) + str(len(vs)) + m.group(2), s)
-        lis = "\n".join(f'          <li><time datetime="{v["date"][:10]}">{date_fr(v["date"])}</time><a href="patch-notes.html#{v["tag"].replace(".", "-")}">'
-                        f'{libelle(v["tag"])}</a><p>{e_(titre(v))}</p></li>' for v in vs[:4])
+        def entree(v):
+            dernier = v is der
+            marque = '<a class="rel-latest" href="#telecharger">Dernière version : la télécharger</a>' if dernier else ""
+            resume = titre(v)
+            cls = ' class="is-latest"' if dernier else ""
+            return (f'          <li{cls}><time datetime="{v["date"][:10]}">{date_fr(v["date"])}</time>'
+                    f'<span class="rel-head"><a href="patch-notes.html#{v["tag"].replace(".", "-")}">{libelle(v["tag"])}</a>{marque}</span>'
+                    + (f"<p>{e_(resume)}</p>" if resume else "") + "</li>")
+        lis = "\n".join(entree(v) for v in vs[:4])
         s = re.sub(r'(<ol class="releases">\n).*?(\n        </ol>)', lambda m: m.group(1) + lis + m.group(2), s, flags=re.S)
         return s
     ecrire("p2is/index.html", p2is)
@@ -199,7 +243,8 @@ def main():
     if "beta" not in der["tag"] and stable and stable.group(2) == "0":
         txt = f"La {lib} est sortie : jouable en français du début à la fin"
     else:
-        txt = f"Patch {lib} : {titre(der)[:1].lower() + titre(der)[1:]}"
+        t = titre(der)
+        txt = f"Patch {lib} : {t[:1].lower() + t[1:]}" if t else f"Patch {lib}"
     items.append(("p2is/#telecharger", "Persona 2", txt, age(der["date"]) <= 14))
 
     ch = (WWW / "changelog.html").read_text(encoding="utf-8")

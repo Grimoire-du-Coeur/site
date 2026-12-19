@@ -8,6 +8,9 @@
   <meta name="description" content="Patcher xdelta en ligne : appliquez un patch .xdelta, IPS, BPS, UPS, PPF ou APS à votre jeu dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
   <meta name="author" content="Le Grimoire du Cœur">
   <link rel="canonical" href="https://personalegrimoireducoeur.fr/patcher/">
+  <link rel="alternate" hreflang="fr" href="https://personalegrimoireducoeur.fr/patcher/">
+  <link rel="alternate" hreflang="en" href="https://personalegrimoireducoeur.fr/en/patcher/">
+  <link rel="alternate" hreflang="x-default" href="https://personalegrimoireducoeur.fr/patcher/">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Open Graph -->
@@ -87,6 +90,55 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quels formats de patch sont acceptés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le patcher lit les patchs .xdelta (VCDIFF, aussi .vcdiff), .ips, .bps, .ups, .ppf et .aps. Le format est reconnu à son contenu, puis à l'extension. Une archive (.zip, .7z, .rar) doit d'abord être extraite, et une ISO compressée (.cso) convertie en .iso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mon jeu est-il envoyé sur Internet ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le navigateur lit les fichiers directement sur votre appareil et rien n'est envoyé sur un serveur. Votre jeu d'origine n'est pas modifié : le patcher télécharge un nouveau fichier, dont le nom se termine par « (patché) »."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle taille de jeu, combien de mémoire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour un patch .xdelta, le jeu est lu par blocs de 4 Mio et le résultat est écrit dans l'espace de stockage privé du navigateur quand il est disponible : prévoyez alors de l'espace disque libre à peu près égal à la taille du jeu patché. Sinon, le résultat est assemblé en mémoire. Pour les autres formats, le jeu, le patch et le résultat sont gardés en mémoire : comptez au moins deux fois la taille du jeu. Au-delà de 2 Go, le patcher vous prévient ; sur téléphone, il demande confirmation avant de continuer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de temps ça prend ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de votre appareil et de la taille du fichier, nous ne pouvons pas donner de durée. Une barre de progression s'affiche, avec la vitesse en Mo/s pour un patch .xdelta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le patch est refusé : que faire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "« Ce patch attend une autre version du jeu (CRC32 attendu…) » ou « Ce jeu ne correspond pas à ce patch » : ce n'est pas la bonne version du jeu, ou votre copie a été modifiée. Repartez d'une copie propre. Pour Persona 2, le patch attend l'ISO européenne ULES-01557. « Le fichier de patch … est corrompu ou incomplet » : téléchargez à nouveau le patch. « Ce fichier n'est pas un patch … valide » ou « Format de patch non reconnu » : ce n'est pas le bon fichier, ou l'archive n'a pas été extraite. Les autres cas sont dans la F.A.Q."
+      }
+    }
+  ]
+}
+  </script>
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.min.css?v=ad0717b8">
@@ -159,6 +211,21 @@
         <div class="patcher-alert" id="patcherAlert" role="alert">
           <div><strong id="patcherAlertTitle"></strong><div id="patcherAlertMsg"></div></div>
         </div>
+      </div>
+    </section>
+    <section class="band" id="questions">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Questions</h2>
+          <p>Ce que le patcher accepte, ce qu'il fait de vos fichiers, et que faire quand un patch est refusé.</p>
+        </div>
+        <div class="faq">
+          <details id="pq-formats"><summary>Quels formats de patch sont acceptés ?</summary><div class="answer"><p>Le patcher lit les patchs .xdelta (VCDIFF, aussi .vcdiff), .ips, .bps, .ups, .ppf et .aps. Le format est reconnu à son contenu, puis à l'extension.</p><p>Une archive (.zip, .7z, .rar) doit d'abord être extraite, et une ISO compressée (.cso) convertie en .iso.</p></div></details>
+          <details id="pq-envoi"><summary>Mon jeu est-il envoyé sur Internet ?</summary><div class="answer"><p>Non. Le navigateur lit les fichiers directement sur votre appareil et rien n'est envoyé sur un serveur.</p><p>Votre jeu d'origine n'est pas modifié : le patcher télécharge un nouveau fichier, dont le nom se termine par « (patché) ».</p></div></details>
+          <details id="pq-memoire"><summary>Quelle taille de jeu, combien de mémoire ?</summary><div class="answer"><p>Pour un patch .xdelta, le jeu est lu par blocs de 4 Mio et le résultat est écrit dans l'espace de stockage privé du navigateur quand il est disponible : prévoyez alors de l'espace disque libre à peu près égal à la taille du jeu patché. Sinon, le résultat est assemblé en mémoire.</p><p>Pour les autres formats, le jeu, le patch et le résultat sont gardés en mémoire : comptez au moins deux fois la taille du jeu.</p><p>Au-delà de 2 Go, le patcher vous prévient ; sur téléphone, il demande confirmation avant de continuer.</p></div></details>
+          <details id="pq-duree"><summary>Combien de temps ça prend ?</summary><div class="answer"><p>Cela dépend de votre appareil et de la taille du fichier, nous ne pouvons pas donner de durée. Une barre de progression s'affiche, avec la vitesse en Mo/s pour un patch .xdelta.</p></div></details>
+          <details id="pq-refus"><summary>Le patch est refusé : que faire ?</summary><div class="answer"><p>« Ce patch attend une autre version du jeu (CRC32 attendu…) » ou « Ce jeu ne correspond pas à ce patch » : ce n'est pas la bonne version du jeu, ou votre copie a été modifiée. Repartez d'une copie propre. Pour Persona 2, le patch attend l'ISO européenne ULES-01557.</p><p>« Le fichier de patch … est corrompu ou incomplet » : téléchargez à nouveau le patch.</p><p>« Ce fichier n'est pas un patch … valide » ou « Format de patch non reconnu » : ce n'est pas le bon fichier, ou l'archive n'a pas été extraite.</p><p>Les autres cas sont dans la <a href="../faq.html#q5">F.A.Q</a>.</p></div></details>
+        </div>
         <p style="margin-top:40px;color:var(--dim)">Une question ? Pour Persona 2, voyez la <a href="../faq.html" style="color:var(--white)">F.A.Q du patch</a>. Pour les autres jeux, l'entraide se passe sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" style="color:var(--white)">serveur Discord</a>.</p>
       </div>
     </section>
@@ -195,7 +262,7 @@
             <li><strong>Pour n'importe quel jeu.</strong> Il lit les patchs <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> et <code>.aps</code>, pas seulement ceux du Grimoire.</li>
           </ul>
           <p>Le jeu n'est pas fourni : il vous faut votre propre copie de l'ISO ou de la ROM, et le fichier de patch du projet qui vous intéresse.</p>
-          <p lang="en"><strong>In English:</strong> a free online xdelta patcher and ROM patcher for any game, supporting xdelta (VCDIFF), IPS, BPS, UPS, PPF and APS patches. Drop your original ISO or ROM, then the <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> or <code>.aps</code> file, and download the patched game. Everything runs in your browser: no file is uploaded, and it works on phones too. <a href="../en/" hreflang="en">Step-by-step guide in English</a>.</p>
+          <p lang="en"><strong>In English:</strong> a free online xdelta patcher and ROM patcher for any game, supporting xdelta (VCDIFF), IPS, BPS, UPS, PPF and APS patches. Drop your original ISO or ROM, then the <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> or <code>.aps</code> file, and download the patched game. Everything runs in your browser: no file is uploaded, and it works on phones too. <a href="../en/patcher/" hreflang="en">Use the patcher in English</a>.</p>
         </div>
       </div>
     </section>
@@ -242,6 +309,6 @@
     </div>
   </footer>
   <script src="../pages.min.js?v=1409378e" defer></script>
-  <script src="patcher.js?v=fe5f3467" defer></script>
+  <script src="patcher.js?v=df07d3b8" defer></script>
 </body>
 </html>

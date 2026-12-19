@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online xdelta patcher: web ROM patcher (IPS, BPS, UPS, PPF)</title>
+  <meta name="description" content="Free online xdelta patcher, web ROM patcher and IPS patcher (BPS, UPS, PPF, APS) in your browser, phones too. No file is uploaded.">
+  <meta name="author" content="Grimoire du Cœur">
+  <link rel="canonical" href="https://personalegrimoireducoeur.fr/en/patcher/">
+  <link rel="alternate" hreflang="fr" href="https://personalegrimoireducoeur.fr/patcher/">
+  <link rel="alternate" hreflang="en" href="https://personalegrimoireducoeur.fr/en/patcher/">
+  <link rel="alternate" hreflang="x-default" href="https://personalegrimoireducoeur.fr/patcher/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
+  <meta property="og:title" content="Online xdelta patcher: web ROM patcher (IPS, BPS, UPS, PPF)">
+  <meta property="og:description" content="Free online xdelta patcher, web ROM patcher and IPS patcher (BPS, UPS, PPF, APS) in your browser, phones too. No file is uploaded.">
+  <meta property="og:url" content="https://personalegrimoireducoeur.fr/en/patcher/">
+  <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Grimoire du Cœur: Persona and Shin Megami Tensei fan translations">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Online xdelta patcher: web ROM patcher (IPS, BPS, UPS, PPF)">
+  <meta name="twitter:description" content="Free online xdelta patcher, web ROM patcher and IPS patcher (BPS, UPS, PPF, APS) in your browser, phones too. No file is uploaded.">
+  <meta name="twitter:image:alt" content="Grimoire du Cœur: Persona and Shin Megami Tensei fan translations">
+  <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../../images/logo.svg?v=b2542802">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=a067cbff">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png?v=9c0756f1">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png?v=03a84b69">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-touch-icon.png?v=01bdcdf5">
+  <link rel="manifest" href="../../favicon/site.webmanifest?v=fd3c805c">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Online xdelta patcher",
+  "alternateName": [
+    "Web ROM patcher",
+    "IPS patcher",
+    "Universal web patcher"
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+  "browserRequirements": "Recent browser with WebAssembly",
+  "featureList": [
+    "xdelta (VCDIFF)",
+    "IPS",
+    "BPS",
+    "UPS",
+    "PPF",
+    "APS"
+  ],
+  "description": "Free web tool that patches any ROM or ISO locally in your browser, with xdelta3, IPS, BPS, UPS, PPF and APS patches. Built by chenetulipe for the Atlus fan community. No file is uploaded.",
+  "url": "https://personalegrimoireducoeur.fr/en/patcher/",
+  "author": {
+    "@type": "Person",
+    "name": "chenetulipe",
+    "url": "https://github.com/chenetulipe"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://personalegrimoireducoeur.fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "English",
+      "item": "https://personalegrimoireducoeur.fr/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Online patcher",
+      "item": "https://personalegrimoireducoeur.fr/en/patcher/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which patch formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The patcher reads .xdelta (VCDIFF, also .vcdiff), .ips, .bps, .ups, .ppf and .aps patches. The format is recognised from its content first, then from the extension. An archive (.zip, .7z, .rar) must be extracted first, and a compressed ISO (.cso) converted to .iso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my game uploaded to the Internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The browser reads the files directly on your device and nothing is sent to a server. Your original game is not modified: the patcher downloads a new file, whose name ends with “(patched)”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What game size, how much memory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For an .xdelta patch, the game is read in 4 MiB blocks and the result is written to the browser's private storage when it is available: allow free disk space of about the size of the patched game. Otherwise, the result is assembled in memory. For the other formats, the game, the patch and the result are kept in memory: allow at least twice the size of the game. Above 2 GB, the patcher warns you; on a phone, it asks for confirmation before going on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your device and on the size of the game, so we cannot give a time. A progress bar is shown, with the speed in MB/s for an .xdelta patch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The patch is refused: what can I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "“This patch expects a different version of the game (expected CRC32 …)” or “This game does not match this patch”: this is not the right version of the game, or your copy has been modified. Start again from a clean copy. For Persona 2, the patch expects the European ISO ULES-01557. “The … patch file is damaged or incomplete”: download the patch again. “This file is not a valid … patch” or “Unrecognised patch format”: this is not the right file, or the archive was not extracted. Other cases are covered in the F.A.Q (in French)."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="../../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../site.min.css?v=ad0717b8">
+</head>
+<body>
+  <a class="skip" href="#contenu">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Le Grimoire du Cœur, home"><img src="../../images/logo.svg?v=b2542802" alt="" width="36" height="36"><span>Le Grimoire du Cœur</span></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a class="nav-main" href="../../#traductions" data-sec="traductions">Our translations</a>
+        <a class="nav-main" href="../../jeux/" data-sec="catalogue">Catalogue</a>
+        <a class="nav-main" href="../../promos/" data-sec="promos">Deals</a>
+        <a class="nav-main" href="../../patcher/" data-sec="patcher" aria-current="page">Patcher</a>
+        <a class="nav-main" href="../../faq.html" data-sec="aide">FAQ</a>
+        <button class="nav-more" type="button" aria-expanded="false" aria-controls="navPlus">More<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-plus" id="navPlus"><a href="../../guide-ppsspp/">PPSSPP guide</a><a href="../../iqc-covers/">French covers in Persona</a><a href="../../videos.html">Videos</a><a href="../../partenaires.html">Partners</a><a href="../../consoles/switch/">Games by console</a><a href="../../changelog.html">Changelog</a><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Join the Discord</a>
+      </nav>
+      <button class="nav-search" type="button" data-search="../../data.min.js?v=c163cedf" aria-label="Search for a game, manga or anime"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search a game</span><kbd>/</kbd></button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open the menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="../../">Home</a></li><li><a href="../">English</a></li><li aria-current="page">Online patcher</li></ol></div></nav>
+  <main id="contenu">
+    <section class="page-hero " style="--pc:#5fd4e6">
+      <img width="1920" height="620" src="../../images/series/persona-3-fes-hero.webp?v=bf1782ba" srcset="../../images/series/m/persona-3-fes-hero-mob.webp?v=7bc66e33 750w, ../../images/series/persona-3-fes-hero.webp?v=bf1782ba 1920w" sizes="100vw" alt="" style="object-position:60% 30%" fetchpriority="high">
+      <div class="wrap">
+        <div>
+          <h1>Online xdelta<br>patcher</h1>
+          <p class="lead">Apply an <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> or <code>.aps</code> patch to your copy of a game, right in the browser. It works for any game, not only ours. Nothing is sent to a server: no file is uploaded, everything stays on your device.</p>
+        </div>
+      </div>
+    </section>
+    <section class="band" style="border-top:0;padding-top:40px">
+      <div class="wrap patcher">
+        <p class="patcher-intro">Grimoire du Cœur does not host or distribute any game. You need your own copy and the patch file of the project you are interested in.</p>
+        <ul class="patcher-notes">
+          <li><strong>Example, Persona 2: Innocent Sin</strong>: the European ISO <code>ULES-01557</code> only. The Japanese and American versions fail with error -17712. <a href="../../p2is/#installer" hreflang="fr">Installation guide (in French)</a>.</li>
+          <li><strong>Persona 1 (PSP)</strong>: the patch is not out yet. It will apply here, on the American ISO <code>ULUS-10432</code>. <a href="../../p1/" hreflang="fr">Translation progress (in French)</a>.</li>
+          <li><strong>On a phone</strong> (iOS, Android): 1 GB ISO images work with xdelta without running out of memory. Above 2 GB, use a computer.</li>
+          <li><strong>On PPSSPP, PSP or PS Vita</strong>: the accents are already in the patch. The HD texture pack is a bonus for PPSSPP.</li>
+        </ul>
+        <div class="patcher-dropzones-grid">
+          <div class="patcher-dropzone" id="zoneRom" role="button" tabindex="0">
+            <input type="file" id="inputRom" hidden>
+            <h2 class="dropzone-title"><b>1.</b> Your game</h2>
+            <p class="dropzone-sub" id="labelRom">Drop the original ROM or ISO here (any game), or click to choose it.</p>
+            <span class="dropzone-file-info" id="infoRom"></span>
+          </div>
+          <div class="patcher-dropzone" id="zonePatch" role="button" tabindex="0">
+            <input type="file" id="inputPatch" hidden accept=".xdelta,.vcdiff,.ips,.bps,.ups,.ppf,.aps">
+            <h2 class="dropzone-title"><b>2.</b> The patch</h2>
+            <p class="dropzone-sub" id="labelPatch">The project patch: .xdelta, .ips, .bps, .ups, .ppf or .aps.</p>
+            <span class="dropzone-file-info" id="infoPatch"></span>
+          </div>
+        </div>
+        <div class="patcher-action-bar">
+          <button type="button" id="btnApplyPatch" class="btn-apply-patch" disabled>
+            <svg id="btnApplySpinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;animation:spin 1s linear infinite" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>
+            <span id="btnApplyText">Choose a game and a patch</span>
+          </button>
+        </div>
+        <div class="patcher-progress-box" id="patcherProgress">
+          <div class="patcher-progress-bar-wrap"><div class="patcher-progress-bar-fill" id="patcherProgressBar"></div></div>
+          <div class="patcher-progress-meta"><span class="patcher-status-msg" id="patcherStatus">Applying the patch…</span><span id="patcherPct">0%</span></div>
+        </div>
+        <div class="patcher-alert" id="patcherAlert" role="alert">
+          <div><strong id="patcherAlertTitle"></strong><div id="patcherAlertMsg"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="questions">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Questions</h2>
+          <p>What the patcher accepts, what it does with your files, and what to do when a patch is refused.</p>
+        </div>
+        <div class="faq">
+          <details id="pq-formats"><summary>Which patch formats are supported?</summary><div class="answer"><p>The patcher reads .xdelta (VCDIFF, also .vcdiff), .ips, .bps, .ups, .ppf and .aps patches. The format is recognised from its content first, then from the extension.</p><p>An archive (.zip, .7z, .rar) must be extracted first, and a compressed ISO (.cso) converted to .iso.</p></div></details>
+          <details id="pq-upload"><summary>Is my game uploaded to the Internet?</summary><div class="answer"><p>No. The browser reads the files directly on your device and nothing is sent to a server.</p><p>Your original game is not modified: the patcher downloads a new file, whose name ends with “(patched)”.</p></div></details>
+          <details id="pq-memory"><summary>What game size, how much memory?</summary><div class="answer"><p>For an .xdelta patch, the game is read in 4 MiB blocks and the result is written to the browser's private storage when it is available: allow free disk space of about the size of the patched game. Otherwise, the result is assembled in memory.</p><p>For the other formats, the game, the patch and the result are kept in memory: allow at least twice the size of the game.</p><p>Above 2 GB, the patcher warns you; on a phone, it asks for confirmation before going on.</p></div></details>
+          <details id="pq-duration"><summary>How long does it take?</summary><div class="answer"><p>It depends on your device and on the size of the game, so we cannot give a time. A progress bar is shown, with the speed in MB/s for an .xdelta patch.</p></div></details>
+          <details id="pq-refused"><summary>The patch is refused: what can I do?</summary><div class="answer"><p>“This patch expects a different version of the game (expected CRC32 …)” or “This game does not match this patch”: this is not the right version of the game, or your copy has been modified. Start again from a clean copy. For Persona 2, the patch expects the European ISO ULES-01557.</p><p>“The … patch file is damaged or incomplete”: download the patch again.</p><p>“This file is not a valid … patch” or “Unrecognised patch format”: this is not the right file, or the archive was not extracted.</p><p>Other cases are covered in the <a href="../../faq.html#q5" hreflang="fr">F.A.Q (in French)</a>.</p></div></details>
+        </div>
+        <p style="margin-top:40px;color:var(--dim)">Another question? For Persona 2, see the <a href="../../faq.html" hreflang="fr" style="color:var(--white)">patch F.A.Q (in French)</a>. For other games, help is available on the <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer" style="color:var(--white)">Discord server</a>.</p>
+      </div>
+    </section>
+    <section class="band" id="how">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>How to apply a patch</h2>
+          <p>A patch only holds the differences between the original game and the modified one. It only works on the exact version of the game its author intended.</p>
+        </div>
+        <div class="prose">
+          <ol>
+            <li><strong>Check your game version.</strong> The project page gives the expected region and ID (for example <code>ULES-01557</code> for Persona 2). With a <code>.bps</code> or <code>.ups</code> patch, the patcher checks the CRC32 of the game itself and tells you if it is the wrong version. A <code>.cso</code> must be decompressed to <code>.iso</code> first.</li>
+            <li><strong>Drop the game, then the patch</strong> in the two boxes above, and start the patch.</li>
+            <li><strong>Get the patched game.</strong> It is a new file: your original game is not modified. Keep it, as future versions of the patch will apply on top of it.</li>
+          </ol>
+          <p>Read more in French: <a href="../../patcher/" hreflang="fr">This page in French</a>, <a href="../../faq.html#q5" hreflang="fr">F.A.Q (in French)</a>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="no-install">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>An online xdelta patcher, nothing to install</h2>
+          <p>Applying an <code>.xdelta</code> patch usually means using a tool such as Delta Patcher or xdeltaUI. This patcher does the same thing directly in your browser.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li><strong>Free.</strong> No account, no installation.</li>
+            <li><strong>Nothing is uploaded.</strong> The game and the patch stay on your device: the work is done in the browser, with xdelta3 compiled to WebAssembly.</li>
+            <li><strong>On computers and phones.</strong> Windows, macOS, Linux, Android and iPhone.</li>
+            <li><strong>Any game.</strong> It reads <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> and <code>.aps</code> patches, not only ours.</li>
+          </ul>
+          <p>The game is not provided: you need your own copy of the ISO or ROM, and the patch file of the project you are interested in.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <img class="foot-logo" src="../../images/logo.svg?v=b2542802" alt="" width="56" height="56" loading="lazy">
+        <h2>Le Grimoire du Cœur</h2>
+        <p>Communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus : traductions de jeux et de mangas, outils, et l'annuaire de tout ce qui existe en français. Le site est créé et géré par chenetulipe ; le serveur Discord est dirigé par Vikmor.</p>
+      </div>
+      <div>
+        <h3>Nos traductions</h3>
+        <ul>
+          <li><a href="../../p2is/">Patch FR Persona 2: Innocent Sin</a></li>
+          <li><a href="../../p2is/patch-notes.html">Notes de version de Persona 2</a></li>
+          <li><a href="../../p1/">Traduction FR Persona 1 (PSP)</a></li>
+          <li><a href="../../jack-bros/">Patch FR Jack Bros.</a></li><li><a href="../../synchronicity/">Patch FR Synchronicity Prologue</a></li><li><a href="../../smt2/">Traduction FR Shin Megami Tensei II</a></li>
+          <li><a href="../../iqc-covers/">Covers FR dans Persona (IQC)</a></li>
+          <li><a href="../../faq.html">F.A.Q et installation</a></li>
+          <li><a href="../../guide-ppsspp/">Guide PPSSPP (jeux PSP)</a></li>
+          <li><a href="../../patcher/">Patcher web (.xdelta, .ips)</a></li>
+          <li><a href="../../jeux/">Toutes les œuvres</a></li>
+          <li><a href="../../promos/">Promos du moment</a></li>
+          <li><a href="../../videos.html">Vidéos</a></li>
+          <li><a href="../../partenaires.html">Partenaires</a></li>
+          <li><a href="../../kit-presse.html">Kit presse</a></li>
+          <li><a href="../../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ailleurs</h3>
+        <ul>
+          <li><a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a></li>
+          <li><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub (Grimoire-du-Coeur)</a></li>
+          <li><a href="https://mangadex.org/group/53746fc9-61ed-40d0-a7a9-4e853fe65eba/persona-le-grimoire-du-c-ur?tab=info" target="_blank" rel="noopener noreferrer">Nos scantrads sur MangaDex</a></li>
+          <li><a href="https://discord.gg/7EH6N3XmBt" target="_blank" rel="noopener noreferrer">MegaTen [FR]</a></li>
+          <li><a href="https://terminus.romhack.net/" target="_blank" rel="noopener noreferrer">Terminus Traduction</a></li>
+          <li><a href="https://horologium.neocities.org/" target="_blank" rel="noopener noreferrer">Horologium</a></li>
+          <li><a href="https://x.com/DenshoTrad" target="_blank" rel="noopener noreferrer">DenshoTrad</a></li>
+        </ul>
+      </div>
+      <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../../mentions-legales.html#mentions">Mentions légales</a>, <a href="../../mentions-legales.html#cgu">CGU</a>, <a href="../../mentions-legales.html#confidentialite">confidentialité</a>.</p>
+    </div>
+  </footer>
+  <script src="../../pages.min.js?v=1409378e" defer></script>
+  <script src="../../patcher/patcher.js?v=df07d3b8" defer></script>
+</body>
+</html>

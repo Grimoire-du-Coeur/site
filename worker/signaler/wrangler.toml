@@ -10,7 +10,7 @@ routes = [
 
 [vars]
 # Identifiant de l'application GitHub « Grimoire Signalements » (pas un secret).
-GITHUB_APP_ID = "REMPLACER_PAR_L_APP_ID"
+GITHUB_APP_ID = "6301047"
 
 # Limite de débit par connexion (facultatif) :
 # 1) créer un espace KV nommé LIMITES dans Cloudflare ;

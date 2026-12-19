@@ -1,0 +1,51 @@
+# Cree (ou remplace) le mot de passe de la page /stats/ sur OVH.
+# Le mot de passe vient du secret STATS_MOT_DE_PASSE ; seul son hachage
+# (password_hash) est envoye, dans .grimoire_stats.pass.php, au-dessus
+# du dossier public. Lancement manuel uniquement.
+name: Mot de passe de /stats/
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploiement-ovh
+  cancel-in-progress: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Hacher le mot de passe
+        env:
+          MDP: ${{ secrets.STATS_MOT_DE_PASSE }}
+        run: |
+          if [ -z "$MDP" ]; then echo "::error::Secret manquant : STATS_MOT_DE_PASSE"; exit 1; fi
+          php -r 'echo "<?php return ", var_export(password_hash(getenv("MDP"), PASSWORD_DEFAULT), true), ";\n";' > .grimoire_stats.pass.php
+          grep -q "password" .grimoire_stats.pass.php && exit 1 || true
+          head -c 20 .grimoire_stats.pass.php; echo " ..."
+
+      - name: Preparer la cle SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.OVH_CLE_PRIVEE }}" > ~/.ssh/id_deploiement
+          chmod 600 ~/.ssh/id_deploiement
+          if [ -n "${{ secrets.OVH_EMPREINTE_HOTE }}" ]; then
+            printf '%s\n' "${{ secrets.OVH_EMPREINTE_HOTE }}" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -H "${{ secrets.OVH_HOTE }}" >> ~/.ssh/known_hosts 2>/dev/null
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Envoyer au-dessus du dossier public
+        env:
+          CHEMIN: ${{ secrets.OVH_CHEMIN_DISTANT }}
+        run: |
+          CHEMIN="${CHEMIN%/}"
+          printf 'put .grimoire_stats.pass.php %s/../.grimoire_stats.pass.php\n' "$CHEMIN" > lot.txt
+          sftp -i ~/.ssh/id_deploiement -P "${{ secrets.OVH_PORT_SSH || 22 }}" -b lot.txt \
+            "${{ secrets.OVH_UTILISATEUR }}@${{ secrets.OVH_HOTE }}"
+          rm -f .grimoire_stats.pass.php lot.txt ~/.ssh/id_deploiement

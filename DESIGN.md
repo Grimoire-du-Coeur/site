@@ -119,6 +119,7 @@ Grille de jaquettes 2:3 sous un grand bandeau par série, sur `/jeux/` seulement
 
 ### Pages par console
 `/consoles/<console>/`, écrites par `tools/consoles.py` depuis `data.js` : liste à filets (jaquette, titre, plateformes, statut, prix du jour de la boutique de la console). Les liens « par console » de l'accueil et de `/jeux/` sont remplis par le même script.
+Sur `/jeux/`, le choix de la console n'est que la rangée de liens `cons-nav` (aucun filtre JavaScript) ; le menu « Trier » ne fait que trier. Le libellé court de la page rétro est « Consoles rétro ».
 
 ### Affiches (accueil)
 Nos traductions autres que Persona 2 : une rangée d'affiches en hauteur qu'on fait glisser, image recadrée en 4:5 dans `images/affiches/`.

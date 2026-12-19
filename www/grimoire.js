@@ -172,19 +172,10 @@
   });
 
   /* ---------- Catalogue ---------- */
-  let filter = "all", query = "", sortMode = "series", consoleF = "";
+  let filter = "all", query = "", sortMode = "series";
   const catalog = $("#universo-catalog");
   const feedback = $("#searchFeedback");
   const jump = $("#seriesList");
-  // supports d'une œuvre, sous un nom court et stable (« PC (Steam) » -> « PC », « Manga / MangaDex » -> « Manga »)
-  const plats = it => platformText(it.platform, it.stores).split(", ").map(p => {
-    const l = p.toLowerCase();
-    if (l.includes("manga") || l.includes("comic")) return "Manga";
-    if (l.includes("roman")) return "Roman";
-    if (l.includes("film") || l.includes("blu-ray")) return "Film";
-    if (l.includes("anim") || l.includes("oav") || l.includes("épisode")) return "Série animée";
-    return p.replace(/ \(Steam\)$/, "");
-  });
   const ST_ORDER = { green: 0, yellow: 1, orange: 2 };
   // « Nouveau » : œuvre ajoutée au catalogue il y a moins de 60 jours (champ « added » de data.js)
   const isNew = it => !!it.added && (Date.now() - Date.parse(it.added)) < 60 * 864e5;
@@ -238,26 +229,8 @@
     }
     return prev[b.length] <= max;
   }
-  // « Je joue sur… » : grandes familles de consoles
-  const PLAY_GROUPS = [
-    ["switch", "Switch", ["Switch", "Switch 2"]],
-    ["playstation", "PS4 et PS5", ["PS4", "PS5"]],
-    ["xbox", "Xbox", ["Xbox One", "Xbox Series"]],
-    ["pc", "PC", ["PC", "PC (Steam)"]],
-    ["vita", "PS Vita", ["PS Vita"]],
-    ["psp", "PSP et PPSSPP", ["PSP"]],
-    ["3ds", "3DS et DS", ["3DS", "DS"]],
-    ["retro", "Rétro", ["PlayStation", "PS2", "Super Nintendo", "Game Boy Color", "Virtual Boy", "Game Gear", "Famicom", "Super Famicom", "Wii", "PS1"]],
-    ["lire", "À lire ou à regarder", ["Manga", "Roman", "Film", "Série animée"]],
-  ];
-  const groupOf = key => PLAY_GROUPS.find(g => g[0] === key);
   function matches(it) {
     if (filter === "favorites" ? !isFav(slugOf(it)) : (filter !== "all" && it.status !== filter)) return false;
-    if (consoleF) {
-      const g = consoleF.startsWith("g:") && groupOf(consoleF.slice(2));
-      const ps = plats(it);
-      if (g ? !ps.some(p => g[2].includes(p)) : !ps.includes(consoleF)) return false;
-    }
     if (!query) return true;
     const core = fold([it.title, it.originalTitle, it.series, it.subcategory, it.platform, platformText(it.platform, it.stores), it.author, it.developer, it.publisher, it.traduction, it.localization, ...(it.versions || []).map(v => v.by)].join(" "));
     const coreWords = core.split(/[^a-z0-9]+/).filter(Boolean);
@@ -289,10 +262,10 @@
   });
   function renderCatalog() {
     const list = ITEMS.filter(matches);
-    const narrowed = !!query || filter !== "all" || !!consoleF;
+    const narrowed = !!query || filter !== "all";
     const dot = $("#optsPick .pick-dot");
-    if (dot) dot.hidden = sortMode === "series" && !consoleF;
-    $("#optsPick")?.classList.toggle("is-set", !(sortMode === "series" && !consoleF));
+    if (dot) dot.hidden = sortMode === "series";
+    $("#optsPick")?.classList.toggle("is-set", sortMode !== "series");
     catalog.classList.toggle("compact", narrowed);
     if (feedback) feedback.textContent = query ? (list.length ? `${list.length} résultat${list.length > 1 ? "s" : ""} pour « ${input.value.trim()} »` : "") : "";
     if (!list.length) {
@@ -419,24 +392,14 @@
     seriesPick.close();
     stickTo(document.getElementById(b.dataset.jump));
   });
-  // consoles et supports, du plus courant au plus rare
-  const consoleCounts = new Map();
-  ITEMS.forEach(it => new Set(plats(it)).forEach(p => consoleCounts.set(p, (consoleCounts.get(p) || 0) + 1)));
-  const consoleList = $("#consoleList");
-  consoleList.innerHTML = `<li><button type="button" data-console="" aria-pressed="true"><span>Tous les supports</span><span class="n">${ITEMS.length}</span></button></li>` +
-    [...consoleCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"))
-      .map(([c, n]) => `<li><button type="button" data-console="${esc(c)}" aria-pressed="false"><span>${esc(c)}</span><span class="n">${n}</span></button></li>`).join("");
-  function setOpts({ sort = sortMode, cons = consoleF } = {}) {
-    sortMode = sort; consoleF = cons;
+  function setSort(sort) {
+    sortMode = sort;
     $$("[data-sort]", optsPick.pop).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === sortMode)));
-    $$("[data-console]", consoleList).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.console === consoleF)));
     renderCatalog(); toCatalogTop();
   }
   optsPick.pop.addEventListener("click", e => {
-    const s = e.target.closest("[data-sort]"), c = e.target.closest("[data-console]");
-    if (s) setOpts({ sort: s.dataset.sort });
-    if (c) { setOpts({ cons: c.dataset.console }); optsPick.close(true); }
-    if (e.target.closest("[data-opts-reset]")) { setOpts({ sort: "series", cons: "" }); optsPick.close(true); }
+    const s = e.target.closest("[data-sort]");
+    if (s) setSort(s.dataset.sort);
   });
 
   // après un filtre ou une recherche, on revient au début du catalogue si on l'avait dépassé
@@ -630,7 +593,7 @@
     closeSheet();
     clearSearch(); filter = "all";
     $$("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
-    setOpts({ sort: "series", cons: "" });
+    setSort("series");
     stickTo(document.getElementById(h));
   }
   addEventListener("hashchange", () => { if (!skipHash) fromHash(); });

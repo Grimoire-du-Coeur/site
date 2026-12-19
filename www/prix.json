@@ -1,6 +1,6 @@
 {
- "date": "2026-12-18",
- "maj": "2026-12-18T22:18Z",
+ "date": "2026-12-19",
+ "maj": "2026-12-19T06:12Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -377,10 +377,11 @@
     "url": "https://store.steampowered.com/app/1868170/Etrian_Odyssey_II_HD/"
    },
    "switch": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Etrian-Odyssey-II-HD-2339844.html"
+    "prix": "11,99 €",
+    "initial": "39,99 €",
+    "remise": 70,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Etrian-Odyssey-II-HD-2339844.html",
+    "fin": "2026-12-31T22:59:59Z"
    }
   },
   "etrian-odyssey-3-hd-fr": {
@@ -391,10 +392,11 @@
     "url": "https://store.steampowered.com/app/1810820/Etrian_Odyssey_III_HD/"
    },
    "switch": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Etrian-Odyssey-III-HD-2339867.html"
+    "prix": "11,99 €",
+    "initial": "39,99 €",
+    "remise": 70,
+    "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Etrian-Odyssey-III-HD-2339867.html",
+    "fin": "2026-12-31T22:59:59Z"
    }
   }
  }

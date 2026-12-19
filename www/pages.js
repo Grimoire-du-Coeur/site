@@ -249,7 +249,8 @@
     };
     projs.addEventListener("pointerup", lacher);
     projs.addEventListener("pointercancel", lacher);
-    projs.addEventListener("lostpointercapture", lacher);
+    // pas de lostpointercapture : la capture passe de l'enfant touché à projs et ce
+    // événement remonterait ici, ce qui lâcherait le geste dès 6 px
     // un clic sur une affiche de côté la ramène au centre ; pas de clic juste après un glisser
     projs.addEventListener("click", e => {
       if (Date.now() - bloque < 350) { e.preventDefault(); e.stopPropagation(); return; }

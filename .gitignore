@@ -17,3 +17,6 @@ Thumbs.db
 # Caches Python
 __pycache__/
 *.pyc
+
+# Compteur de clics et hash du mot de passe des stats : hors du depot, sur le serveur
+.grimoire_*

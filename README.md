@@ -41,6 +41,8 @@ www/
 ├── grimoire.css  pages.css  styles ; les pages chargent site.min.css
 ├── grimoire.js  pages.js    scripts ; les pages chargent les .min.js
 ├── prix.json                prix relevés chaque jour (tools/prix.py) ; liens_externes.py vérifie ses liens de boutiques
+├── clic.php                 compteur de clics des cartes du carrousel (sans cookie, sans IP)
+├── stats/                   page des chiffres, protégée par un mot de passe
 ├── sitemap.xml  robots.txt  llms.txt
 └── .htaccess                HTTPS, redirections, cache, en-têtes de sécurité
 ```
@@ -75,7 +77,8 @@ python tools/verifier_liens.py      # liens internes, images, ancres
 python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
 node tools/tests_patcher/test_navigateur.mjs   # la vraie page du patcher dans Chrome headless, /patcher/ et /en/patcher/ (option --page fr|en) (en local, hors CI ; variable CHROME si Chrome est ailleurs)
-node tools/tests_carrousel/test_carrousel_tactile.mjs   # le carrousel « Nos autres traductions » de l'accueil au doigt (émulation tactile Android), à la souris, aux flèches et au clavier dans Chrome headless (en local, hors CI ; variable CHROME si Chrome est ailleurs)
+node tools/tests_carrousel/test_carrousel_tactile.mjs   # le carrousel « Nos autres traductions » de l'accueil au doigt (émulation tactile Android), à la souris, aux flèches et au clavier dans Chrome headless (en local, hors CI ; variable CHROME si Chrome est ailleurs) ; couvre aussi la mesure des clics : une balise (`sendBeacon`) par clic sur la carte du centre, aucune au glissé, sur une carte latérale, aux flèches ni au clavier, et rien de cassé si `sendBeacon` manque
+python tools/tests_clics/test_clics.py   # clic.php et stats/ : clés, attributs data-clic de l'accueil (toujours) ; partie PHP sautée avec un message clair si php est absent, `--exiger-php` la rend obligatoire (CI)
 python tools/tests_sorties/test_sorties.py   # version mise en avant, bandeau de l'accueil, ordre et contenu du changelog (hors ligne)
 python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
 python tools/tests_p1_sortie/test_p1_sortie.py   # page préparée de Persona 1 (hors ligne)
@@ -132,7 +135,7 @@ Après `--publier`, on lance les outils habituels (`python tools/finition.py`, `
 | Workflow | Quand | Ce qu'il fait |
 |---|---|---|
 | `verifications.yml` | chaque pull request | les vérifications ci-dessus, plus `node --check` sur les scripts |
-| `tests.yml` | chaque pull request et chaque arrivée sur `main` | tests du patcher (Python + vrai `patcher.js` sous Node), test de la page préparée de Persona 1 et garde d'accès de `sync_discord_icon.php` |
+| `tests.yml` | chaque pull request et chaque arrivée sur `main` | tests du patcher (Python + vrai `patcher.js` sous Node), test de la page préparée de Persona 1, garde d'accès de `sync_discord_icon.php` et, dans le job `clics-php`, syntaxe et tests PHP de `clic.php` et `stats/` |
 | `deploy.yml` | merge sur `main` | envoie `www/` sur l'hébergement OVH |
 | `prix.yml` | plusieurs fois par jour | relève les prix (Steam, PlayStation, Xbox, eShop) et la dernière version du patch Persona 2 |
 | `liens-externes.yml` | chaque lundi | ouvre une issue si des liens externes et des liens des boutiques de prix.json sont morts |
@@ -176,6 +179,23 @@ commande, passe alors au mode 2.
 - Un jeton de moins de 32 caractères est ignoré.
 - Pour le révoquer ou le renouveler, remplace le fichier.
 
+## Mesure des clics : `clic.php`, `stats/` et le mot de passe
+
+Le carrousel « Nos autres traductions » de l'accueil compte les clics sur ses cartes, sans cookie, sans adresse IP, sans identifiant. `www/clic.php` n'accepte qu'une requête POST portant une clé de la liste autorisée, et ajoute 1 au compteur du mois.
+
+- **Où sont les chiffres** : dans `.grimoire_clics.json`, dans le dossier au-dessus de la racine du site (jamais dans le dossier public). Le fichier est créé au premier clic. Forme : `{"mois": {"clé": nombre}}`, par exemple un objet par mois (`2026-12`) qui donne un nombre par clé.
+- **Les 16 clés** : les slugs `pq2`, `smt2`, `synchronicity` et `jack-bros`, chacun avec `jaquette`, `titre`, `bouton` et `fiche` (4 x 4).
+- **Ajouter une carte** : poser l'attribut `data-clic` sur ses liens dans `www/index.html`, puis ajouter ses clés à la liste autorisée de `clic.php`. `tools/tests_clics/test_clics.py` vérifie que les deux restent d'accord.
+- **Voir les chiffres** : `/stats/`, protégé par un mot de passe.
+- **Créer le mot de passe** : chene génère le hachage en une commande, puis envoie le fichier par SFTP dans le dossier au-dessus de la racine du site (à côté du dossier du site, pas dedans) :
+
+```bash
+php -r 'echo "<?php return ", var_export(password_hash("MON_MOT_DE_PASSE", PASSWORD_DEFAULT), true), ";\n";' > .grimoire_stats.pass.php
+```
+
+- **Conseils** : une longue phrase de passe ; le mot de passe et le hachage ne vont jamais dans le dépôt, une issue ni Discord ; pour changer le mot de passe, remplace le fichier ; sans le fichier, la page répond `403`.
+- **Les chiffres sont indicatifs** : sans IP, rien n'empêche un même visiteur de cliquer plusieurs fois.
+
 ## Règles de la maison
 
 - **Aucun jeu n'est fourni** : ni ISO, ni ROM, ni lien vers l'un ou l'autre. Les patchs
@@ -191,7 +211,8 @@ commande, passe alors au mode 2.
   celles du fichier qu'on modifie, pour que les diffs restent lisibles.
 - **Aucune clé dans le dépôt** : elles vivent dans les secrets GitHub (`GSC_CLE_JSON`,
   accès SSH du déploiement). Le jeton de `sync_discord_icon.php` ne vit que sur le serveur
-  ([voir plus haut](#icône-discord--sync_discord_iconphp-et-son-jeton)).
+  ([voir plus haut](#icône-discord--sync_discord_iconphp-et-son-jeton)). Le hachage du mot de passe de `stats/` (`.grimoire_stats.pass.php`) non plus
+  ([voir plus bas](#mesure-des-clics--clicphp-stats-et-le-mot-de-passe)).
 
 ## Droits
 

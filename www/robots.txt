@@ -1,22 +1,28 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+Disallow: /stats/
 
 # Moteurs de recherche IA & Modèles Génératifs (GEO - Generative Engine Optimization)
 User-agent: Google-Extended
 Allow: /
+Disallow: /stats/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /stats/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /stats/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /stats/
 
 User-agent: CCBot
 Allow: /
+Disallow: /stats/
 
 # Sitemap officiel pour Google Search Console
 Sitemap: https://personalegrimoireducoeur.fr/sitemap.xml

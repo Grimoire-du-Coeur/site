@@ -154,6 +154,9 @@ La liste est dans [`.deployignore`](.deployignore). En résumé :
 - **`p2is/FAQ.md`**, **`sync_discord_icon.py`** — sources qui doublonnent ce qui est publié.
 - **`.sync_discord_icon.token.php`** — le jeton de `sync_discord_icon.php`, créé à la main sur
   le serveur, jamais dans le dépôt. L'exclusion le préserve : `rsync --delete` et `lftp` n'y touchent pas.
+- **`.grimoire_*`** — le compteur de clics et le hash du mot de passe des stats, qui vivent
+  sur le serveur, hors du dossier public. Une copie égarée dans `www/` n'est ni envoyée ni
+  supprimée par `--delete`.
 - **`images/discord_icon.webp`** et son `.discord_icon_hash` — écrits *par* la tâche cron
   sur le serveur. La copie du dépôt est toujours plus vieille, on ne l'écrase pas.
 - **`p2is/patch/`** et **`p2is/original/`** — les captures de comparaison des textures HD,

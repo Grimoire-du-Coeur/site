@@ -17,7 +17,8 @@ Ce qui n'est PAS couvert par ce fichier (chaque élément garde sa licence) :
   Joshua MacDonald, licence Apache 2.0. Le texte de la licence est fourni dans
   `www/patcher/LICENSE-xdelta3.txt`.
 - Le code d'exécution Emscripten inclus dans ces fichiers : licences MIT et
-  University of Illinois/NCSA.
+  University of Illinois/NCSA. Le texte des deux licences est fourni dans
+  `www/patcher/LICENSE-emscripten.txt`.
 - La prise en charge LZMA compilée avec xdelta3 : liblzma (XZ Utils), dans le domaine public jusqu'à la version 5.4, sous licence 0BSD depuis la version 5.6.
 - Les polices Zen Old Mincho et Zen Kaku Gothic New (`www/fonts/`) :
   SIL Open Font License 1.1.

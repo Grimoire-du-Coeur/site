@@ -87,6 +87,24 @@ Le détail de l'audit SEO et ce qui reste à faire côté Search Console : [docs
 
 `finition.py` a besoin de `rcssmin` et `rjsmin` (`pip install rcssmin rjsmin`).
 
+## Fonds des fiches (`www/images/heroes/`)
+
+Chaque fond de fiche a deux fichiers, en WebP avec perte (yuv420p, qualité 75) :
+
+- `www/images/heroes/<slug>.webp` en 1920x620 ;
+- `www/images/heroes/m/<slug>-800.webp` en 800x258.
+
+`tools/accueil.py` et le carrousel de l'accueil reconnaissent un fond à l'existence de `www/images/heroes/<slug>.webp` : pour un nouveau slug, aucun changement de code, il suffit de créer les deux fichiers et de relancer les outils. En revanche, le `<img class="work-bg">` de la fiche, dans `www/jeux/<slug>/index.html`, s'écrit à la main (avec son propre `object-position`).
+
+Toute image SteamGridDB doit être créditée dans `www/mentions-legales.html`, section « Fonds d'écran des fiches (SteamGridDB) » : titre, auteur, lien vers la page du hero.
+
+Les deux commandes (ffmpeg avec libwebp), depuis la racine du dépôt :
+
+```bash
+ffmpeg -v error -y -i <source> -vf "scale=1920:620:flags=lanczos,format=yuv420p" -c:v libwebp -quality 75 -compression_level 6 -frames:v 1 www/images/heroes/<slug>.webp
+ffmpeg -v error -y -i <source> -vf "scale=800:258:flags=lanczos,format=yuv420p" -c:v libwebp -quality 75 -compression_level 6 -frames:v 1 www/images/heroes/m/<slug>-800.webp
+```
+
 ## Le jour de la sortie de Persona 1
 
 La page de Persona 1 est préparée dans `tools/p1_sortie_blocs.html`. Rien n'est publié tant qu'on ne lance pas `--publier`.

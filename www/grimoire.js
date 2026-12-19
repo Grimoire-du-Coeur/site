@@ -1,4 +1,4 @@
-/* Le Grimoire du Cœur : accueil et Universo Atlus FR.
+/* Le Grimoire du Cœur : accueil et catalogue (/jeux/).
    Lit megatenData (data.js). Garde les mêmes liens profonds (#slug, #p2is, #synchronicity…)
    et la même clé de favoris que l'ancienne version. */
 (() => {

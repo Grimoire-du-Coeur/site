@@ -9,7 +9,7 @@
   },
   "resources": [
     {
-      "name": "Universo Atlus FR",
+      "name": "Catalogue des jeux Atlus en français (données)",
       "description": "Toutes les œuvres de l'univers Atlus disponibles en français (jeux, mangas, romans, animés), officielles ou traduites par des fans, avec support, éditeur et statut.",
       "type": "dataset",
       "url": "https://personalegrimoireducoeur.fr/data.js"
@@ -39,7 +39,7 @@
       "url": "https://personalegrimoireducoeur.fr/faq.html"
     },
     {
-      "name": "Catalogue Universo Atlus FR",
+      "name": "Catalogue des jeux Atlus en français",
       "description": "Une page par œuvre Atlus disponible en français : support, type de traduction, boutiques ou patch.",
       "type": "webpage",
       "url": "https://personalegrimoireducoeur.fr/jeux/"

@@ -114,7 +114,8 @@ En-tête commun à toutes les pages, écrit par `tools/entete.py` (ne pas le mod
 ### Listes
 Listes à filets (une ligne fine entre chaque élément) plutôt que des cartes : versions, œuvres de `/jeux/`, chemins de fichiers.
 
-### Catalogue (Universo Atlus)
+### Catalogue (« Les jeux Atlus en français »)
+Le h1 est « Les jeux Atlus en français » ; le sous-titre « Universo Atlus FR » est en `.head-sub` (texte simple, gras, ni capitales, ni pastille, ni rouge) ; le fil d'Ariane dit « Jeux Atlus en français ».
 Grille de jaquettes 2:3 sous un grand bandeau par série, sur `/jeux/` seulement. L'accueil n'en montre qu'une entrée (recherche + liste des séries) : ses chiffres et statuts sont écrits par `tools/accueil.py`.
 
 ### Pages par console

@@ -537,6 +537,7 @@ a.entry:hover .t { text-decoration: underline; }
 
 /* ---------- Grands titres des pages sans illustration (catalogue, promos, consoles, anglais) ---------- */
 .section-head h1, .band h1 { font: 900 clamp(40px, 6.4vw, 92px)/.98 var(--display); color: var(--white); letter-spacing: -.02em; margin: 0 0 18px; max-width: 18ch; }
+.section-head .head-sub { margin: -4px 0 16px; max-width: none; font: 700 clamp(18px, 1.6vw, 22px)/1.3 var(--ui); color: var(--text); }
 
 /* ---------- Pages par console ---------- */
 .cons .lead { max-width: 60ch; font-size: clamp(17px, 1.5vw, 19px); color: var(--text); margin: 0 0 26px; }

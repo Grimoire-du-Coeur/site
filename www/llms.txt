@@ -19,7 +19,7 @@ Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur 
 
 ## Catalogue : les jeux Atlus en français
 
-- [Catalogue Universo Atlus FR](https://personalegrimoireducoeur.fr/jeux/): répond à « ce jeu Atlus existe-t-il en français ? ». Chaque œuvre a sa page : support, éditeur, type de traduction (officielle ou fan), où l'acheter ou comment patcher.
+- [Catalogue des jeux Atlus en français](https://personalegrimoireducoeur.fr/jeux/): répond à « ce jeu Atlus existe-t-il en français ? ». Chaque œuvre a sa page : support, éditeur, type de traduction (officielle ou fan), où l'acheter ou comment patcher.
 - [Jeux en français sur Switch](https://personalegrimoireducoeur.fr/consoles/switch/)
 - [Jeux en français sur PlayStation](https://personalegrimoireducoeur.fr/consoles/playstation/)
 - [Jeux en français sur PC](https://personalegrimoireducoeur.fr/consoles/pc/)

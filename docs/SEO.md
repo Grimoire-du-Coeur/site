@@ -49,7 +49,9 @@ Déjà conforme avant le chantier, et resté conforme :
 - Vraie page 404 renvoyant le code 404, en `noindex`.
 - `robots.txt` correct et déclarant le sitemap.
 - Page faq : données structurées FAQPage avec 75 questions, toutes visibles dans la page.
-- hreflang `fr`, `en` et `x-default` entre /p2is/ et `en/` (page anglaise du patch Persona 2: Innocent Sin).
+- hreflang `fr`, `en` et `x-default` par paires : /patcher/ avec /en/patcher/, x-default sur la page française ; /en/ avec /, x-default sur /.
+
+Note du 2026-12-19 (site#43, lot 11) : bloc « Questions » sous le patcher, vraie page /en/patcher/ et accueil anglais court /en/. Les paires hreflang ci-dessus relient ces pages entre elles ; entrée v16.19 au changelog.
 
 Vérifié par famille de pages :
 

@@ -1,7 +1,7 @@
 // Test de bout en bout de la vraie page www/patcher/index.html dans Chrome headless (aucune dépendance npm).
 //
 //   node tools/tests_patcher/test_navigateur.mjs [--filtre <regex>] [--fixtures <dossier>] [--travail <dossier>]
-//        [--racine <dossier www>] [--journal-worker] [--garder]
+//        [--racine <dossier www>] [--journal-worker] [--garder] [--page fr|en]
 //   Mode manuel ISO (jamais par défaut, jamais en CI) :
 //        --iso <jeu.iso> --xdelta <patch.xdelta> [--mauvais-jeu <autre.iso>] --travail <dossier>
 //
@@ -18,11 +18,45 @@ import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE_DEFAUT = path.resolve(ICI, "..", "..", "www");
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 const WIN = process.platform === "win32";
+
+// ---------- langues : page, regex des messages (français du manifeste -> anglais), titres ----------
+const MOTS_VIDES = /(?<![\p{L}\p{N}_])(le|la|les|des|votre|fichier)(?![\p{L}\p{N}_])/giu;
+const MARQUE = "Le Grimoire du Cœur";
+const RX_WORKER_MAUVAISE_SOURCE = "ne correspond pas [àa] ce patch";
+const LANGUES = {
+  fr: {
+    page: "/patcher/index.html",
+    rx: {},
+    noteTitre: /^Patch appliqu[ée], mais le jeu semble diff[ée]rent/,
+    noteTexte: /ne permet pas de v[ée]rifier/,
+    grosTitre: "Fichier volumineux",
+  },
+  en: {
+    page: "/en/patcher/index.html",
+    rx: {
+      "attend une autre version du jeu \\(CRC32": /expects a different version of the game \(expected CRC32/,
+      "attend une autre version du jeu \\(taille": /expects a different version of the game \(expected size/,
+      "corrompu ou incomplet": /damaged or incomplete/,
+      "n.est pas un patch g[ée]r[ée]": /is not a supported patch/,
+      "est une archive": /is an archive/,
+      "ISO compress[ée]e": /compressed ISO/,
+      "est vide \\(0 octet\\)": /is empty \(0 bytes\)/,
+      "est un patch, pas un jeu": /is a patch, not a game/,
+      "ressemble [àa] un jeu, pas [àa] un patch": /looks like a game, not a patch/,
+      "n.est pas un patch .+ valide": /is not a valid .+ patch/,
+      [RX_WORKER_MAUVAISE_SOURCE]: /does not match this patch/,
+    },
+    noteTitre: /^Patch applied, but the game looks different/,
+    noteTexte: /does not allow checking/,
+    grosTitre: "Large file",
+  },
+};
 
 // ---------- utilitaires ----------
 // fetch (undici) plante sur les connexions coupées au démarrage : http natif, JSON ou statut.
@@ -143,7 +177,8 @@ export async function demarrerSession(opt = {}) {
   fs.mkdirSync(dl, { recursive: true });
   const crees = [dl, profil];
   const pids = [];
-  const S = { racine, travail, dl, profil, crees, pids, travailFourni, exceptions: [], erreursConsole: [], journal: [], downloads: [] };
+  const S = { racine, travail, dl, profil, crees, pids, travailFourni, exceptions: [], erreursConsole: [], journal: [], downloads: [],
+    lang: "fr", L: LANGUES.fr, shaWorker: {}, shaSansExp: new Map(), pagePath: LANGUES.fr.page, fichiersVus: [], violationsReseau: [], violationsServeur: [] };
 
   const chromeExe = trouverChrome();
   if (!chromeExe) { const e = new Error("Chrome introuvable"); e.code = "CHROME"; throw e; }
@@ -168,9 +203,20 @@ export async function demarrerSession(opt = {}) {
 
   // serveur
   const portHttp = await portLibre();
-  const py = spawn(WIN ? "python" : "python3", ["-m", "http.server", String(portHttp), "--bind", "127.0.0.1"], { cwd: racine, stdio: "ignore" });
+  const py = spawn(WIN ? "python" : "python3", ["-m", "http.server", String(portHttp), "--bind", "127.0.0.1"], { cwd: racine, stdio: ["ignore", "ignore", "pipe"] });
   pids.push(py.pid);
   S.base = `http://127.0.0.1:${portHttp}`;
+  // journal d'accès de http.server (stderr) : toute ligne de requête autre que GET est une violation (couvre le worker).
+  let reste = "";
+  py.stderr.on("data", (c) => {
+    reste += c.toString("utf8");
+    const lignes = reste.split("\n");
+    reste = lignes.pop();
+    for (const l of lignes) {
+      const m = /^\S+ - - \[[^\]]*\] "(.*)" (\d+|-)/.exec(l);
+      if (m && !/^GET /.test(m[1])) S.violationsServeur.push(plat(l, 160));
+    }
+  });
   let pret = false;
   for (let i = 0; i < 80 && !pret; i++) {
     try { pret = (await requete(S.base + "/patcher/index.html")).ok; } catch { /* pas encore */ }
@@ -181,7 +227,7 @@ export async function demarrerSession(opt = {}) {
   // Chrome
   const portCdp = await portLibre();
   const ch = spawn(chromeExe, ["--headless=new", `--remote-debugging-port=${portCdp}`, `--user-data-dir=${profil}`,
-    "--no-first-run", "--disable-gpu", "about:blank"], { stdio: "ignore" });
+    "--no-first-run", "--disable-gpu", "--mute-audio", "about:blank"], { stdio: "ignore" });
   pids.push(ch.pid);
   let cibles, version;
   for (let i = 0; i < 150; i++) {
@@ -208,7 +254,11 @@ export async function demarrerSession(opt = {}) {
   let chargee = null;
   S.page.ecouter((m, p) => {
     if (m === "Page.loadEventFired" && chargee) chargee();
-    else if (m === "Runtime.exceptionThrown") {
+    else if (m === "Network.requestWillBeSent") {
+      const r = p.request;
+      const permis = r.url.startsWith(S.base + "/") || r.url.startsWith("blob:") || r.url.startsWith("data:") || r.url === "about:blank";
+      if (r.method !== "GET" || !permis) S.violationsReseau.push(`${r.method} ${plat(r.url, 120)}`);
+    } else if (m === "Runtime.exceptionThrown") {
       const d = p.exceptionDetails;
       S.exceptions.push(plat((d.exception?.description || d.text) + (d.url ? " @ " + d.url : ""), 300));
     } else if (m === "Runtime.consoleAPICalled") {
@@ -228,8 +278,9 @@ export async function demarrerSession(opt = {}) {
   S.ouvrir = async () => {
     S.downloads.length = 0;
     S.journal.length = 0;
+    S.fichiersVus.length = 0;
     const p = new Promise((r) => { chargee = r; });
-    await S.page.send("Page.navigate", { url: S.base + "/patcher/index.html" });
+    await S.page.send("Page.navigate", { url: S.base + S.pagePath });
     await Promise.race([p, dormir(15000)]);
     chargee = null;
     for (let i = 0; i < 50; i++) { if ((await S.etat()).pret) return; await dormir(100); }
@@ -247,8 +298,21 @@ export async function demarrerSession(opt = {}) {
     return r.result.value;
   };
   S.fichier = async (idInput, chemin) => {
+    S.fichiersVus.push(path.basename(chemin));
     const o = await S.page.send("Runtime.evaluate", { expression: `document.getElementById(${JSON.stringify(idInput)})` });
     await S.page.send("DOM.setFileInputFiles", { files: [path.resolve(chemin)], objectId: o.result.objectId });
+  };
+  // Mots français visibles dans <main> (page anglaise) : noms de fichiers et marque exacte retirés.
+  S.motsFrancais = async () => {
+    const textes = await S.eval(JS_TEXTES_MAIN);
+    const noms = [...S.fichiersVus].sort((x, y) => y.length - x.length);
+    const trouves = [];
+    for (let t of textes) {
+      t = t.split(MARQUE).join(" ");
+      for (const n of noms) t = t.split(n).join(" ");
+      for (const m of t.matchAll(MOTS_VIDES)) trouves.push(`« ${m[0].toLowerCase()} » dans « ${plat(t, 90)} »`);
+    }
+    return [...new Set(trouves)];
   };
   S.attendreBouton = async (ms) => {
     const t0 = Date.now();
@@ -259,18 +323,19 @@ export async function demarrerSession(opt = {}) {
   // Applique un patch (jeu + patch) et attend l'état final ou le délai dur.
   S.appliquer = async (rom, patch, { delai = 30000, repliBlob = false } = {}) => {
     const t0 = Date.now();
-    const R = { duree: 0, delaiDepasse: false, titresVus: [], etat: null, downloads: [], repli: null, pret: true };
+    const R = { duree: 0, delaiDepasse: false, titresVus: [], etat: null, downloads: [], repli: null, pret: true, mots: [] };
     await S.ouvrir();
     await S.fichier("inputRom", rom);
     await S.fichier("inputPatch", patch);
     R.pret = await S.attendreBouton(15000);
+    if (S.lang === "en") R.mots.push(...(await S.motsFrancais()).map((x) => "[fichiers choisis] " + x));
     if (!R.pret) { R.etat = await S.etat(); R.duree = Date.now() - t0; return R; }
     await S.eval(`document.getElementById('btnApplyPatch').click()`);
     let dernier = null, stable = 0;
     while (Date.now() - t0 < delai) {
       const e = await S.etat();
       if (e.alerte && !R.titresVus.includes(e.titre)) R.titresVus.push(e.titre);
-      const final = e.alerte && !e.spinner && e.titre !== "Fichier volumineux";
+      const final = e.alerte && !e.spinner && e.titre !== S.L.grosTitre;
       stable = final && dernier && dernier.texte === e.texte && dernier.titre === e.titre ? stable + 1 : 0;
       dernier = e;
       if (stable >= 2) break;
@@ -281,6 +346,7 @@ export async function demarrerSession(opt = {}) {
     R.delaiDepasse = !fini;
     if (fini) {
       await dormir(700);
+      if (S.lang === "en") R.mots.push(...(await S.motsFrancais()).map((x) => "[état final] " + x));
       const succes = /alert-success/.test(R.etat.classes);
       if (succes && repliBlob && !S.downloads.length) {
         for (let i = 0; i < 120 && !S.downloads.length; i++) await dormir(250);
@@ -307,6 +373,79 @@ export async function demarrerSession(opt = {}) {
 // ---------- cas de test ----------
 const BRUT = /Error|undefined|NaN|\[object|exception|failed|cannot|code \?|[•·]|source file|checksum|decoder|too short|invalid input/i;
 
+const JS_TEXTES_MAIN = `(()=>{const m=document.querySelector('main');if(!m)return [];const out=[];
+const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT);
+for(let n;(n=w.nextNode());){const t=n.nodeValue.replace(/\\s+/g,' ').trim();if(!t)continue;const e=n.parentElement;
+if(!e||e.closest('script,style,noscript,template'))continue;if(!e.getClientRects().length)continue;
+const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;out.push(t)}
+return out})()`;
+
+// Regex attendue dans la langue de la page courante (le manifeste porte la regex française).
+function rxLangue(S, extra, echecs) {
+  if (S.lang === "fr") return new RegExp(extra);
+  const en = S.L.rx[extra];
+  if (!en) echecs.push("regex française sans équivalent anglais : " + extra);
+  return en || null;
+}
+
+// ---------- cas « worker » : VCDIFF encodé à la main, bâti dans le dossier de travail ----------
+function adler32(b) {
+  let a = 1, s = 0;
+  for (const x of b) { a = (a + x) % 65521; s = (s + a) % 65521; }
+  return ((s << 16) | a) >>> 0;
+}
+
+function construireCasWorker(dossier) {
+  fs.mkdirSync(dossier, { recursive: true });
+  const src = Buffer.alloc(4096);
+  for (let i = 0; i < src.length; i++) src[i] = (i * 31 + 7) & 255;
+  const cible = Buffer.concat([src.subarray(0, 16), Buffer.from("ABCD")]);
+  const ad = Buffer.alloc(4);
+  ad.writeUInt32BE(adler32(cible));
+  const patch = Buffer.concat([
+    Buffer.from([0xD6, 0xC3, 0xC4, 0x00, 0x00, 0x05, 0xA0, 0x00, 0x00, 0x10, 0x14, 0x00, 0x04, 0x02, 0x01]),
+    ad, Buffer.from([0x41, 0x42, 0x43, 0x44, 0x20, 0x05, 0x00])]);
+  const mauvaise = Buffer.from(src);
+  for (let i = 0; i < 16; i++) mauvaise[i] ^= 0xff;
+  fs.writeFileSync(path.join(dossier, "xdelta_ok.src"), src);
+  fs.writeFileSync(path.join(dossier, "xdelta_ok.patch"), patch);
+  fs.writeFileSync(path.join(dossier, "xdelta_ok.exp"), cible);
+  fs.writeFileSync(path.join(dossier, "xdelta_mauvaise_source.src"), mauvaise);
+  fs.writeFileSync(path.join(dossier, "xdelta_mauvaise_source.patch"), patch);
+  return [
+    { genre: "ok", nom: "xdelta_ok", fmt: "xdelta", extra: "", dossier },
+    { genre: "err", nom: "xdelta_mauvaise_source", fmt: "xdelta", extra: RX_WORKER_MAUVAISE_SOURCE, dossier },
+  ];
+}
+
+// Parité des tables de messages fr/en (patcher.js chargé dans Node) et message anglais via le moteur.
+function verifierParite(S, dossier) {
+  const echecs = [];
+  const api = createRequire(import.meta.url)(path.join(S.racine, "patcher", "patcher.js"));
+  const { fr, en } = api.messages;
+  const kf = Object.keys(fr).sort(), ke = Object.keys(en).sort();
+  const manque = kf.filter((k) => !(k in en)), trop = ke.filter((k) => !(k in fr));
+  if (manque.length) echecs.push("clés absentes de en : " + manque.join(", "));
+  if (trop.length) echecs.push("clés absentes de fr : " + trop.join(", "));
+  for (const k of kf) {
+    if (!(k in en)) continue;
+    if (typeof fr[k] !== typeof en[k]) echecs.push(`type différent pour ${k}`);
+    else if (typeof fr[k] === "function" && fr[k].length !== en[k].length) echecs.push(`arité différente pour ${k} (${fr[k].length} / ${en[k].length})`);
+  }
+  const src = path.join(dossier, "bps_mauvaise_source.src"), pat = path.join(dossier, "bps_mauvaise_source.patch");
+  if (!fs.existsSync(src) || !fs.existsSync(pat)) echecs.push("fixture bps_mauvaise_source absente");
+  else {
+    const essai = () => { try { api.applyBps(new Uint8Array(fs.readFileSync(src)), new Uint8Array(fs.readFileSync(pat))); return "(aucune erreur)"; } catch (e) { return e.message; } };
+    api.setLang("en");
+    const m = essai();
+    api.setLang("fr");
+    if (!/expects a different version/.test(m)) echecs.push("srcMismatch anglais : " + plat(m, 120));
+    const f = essai();
+    if (!/attend une autre version/.test(f)) echecs.push("srcMismatch français après setLang(fr) : " + plat(f, 120));
+  }
+  return { echecs, detail: `${kf.length} clés fr, ${ke.length} clés en` };
+}
+
 function lire(dossier) {
   // Python écrit le manifeste dans l'encodage local (cp1252 sous Windows) : UTF-8 strict, sinon cp1252.
   const brut = fs.readFileSync(path.join(dossier, "manifest.txt"));
@@ -330,11 +469,12 @@ function verifierErr(R, rx, echecs) {
 }
 
 async function jouerCas(S, c, dossier, delai) {
+  dossier = c.dossier || dossier;
   const f = (ext) => path.join(dossier, c.nom + ext);
   const echecs = [];
   let R, detail = "";
   if (c.genre === "slot") {
-    const rx = new RegExp(c.extra);
+    const rx = rxLangue(S, c.extra, echecs);
     await S.ouvrir();
     if (c.fmt === "patch-apply") {
       await S.fichier("inputRom", f(".jeu"));
@@ -355,9 +495,9 @@ async function jouerCas(S, c, dossier, delai) {
       e = await S.etat();
       detail = libelle(e);
       if (!e.alerte) echecs.push("aucune alerte à la sélection");
-      else if (!rx.test(e.titre + " : " + e.texte)) echecs.push("texte ne correspond pas à " + rx);
+      else if (rx && !rx.test(e.titre + " : " + e.texte)) echecs.push("texte ne correspond pas à " + rx);
       if (e.bouton !== "desactive") echecs.push("bouton d'application activé (fichier conservé)");
-      R = { etat: e, downloads: [] };
+      R = { etat: e, downloads: [], mots: S.lang === "en" ? (await S.motsFrancais()).map((x) => "[refus] " + x) : [] };
     }
   } else {
     R = await S.appliquer(f(".src"), f(".patch"), { delai });
@@ -365,26 +505,30 @@ async function jouerCas(S, c, dossier, delai) {
     detail = libelle(e);
     if (!R.pret) echecs.push("bouton d'application jamais activé : " + detail);
     else if (R.delaiDepasse) echecs.push("silencieux : aucun état final après " + delai / 1000 + " s");
-    else if (c.genre === "err") verifierErr(R, new RegExp(c.extra), echecs);
+    else if (c.genre === "err") verifierErr(R, rxLangue(S, c.extra, echecs), echecs);
     else {
       const exp = fs.existsSync(f(".exp")) ? (await hacher(f(".exp"))).sha : null;
       if (R.downloads.length !== 1) echecs.push(R.downloads.length + " téléchargement(s), 1 attendu");
       const d = R.downloads[0];
       if (d && d.etat !== "completed") echecs.push("téléchargement " + d.etat);
       if (exp && d && d.sha !== exp) echecs.push("sha256 différent de .exp");
+      // Sans .exp (cas « note » dont la sortie n'est pas figée) : repli sur l'identité fr/en, vérifiée en fin de run.
+      if (!exp && d && d.sha) S.shaSansExp.set(c.nom + "|" + S.lang, d.sha);
+      if (c.nom === "xdelta_ok" && d && d.sha) S.shaWorker[S.lang] = d.sha;
       if (c.genre === "ok") {
         if (!/alert-success/.test(e.classes || "")) echecs.push("classe alert-success absente");
         if (d && exp && d.sha === exp) detail = d.sha;
       } else if (c.extra === "bloc") {
-        if (!/^Patch appliqu[ée], mais le jeu semble diff[ée]rent/.test(e.titre || "")) echecs.push("titre « Patch appliqué, mais le jeu semble différent » absent");
+        if (!S.L.noteTitre.test(e.titre || "")) echecs.push("titre « Patch appliqué, mais le jeu semble différent » absent");
         if (/alert-success/.test(e.classes || "")) echecs.push("classe alert-success présente");
       } else {
-        if (!/ne permet pas de v[ée]rifier/.test(e.texte || "")) echecs.push("note de limite du format absente");
+        if (!S.L.noteTexte.test(e.texte || "")) echecs.push("note de limite du format absente");
         if (d && exp && d.sha === exp) detail = d.sha + " " + detail;
       }
     }
     if (R.downloads[0]?.sha && c.genre !== "ok") detail = detail + " | " + R.downloads[0].sha;
   }
+  if (R && R.mots && R.mots.length) echecs.push("mot(s) français sur la page anglaise : " + R.mots.join(" || "));
   const e = R && R.etat;
   if (e && e.alerte && BRUT.test(e.titre + " " + e.texte)) echecs.push("texte brut/technique visible (" + (BRUT.exec(e.titre + " " + e.texte) || [""])[0] + ")");
   return { echecs, detail, R };
@@ -470,6 +614,7 @@ function lireArgs(argv) {
 async function principal() {
   const a = lireArgs(process.argv.slice(2));
   if (a.iso && (!a.xdelta || !a.travail)) { console.log("--iso demande --xdelta et --travail."); return 2; }
+  if (a.page && !LANGUES[a.page]) { console.log("--page demande fr ou en."); return 2; }
   let S;
   try {
     S = await demarrerSession({ racine: a.racine, travail: a.travail, garder: a.garder, journalWorker: a["journal-worker"] });
@@ -490,18 +635,61 @@ async function principal() {
     const filtre = a.filtre ? new RegExp(a.filtre) : null;
     const cas = lire(dossier).filter((c) => !filtre || filtre.test(c.nom));
     if (!a.iso && !cas.length) { console.log("Aucun cas ne correspond au filtre."); return 2; }
+    const dossierWorker = path.join(S.travail, "cas_worker");
+    S.crees.push(dossierWorker);
+    const casWorker = construireCasWorker(dossierWorker).filter((c) => !filtre || filtre.test(c.nom));
+    const pages = a.page ? [a.page] : ["fr", "en"];
     let n = 0;
-    for (const c of cas) {
-      let res;
-      try { res = await jouerCas(S, c, dossier, 30000); } catch (e) { res = { echecs: ["erreur du banc : " + plat(e.message, 200)], detail: "" }; }
-      const ex = S.exceptions.splice(0);
-      if (ex.length) res.echecs.push("exception(s) non capturée(s) : " + ex.join(" || "));
-      const ok = !res.echecs.length;
-      if (!ok) echecs++;
-      n++;
-      console.log(ligne(ok, c.nom, res.detail, res.echecs) + (a["journal-worker"] ? journalTexte(S) : ""));
+    const purger = () => ({ reseau: S.violationsReseau.splice(0), serveur: S.violationsServeur.splice(0) });
+    for (const lg of pages) {
+      S.lang = lg; S.L = LANGUES[lg]; S.pagePath = S.L.page;
+      for (const c of [...cas, ...casWorker]) {
+        let res;
+        try { res = await jouerCas(S, c, dossier, 30000); } catch (e) { res = { echecs: ["erreur du banc : " + plat(e.message, 200)], detail: "" }; }
+        const ex = S.exceptions.splice(0);
+        if (ex.length) res.echecs.push("exception(s) non capturée(s) : " + ex.join(" || "));
+        await dormir(150);
+        const v = purger();
+        if (v.reseau.length) res.echecs.push("requête réseau interdite (page) : " + v.reseau.join(" || "));
+        if (v.serveur.length) res.echecs.push("requête non GET au serveur : " + v.serveur.join(" || "));
+        const ok = !res.echecs.length;
+        if (!ok) echecs++;
+        n++;
+        console.log(`[${lg}] ` + ligne(ok, c.nom, res.detail, res.echecs) + (a["journal-worker"] ? journalTexte(S) : ""));
+      }
     }
-    if (a.iso) echecs += await modeIso(S, a, console.log);
+    if (!filtre || filtre.test("parite_tables")) {
+      const p = verifierParite(S, dossier);
+      n++;
+      if (p.echecs.length) echecs++;
+      console.log(ligne(!p.echecs.length, "parite_tables", p.detail, p.echecs));
+    }
+    if (pages.length === 2) {
+      const ec = [];
+      let nb = 0;
+      for (const [cle, sha] of S.shaSansExp) {
+        const [nom, lg] = cle.split("|");
+        if (lg !== "en") continue;
+        nb++;
+        if (S.shaSansExp.get(nom + "|fr") !== sha) ec.push(nom + " : sha256 différent entre fr et en");
+      }
+      for (const cc of cas) if ((cc.genre === "ok" || cc.genre === "note") && !fs.existsSync(path.join(dossier, cc.nom + ".exp")) && !S.shaSansExp.has(cc.nom + "|en")) ec.push(cc.nom + " : aucun sha256 en");
+      n++;
+      if (ec.length) echecs++;
+      console.log(ligne(!ec.length, "sans_exp_fr_en_identiques", nb + " cas sans .exp comparés fr/en", ec));
+    }
+    if (pages.length === 2 && casWorker.some((c) => c.nom === "xdelta_ok")) {
+      const ec = [];
+      if (!S.shaWorker.fr || !S.shaWorker.en) ec.push("sha256 manquant (fr " + S.shaWorker.fr + ", en " + S.shaWorker.en + ")");
+      else if (S.shaWorker.fr !== S.shaWorker.en) ec.push("sha256 différent entre fr et en");
+      n++;
+      if (ec.length) echecs++;
+      console.log(ligne(!ec.length, "xdelta_ok_fr_en_identique", S.shaWorker.en || "", ec));
+    }
+    if (a.iso) {
+      S.lang = "fr"; S.L = LANGUES.fr; S.pagePath = LANGUES.fr.page;
+      echecs += await modeIso(S, a, console.log);
+    }
     const ce = [...new Set(S.erreursConsole)];
     if (ce.length) console.log(`Erreurs console (${ce.length} distinctes, informatif) : ` + ce.slice(0, 5).map((x) => plat(x, 140)).join(" || "));
     console.log(`\nRésultat : ${echecs} échec(s) sur ${n}${a.iso ? " cas synthétiques + ISO" : " cas"}.`);

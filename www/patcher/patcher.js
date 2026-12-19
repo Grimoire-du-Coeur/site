@@ -5,6 +5,181 @@
  * .ips, .bps, .ups, .ppf, .aps : moteurs natifs ci-dessous (fonctions pures, testables).
  */
 
+// ---------- Langue et messages (FR/EN selon <html lang>) ----------
+// Hors DOMContentLoaded : document.currentScript est nul une fois la page chargée.
+let LANG = (typeof document !== "undefined" && /^en\b/i.test(document.documentElement.lang || "")) ? "en" : "fr";
+const SCRIPT_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src) || "";
+
+const I18N = {
+    fr: {
+        srcMismatch: (e, f) => "Ce patch attend une autre version du jeu (CRC32 attendu " + e + ", trouvé " + f + "). Repartez d'une copie propre de la bonne version.",
+        pasUnPatch: (f) => "Ce fichier n'est pas un patch " + f + " valide. Vérifiez que vous avez choisi le bon fichier, ou téléchargez-le à nouveau.",
+        tailleMismatch: (e, f) => "Ce patch attend une autre version du jeu (taille attendue " + e + " octets, trouvée " + f + " octets). Repartez d'une copie propre de la bonne version.",
+        badPatch: (f) => "Le fichier de patch " + f + " est corrompu ou incomplet. Téléchargez-le à nouveau.",
+        outCrc: "Le résultat ne correspond pas à ce que le patch annonce (CRC32 de sortie incorrect). Repartez d'une copie propre du jeu.",
+        ppfBlock: "Le contrôle de bloc du patch PPF ne correspond pas à votre image : ce n'est sans doute pas la bonne version du jeu.",
+        apsMethod: "Ce fichier APS utilise une méthode d'encodage inconnue.",
+        unknownFormat: (f) => "Format de patch non géré : " + f,
+        memMobile: (gb) => "Ce fichier fait " + gb + " Go : sur téléphone, le navigateur risque de manquer de mémoire. Préférez un ordinateur.",
+        memDesktop: (gb) => "Ce fichier fait " + gb + " Go : le navigateur risque de manquer de mémoire. Fermez les autres onglets avant de continuer.",
+        unitGB: " Go",
+        unitMB: " Mo",
+        unitKB: " Ko",
+        unitBytes: " octets",
+        rateUnit: "Mo/s",
+        dlStarted: "Le téléchargement a démarré : le fichier est dans vos téléchargements.",
+        dlAgain: "Télécharger à nouveau",
+        p2Suite: (href) => "Pour jouer, ouvrez cette ISO dans PPSSPP (<em>Charger…</em>) ou copiez-la sur votre PSP ou PS Vita. Sur PPSSPP, vous pouvez ajouter <a href=\"" + href + "\">le pack de textures HD</a>.",
+        titleApplied: "Patch appliqué",
+        titleAppliedDiff: "Patch appliqué, mais le jeu semble différent",
+        txtIllisible: "Le navigateur n'arrive plus à lire un des deux fichiers (déplacé, renommé ou supprimé ?). Choisissez-les à nouveau, puis réessayez.",
+        txtMoteur: "Rechargez la page, puis réessayez. Si la page est ouverte depuis un fichier de votre ordinateur, ouvrez-la plutôt sur le site.",
+        txtMemoire: "Le navigateur n'a pas pu charger le fichier en mémoire. Fermez les autres onglets, ou appliquez le patch depuis un ordinateur.",
+        txtEspace: "Il n'y a pas assez de place pour écrire le jeu patché. Libérez de l'espace, puis réessayez.",
+        retry: "RÉESSAYER",
+        btnApply: "APPLIQUER LE PATCH & TÉLÉCHARGER",
+        btnNone: "SÉLECTIONNEZ UNE ROM ET UN PATCH",
+        btnNoRom: "GLISSEZ LA ROM OU L'ISO ORIGINALE",
+        btnNoPatch: "GLISSEZ LE FICHIER DE PATCH (.xdelta, .ips, .bps, .ups, .ppf, .aps)",
+        emptyTitle: "Fichier vide",
+        emptyMsg: (nom) => "Le fichier " + nom + " est vide (0 octet). Téléchargez-le à nouveau, puis choisissez-le ici.",
+        unreadableTitle: "Fichier illisible",
+        notGameTitle: "Ce n'est pas un jeu",
+        patchNotGame: (nom) => "Le fichier " + nom + " est un patch, pas un jeu. Mettez-le dans la case « 2. Le patch », et votre jeu ici.",
+        archiveTitle: "Archive à extraire",
+        archiveRom: (nom) => "Le fichier " + nom + " est une archive. Extrayez-la, puis choisissez ici le jeu qu'elle contient.",
+        archivePatch: (nom) => "Le fichier " + nom + " est une archive. Extrayez-la, puis choisissez ici le fichier de patch qu'elle contient.",
+        csoTitle: "ISO compressée",
+        csoMsg: (nom) => "Le fichier " + nom + " est une ISO compressée (.cso). Convertissez-la en .iso, puis choisissez l'ISO ici.",
+        romSelected: "Fichier ROM sélectionné",
+        idInfo: (id, region) => ", ID : " + id + " (" + region + ")",
+        unknownRegion: "Région inconnue",
+        wrongVersionTitle: "Ce n'est pas la bonne version du jeu",
+        wrongVersion: (region, idPart) => "Votre jeu est la version " + region + idPart + ". Le patch français de Persona 2: Innocent Sin ne marche que sur la version Europe (ULES-01557). Choisissez l'ISO européenne.",
+        notPatchTitle: "Ce n'est pas un patch",
+        gameNotPatch: (nom) => "Le fichier " + nom + " ressemble à un jeu, pas à un patch. Mettez-le dans la case « 1. Votre jeu », et le fichier de patch ici.",
+        unknownFmtTitle: "Format de patch non reconnu",
+        unknownFmt: (nom) => "Le fichier " + nom + " n'est pas un patch géré. Formats acceptés : <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>.\nSi vous avez téléchargé une archive (.zip, .7z, .rar), extrayez-la d'abord.",
+        patchReady: (f) => "Patch " + f + " prêt",
+        applying: "Application en cours...",
+        patched: "patché",
+        largeTitle: "Fichier volumineux",
+        continueAnyway: "\n\nContinuer quand même ?",
+        readRom: "Lecture du jeu en mémoire...",
+        readPatch: (f) => "Lecture du patch " + f + "...",
+        applyBin: "Application des modifications binaires...",
+        prepare: "Préparation du fichier patché...",
+        done: "Opération terminée",
+        noVerify: (f) => "Le format " + f + " ne permet pas de vérifier que c'est le bon jeu. Si le jeu ne démarre pas, repartez d'une copie propre de la bonne version.",
+        patchImpossible: (f) => "Patch " + f + " impossible",
+        memSaturee: "Mémoire saturée",
+        unexpected: "Une erreur inattendue a empêché d'appliquer le patch. Rechargez la page, puis réessayez.",
+        initEngine: "Initialisation du moteur xdelta3...",
+        engineNoStart: "Le moteur xdelta n'a pas démarré",
+        merging: (rate) => "Fusion xdelta3 en cours (" + rate + " Mo/s)...",
+        xdeltaMismatch: "Ce jeu ne correspond pas à ce patch : le patch attend une autre version, ou votre copie a été modifiée. Repartez d'une copie propre de la bonne version. Si c'est déjà le cas, téléchargez le patch à nouveau.",
+        p2Ules: "\nLe patch français de Persona 2: Innocent Sin attend l'ISO européenne ULES-01557.",
+        codeXdelta: (c) => "\n(code xdelta " + c + ")",
+        noSpaceTitle: "Espace disque insuffisant",
+        finalizing: "Finalisation du fichier patché...",
+        assembling: "Assemblage final du fichier...",
+        notFoundTitle: "Jeu patché introuvable",
+        notFoundMsg: "Le jeu patché n'a pas pu être récupéré. Vérifiez l'espace libre sur votre appareil, puis réessayez.",
+        blobMem: "Votre navigateur n'a pas pu assembler le fichier final en mémoire (limite de RAM atteinte sur cet appareil).\nPour les images ISO volumineuses sur mobile, appliquez le patch depuis un ordinateur ou fermez les autres applications."
+    },
+    en: {
+        srcMismatch: (e, f) => "This patch expects a different version of the game (expected CRC32 " + e + ", found " + f + "). Start again from a clean copy of the right version.",
+        pasUnPatch: (f) => "This file is not a valid " + f + " patch. Check that you picked the right file, or download it again.",
+        tailleMismatch: (e, f) => "This patch expects a different version of the game (expected size " + e + " bytes, found " + f + " bytes). Start again from a clean copy of the right version.",
+        badPatch: (f) => "The " + f + " patch file is damaged or incomplete. Download it again.",
+        outCrc: "The result does not match what the patch announces (wrong output CRC32). Start again from a clean copy of the game.",
+        ppfBlock: "The PPF patch block check does not match your image: this is probably not the right version of the game.",
+        apsMethod: "This APS file uses an unknown encoding method.",
+        unknownFormat: (f) => "Unrecognised patch format: " + f,
+        memMobile: (gb) => "This file is " + gb + " GB: on a phone, the browser may run out of memory. Use a computer instead.",
+        memDesktop: (gb) => "This file is " + gb + " GB: the browser may run out of memory. Close your other tabs before continuing.",
+        unitGB: " GB",
+        unitMB: " MB",
+        unitKB: " KB",
+        unitBytes: " bytes",
+        rateUnit: "MB/s",
+        dlStarted: "The download has started: the file is in your downloads.",
+        dlAgain: "Download again",
+        p2Suite: (href) => "To play, open this ISO in PPSSPP (<em>Load…</em>) or copy it to your PSP or PS Vita. On PPSSPP, you can add <a href=\"" + href + "\">the HD texture pack</a>.",
+        titleApplied: "Patch applied",
+        titleAppliedDiff: "Patch applied, but the game looks different",
+        txtIllisible: "The browser can no longer read one of the two files (moved, renamed or deleted?). Choose them again, then try again.",
+        txtMoteur: "Reload the page, then try again. If the page is opened from a file on your computer, open it on the website instead.",
+        txtMemoire: "The browser could not load the file into memory. Close your other tabs, or apply the patch from a computer.",
+        txtEspace: "There is not enough room to write the patched game. Free up some space, then try again.",
+        retry: "TRY AGAIN",
+        btnApply: "APPLY THE PATCH & DOWNLOAD",
+        btnNone: "SELECT A ROM AND A PATCH",
+        btnNoRom: "DROP THE ORIGINAL ROM OR ISO",
+        btnNoPatch: "DROP THE PATCH FILE (.xdelta, .ips, .bps, .ups, .ppf, .aps)",
+        emptyTitle: "Empty file",
+        emptyMsg: (nom) => "The file " + nom + " is empty (0 bytes). Download it again, then choose it here.",
+        unreadableTitle: "Unreadable file",
+        notGameTitle: "This is not a game",
+        patchNotGame: (nom) => "The file " + nom + " is a patch, not a game. Put it in the \u201c2. The patch\u201d box, and your game here.",
+        archiveTitle: "Archive to extract",
+        archiveRom: (nom) => "The file " + nom + " is an archive. Extract it first, then choose the game it contains here.",
+        archivePatch: (nom) => "The file " + nom + " is an archive. Extract it first, then choose the patch file it contains here.",
+        csoTitle: "Compressed ISO",
+        csoMsg: (nom) => "The file " + nom + " is a compressed ISO (.cso). Convert it to .iso, then choose the ISO here.",
+        romSelected: "ROM file selected",
+        idInfo: (id, region) => ", ID: " + id + " (" + region + ")",
+        unknownRegion: "Unknown region",
+        wrongVersionTitle: "This is not the right version of the game",
+        wrongVersion: (region, idPart) => "Your game is the " + region + idPart + " version. The French patch for Persona 2: Innocent Sin only works on the Europe version (ULES-01557). Choose the European ISO.",
+        notPatchTitle: "This is not a patch",
+        gameNotPatch: (nom) => "The file " + nom + " looks like a game, not a patch. Put it in the \u201c1. Your game\u201d box, and the patch file here.",
+        unknownFmtTitle: "Unrecognised patch format",
+        unknownFmt: (nom) => "The file " + nom + " is not a supported patch. Accepted formats: <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>.\nIf you downloaded an archive (.zip, .7z, .rar), extract it first.",
+        patchReady: (f) => f + " patch ready",
+        applying: "Applying...",
+        patched: "patched",
+        largeTitle: "Large file",
+        continueAnyway: "\n\nContinue anyway?",
+        readRom: "Reading the game into memory...",
+        readPatch: (f) => "Reading the " + f + " patch...",
+        applyBin: "Applying the binary changes...",
+        prepare: "Preparing the patched file...",
+        done: "Done",
+        noVerify: (f) => "The " + f + " format does not allow checking that this is the right game. If the game does not start, start again from a clean copy of the right version.",
+        patchImpossible: (f) => "Could not apply the " + f + " patch",
+        memSaturee: "Out of memory",
+        unexpected: "An unexpected problem stopped the patch from being applied. Reload the page, then try again.",
+        initEngine: "Starting the xdelta3 engine...",
+        engineNoStart: "The xdelta engine did not start",
+        merging: (rate) => "xdelta3 merge in progress (" + rate + " MB/s)...",
+        xdeltaMismatch: "This game does not match this patch: the patch expects another version, or your copy has been modified. Start again from a clean copy of the right version. If it already is one, download the patch again.",
+        p2Ules: "\nThe French patch for Persona 2: Innocent Sin expects the European ISO ULES-01557.",
+        codeXdelta: (c) => "\n(xdelta code " + c + ")",
+        noSpaceTitle: "Not enough disk space",
+        finalizing: "Finishing the patched file...",
+        assembling: "Assembling the final file...",
+        notFoundTitle: "Patched game not found",
+        notFoundMsg: "The patched game could not be retrieved. Check the free space on your device, then try again.",
+        blobMem: "Your browser could not assemble the final file in memory (RAM limit reached on this device).\nFor large ISO images on mobile, apply the patch from a computer or close your other apps."
+    }
+};
+
+function t(key, ...args) {
+    const v = (I18N[LANG] && I18N[LANG][key] !== undefined) ? I18N[LANG][key] : I18N.fr[key];
+    return typeof v === "function" ? v(...args) : v;
+}
+
+function setLang(l) {
+    LANG = l === "en" ? "en" : "fr";
+}
+
+// Régions : valeurs internes françaises (testées avec .includes("Japon")), affichage anglais à part.
+const REGION_EN = { "Europe (EUR)": "Europe (EUR)", "Amérique (USA)": "Americas (USA)", "Japon (JAP)": "Japan (JPN)" };
+function regionLabel(r) {
+    return (LANG === "en" && REGION_EN[r]) || r;
+}
+
 const PatcherEngine = (function () {
     class PatchError extends Error {}
 
@@ -45,17 +220,15 @@ const PatcherEngine = (function () {
     }
 
     function srcMismatch(expected, found) {
-        return new PatchError("Ce patch attend une autre version du jeu (CRC32 attendu " + hex8(expected) +
-            ", trouvé " + hex8(found) + "). Repartez d'une copie propre de la bonne version.");
+        return new PatchError(t("srcMismatch", hex8(expected), hex8(found)));
     }
 
     function pasUnPatch(format) {
-        return new PatchError("Ce fichier n'est pas un patch " + format + " valide. Vérifiez que vous avez choisi le bon fichier, ou téléchargez-le à nouveau.");
+        return new PatchError(t("pasUnPatch", format));
     }
 
     function tailleMismatch(expected, found) {
-        return new PatchError("Ce patch attend une autre version du jeu (taille attendue " + expected +
-            " octets, trouvée " + found + " octets). Repartez d'une copie propre de la bonne version.");
+        return new PatchError(t("tailleMismatch", expected, found));
     }
 
     // Refuse une taille annoncée démesurée (patch corrompu) avant toute allocation.
@@ -65,7 +238,7 @@ const PatcherEngine = (function () {
     }
 
     function badPatch(format) {
-        return new PatchError("Le fichier de patch " + format + " est corrompu ou incomplet. Téléchargez-le à nouveau.");
+        return new PatchError(t("badPatch", format));
     }
 
     // Agrandit (copie) un tableau si besoin, rempli de zéros
@@ -183,7 +356,7 @@ const PatcherEngine = (function () {
         }
         if (o !== tgtSize) throw badPatch("BPS");
         if (crc32(out) !== tgtCrc) {
-            throw new PatchError("Le résultat ne correspond pas à ce que le patch annonce (CRC32 de sortie incorrect). Repartez d'une copie propre du jeu.");
+            throw new PatchError(t("outCrc"));
         }
         return out;
     }
@@ -249,7 +422,7 @@ const PatcherEngine = (function () {
         }
         const result = out.slice(0, outSize);
         if (crc32(result) !== expectOut) {
-            throw new PatchError("Le résultat ne correspond pas à ce que le patch annonce (CRC32 de sortie incorrect). Repartez d'une copie propre du jeu.");
+            throw new PatchError(t("outCrc"));
         }
         return result;
     }
@@ -275,7 +448,7 @@ const PatcherEngine = (function () {
                 throw tailleMismatch(expected, src.length);
             }
             if (src.length >= 0x9320 + 1024 && !sameBytes(src, 0x9320, patch, 60, 1024)) {
-                warnings.push("Le contrôle de bloc du patch PPF ne correspond pas à votre image : ce n'est sans doute pas la bonne version du jeu.");
+                warnings.push(t("ppfBlock"));
             }
             pos = 1084;
         } else {
@@ -289,7 +462,7 @@ const PatcherEngine = (function () {
                 if (patch.length < 1084) throw badPatch("PPF");
                 const at = imageType === 1 ? 0x80A0 : 0x9320;
                 if (src.length >= at + 1024 && !sameBytes(src, at, patch, 60, 1024)) {
-                    warnings.push("Le contrôle de bloc du patch PPF ne correspond pas à votre image : ce n'est sans doute pas la bonne version du jeu.");
+                    warnings.push(t("ppfBlock"));
                 }
                 pos = 1084;
             }
@@ -350,7 +523,7 @@ const PatcherEngine = (function () {
         // si N64 : format (1), id cartouche (3), pays (1), CRC (8), 5 octets de bourrage.
         if (patch.length < 61) throw badPatch("APS");
         const type = patch[5];
-        if (patch[6] !== 0) throw new PatchError("Ce fichier APS utilise une méthode d'encodage inconnue.");
+        if (patch[6] !== 0) throw new PatchError(t("apsMethod"));
         let pos = 57;
         if (type === 1) pos += 18;
         if (pos + 4 > patch.length) throw badPatch("APS");
@@ -480,7 +653,7 @@ const PatcherEngine = (function () {
             case "ups": return applyUps(src, patch);
             case "ppf": return applyPpf(src, patch, opts);
             case "aps": return applyAps(src, patch);
-            default: throw new PatchError("Format de patch non géré : " + format);
+            default: throw new PatchError(t("unknownFormat", format));
         }
     }
 
@@ -494,12 +667,12 @@ const PatcherEngine = (function () {
         const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
             (n.maxTouchPoints > 1 && /Macintosh/.test(ua));
         const lowMem = typeof n.deviceMemory === "number" && n.deviceMemory <= 2;
-        const gb = (size / GIB).toFixed(1).replace(".", ",");
+        const gb = LANG === "fr" ? (size / GIB).toFixed(1).replace(".", ",") : (size / GIB).toFixed(1);
         if (mobile && (size > 2 * GIB || (lowMem && size > GIB / 2))) {
-            return { mobile: true, message: "Ce fichier fait " + gb + " Go : sur téléphone, le navigateur risque de manquer de mémoire. Préférez un ordinateur." };
+            return { mobile: true, message: t("memMobile", gb) };
         }
         if (size > 2 * GIB) {
-            return { mobile: false, message: "Ce fichier fait " + gb + " Go : le navigateur risque de manquer de mémoire. Fermez les autres onglets avant de continuer." };
+            return { mobile: false, message: t("memDesktop", gb) };
         }
         return null;
     }
@@ -507,7 +680,8 @@ const PatcherEngine = (function () {
     const api = {
         PatchError, crc32, applyIps, applyBps, applyUps, applyPpf, applyAps,
         detectFormat, applyPatch, memoryAdvice,
-        checkSize, sourceCheck, sniff, isVcdiff, vcdiffScan, pasUnPatch, badPatch
+        checkSize, sourceCheck, sniff, isVcdiff, vcdiffScan, pasUnPatch, badPatch,
+        messages: I18N, setLang
     };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     return api;
@@ -544,10 +718,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     const alertMsg = document.getElementById("patcherAlertMsg");
 
     function formatSize(bytes) {
-        if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + " Go";
-        if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + " Mo";
-        if (bytes >= 1024) return (bytes / 1024).toFixed(0) + " Ko";
-        return bytes + " octets";
+        if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + t("unitGB");
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + t("unitMB");
+        if (bytes >= 1024) return (bytes / 1024).toFixed(0) + t("unitKB");
+        return bytes + t("unitBytes");
     }
 
     function showAlert(title, message, type = "info") {
@@ -569,17 +743,18 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                      (romFile && romFile.name.toLowerCase().includes("p2")) || 
                      (patchFile && patchFile.name.toLowerCase().includes("p2"));
         let msg = `<span class="pa-fichier">${escapeHtml(fileName)}</span>` +
-                  `<span class="pa-meta">${formatSize(size)}. Le téléchargement a démarré : le fichier est dans vos téléchargements.</span>`;
+                  `<span class="pa-meta">${formatSize(size)}. ${t("dlStarted")}</span>`;
         if (downloadUrl) {
-            msg += `<a class="btn btn-line pa-btn" href="${downloadUrl}" download="${escapeHtml(fileName)}">Télécharger à nouveau</a>`;
+            msg += `<a class="btn btn-line pa-btn" href="${downloadUrl}" download="${escapeHtml(fileName)}">${t("dlAgain")}</a>`;
         }
         if (isP2) {
-            msg += `<span class="pa-suite">Pour jouer, ouvrez cette ISO dans PPSSPP (<em>Charger…</em>) ou copiez-la sur votre PSP ou PS Vita. Sur PPSSPP, vous pouvez ajouter <a href="../p2is/#f-hd">le pack de textures HD</a>.</span>`;
+            const p2Href = SCRIPT_URL ? new URL("../p2is/#f-hd", SCRIPT_URL).href : "../p2is/#f-hd";
+            msg += `<span class="pa-suite">${t("p2Suite", p2Href)}</span>`;
         }
         (o.notes || []).forEach((n) => {
             msg += `<span class="pa-suite">${escapeHtml(n)}</span>`;
         });
-        showAlert(o.titre || "Patch appliqué", msg, o.type || "success");
+        showAlert(o.titre || t("titleApplied"), msg, o.type || "success");
     }
 
     function hideAlert() {
@@ -598,10 +773,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         if (statusText) progressStatus.textContent = statusText;
     }
 
-    const TXT_ILLISIBLE = "Le navigateur n'arrive plus à lire un des deux fichiers (déplacé, renommé ou supprimé ?). Choisissez-les à nouveau, puis réessayez.";
-    const TXT_MOTEUR = "Rechargez la page, puis réessayez. Si la page est ouverte depuis un fichier de votre ordinateur, ouvrez-la plutôt sur le site.";
-    const TXT_MEMOIRE = "Le navigateur n'a pas pu charger le fichier en mémoire. Fermez les autres onglets, ou appliquez le patch depuis un ordinateur.";
-    const TXT_ESPACE = "Il n'y a pas assez de place pour écrire le jeu patché. Libérez de l'espace, puis réessayez.";
+    const TXT_ILLISIBLE = t("txtIllisible");
+    const TXT_MOTEUR = t("txtMoteur");
+    const TXT_MEMOIRE = t("txtMemoire");
+    const TXT_ESPACE = t("txtEspace");
 
     async function lireTete(file, n) {
         return new Uint8Array(await file.slice(0, n).arrayBuffer());
@@ -616,7 +791,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         updateProgress(null);
         btnSpinner.style.display = "none";
         btnApply.disabled = false;
-        btnText.textContent = "RÉESSAYER";
+        btnText.textContent = t("retry");
         showAlert(titre, html, "error");
     }
 
@@ -629,15 +804,15 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     function checkReady() {
         if (romFile && patchFile) {
             btnApply.disabled = false;
-            btnText.textContent = "APPLIQUER LE PATCH & TÉLÉCHARGER";
+            btnText.textContent = t("btnApply");
         } else {
             btnApply.disabled = true;
             if (!romFile && !patchFile) {
-                btnText.textContent = "SÉLECTIONNEZ UNE ROM ET UN PATCH";
+                btnText.textContent = t("btnNone");
             } else if (!romFile) {
-                btnText.textContent = "GLISSEZ LA ROM OU L'ISO ORIGINALE";
+                btnText.textContent = t("btnNoRom");
             } else {
-                btnText.textContent = "GLISSEZ LE FICHIER DE PATCH (.xdelta, .ips, .bps, .ups, .ppf, .aps)";
+                btnText.textContent = t("btnNoPatch");
             }
         }
     }
@@ -687,7 +862,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         const seq = ++romSeq;
         const nom = `<strong>${escapeHtml(file.name)}</strong>`;
         if (file.size === 0) {
-            refuser(inputRom, "Fichier vide", `Le fichier ${nom} est vide (0 octet). Téléchargez-le à nouveau, puis choisissez-le ici.`);
+            refuser(inputRom, t("emptyTitle"), t("emptyMsg", nom));
             return;
         }
         let head;
@@ -696,21 +871,21 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         } catch (e) {
             console.error(e);
             if (seq !== romSeq) return;
-            refuser(inputRom, "Fichier illisible", TXT_ILLISIBLE);
+            refuser(inputRom, t("unreadableTitle"), TXT_ILLISIBLE);
             return;
         }
         if (seq !== romSeq) return;
         if (PatcherEngine.detectFormat(head, file.name)) {
-            refuser(inputRom, "Ce n'est pas un jeu", `Le fichier ${nom} est un patch, pas un jeu. Mettez-le dans la case « 2. Le patch », et votre jeu ici.`);
+            refuser(inputRom, t("notGameTitle"), t("patchNotGame", nom));
             return;
         }
         const genre = PatcherEngine.sniff(head, file.name);
         if (genre === "archive") {
-            refuser(inputRom, "Archive à extraire", `Le fichier ${nom} est une archive. Extrayez-la, puis choisissez ici le jeu qu'elle contient.`);
+            refuser(inputRom, t("archiveTitle"), t("archiveRom", nom));
             return;
         }
         if (genre === "cso") {
-            refuser(inputRom, "ISO compressée", `Le fichier ${nom} est une ISO compressée (.cso). Convertissez-la en .iso, puis choisissez l'ISO ici.`);
+            refuser(inputRom, t("csoTitle"), t("csoMsg", nom));
             return;
         }
 
@@ -718,20 +893,19 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         if (seq !== romSeq) return;
         romFile = file;
         zoneRom.classList.add("has-file");
-        labelRom.textContent = "Fichier ROM sélectionné";
+        labelRom.textContent = t("romSelected");
         hideAlert();
 
         let infoText = `${file.name} (${formatSize(file.size)})`;
         if (meta.gameId) {
-            infoText += `, ID : ${meta.gameId} (${meta.region || "Région inconnue"})`;
+            infoText += t("idInfo", meta.gameId, meta.region ? regionLabel(meta.region) : t("unknownRegion"));
         }
         infoRom.textContent = infoText;
         infoRom.style.display = "inline-block";
 
         if (isP2Context() && meta.region && (meta.region.includes("Japon") || meta.region.includes("Amérique") || (meta.gameId && (meta.gameId.startsWith("ULJM") || meta.gameId.startsWith("ULUS"))))) {
-            showAlert("Ce n'est pas la bonne version du jeu",
-                `Votre jeu est la version ${escapeHtml(meta.region)}${meta.gameId ? " (" + escapeHtml(meta.gameId) + ")" : ""}. ` +
-                `Le patch français de Persona 2: Innocent Sin ne marche que sur la version Europe (ULES-01557). Choisissez l'ISO européenne.`,
+            showAlert(t("wrongVersionTitle"),
+                t("wrongVersion", escapeHtml(regionLabel(meta.region)), meta.gameId ? " (" + escapeHtml(meta.gameId) + ")" : ""),
                 "error");
         }
 
@@ -742,7 +916,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         if (!file) return;
         const nom = `<strong>${escapeHtml(file.name)}</strong>`;
         if (file.size === 0) {
-            refuser(inputPatch, "Fichier vide", `Le fichier ${nom} est vide (0 octet). Téléchargez-le à nouveau, puis choisissez-le ici.`);
+            refuser(inputPatch, t("emptyTitle"), t("emptyMsg", nom));
             return;
         }
         let head;
@@ -755,24 +929,23 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         if (!format) {
             const genre = PatcherEngine.sniff(head, file.name);
             if (genre === "archive") {
-                refuser(inputPatch, "Archive à extraire", `Le fichier ${nom} est une archive. Extrayez-la, puis choisissez ici le fichier de patch qu'elle contient.`);
+                refuser(inputPatch, t("archiveTitle"), t("archivePatch", nom));
                 return;
             }
             if (genre === "cso" || genre === "jeu") {
-                refuser(inputPatch, "Ce n'est pas un patch", `Le fichier ${nom} ressemble à un jeu, pas à un patch. Mettez-le dans la case « 1. Votre jeu », et le fichier de patch ici.`);
+                refuser(inputPatch, t("notPatchTitle"), t("gameNotPatch", nom));
                 return;
             }
             format = PatcherEngine.detectFormat(head, file.name);
         }
         if (!format) {
-            refuser(inputPatch, "Format de patch non reconnu",
-                `Le fichier ${nom} n'est pas un patch géré. Formats acceptés : <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>.\nSi vous avez téléchargé une archive (.zip, .7z, .rar), extrayez-la d'abord.`);
+            refuser(inputPatch, t("unknownFmtTitle"), t("unknownFmt", nom));
             return;
         }
         patchMode = format;
         patchFile = file;
         zonePatch.classList.add("has-file");
-        labelPatch.textContent = `Patch ${FORMAT_NAMES[patchMode]} prêt`;
+        labelPatch.textContent = t("patchReady", FORMAT_NAMES[patchMode]);
         infoPatch.textContent = `${file.name} (${formatSize(file.size)})`;
         infoPatch.style.display = "inline-block";
         hideAlert();
@@ -815,21 +988,21 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
         btnApply.disabled = true;
         btnSpinner.style.display = "inline-block";
-        btnText.textContent = "Application en cours...";
+        btnText.textContent = t("applying");
         hideAlert();
 
         const lastDot = romFile.name.lastIndexOf(".");
         const baseName = lastDot !== -1 ? romFile.name.substring(0, lastDot) : romFile.name;
         const ext = lastDot !== -1 ? romFile.name.substring(lastDot) : "";
-        const patchedName = `${baseName} (patché)${ext}`;
+        const patchedName = `${baseName} (${t("patched")})${ext}`;
 
         const advice = PatcherEngine.memoryAdvice(romFile.size, navigator);
         if (advice) {
-            showAlert("Fichier volumineux", escapeHtml(advice.message), "error");
-            if (advice.mobile && !window.confirm(advice.message + "\n\nContinuer quand même ?")) {
+            showAlert(t("largeTitle"), escapeHtml(advice.message), "error");
+            if (advice.mobile && !window.confirm(advice.message + t("continueAnyway"))) {
                 btnSpinner.style.display = "none";
                 btnApply.disabled = false;
-                btnText.textContent = "APPLIQUER LE PATCH & TÉLÉCHARGER";
+                btnText.textContent = t("btnApply");
                 return;
             }
         }
@@ -837,20 +1010,20 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         if (patchMode !== "xdelta") {
             const label = FORMAT_NAMES[patchMode];
             try {
-                updateProgress(20, "Lecture du jeu en mémoire...");
+                updateProgress(20, t("readRom"));
                 const romData = new Uint8Array(await romFile.arrayBuffer());
 
-                updateProgress(50, `Lecture du patch ${label}...`);
+                updateProgress(50, t("readPatch", label));
                 const patchData = new Uint8Array(await patchFile.arrayBuffer());
 
-                updateProgress(75, "Application des modifications binaires...");
+                updateProgress(75, t("applyBin"));
                 await new Promise(r => setTimeout(r, 40));
 
                 const warnings = [];
                 const patchedData = PatcherEngine.applyPatch(patchMode, romData, patchData, { warnings });
                 const verif = PatcherEngine.sourceCheck(patchMode, patchData);
 
-                updateProgress(95, "Préparation du fichier patché...");
+                updateProgress(95, t("prepare"));
                 const blob = new Blob([patchedData], { type: "application/octet-stream" });
                 const url = URL.createObjectURL(blob);
 
@@ -863,13 +1036,13 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
                 setTimeout(() => URL.revokeObjectURL(url), 10000);
 
-                updateProgress(100, "Opération terminée");
+                updateProgress(100, t("done"));
                 if (warnings.length) {
                     showSuccessAlert(patchedName, blob.size, null,
-                        { titre: "Patch appliqué, mais le jeu semble différent", type: "info", notes: warnings });
+                        { titre: t("titleAppliedDiff"), type: "info", notes: warnings });
                 } else if (verif === "aucun") {
                     showSuccessAlert(patchedName, blob.size, null,
-                        { notes: [`Le format ${label} ne permet pas de vérifier que c'est le bon jeu. Si le jeu ne démarre pas, repartez d'une copie propre de la bonne version.`] });
+                        { notes: [t("noVerify", label)] });
                 } else {
                     showSuccessAlert(patchedName, blob.size);
                 }
@@ -878,22 +1051,22 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                 console.error(err);
                 updateProgress(null);
                 if (err instanceof PatcherEngine.PatchError) {
-                    showAlert(`Patch ${label} impossible`, escapeHtml(err.message), "error");
+                    showAlert(t("patchImpossible", label), escapeHtml(err.message), "error");
                 } else if (err instanceof RangeError || /memory|allocation|out of bounds/i.test(err && err.message || "")) {
-                    showAlert("Mémoire saturée", TXT_MEMOIRE, "error");
+                    showAlert(t("memSaturee"), TXT_MEMOIRE, "error");
                 } else if (err && (err.name === "NotReadableError" || err.name === "NotFoundError")) {
-                    showAlert("Fichier illisible", TXT_ILLISIBLE, "error");
+                    showAlert(t("unreadableTitle"), TXT_ILLISIBLE, "error");
                 } else {
-                    showAlert(`Patch ${label} impossible`, "Une erreur inattendue a empêché d'appliquer le patch. Rechargez la page, puis réessayez.", "error");
+                    showAlert(t("patchImpossible", label), t("unexpected"), "error");
                 }
             } finally {
                 btnSpinner.style.display = "none";
                 btnApply.disabled = false;
-                btnText.textContent = "APPLIQUER LE PATCH & TÉLÉCHARGER";
+                btnText.textContent = t("btnApply");
             }
 
         } else {
-            updateProgress(5, "Initialisation du moteur xdelta3...");
+            updateProgress(5, t("initEngine"));
 
             const msgPas = escapeHtml(PatcherEngine.pasUnPatch("xdelta").message);
             const msgCorrompu = escapeHtml(PatcherEngine.badPatch("xdelta").message);
@@ -906,18 +1079,18 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
             try {
                 const tete = await lireTete(patchFile, 5);
                 if (!PatcherEngine.isVcdiff(tete)) {
-                    finErreur("Patch xdelta impossible", msgPas);
+                    finErreur(t("patchImpossible", "xdelta"), msgPas);
                     return;
                 }
                 const scan = await PatcherEngine.vcdiffScan(
                     (o, l) => patchFile.slice(o, o + l).arrayBuffer().then(b => new Uint8Array(b)), patchFile.size);
                 if (!scan.ok) {
-                    finErreur("Patch xdelta impossible", msgCorrompu);
+                    finErreur(t("patchImpossible", "xdelta"), msgCorrompu);
                     return;
                 }
             } catch (err) {
                 console.error("Lecture du patch xdelta:", err);
-                finErreur("Fichier illisible", TXT_ILLISIBLE);
+                finErreur(t("unreadableTitle"), TXT_ILLISIBLE);
                 return;
             }
 
@@ -926,10 +1099,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                     worker.terminate();
                     worker = null;
                 }
-                worker = new Worker("./xdelta3.worker.js?v=10.7", { type: "module" });
+                worker = new Worker(SCRIPT_URL ? new URL("xdelta3.worker.js?v=10.7", SCRIPT_URL) : "./xdelta3.worker.js?v=10.7", { type: "module" });
             } catch (err) {
                 console.error("Worker error:", err);
-                finErreur("Le moteur xdelta n'a pas démarré", TXT_MOTEUR);
+                finErreur(t("engineNoStart"), TXT_MOTEUR);
                 return;
             }
 
@@ -952,7 +1125,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                     const elapsed = Math.max(0.1, (Date.now() - startTime) / 1000);
                     const rate = (totalBytes / elapsed / 1048576).toFixed(1);
                     const pct = Math.min(95, 5 + (totalBytes / romFile.size) * 90);
-                    updateProgress(pct, `Fusion xdelta3 en cours (${rate} Mo/s)...`);
+                    updateProgress(pct, t("merging", rate));
                     return;
                 }
 
@@ -960,23 +1133,22 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                     const brut = String(data.errorMessage || "");
                     const code = data.errorCode;
                     console.error("Erreur xdelta3:", code, brut);
-                    let titre = "Patch xdelta impossible";
+                    let titre = t("patchImpossible", "xdelta");
                     let html;
                     if (/source file too short|checksum mismatch/i.test(brut)) {
-                        html = "Ce jeu ne correspond pas à ce patch : le patch attend une autre version, ou votre copie a été modifiée. " +
-                            "Repartez d'une copie propre de la bonne version. Si c'est déjà le cas, téléchargez le patch à nouveau.";
-                        if (isP2Context()) html += "\nLe patch français de Persona 2: Innocent Sin attend l'ISO européenne ULES-01557.";
-                        if (code) html += "\n(code xdelta " + escapeHtml(String(code)) + ")";
+                        html = t("xdeltaMismatch");
+                        if (isP2Context()) html += t("p2Ules");
+                        if (code) html += t("codeXdelta", escapeHtml(String(code)));
                     } else if (/quota|space|storage/i.test(brut)) {
-                        titre = "Espace disque insuffisant";
+                        titre = t("noSpaceTitle");
                         html = TXT_ESPACE;
                     } else if (/memory|allocation|out of bounds|RangeError/i.test(brut)) {
-                        titre = "Mémoire saturée";
+                        titre = t("memSaturee");
                         html = TXT_MEMOIRE;
                     } else if (code) {
                         html = msgCorrompu;
                     } else {
-                        titre = "Le moteur xdelta n'a pas démarré";
+                        titre = t("engineNoStart");
                         html = TXT_MOTEUR;
                     }
                     finErreur(titre, html);
@@ -987,11 +1159,11 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                 // Succès via OPFS (streaming direct sur disque, optimisé mobile et fichiers > 1 Go)
                 if (data.opfs) {
                     if (data.totalSize === 0) {
-                        finErreur("Patch xdelta impossible", msgCorrompu);
+                        finErreur(t("patchImpossible", "xdelta"), msgCorrompu);
                         retirerTemp();
                         return;
                     }
-                    updateProgress(98, "Finalisation du fichier patché...");
+                    updateProgress(98, t("finalizing"));
                     if (worker) {
                         worker.terminate();
                         worker = null;
@@ -1019,17 +1191,16 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
                                 } catch (_) {}
                             }, 30000);
 
-                            updateProgress(100, "Opération terminée");
+                            updateProgress(100, t("done"));
                             showSuccessAlert(patchedName, file.size, url);
 
                         } catch (opfsReadErr) {
                             console.error("Erreur lecture OPFS:", opfsReadErr);
-                            finErreur("Jeu patché introuvable",
-                                "Le jeu patché n'a pas pu être récupéré. Vérifiez l'espace libre sur votre appareil, puis réessayez.");
+                            finErreur(t("notFoundTitle"), t("notFoundMsg"));
                         } finally {
                             btnSpinner.style.display = "none";
                             btnApply.disabled = false;
-                            btnText.textContent = "APPLIQUER LE PATCH & TÉLÉCHARGER";
+                            btnText.textContent = t("btnApply");
                         }
                     }, 40);
                     return;
@@ -1037,10 +1208,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
                 // Fallback mémoire vive classique avec libération anticipée du Web Worker
                 if (totalBytes === 0) {
-                    finErreur("Patch xdelta impossible", msgCorrompu);
+                    finErreur(t("patchImpossible", "xdelta"), msgCorrompu);
                     return;
                 }
-                updateProgress(98, "Assemblage final du fichier...");
+                updateProgress(98, t("assembling"));
                 if (worker) {
                     worker.terminate();
                     worker = null;
@@ -1061,24 +1232,23 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
                         setTimeout(() => URL.revokeObjectURL(url), 20000);
 
-                        updateProgress(100, "Opération terminée");
+                        updateProgress(100, t("done"));
                         showSuccessAlert(patchedName, blob.size, url);
 
                     } catch (blobErr) {
                         console.error(blobErr);
-                        finErreur("Mémoire saturée",
-                            "Votre navigateur n'a pas pu assembler le fichier final en mémoire (limite de RAM atteinte sur cet appareil).\nPour les images ISO volumineuses sur mobile, appliquez le patch depuis un ordinateur ou fermez les autres applications.");
+                        finErreur(t("memSaturee"), t("blobMem"));
                     } finally {
                         btnSpinner.style.display = "none";
                         btnApply.disabled = false;
-                        btnText.textContent = "APPLIQUER LE PATCH & TÉLÉCHARGER";
+                        btnText.textContent = t("btnApply");
                     }
                 }, 50);
             };
 
             worker.onerror = (err) => {
                 console.error("Worker fatal error:", err);
-                finErreur("Le moteur xdelta n'a pas démarré", TXT_MOTEUR);
+                finErreur(t("engineNoStart"), TXT_MOTEUR);
             };
 
             worker.postMessage({

@@ -1450,22 +1450,5 @@ const megatenData = [
     "developer": "Atlus",
     "publisher": "Nintendo / Atlus",
     "localization": "Nintendo of Europe (Localisation Officielle)"
-  },
-  {
-    "series": "Trauma Center",
-    "subcategory": "Jeux vidéo sortis en français",
-    "title": "Trauma Team",
-    "platform": "Wii",
-    "notes": "Plongez dans les couloirs de l'hôpital Resurgam où six spécialistes d'élite – chirurgien généraliste, urgentiste, chirurgien orthopédiste, endoscopiste, médecin légiste et diagnostiqueur de génie – unissent leurs compétences pour résoudre les urgences et les énigmes médicales les plus extrêmes.",
-    "traduction": "Atlus",
-    "wiki": "https://traumacentergame.fandom.com/wiki/Trauma_Team",
-    "links": "",
-    "status": "green",
-    "folder_name": "trauma-team-wii-fr",
-    "coverUrl": "covers/trauma-team-wii-fr.webp",
-    "stores": [],
-    "developer": "Atlus",
-    "publisher": "Nintendo / Atlus",
-    "localization": "Nintendo of Europe (Localisation Officielle)"
   }
 ];

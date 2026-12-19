@@ -53,6 +53,8 @@ AddDefaultCharset UTF-8
     RewriteRule ^(p2is/)?equipe(\.html)?$ https://personalegrimoireducoeur.fr/p2is/#equipe [NE,L,R=301]
     RewriteRule ^p2is/mentions-legales(\.html)?$ https://personalegrimoireducoeur.fr/mentions-legales.html [L,R=301]
     RewriteRule ^persona-?1/?$ https://personalegrimoireducoeur.fr/p1/ [L,R=301]
+    # fiche retiree du catalogue (jeu jamais sorti en Europe) -> sa serie dans le catalogue
+    RewriteRule ^jeux/trauma-team-wii-fr/?$ https://personalegrimoireducoeur.fr/jeux/#serie-trauma-center [NE,L,R=301]
     # anciennes captures (deja indexees par Google Images) -> nouveaux noms
     RewriteRule ^p2is/images/captures/capture_01\.webp$ https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-01-sauvegarde-automatique.webp [L,R=301]
     RewriteRule ^p2is/images/captures/capture_02\.webp$ https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp [L,R=301]

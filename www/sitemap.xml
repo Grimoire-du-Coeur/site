@@ -79,7 +79,6 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-center-new-blood-wii-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-center-second-opinion-wii-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-center-under-the-knife-ds-fr.webp</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-team-wii-fr.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/p2is/</loc>
@@ -221,7 +220,6 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-center-under-the-knife-ds-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-center-second-opinion-wii-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-center-new-blood-wii-fr.webp</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-team-wii-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/majin-tensei-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/megami-tensei-gaiden-last-bible-fr.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/megami-tensei-gaiden-last-bible-ii-fr.webp</image:loc></image:image>
@@ -565,12 +563,6 @@
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-center-new-blood-wii-fr.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://personalegrimoireducoeur.fr/jeux/trauma-team-wii-fr/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/trauma-team-wii-fr.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/videos.html</loc>

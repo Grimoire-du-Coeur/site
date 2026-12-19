@@ -160,7 +160,7 @@
       text: "Un puzzle-game d'amour et de cauchemars : Vincent escalade des tours de blocs chaque nuit pour ne pas mourir dans son sommeil." },
     "Etrian Odyssey": { color: "#f8f08a", img: "images/series/etrian-odyssey.webp?v=4ac807cd", pos: "60% 30%", mpos: "64% 30%",
       text: "Le dungeon crawler où l'on dessine soi-même la carte du labyrinthe. Les trois premiers épisodes remasterisés (Etrian Odyssey Origins Collection, 2023) sont sortis avec des textes en français." },
-    "Trauma Center": { color: "#b17d32", img: "images/series/trauma-team.webp?v=ff8f5db9", pos: "75% 30%", mpos: "95% 30%",
+    "Trauma Center": { color: "#b17d32", img: "images/heroes/trauma-center-new-blood-wii-fr.webp", pos: "75% 30%", mpos: "75% 30%",
       text: "Les jeux de chirurgie d'Atlus sur DS et Wii, au stylet et à la Wiimote." }
   };
   const seriesOf = name => SERIES[name] || { color: "#ffffff", text: "" };
@@ -186,7 +186,7 @@
     "Catherine": "Catherine: Full Body reprend Catherine Classic en l'enrichissant : un seul des deux suffit.",
     "Devil Summoner": "Raidou Remastered et Soul Hackers 2 racontent deux histoires séparées : l'ordre n'a pas d'importance.",
     "Etrian Odyssey": "Dans l'ordre : le 1, le 2 puis le 3 de la collection.",
-    "Trauma Center": "Under the Knife d'abord (ou Second Opinion, sa nouvelle version sur Wii), puis New Blood et Trauma Team.",
+    "Trauma Center": "Under the Knife d'abord (ou Second Opinion, sa nouvelle version sur Wii), puis New Blood.",
     "Last Bible": "Last Bible puis Last Bible II, sa suite. Last Bible Special est une aventure à part.",
     "Digital Devil Story": "Le roman d'abord, puis le jeu Famicom de 1987 qui l'adapte.",
   };

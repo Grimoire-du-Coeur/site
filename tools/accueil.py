@@ -2,7 +2,7 @@
 
 L'accueil ne charge plus le catalogue (59 Ko de moins sur téléphone) : ce qu'il en montre
 est écrit dans la page par ce script.
-  - la phrase sous le titre (« 57 œuvres recensées, dont… ») ;
+  - la phrase sous le titre (« 56 œuvres recensées, dont… ») ;
   - le statut de chaque projet maison (data-status-of) ;
   - la phrase et la liste des séries du bloc « Universo Atlus FR » ;
   - le mur de jaquettes : à la une d'abord (DEBUT), puis l'ordre du catalogue : séries dans l'ordre de /jeux/, jeux dans l'ordre de data.js ; les onglets gardent cet ordre ;

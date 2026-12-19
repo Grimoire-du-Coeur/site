@@ -75,6 +75,7 @@ python tools/verifier_liens.py      # liens internes, images, ancres
 python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
 node tools/tests_patcher/test_navigateur.mjs   # la vraie page du patcher dans Chrome headless, /patcher/ et /en/patcher/ (option --page fr|en) (en local, hors CI ; variable CHROME si Chrome est ailleurs)
+node tools/tests_carrousel/test_carrousel_tactile.mjs   # le carrousel « Nos autres traductions » de l'accueil au doigt (émulation tactile Android), à la souris, aux flèches et au clavier dans Chrome headless (en local, hors CI ; variable CHROME si Chrome est ailleurs)
 python tools/tests_sorties/test_sorties.py   # version mise en avant, bandeau de l'accueil, ordre et contenu du changelog (hors ligne)
 python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
 python tools/tests_p1_sortie/test_p1_sortie.py   # page préparée de Persona 1 (hors ligne)

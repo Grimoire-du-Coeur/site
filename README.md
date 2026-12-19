@@ -166,7 +166,8 @@ commande, passe alors au mode 2.
   [PRODUCT.md](PRODUCT.md). À lire avant de toucher une page.
 - **Une seule invitation Discord** partout : `discord.gg/personafr` (elle n'expire pas).
 - **Toute bibliothèque, police ou image tierce** ajoutée est créditée dans
-  `www/mentions-legales.html`.
+  `www/mentions-legales.html` et dans `LICENSE` (le texte de la licence Apache 2.0 de
+  xdelta3 est dans `www/patcher/LICENSE-xdelta3.txt`).
 - **Fins de ligne** : `.gitattributes` laisse chaque fichier comme il est. On garde
   celles du fichier qu'on modifie, pour que les diffs restent lisibles.
 - **Aucune clé dans le dépôt** : elles vivent dans les secrets GitHub (`GSC_CLE_JSON`,

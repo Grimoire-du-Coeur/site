@@ -53,6 +53,8 @@ Déjà conforme avant le chantier, et resté conforme :
 
 Note du 2026-12-19 (site#43, lot 11) : bloc « Questions » sous le patcher, vraie page /en/patcher/ et accueil anglais court /en/. Les paires hreflang ci-dessus relient ces pages entre elles ; entrée v16.19 au changelog.
 
+Note du 2026-12-19 (site#43, lot 12) : le filtre de plateforme du catalogue est remplacé par des liens vers les pages /consoles/… indexables ; le fil d'Ariane de la page rétro (visible et BreadcrumbList) devient « Consoles rétro » ; canonical, title et h1 ne changent pas.
+
 Vérifié par famille de pages :
 
 - Fiches de jeux : titres, descriptions, JSON-LD, fil d'Ariane, liens vers la console, la faq et les promos.

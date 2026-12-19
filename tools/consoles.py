@@ -23,10 +23,12 @@ CONSOLES = [
     ("pc", "PC", "PC", {"PC"}, "steam"),
     ("xbox", "Xbox", "Xbox One et Xbox Series", {"XB1", "XSX"}, "xbox"),
     ("psp", "PSP et Vita", "PSP et PS Vita", {"PSP", "PS Vita"}, None),
-    ("retro", "Rétro", "les anciennes consoles (PS1, PS2, DS, 3DS, Wii, Super Nintendo…)",
+    ("retro", "Consoles rétro","les anciennes consoles (PS1, PS2, DS, 3DS, Wii, Super Nintendo…)",
      {"PSX", "PS2", "Super Nintendo", "Sega Game Gear", "Famicom", "Virtual Boy", "Game Boy Color", "Nintendo DS", "Nintendo 3DS", "Wii"}, None),
 ]
 TITRE = {"retro": "les anciennes consoles", "psp": "PSP et PS Vita"}
+# nom du fil d'Ariane (visible et JSON-LD) là où « Sur <console> » ne convient pas
+FIL = {"retro": "Consoles rétro"}
 LISIBLE = {"NS": "Switch", "NS2": "Switch 2", "XB1": "Xbox One", "XSX": "Xbox Series", "PSX": "PS1"}
 STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
 PATCH = ("Pour une fan-trad, il faut votre propre copie du jeu et le patch du projet : le site ne fournit ni ISO ni ROM. "
@@ -43,6 +45,7 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
     off = [e for e in jeux if e["status"] == "green"]
     fan = [e for e in jeux if e["status"] != "green"]
     titre = f"Persona et Shin Megami Tensei en français sur {TITRE.get(slug, court)}"
+    fil = FIL.get(slug) or "Sur " + TITRE.get(slug, court)
     def fabrique(n):
         if not off:
             return f"{len(jeux)} jeux de l'univers Atlus se jouent en français sur {n}, tous grâce à des traductions de fans."
@@ -99,12 +102,12 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
     s = s.replace('"../', '"../../')
     s = re.sub(r'<nav class="crumbs".*?</nav>',
                f'<nav class="crumbs" aria-label="Fil d\'Ariane"><div class="wrap"><ol><li><a href="../../">Accueil</a></li>'
-               f'<li><a href="../../jeux/">Catalogue</a></li><li aria-current="page">Sur {e_(TITRE.get(slug, court))}</li></ol></div></nav>', s, flags=re.S)
+               f'<li><a href="../../jeux/">Catalogue</a></li><li aria-current="page">{e_(fil)}</li></ol></div></nav>', s, flags=re.S)
     s = re.sub(r"  <main id=\"contenu\">.*?</main>", lambda m: main, s, flags=re.S)
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": "Catalogue", "item": SITE + "jeux/"},
-        {"@type": "ListItem", "position": 3, "name": "Sur " + TITRE.get(slug, court), "item": url}]}
+        {"@type": "ListItem", "position": 3, "name": fil, "item": url}]}
     liste = {"@context": "https://schema.org", "@type": "ItemList", "name": titre, "itemListElement": [
         {"@type": "ListItem", "position": i, "name": e["title"], "url": f'{SITE}jeux/{e["folder_name"]}/'}
         for i, e in enumerate(off + fan, 1)]}
@@ -135,14 +138,14 @@ def main():
         if not CHECK:
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(neuf.encode("utf-8"))
-    # listes « par console » de l'accueil et du catalogue
+    # liste "par console" du catalogue
     for rel in ("index.html", "jeux/index.html"):
         f = WWW / rel
         raw = f.read_bytes().decode("utf-8")
         def remplir(m):
             r = m.group(2)
             return m.group(1) + "".join(f'<li><a href="{r}consoles/{s}/">{c}<span class="n">{n}</span></a></li>' for s, c, n in toutes) + m.group(3)
-        neuf = re.sub(r'(<ul class="cons-nav" data-consoles="([^"]*)"[^>]*>).*?(</ul>)', remplir, raw, flags=re.S)
+        neuf = re.sub(r'(<ul class="cons-nav" data-cons-nav="([^"]*)"[^>]*>).*?(</ul>)', remplir, raw, flags=re.S)
         if neuf != raw:
             a_refaire.append(rel)
             if not CHECK:

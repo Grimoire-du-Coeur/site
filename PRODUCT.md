@@ -30,7 +30,7 @@ Le seul annuaire francophone complet de l'univers Atlus, tenu par une équipe qu
 
 ## Capabilities and Constraints
 
-- Catalogue interactif sur l'accueil (recherche, filtres par statut et console, fiches, favoris) et une page par œuvre dans `/jeux/`.
+- Catalogue interactif sur `/jeux/` (recherche, filtres par statut, tri, liens vers les pages par console, fiches, favoris) et une page par œuvre.
 - Patcher web (.xdelta, .ips) qui marche dans le navigateur, hors ligne compris.
 - Avancement des traductions lu en direct sur GitHub ; nombre de membres Discord tiré d'un script PHP.
 - Annuaire, pas de piratage : le site ne fournit jamais d'ISO ni de ROM. Copie légale du jeu obligatoire.

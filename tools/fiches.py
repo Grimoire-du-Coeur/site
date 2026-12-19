@@ -10,6 +10,7 @@ Sources :
 
 Chaque bloc vit entre deux marqueurs (<!-- videos --> … <!-- /videos -->, etc.) :
 le script les crée, les met à jour ou les retire.
+Le niveau /jeux/ du fil d'Ariane, visible et JSON-LD, porte le libellé du catalogue.
 
 Le script vérifie aussi que chaque œuvre a sa fiche, que le titre de la fiche
 correspond, qu'aucune section n'est vide et que les vignettes existent.
@@ -51,6 +52,41 @@ def charger_comparatifs():
 
 def esc(t):
     return html.escape(str(t), quote=True)
+
+
+CATALOGUE = "Jeux Atlus en français"  # libellé de /jeux/ dans les fils d'Ariane
+
+
+def fil_ariane(s, slug, problemes):
+    """Pose le libellé du catalogue sur le niveau /jeux/ du fil d'Ariane
+    (visible, dans <nav class="crumbs"> seulement, et JSON-LD)."""
+    manque = False
+    label = esc(CATALOGUE)
+    nav = re.search(r'<nav class="crumbs".*?</nav>', s, re.S)
+    if not nav:
+        manque = True
+    else:
+        lien = r'(<li><a href="\.\./\.\./jeux/">)[^<]*(</a></li>)'
+        bloc, n = re.subn(lien, lambda m: m.group(1) + label + m.group(2), nav.group(0), count=1)
+        if not n:
+            manque = True
+        else:
+            s = s[:nav.start()] + bloc + s[nav.end():]
+
+    pos2 = r'("position": 2, "name": ")[^"]*(", "item": "https://personalegrimoireducoeur\.fr/jeux/")'
+    vu = False
+
+    def script(m):
+        nonlocal vu
+        if '"BreadcrumbList"' not in m.group(0):
+            return m.group(0)
+        out, n = re.subn(pos2, lambda k: k.group(1) + CATALOGUE + k.group(2), m.group(0), count=1)
+        vu = vu or bool(n)
+        return out
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', script, s, flags=re.S)
+    if manque or not vu:
+        problemes.append(f"{slug} : fil d'Ariane sans niveau /jeux/")
+    return s
 
 
 def bloc_videos(videos, nl):
@@ -151,12 +187,14 @@ def traiter(e, comparatifs, ecrire, problemes):
     neuf = poser(neuf, "prix", bloc_prix(slug, nl) if vendu else "",
                  ['<p class="work-report">'], nl)
 
+    neuf = fil_ariane(neuf, slug, problemes)
+
     if neuf == s:
         return False
     if ecrire:
         p.write_bytes(neuf.encode("utf-8"))
     else:
-        problemes.append(f"{slug} : blocs générés pas à jour (vidéos, comparatif ou prix)")
+        problemes.append(f"{slug} : blocs générés pas à jour (vidéos, comparatif, prix ou fil d'Ariane)")
     return True
 
 

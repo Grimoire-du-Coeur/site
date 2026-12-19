@@ -102,11 +102,11 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
     s = s.replace('"../', '"../../')
     s = re.sub(r'<nav class="crumbs".*?</nav>',
                f'<nav class="crumbs" aria-label="Fil d\'Ariane"><div class="wrap"><ol><li><a href="../../">Accueil</a></li>'
-               f'<li><a href="../../jeux/">Catalogue</a></li><li aria-current="page">{e_(fil)}</li></ol></div></nav>', s, flags=re.S)
+               f'<li><a href="../../jeux/">Jeux Atlus en français</a></li><li aria-current="page">{e_(fil)}</li></ol></div></nav>', s, flags=re.S)
     s = re.sub(r"  <main id=\"contenu\">.*?</main>", lambda m: main, s, flags=re.S)
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
-        {"@type": "ListItem", "position": 2, "name": "Catalogue", "item": SITE + "jeux/"},
+        {"@type": "ListItem", "position": 2, "name": "Jeux Atlus en français", "item": SITE + "jeux/"},
         {"@type": "ListItem", "position": 3, "name": fil, "item": url}]}
     liste = {"@context": "https://schema.org", "@type": "ItemList", "name": titre, "itemListElement": [
         {"@type": "ListItem", "position": i, "name": e["title"], "url": f'{SITE}jeux/{e["folder_name"]}/'}

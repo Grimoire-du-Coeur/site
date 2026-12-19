@@ -251,3 +251,9 @@ Résultats de la dernière passe (branche `seo`, 15 décembre 2026) :
 - Trois fiches ont une description qui se termine par « … » (146 à 152 caractères, première réponse de la fiche coupée, comme dans la version de départ) : Digital Devil Story Roman, Last Bible Special et Persona 4 The Animation. Celle de Persona Q2 coupait un nom propre (« architecturée par… ») : elle s'arrête maintenant sur « Hamza. » (meta, Open Graph et Twitter). Shin Megami Tensei Kahn se termine par « if... », qui fait partie du titre de l'œuvre, pas une coupure. `tools/fiches.py` ne génère pas les descriptions.
 - `tools/sorties.json` : identique à `origin/main`. `origin/main` (db43da6, qui contient déjà la version 1.1 de Persona 2) doit être fusionné dans la branche `seo` avant d'ouvrir la pull request.
 - `404.html` n'a pas de lien canonique, ce qui est voulu pour une page en noindex.
+
+## 7. Note du 2026-12-19 : titre du catalogue
+
+- `/jeux/` a un nouveau titre et une nouvelle description : « Les jeux Atlus en français », avec « Universo Atlus FR » en sous-titre.
+- Le niveau « /jeux/ » du fil d'Ariane s'appelle désormais « Jeux Atlus en français » ; `tools/fiches.py` et `tools/consoles.py` l'écrivent.
+- Le `BreadcrumbList` garde 3 éléments par conception. Les lignes historiques plus haut ne sont pas réécrites.

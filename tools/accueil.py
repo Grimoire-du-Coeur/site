@@ -134,7 +134,7 @@ def main():
 
     # JSON-LD du catalogue : ItemList compacte, « </ » protégé pour ne jamais fermer le script
     ld = {"@context": "https://schema.org", "@type": "ItemList", "@id": SITE + "#catalogue",
-          "name": "Universo Atlus FR : les œuvres Atlus en français", "numberOfItems": len(data),
+          "name": "Jeux Atlus en français", "numberOfItems": len(data),
           "itemListElement": [{"@type": "ListItem", "position": i, "name": e["title"], "url": f'{SITE}jeux/{e["folder_name"]}/'}
                               for i, e in enumerate(data, 1)]}
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

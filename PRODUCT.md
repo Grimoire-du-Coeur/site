@@ -20,7 +20,7 @@ Site statique : HTML, CSS et JavaScript sans framework, dans `www/`. Hébergé c
 
 ## Product Purpose
 
-Le Grimoire du Cœur est la communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus. Le site publie ses traductions de fans, et tient l'annuaire de tout ce qui existe en français (le catalogue « Les jeux Atlus en français », sous-titré Universo Atlus FR : 57 jeux, mangas, romans et animés, officiels ou traduits par des fans), avec une page par œuvre.
+Le Grimoire du Cœur est la communauté francophone autour de Persona, Shin Megami Tensei et de l'univers Atlus. Le site publie ses traductions de fans, et tient l'annuaire de tout ce qui existe en français (le catalogue « Les jeux Atlus en français », sous-titré Universo Atlus FR : 56 jeux, mangas, romans et animés, officiels ou traduits par des fans), avec une page par œuvre.
 
 Réussir, c'est : un visiteur trouve en quelques secondes si son jeu existe en français, et installe un patch sans aide.
 

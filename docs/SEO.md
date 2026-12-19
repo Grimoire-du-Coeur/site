@@ -257,3 +257,9 @@ Résultats de la dernière passe (branche `seo`, 15 décembre 2026) :
 - `/jeux/` a un nouveau titre et une nouvelle description : « Les jeux Atlus en français », avec « Universo Atlus FR » en sous-titre.
 - Le niveau « /jeux/ » du fil d'Ariane s'appelle désormais « Jeux Atlus en français » ; `tools/fiches.py` et `tools/consoles.py` l'écrivent.
 - Le `BreadcrumbList` garde 3 éléments par conception. Les lignes historiques plus haut ne sont pas réécrites.
+
+## 8. Note du 2026-12-19 : Trauma Team retiré du catalogue
+
+- Le catalogue compte désormais 56 œuvres ; le `ItemList` de la page d'accueil et `verifier_statuts.py` indiquent 56.
+- Le sitemap compte 83 URL.
+- `/jeux/trauma-team-wii-fr/` est une redirection 301 vers `/jeux/#serie-trauma-center` ; les lignes historiques plus haut ne sont pas réécrites.

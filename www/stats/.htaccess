@@ -1,0 +1,2 @@
+# Page de chiffres : seul index.php est servi
+DirectoryIndex index.php

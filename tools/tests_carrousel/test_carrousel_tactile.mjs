@@ -11,7 +11,19 @@
 //   souris_glisser, fleche_suivant, touche_droite : sur bureau 1280x800 (les flèches .projs-nav sont cachées à
 //     390 px, d'où ce profil pour ces trois cas) : +1 chacun ;
 //   tap_lien : un tap sans mouvement sur « Voir le projet » navigue vers smt2/ (ou, à défaut, le clic part sans
-//     être annulé).
+//     être annulé) ; il émet aussi une balise, acceptée en 204.
+// Mesure des clics (clic.php) : navigator.sendBeacon est enveloppé (window.__balises) et la requête POST exactement vers
+// <base>/clic.php est interceptée par Fetch.requestPaused (vérifié : la balise y apparaît), enregistrée côté Node dans
+// `balises` avec son postData, puis acceptée par Fetch.fulfillRequest 204 (le banc répondrait 501 aux POST).
+//   clic_compte (mobile) : tap sur .btn-heart de l'affiche 1 (SMT II) : une seule balise en 3 s, corps « smt2:bouton »,
+//     URL /clic.php, toujours une seule 700 ms plus tard ;
+//   clic_fiche (bureau) : clic souris sur « Fiche du jeu » (a.btn-line) du centre : une balise « …:fiche » égale au
+//     data-clic du lien (navigation annulée par un écouteur window en phase de remontée) ;
+//   glisser_sans_compte : chaque cas de glisser (lent_*, rapide, vertical, souris_glisser) vérifie 0 balise ; de même
+//     fleche_suivant et touche_droite ;
+//   cote_sans_compte (bureau) : clic sur un lien d'une affiche de côté : le centre change, pathname « / », 0 balise ;
+//   sans_sendbeacon : navigator.sendBeacon = undefined, clic sur un lien du centre (navigation annulée) : le clic arrive
+//     à window non annulé, 0 balise, aucune exception.
 // Le réseau est isolé : seules les requêtes vers le serveur local, data:, blob: et about: passent (le fetch Discord
 // du chargement est bloqué, c'est attendu). Une exception JS non capturée fait échouer le cas.
 // Code de sortie : 0 = tout passe, 1 = au moins un échec, 2 = Chrome introuvable, erreur du banc ou filtre vide.
@@ -94,15 +106,23 @@ async function principal() {
     console.log(`Chrome : ${S.versionChrome} | racine : ${S.racine}`);
     const P = (m, p) => S.page.send(m, p);
     let chargee = null;
+    const balises = [];
+    const URL_CLIC = S.base + "/clic.php";
     S.page.ecouter((m, p) => {
       if (m === "Page.loadEventFired" && chargee) chargee();
       else if (m === "Fetch.requestPaused") {
         const u = p.request.url;
+        if (p.request.method === "POST" && u === URL_CLIC) {
+          balises.push({ url: u, corps: p.request.postData ?? "" });
+          P("Fetch.fulfillRequest", { requestId: p.requestId, responseCode: 204, responseHeaders: [] }).catch(() => {});
+          return;
+        }
         const ok = u.startsWith(S.base + "/") || u.startsWith("data:") || u.startsWith("blob:") || u.startsWith("about:");
         (ok ? P("Fetch.continueRequest", { requestId: p.requestId }) : P("Fetch.failRequest", { requestId: p.requestId, errorReason: "BlockedByClient" })).catch(() => {});
       }
     });
     await P("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
+    await P("Page.addScriptToEvaluateOnNewDocument", { source: `(()=>{window.__balises=[];if(navigator.sendBeacon){const o=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){try{window.__balises.push([String(u),d])}catch(_){}return o(u,d)}}})()` });
 
     let relache = 0;
     const centre = () => S.eval(JS_CENTRE);
@@ -161,6 +181,32 @@ async function principal() {
       relache = Date.now();
     }
     const chemin = () => S.eval("location.pathname");
+    const razBalises = () => { balises.length = 0; };
+    const verifSans = (ec) => { if (balises.length) ec.push(`${balises.length} balise(s) reçue(s), 0 attendue`); };
+    // point cliquable d'un lien : sel dans la carte désignée (centre ou côté)
+    const jsLien = (sel, cote) => `(async()=>{
+      const L=document.getElementById('projsList');
+      L.scrollIntoView({block:'center',behavior:'instant'});
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      const cartes=[...L.querySelectorAll('.proj')].filter(c=>${cote ? "!c.classList.contains('is-centre')" : "c.classList.contains('is-centre')"});
+      for(const c of cartes){
+        for(const a of c.querySelectorAll(${JSON.stringify(sel)})){
+          const r=a.getBoundingClientRect();
+          const x0=Math.max(r.left,0),x1=Math.min(r.right,innerWidth),y0=Math.max(r.top,0),y1=Math.min(r.bottom,innerHeight);
+          if(x1<=x0||y1<=y0) continue;
+          const x=(x0+x1)/2,y=(y0+y1)/2,h=document.elementFromPoint(x,y);
+          if(h&&a.contains(h)) return {x,y,clic:a.dataset.clic||null,href:a.href};
+        }
+      }
+      return {erreur:'aucun lien '+${JSON.stringify(sel)}+' atteignable'};
+    })()`;
+    async function cliquerSouris(x, y) {
+      await P("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+      await P("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", buttons: 1, clickCount: 1 });
+      await P("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", buttons: 0, clickCount: 1 });
+      relache = Date.now();
+    }
+    const ANNULER = `window.__clic=null;window.addEventListener('click',e=>{window.__clic={href:e.target.closest('a')&&e.target.closest('a').href,dp:e.defaultPrevented};e.preventDefault()})`;
 
     // glisser vers la gauche : l'affiche du centre doit passer à (avant+1)%4
     async function casSwipe(kind, pasN, dx, attente, extra) {
@@ -168,6 +214,7 @@ async function principal() {
       await stable();
       const avant = await centre();
       const pt = await viser(kind);
+      razBalises();
       const total = Math.abs(pasN * dx);
       if (extra && (total < 40 || total > 97)) throw new Error("parcours hors de 40-97 px : " + total);
       await glisserTactile(pt.x, pt.y, dx, 0, pasN, attente);
@@ -175,6 +222,7 @@ async function principal() {
       const ec = [];
       if ((apres - avant + 4) % 4 !== 1) ec.push(`centre ${avant} -> ${apres}, +1 attendu`);
       if ((await chemin()) !== "/") ec.push("pathname = " + (await chemin()));
+      verifSans(ec);
       return { ec, detail: `départ ${pt.tag}.${plat(pt.cls, 30)} (${Math.round(pt.x)},${Math.round(pt.y)}), ${pasN} pas de ${dx} px, centre ${avant} -> ${apres}` };
     }
 
@@ -190,6 +238,7 @@ async function principal() {
         const avant = await centre();
         const mesure = () => S.eval("({y:scrollY,max:document.documentElement.scrollHeight-innerHeight})");
         const m0 = await mesure();
+        razBalises();
         const ec = [];
         let sens = m0.y + 260 <= m0.max ? -1 : 1;
         let info = "";
@@ -213,6 +262,7 @@ async function principal() {
         if (Math.abs(m1.y - m0.y) <= 50) ec.push(`scrollY ${m0.y} -> ${m1.y}, défilement > 50 attendu`);
         if (apres !== avant) ec.push(`centre ${avant} -> ${apres}, inchangé attendu`);
         if ((await chemin()) !== "/") ec.push("pathname = " + (await chemin()));
+        verifSans(ec);
         return { ec, detail: `scrollY ${m0.y} -> ${m1.y}, centre ${avant} -> ${apres}${info}` };
       }],
       ["souris_glisser", async () => {
@@ -220,6 +270,7 @@ async function principal() {
         await stable();
         const avant = await centre();
         const pt = await viser("image");
+        razBalises();
         await P("Input.dispatchMouseEvent", { type: "mouseMoved", x: pt.x, y: pt.y });
         await P("Input.dispatchMouseEvent", { type: "mousePressed", x: pt.x, y: pt.y, button: "left", buttons: 1, clickCount: 1 });
         for (let i = 1; i <= 20; i++) {
@@ -232,6 +283,7 @@ async function principal() {
         const ec = [];
         if ((apres - avant + 4) % 4 !== 1) ec.push(`centre ${avant} -> ${apres}, +1 attendu`);
         if ((await chemin()) !== "/") ec.push("pathname = " + (await chemin()));
+        verifSans(ec);
         return { ec, detail: `1280x800, 20 pas de -10 px, centre ${avant} -> ${apres}` };
       }],
       ["fleche_suivant", async () => {
@@ -243,12 +295,14 @@ async function principal() {
         const ec = [];
         if (!(b.w > 0)) throw new Error("précondition : flèche suivant invisible (largeur " + b.w + ")");
         if (!b.hit) throw new Error("précondition : la flèche n'est pas l'élément touché au centre du bouton");
+        razBalises();
         await P("Input.dispatchMouseEvent", { type: "mouseMoved", x: b.x, y: b.y });
         await P("Input.dispatchMouseEvent", { type: "mousePressed", x: b.x, y: b.y, button: "left", buttons: 1, clickCount: 1 });
         await P("Input.dispatchMouseEvent", { type: "mouseReleased", x: b.x, y: b.y, button: "left", buttons: 0, clickCount: 1 });
         relache = Date.now();
         const apres = await stable();
         if ((apres - avant + 4) % 4 !== 1) ec.push(`centre ${avant} -> ${apres}, +1 attendu`);
+        verifSans(ec);
         return { ec, detail: `flèche en (${Math.round(b.x)},${Math.round(b.y)}), centre ${avant} -> ${apres}` };
       }],
       ["touche_droite", async () => {
@@ -257,6 +311,7 @@ async function principal() {
         const avant = await centre();
         await viser("texte");
         await S.eval("document.getElementById('projsList').focus({preventScroll:true})");
+        razBalises();
         const ev = { key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39, nativeVirtualKeyCode: 39 };
         await P("Input.dispatchKeyEvent", { type: "keyDown", ...ev });
         await P("Input.dispatchKeyEvent", { type: "keyUp", ...ev });
@@ -264,6 +319,7 @@ async function principal() {
         const apres = await stable();
         const ec = [];
         if ((apres - avant + 4) % 4 !== 1) ec.push(`centre ${avant} -> ${apres}, +1 attendu`);
+        verifSans(ec);
         return { ec, detail: `ArrowRight, centre ${avant} -> ${apres}` };
       }],
       ["tap_lien", async () => {
@@ -280,6 +336,7 @@ async function principal() {
         if (!lien.mem) throw new Error("précondition : lien externe " + lien.href);
         await S.eval(`window.__clic=null;window.addEventListener('click',e=>{window.__clic={href:e.target.closest('a')&&e.target.closest('a').href,dp:e.defaultPrevented}})`);
         const pt = await viser("bouton");
+        razBalises();
         await P("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: pt.x, y: pt.y, id: 1 }] });
         await dormir(60);
         await P("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
@@ -298,7 +355,97 @@ async function principal() {
           if (clic && clic.dp === false && clic.href === lien.href) preuve = "clic non annulé sur " + clic.href + " (sans navigation)";
           else ec.push("ni navigation vers /smt2/ ni clic non annulé (clic : " + JSON.stringify(clic) + ")");
         }
-        return { ec, detail: `${lien.texte} -> ${lien.href} ; preuve : ${preuve || "aucune"}` };
+        await dormir(300);
+        return { ec, detail: `${lien.texte} -> ${lien.href} ; preuve : ${preuve || "aucune"} ; balises ${balises.length}` };
+      }],
+      ["clic_compte", async () => {
+        profilActif = null;
+        await profil("mobile");
+        await stable();
+        const pt0 = await viser("texte");
+        await glisserTactile(pt0.x, pt0.y, -3.5, 0, 40, 16);
+        const avant = await stable();
+        if (avant !== 1) throw new Error("précondition : l'affiche 1 n'est pas au centre (" + avant + ")");
+        const cl = await S.eval(`document.querySelector('.is-centre .actions a.btn-heart')?.dataset.clic`);
+        await S.eval(ANNULER);
+        const pt = await viser("bouton");
+        razBalises();
+        await P("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: pt.x, y: pt.y, id: 1 }] });
+        await dormir(60);
+        await P("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        const t0 = Date.now();
+        while (!balises.length && Date.now() - t0 < 3000) await dormir(50);
+        const ec = [];
+        const n1 = balises.length;
+        await dormir(700);
+        const n2 = balises.length;
+        if (n1 !== 1) ec.push(n1 + " balise(s) en 3 s, 1 attendue");
+        if (n2 !== 1) ec.push(n2 + " balise(s) 700 ms plus tard, 1 attendue");
+        const b = balises[0];
+        if (b && b.corps !== "smt2:bouton") ec.push("corps = " + JSON.stringify(b.corps));
+        if (b && !/\/clic\.php$/.test(b.url)) ec.push("url = " + b.url);
+        if (cl !== "smt2:bouton") ec.push("data-clic = " + cl);
+        const vue = await S.eval("window.__balises.length");
+        if (vue !== 1) ec.push("sendBeacon appelé " + vue + " fois côté page");
+        return { ec, detail: `data-clic ${cl}, balises ${n1} puis ${n2}, corps ${JSON.stringify(b && b.corps)}` };
+      }],
+      ["clic_fiche", async () => {
+        profilActif = null;
+        await profil("bureau");
+        await stable();
+        const l = await S.eval(jsLien("a.btn-line", false));
+        if (l.erreur) throw new Error("précondition : " + l.erreur);
+        await S.eval(ANNULER);
+        razBalises();
+        await cliquerSouris(l.x, l.y);
+        const t0 = Date.now();
+        while (!balises.length && Date.now() - t0 < 3000) await dormir(50);
+        await dormir(700);
+        const ec = [];
+        if (balises.length !== 1) ec.push(balises.length + " balise(s), 1 attendue");
+        const b = balises[0];
+        if (b && !b.corps.endsWith(":fiche")) ec.push("corps = " + JSON.stringify(b.corps));
+        if (b && b.corps !== l.clic) ec.push(`corps ${JSON.stringify(b.corps)} != data-clic ${l.clic}`);
+        if (b && !/\/clic\.php$/.test(b.url)) ec.push("url = " + b.url);
+        return { ec, detail: `data-clic ${l.clic}, ${balises.length} balise(s), corps ${JSON.stringify(b && b.corps)}` };
+      }],
+      ["cote_sans_compte", async () => {
+        profilActif = null;
+        await profil("bureau");
+        await stable();
+        const avant = await centre();
+        const l = await S.eval(jsLien("a[data-clic]", true));
+        if (l.erreur) throw new Error("précondition : " + l.erreur);
+        razBalises();
+        await cliquerSouris(l.x, l.y);
+        const apres = await stable();
+        await dormir(700);
+        const ec = [];
+        if (apres === avant) ec.push(`centre inchangé (${avant})`);
+        if ((await chemin()) !== "/") ec.push("pathname = " + (await chemin()));
+        verifSans(ec);
+        return { ec, detail: `lien de côté ${l.clic}, centre ${avant} -> ${apres}` };
+      }],
+      ["sans_sendbeacon", async () => {
+        profilActif = null;
+        await profil("bureau");
+        await stable();
+        const l = await S.eval(jsLien("a[data-clic]", false));
+        if (l.erreur) throw new Error("précondition : " + l.erreur);
+        await S.eval(`navigator.sendBeacon=undefined`);
+        const ok = await S.eval(`navigator.sendBeacon===undefined`);
+        if (!ok) throw new Error("précondition : sendBeacon n'a pas pu être retiré");
+        await S.eval(ANNULER);
+        S.exceptions.splice(0);
+        razBalises();
+        await cliquerSouris(l.x, l.y);
+        await dormir(1000);
+        const clic = await S.eval("window.__clic");
+        const ec = [];
+        if (!clic) ec.push("le clic n'est pas arrivé à window");
+        else if (clic.dp !== false) ec.push("clic annulé avant d'arriver à window (dp = " + clic.dp + ")");
+        verifSans(ec);
+        return { ec, detail: `sendBeacon retiré, lien ${l.clic}, clic ${JSON.stringify(clic)}, ${balises.length} balise(s)` };
       }],
     ];
 

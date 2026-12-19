@@ -252,10 +252,18 @@
     // pas de lostpointercapture : la capture passe de l'enfant touché à projs et ce
     // événement remonterait ici, ce qui lâcherait le geste dès 6 px
     // un clic sur une affiche de côté la ramène au centre ; pas de clic juste après un glisser
+    // un clic sur un lien de la carte du centre envoie une seule balise anonyme à clic.php ;
+    // un glisser ou un clic sur une carte de côté n'est jamais compté
     projs.addEventListener("click", e => {
       if (Date.now() - bloque < 350) { e.preventDefault(); e.stopPropagation(); return; }
       const li = e.target.closest(".proj");
-      if (!li || li.classList.contains("is-centre")) return;
+      if (!li) return;
+      if (li.classList.contains("is-centre")) {
+        // mesure des clics (clic.php) : quelle carte, quel lien ; rien d'autre n'est envoyé
+        const a = e.target.closest("a[data-clic]");
+        if (a && navigator.sendBeacon) { try { navigator.sendBeacon("clic.php", a.dataset.clic); } catch (_) {} }
+        return;
+      }
       e.preventDefault(); e.stopPropagation();
       let f = ((cartes.indexOf(li) - pos) % n + n) % n;
       if (f >= n / 2) f -= n;

@@ -1,4 +1,5 @@
-# Tests automatiques : moteurs du patcher web et garde d'accès de sync_discord_icon.php.
+# Tests automatiques : moteurs du patcher web, garde d'accès de sync_discord_icon.php
+# et mesure des clics (clic.php, stats/).
 # Rien n'est déployé ici.
 name: Tests
 
@@ -81,3 +82,17 @@ jobs:
         run: php --version && php -l www/sync_discord_icon.php
       - name: Sans jeton valable, tout appel HTTP est refusé
         run: python tools/tests_sync_discord/test_garde.py --exiger-php
+
+  clics-php:
+    name: Mesure des clics (clic.php et stats/)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Syntaxe PHP
+        run: php --version && php -l www/clic.php && php -l www/stats/index.php
+      - name: Liste des clés, compteur, refus et mot de passe de la page des chiffres
+        run: python tools/tests_clics/test_clics.py --exiger-php

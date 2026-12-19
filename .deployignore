@@ -23,3 +23,8 @@ p2is/original/
 
 # Jeton de sync_discord_icon.php, posé à la main SUR le serveur : jamais dans le dépôt, et sans cette ligne --delete l'effacerait à chaque déploiement.
 .sync_discord_icon.token.php
+
+# Le compteur de clics et le hash du mot de passe des stats vivent dans le dossier
+# au-dessus de la racine du site, SUR le serveur. Cette ligne garantit qu'une copie
+# egaree dans www/ n'est jamais envoyee ni supprimee par --delete.
+.grimoire_*

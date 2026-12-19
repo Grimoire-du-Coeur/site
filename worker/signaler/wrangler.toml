@@ -1,0 +1,24 @@
+name = "signaler-grimoire"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Le Worker répond sur le site lui-même : https://personalegrimoireducoeur.fr/api/signaler
+# Les requêtes /api/* passent par lui avant OVH ; le reste du site n'est pas touché.
+routes = [
+  { pattern = "personalegrimoireducoeur.fr/api/*", zone_name = "personalegrimoireducoeur.fr" }
+]
+
+[vars]
+# Identifiant de l'application GitHub « Grimoire Signalements » (pas un secret).
+GITHUB_APP_ID = "REMPLACER_PAR_L_APP_ID"
+
+# Limite de débit par connexion (facultatif) :
+# 1) créer un espace KV nommé LIMITES dans Cloudflare ;
+# 2) mettre son identifiant ci-dessous, puis retirer les "#".
+# [[kv_namespaces]]
+# binding = "LIMITES"
+# id = "REMPLACER_PAR_L_ID_DU_KV"
+
+# Les secrets TURNSTILE_SECRET et GITHUB_APP_PRIVATE_KEY se posent dans le tableau de bord
+# Cloudflare (Workers > signaler-grimoire > Settings > Variables and Secrets, type « Secret »).
+# Ils ne se mettent jamais dans ce fichier.

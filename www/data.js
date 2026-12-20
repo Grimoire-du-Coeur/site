@@ -68,7 +68,7 @@ const megatenData = [
     "series": "Persona",
     "subcategory": "Jeux Principaux Persona",
     "title": "Persona 4: Golden",
-    "platform": "PS Vita, PC, PS4, NS, XB1, XSX",
+    "platform": "PC, PS4, NS, XB1, XSX",
     "notes": "À Inaba, petite ville de campagne, des meurtres inexpliqués coïncident avec la « Midnight Channel », une émission qui n'apparaît que les nuits de pluie, à minuit. Le héros, arrivé pour un an chez son oncle policier, découvre avec ses amis qu'on peut entrer dans les télévisions, et part sauver les victimes.",
     "traduction": "SEGA (Officielle) • Projet Golden (Patch PS Vita)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_Golden",
@@ -328,7 +328,7 @@ const megatenData = [
     "series": "Persona",
     "subcategory": "Spin-offs Persona",
     "title": "Persona 5: The Phantom X",
-    "platform": "PC",
+    "platform": "PC, iOS, Android",
     "notes": "RPG se déroulant dans l'univers de Persona 5, où un nouvel étudiant de Tokyo mène une nouvelle équipe de Voleurs Fantômes à travers des Palais inédits. Sorti sans traduction française officielle. Une fan-traduction française sur PC (modpack BepInEx) est en cours par Gyotre, avec mises à jour via le launcher P5XfrLauncher de Garloulou.",
     "traduction": "Gyotre",
     "localization": "Gyotre (fan-traduction en cours)",
@@ -766,7 +766,7 @@ const megatenData = [
     "title": "Shin Megami Tensei: Lucifer's Call",
     "platform": "PS2",
     "notes": "Tokyo est anéanti lors de la « Conception », une apocalypse transformant la mégapole en un monde vortex peuplé d'esprits et de démons. Renaissant sous la forme d'un redoutable Demi-démon après avoir ingéré un Magatama, le protagoniste tient entre ses mains la création du prochain univers.",
-    "traduction": "Ubisoft / Ghostlight",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_III%3A_Nocturne",
     "links": "",
     "status": "green",
@@ -774,8 +774,8 @@ const megatenData = [
     "coverUrl": "covers/shin-megami-tensei-lucifers-call-fr.webp",
     "stores": [],
     "developer": "Atlus",
-    "publisher": "SEGA / Atlus",
-    "localization": "Ubisoft / Ghostlight"
+    "publisher": "Ghostlight / Ubisoft (Europe), Atlus (Japon)",
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Shin Megami Tensei",
@@ -816,7 +816,7 @@ const megatenData = [
     "title": "Shin Megami Tensei V",
     "platform": "NS",
     "notes": "Transporté dans le Da'at, un Tokyo désolé englouti sous un océan de sable et livré à une guerre éternelle entre anges et démons, un lycéen fusionne avec un être mystérieux pour devenir un Nahobino, une entité sacrée capable de réécrire l'ordre du monde.",
-    "traduction": "Nintendo / SEGA",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_V",
     "links": "",
     "status": "green",
@@ -824,14 +824,14 @@ const megatenData = [
     "coverUrl": "covers/shin-megami-tensei-v-fr.webp",
     "stores": [],
     "developer": "Atlus",
-    "publisher": "SEGA / Atlus",
-    "localization": "Nintendo / SEGA"
+    "publisher": "Nintendo (Europe) / Atlus",
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Shin Megami Tensei",
     "subcategory": "Jeux Principaux Shin Megami Tensei",
     "title": "Shin Megami Tensei V: Vengeance",
-    "platform": "NS, NS2, PS4, PS5, XB1, XSX, PC",
+    "platform": "NS, PS4, PS5, XB1, XSX, PC",
     "notes": "Version définitive de SMT V offrant deux voies narratives distinctes : le 'Canon de la Création' original et le 'Canon de la Vengeance', une tragédie dramatique introduisant de nouvelles divinités, des zones inexplorées et le personnage de Yoko Hiromine.",
     "traduction": "SEGA / Atlus",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_V%3A_Vengeance",
@@ -871,7 +871,7 @@ const megatenData = [
     "title": "Tokyo Mirage Sessions #FE Encore",
     "platform": "NS",
     "notes": "Quand l'univers vibrant des idols et du spectacle tokyoïte rencontre la stratégie héroïque de Fire Emblem. De jeunes artistes s'associent aux spectres de héros légendaires (Chrom, Tharja) pour repousser des Mirages hostiles au fil de concerts et de batailles musicales étincelantes.",
-    "traduction": "Nintendo",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Tokyo_Mirage_Sessions_%E2%99%AFFE",
     "links": "",
     "status": "green",
@@ -884,9 +884,9 @@ const megatenData = [
         "icon": "switch"
       }
     ],
-    "developer": "Atlus",
-    "publisher": "SEGA / Atlus",
-    "localization": "Nintendo"
+    "developer": "Atlus / Intelligent Systems",
+    "publisher": "Nintendo",
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Shin Megami Tensei",
@@ -1047,7 +1047,7 @@ const megatenData = [
     "traduction": "Terminus Traduction",
     "wiki": "https://megamitensei.fandom.com/wiki/Majin_Tensei",
     "links": "https://terminus.romhack.net/projects/majintensei/",
-    "status": "yellow",
+    "status": "orange",
     "folder_name": "majin-tensei-fr",
     "coverUrl": "covers/majin-tensei-fr.webp",
     "stores": [],
@@ -1165,8 +1165,8 @@ const megatenData = [
     "series": "Digital Devil Saga",
     "subcategory": "Romans Digital Devil Saga",
     "title": "Digital Devil Saga: That's Catch 22",
-    "platform": "Roman",
-    "notes": "Roman préquelle officiel à l'univers d'Avatar Tuner / Digital Devil Saga. Plongez dans les origines secrètes de la Junkyard et le passé méconnu des chefs de tribus avant que la pluie grise et la malédiction démoniaque ne s'abattent sur leur monde impitoyable.",
+    "platform": "Nouvelle",
+    "notes": "Nouvelle préquelle officielle à l'univers d'Avatar Tuner / Digital Devil Saga. Plongez dans les origines secrètes de la Junkyard et le passé méconnu des chefs de tribus avant que la pluie grise et la malédiction démoniaque ne s'abattent sur leur monde impitoyable.",
     "traduction": "Reika (Digital Megami Personae)",
     "wiki": "https://megamitensei.fandom.com/wiki/That's_Catch_22",
     "links": "https://smtpersona.eklablog.com/digital-devil-saga-that-s-catch-22-traduction-francaise-a212453415",
@@ -1174,7 +1174,7 @@ const megatenData = [
     "folder_name": "digital-devil-saga-thats-catch-22-roman-fr",
     "coverUrl": "covers/digital-devil-saga-thats-catch-22-roman-fr.webp",
     "stores": [],
-    "developer": "Yu Godai (Auteur)",
+    "developer": "Satomi Tadashi (Auteur)",
     "publisher": "Kadokawa Shoten",
     "localization": "Reika (Digital Megami Personae)"
   },
@@ -1264,7 +1264,7 @@ const megatenData = [
         "icon": "mangacollec"
       }
     ],
-    "developer": "Yuzo Takada (Dessinateur)",
+    "developer": "Yoichi Amano (Dessinateur)",
     "publisher": "Éditions Mana Books",
     "localization": "Éditions Mana Books"
   },

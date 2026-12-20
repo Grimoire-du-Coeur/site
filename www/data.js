@@ -70,7 +70,7 @@ const megatenData = [
     "title": "Persona 4: Golden",
     "platform": "PC, PS4, NS, XB1, XSX",
     "notes": "À Inaba, petite ville de campagne, des meurtres inexpliqués coïncident avec la « Midnight Channel », une émission qui n'apparaît que les nuits de pluie, à minuit. Le héros, arrivé pour un an chez son oncle policier, découvre avec ses amis qu'on peut entrer dans les télévisions, et part sauver les victimes.",
-    "traduction": "Officielle (traducteur non crédité) • Projet Golden (patch PS Vita)",
+    "traduction": "Keywords International (version PC) : Alvina Veillon, Marie Gros, Nicolas Fanthou, Olivier Parrot, Philippe Colin, Thierry Soual, Valérie Congy • Projet Golden (patch PS Vita)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_Golden",
     "links": "https://traf.romhack.org/?p=patchs&pid=1334",
     "status": "green",
@@ -100,7 +100,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Officielle (traducteur non crédité) • Projet Golden (patch PS Vita)",
+    "localization": "Keywords International (version PC) : Alvina Veillon, Marie Gros, Nicolas Fanthou, Olivier Parrot, Philippe Colin, Thierry Soual, Valérie Congy • Projet Golden (patch PS Vita)",
     "captures": []
   },
   {
@@ -147,7 +147,7 @@ const megatenData = [
     "title": "Persona 5: Royal",
     "platform": "PS4, PS5, NS, XB1, XSX, PC",
     "notes": "Condamné à tort, Joker est transféré au lycée Shujin à Tokyo où il réveille sa Persona aux côtés des Voleurs Fantômes. En infiltrant le Metaverse pour dérober les désirs corrompus des adultes malveillants, ils arrachent les masques de la société. Cette édition ultime enrichit l'aventure d'un nouveau semestre d'études, d'un Palais inédit et de nouveaux personnages.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_Royal",
     "links": "",
     "status": "green",
@@ -177,7 +177,7 @@ const megatenData = [
     ],
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)"
   },
   {
     "series": "Persona",
@@ -259,7 +259,7 @@ const megatenData = [
     "title": "Persona 5 Strikers",
     "platform": "PS4, NS, PC",
     "notes": "Six mois après les événements de Persona 5, les Voleurs Fantômes se réunissent pour un road-trip estival à travers le Japon. Mais lorsque de nouvelles Prisons émergent dans les métropoles nippones, Joker et son équipe reprennent du service dans un Action-RPG palpitant mêlant affrontements de masse dynamiques et tactiques de Persona.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_Strikers",
     "links": "",
     "status": "green",
@@ -284,7 +284,7 @@ const megatenData = [
     ],
     "developer": "Omega Force (Koei Tecmo) & Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)"
   },
   {
     "series": "Persona",
@@ -769,7 +769,7 @@ const megatenData = [
     "title": "Shin Megami Tensei III Nocturne HD Remaster",
     "platform": "PS4, NS, PC",
     "notes": "Édition remasterisée en haute définition du RPG post-apocalyptique mythique d'Atlus. Recrutez et fusionnez des démons, négociez avec des divinités et forgez votre propre Raison dans un monde dévasté où seuls les plus forts survivent.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_III%3A_Nocturne",
     "links": "",
     "status": "green",
@@ -794,7 +794,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)"
   },
   {
     "series": "Shin Megami Tensei",
@@ -802,7 +802,7 @@ const megatenData = [
     "title": "Shin Megami Tensei V",
     "platform": "NS",
     "notes": "Transporté dans le Da'at, un Tokyo désolé englouti sous un océan de sable et livré à une guerre éternelle entre anges et démons, un lycéen fusionne avec un être mystérieux pour devenir un Nahobino, une entité sacrée capable de réécrire l'ordre du monde.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Nintendo of Europe : Clémence Dieryck, Claire Stalter, Véronique Schneider, Sylvain Gsell, PTW International UK Ltd.",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_V",
     "links": "",
     "status": "green",
@@ -811,7 +811,7 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo (Europe) / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Nintendo of Europe : Clémence Dieryck, Claire Stalter, Véronique Schneider, Sylvain Gsell, PTW International UK Ltd."
   },
   {
     "series": "Shin Megami Tensei",
@@ -819,7 +819,7 @@ const megatenData = [
     "title": "Shin Megami Tensei V: Vengeance",
     "platform": "NS, PS4, PS5, XB1, XSX, PC",
     "notes": "Version définitive de SMT V offrant deux voies narratives distinctes : le 'Canon de la Création' original et le 'Canon de la Vengeance', une tragédie dramatique introduisant de nouvelles divinités, des zones inexplorées et le personnage de Yoko Hiromine.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "PxlHrt : Gwladys Gaye-Williams, Geoffrey Ruaux, Marc Eybert-Guillon, Ronan Salon, Alexis Barroso, Sasha Boucheron",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_V%3A_Vengeance",
     "links": "",
     "status": "green",
@@ -849,7 +849,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "PxlHrt : Gwladys Gaye-Williams, Geoffrey Ruaux, Marc Eybert-Guillon, Ronan Salon, Alexis Barroso, Sasha Boucheron"
   },
   {
     "series": "Shin Megami Tensei",
@@ -954,7 +954,7 @@ const megatenData = [
     "title": "Soul Hackers 2",
     "platform": "PS4, PS5, XB1, XSX, PC",
     "notes": "Dans l'ombre d'un Tokyo cyberpunk, deux invocateurs de démons influents sont assassinés. Ringo, une conscience artificielle née de la mer d'informations Aion, s'incarne parmi les mortels et pirate leur âme pour les ressusciter et empêcher la fin du monde.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "PxlHrt : Gwladys Gaye, Anthony Teixeira",
     "wiki": "https://megamitensei.fandom.com/wiki/Soul_Hackers_2",
     "links": "",
     "status": "green",
@@ -979,7 +979,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "PxlHrt : Gwladys Gaye, Anthony Teixeira"
   },
   {
     "series": "Devil Summoner",
@@ -1193,7 +1193,7 @@ const megatenData = [
     "title": "Metaphor: ReFantazio",
     "platform": "PC, PS4, PS5, NS2, XSX",
     "notes": "Nouveau RPG magistral des créateurs de Persona (Katsura Hashino, Shigenori Soejima, Shoji Meguro). Dans le royaume d'Euchronie secoué par l'assassinat du souverain, participez au grand tournoi royal pour rallier les peuples, éveiller vos Archétypes héroïques et briser la malédiction pesant sur le prince.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Synthesis : Ellénita Gomez Ales, Fabrice Brunon, Fabrice Maurel, Jean-Philippe Schnée, Julien Meunier-Sanquer, Philippe Colin, Tim Ganassi",
     "wiki": "https://megamitensei.fandom.com/wiki/Metaphor%3A_ReFantazio",
     "links": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/",
     "status": "green",
@@ -1223,7 +1223,7 @@ const megatenData = [
     ],
     "developer": "Studio Zero (Atlus)",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)",
+    "localization": "Synthesis : Ellénita Gomez Ales, Fabrice Brunon, Fabrice Maurel, Jean-Philippe Schnée, Julien Meunier-Sanquer, Philippe Colin, Tim Ganassi",
     "captures": []
   },
   {
@@ -1311,7 +1311,7 @@ const megatenData = [
     "title": "Etrian Odyssey HD",
     "platform": "NS, PC",
     "notes": "Au bord de la paisible cité d'Etria s'ouvre un gouffre menant aux profondeurs du Labyrinthe d'Yggdrasil. Créez votre guilde d'explorateurs sur mesure, cartographiez les étages case par case sur votre journal de bord et défiez les redoutables F.O.E dans ce dungeon crawler classique remis au goût du jour.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi",
     "wiki": "https://etrian.fandom.com/wiki/Etrian_Odyssey",
     "links": "https://store.steampowered.com/app/1868180/Etrian_Odyssey_HD/",
     "status": "green",
@@ -1331,7 +1331,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi"
   },
   {
     "series": "Etrian Odyssey",
@@ -1339,7 +1339,7 @@ const megatenData = [
     "title": "Etrian Odyssey II HD",
     "platform": "NS, PC",
     "notes": "Prenez la direction du grand-duché de Lagaard et lancez-vous à l'assaut de l'arbre mythique en quête du château céleste flottant parmi les nuages. Personnalisez votre groupe d'aventuriers et explorez des strates remplies de secrets ancestraux et de pièges mortels.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi",
     "wiki": "https://etrian.fandom.com/wiki/Etrian_Odyssey_II:_Heroes_of_Lagaard",
     "links": "https://store.steampowered.com/app/1868170/Etrian_Odyssey_II_HD/",
     "status": "green",
@@ -1359,7 +1359,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi"
   },
   {
     "series": "Etrian Odyssey",
@@ -1367,7 +1367,7 @@ const megatenData = [
     "title": "Etrian Odyssey III HD",
     "platform": "NS, PC",
     "notes": "Dans la cité côtière d'Armoroad, les ruines d'une civilisation engloutie reposent sous les flots. Entre exploration des profondeurs océaniques et expéditions maritimes à bord de votre propre navire, tracez votre route à travers les abysses pour percer le secret d'un pouvoir légendaire.",
-    "traduction": "Officielle (traducteur non crédité)",
+    "traduction": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi",
     "wiki": "https://etrian.fandom.com/wiki/Etrian_Odyssey_III:_The_Drowned_City",
     "links": "https://store.steampowered.com/app/1810820/Etrian_Odyssey_III_HD/",
     "status": "green",
@@ -1387,7 +1387,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi"
   },
   {
     "series": "Trauma Center",

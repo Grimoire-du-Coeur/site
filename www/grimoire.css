@@ -202,6 +202,15 @@ button, input, select { font: inherit; color: inherit; }
   .feature::before { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.88) 55%, rgba(0,0,0,.2) 100%); }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* captures des fiches (« En images ») : même grille que .videos (pages.css) */
+.captures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.captures a { display: block; text-decoration: none; color: var(--text); }
+.captures img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); }
+.captures span { display: block; margin-top: 10px; font-weight: 700; color: var(--white); }
+.captures a:hover span { text-decoration: underline; text-decoration-color: var(--heart); text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  .captures { grid-template-columns: minmax(0, 1fr); }
+}
 .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--st); }
 .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--st); flex: none; }
 .status.official { --st: var(--s-official); }

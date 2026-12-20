@@ -82,6 +82,7 @@ python tools/tests_clics/test_clics.py   # clic.php et stats/ : clés, attributs
 python tools/tests_sorties/test_sorties.py   # version mise en avant, bandeau de l'accueil, ordre et contenu du changelog (hors ligne)
 python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
 python tools/tests_p1_sortie/test_p1_sortie.py   # page préparée de Persona 1 (hors ligne)
+python tools/tests_captures/test_captures.py   # bloc « En images » des fiches : création, mise à jour, retrait, image manquante (hors ligne, sur une copie temporaire)
 ```
 
 L'aller-retour sur une vraie ISO (`--iso`, `--xdelta`, `--mauvais-jeu`, `--travail`) se lance à la main avec sa propre ISO et ne va jamais dans la CI.
@@ -107,6 +108,36 @@ Les deux commandes (ffmpeg avec libwebp), depuis la racine du dépôt :
 ffmpeg -v error -y -i <source> -vf "scale=1920:620:flags=lanczos,format=yuv420p" -c:v libwebp -quality 75 -compression_level 6 -frames:v 1 www/images/heroes/<slug>.webp
 ffmpeg -v error -y -i <source> -vf "scale=800:258:flags=lanczos,format=yuv420p" -c:v libwebp -quality 75 -compression_level 6 -frames:v 1 www/images/heroes/m/<slug>-800.webp
 ```
+
+## Captures des fiches (`www/images/captures/`)
+
+Une fiche affiche un bloc « En images » à partir du champ `captures` de son entrée dans `data.js`. Chaque capture a ce format :
+
+```
+{"fichier": "<fichier>.webp", "legende": "…"}
+```
+
+Une liste vide, ou l'absence du champ, n'affiche rien.
+
+Chaque capture a deux fichiers, tirés d'une source en 16:9 (recadrer d'abord si elle ne l'est pas) :
+
+- `www/images/captures/<fichier>.webp` en 1280x720 ;
+- `www/images/captures/m/<fichier>.webp` en 640x360.
+
+Les noms sont en minuscules, avec des tirets.
+
+La règle : uniquement nos propres captures, prises sur les versions françaises. Aucune capture officielle ou de Steam, même en attendant mieux, et aucune image provisoire.
+
+Les anciennes captures des patchs, sur les pages de projets, restent dans le même dossier avec leurs miniatures `mini/`.
+
+Les deux commandes (ffmpeg avec libwebp), depuis la racine du dépôt :
+
+```bash
+ffmpeg -v error -y -i <source> -vf "scale=1280:720:flags=lanczos,format=yuv420p" -c:v libwebp -quality 75 -compression_level 6 -frames:v 1 www/images/captures/<fichier>.webp
+ffmpeg -v error -y -i <source> -vf "scale=640:360:flags=lanczos,format=yuv420p" -c:v libwebp -quality 75 -compression_level 6 -frames:v 1 www/images/captures/m/<fichier>.webp
+```
+
+Ensuite, lancer `python tools/fiches.py` puis `python tools/finition.py`.
 
 ## Le jour de la sortie de Persona 1
 

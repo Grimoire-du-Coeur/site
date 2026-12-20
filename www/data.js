@@ -1418,7 +1418,7 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo / Atlus",
-    "localization": "Nintendo of Europe (Localisation Officielle)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Trauma Center",
@@ -1452,6 +1452,6 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo / Atlus",
-    "localization": "Nintendo of Europe (Localisation Officielle)"
+    "localization": "Officielle (traducteur non crédité)"
   }
 ];

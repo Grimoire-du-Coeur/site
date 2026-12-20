@@ -70,7 +70,7 @@ const megatenData = [
     "title": "Persona 4: Golden",
     "platform": "PC, PS4, NS, XB1, XSX",
     "notes": "À Inaba, petite ville de campagne, des meurtres inexpliqués coïncident avec la « Midnight Channel », une émission qui n'apparaît que les nuits de pluie, à minuit. Le héros, arrivé pour un an chez son oncle policier, découvre avec ses amis qu'on peut entrer dans les télévisions, et part sauver les victimes.",
-    "traduction": "SEGA (Officielle) • Projet Golden (Patch PS Vita)",
+    "traduction": "Officielle (traducteur non crédité) • Projet Golden (patch PS Vita)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_Golden",
     "links": "https://traf.romhack.org/?p=patchs&pid=1334",
     "status": "green",
@@ -100,7 +100,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "SEGA (Officielle) • Projet Golden (Patch PS Vita)",
+    "localization": "Officielle (traducteur non crédité) • Projet Golden (patch PS Vita)",
     "captures": []
   },
   {
@@ -109,7 +109,7 @@ const megatenData = [
     "title": "Shin Megami Tensei: Persona 3 Portable",
     "platform": "PS4, NS, XB1, XSX, PC",
     "notes": "Chaque nuit à minuit sonne la « Dark Hour », une 25ème heure dissimulée aux yeux du commun des mortels où les Shadows chassent et où le lycée se métamorphose en l'immense tour de Tartarus. Rejoignez la section spéciale SEES, forgez des liens indéfectibles et affrontez votre propre mortalité pour sauver l'humanité de la destruction.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_3_Portable",
     "links": "",
     "status": "green",
@@ -139,7 +139,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "SEGA / Atlus"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -147,7 +147,7 @@ const megatenData = [
     "title": "Persona 5: Royal",
     "platform": "PS4, PS5, NS, XB1, XSX, PC",
     "notes": "Condamné à tort, Joker est transféré au lycée Shujin à Tokyo où il réveille sa Persona aux côtés des Voleurs Fantômes. En infiltrant le Metaverse pour dérober les désirs corrompus des adultes malveillants, ils arrachent les masques de la société. Cette édition ultime enrichit l'aventure d'un nouveau semestre d'études, d'un Palais inédit et de nouveaux personnages.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_Royal",
     "links": "",
     "status": "green",
@@ -177,7 +177,7 @@ const megatenData = [
     ],
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -185,7 +185,7 @@ const megatenData = [
     "title": "Persona 3 Reload",
     "platform": "PS4, PS5, NS2, XB1, XSX, PC",
     "notes": "Remake moderne et visuellement somptueux du chef-d'œuvre de 2006. Entre vie lycéenne rythmée par les liens sociaux et exploration nocturne du Tartarus sous une lune rougeoyante, réveillez le pouvoir de votre cœur face aux Shadows pour empêcher la venue de l'Heure de la Fin.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_3_Reload",
     "links": "",
     "status": "green",
@@ -215,7 +215,7 @@ const megatenData = [
     ],
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)",
+    "localization": "Officielle (traducteur non crédité)",
     "captures": []
   },
   {
@@ -259,7 +259,7 @@ const megatenData = [
     "title": "Persona 5 Strikers",
     "platform": "PS4, NS, PC",
     "notes": "Six mois après les événements de Persona 5, les Voleurs Fantômes se réunissent pour un road-trip estival à travers le Japon. Mais lorsque de nouvelles Prisons émergent dans les métropoles nippones, Joker et son équipe reprennent du service dans un Action-RPG palpitant mêlant affrontements de masse dynamiques et tactiques de Persona.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_Strikers",
     "links": "",
     "status": "green",
@@ -284,7 +284,7 @@ const megatenData = [
     ],
     "developer": "Omega Force (Koei Tecmo) & Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -292,7 +292,7 @@ const megatenData = [
     "title": "Persona 5 Tactica",
     "platform": "PS4, PS5, NS, XB1, XSX, PC",
     "notes": "Précipités dans un univers médiéval alternatif dominé par une faction tyrannique, les Voleurs Fantômes s'allient à la leader rebelle Erina pour mener la révolution. Un jeu de stratégie au tour par tour dynamique où sens du placement, compétences élémentaires et Coups Triples renversent les armées adverses.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_Tactica",
     "links": "",
     "status": "green",
@@ -322,7 +322,7 @@ const megatenData = [
     ],
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -355,7 +355,7 @@ const megatenData = [
     "title": "Persona 4 Arena Ultimax",
     "platform": "PS4, NS, PC",
     "notes": "À peine la paix revenue à Inaba, un mystérieux tournoi d'arts martiaux télévisé, le P-1 Climax, plonge la région dans une brume rouge menaçante. Les héros de Persona 4 s'associent aux membres désormais adultes du SEES (Persona 3) pour lever le voile sur cette conspiration dans un jeu de combat frénétique signé Arc System Works.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_Arena_Ultimax",
     "links": "",
     "status": "green",
@@ -380,7 +380,7 @@ const megatenData = [
     ],
     "developer": "Arc System Works & Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -388,7 +388,7 @@ const megatenData = [
     "title": "Persona 3: Dancing in Moonlight",
     "platform": "PS4",
     "notes": "Convoqués par Elizabeth dans l'ambiance féerique de la Velvet Room, les membres du SEES sont invités à exprimer leurs émotions et à célébrer leur complicité sur le dancefloor. Un jeu de rythme survitaminé porté par les remixes légendaires de la bande-son de Persona 3.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_3%3A_Dancing_in_Moonlight",
     "links": "",
     "status": "green",
@@ -403,7 +403,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "SEGA / Atlus"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -411,7 +411,7 @@ const megatenData = [
     "title": "Persona 5: Dancing in Starlight",
     "platform": "PS4",
     "notes": "Joker et les Voleurs Fantômes enflamment la scène de la Velvet Room le temps d'une nuit de fête organisée par les mystérieuses jumelles Caroline et Justine. Exécutez des chorégraphies stylées et débloquez une multitude de tenues au son des morceaux les plus emblématiques de Persona 5.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5%3A_Dancing_in_Starlight",
     "links": "",
     "status": "green",
@@ -426,7 +426,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "SEGA / Atlus"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -434,7 +434,7 @@ const megatenData = [
     "title": "Persona: Crime et Châtiment",
     "platform": "Manga",
     "notes": "Au lycée Seven Sisters de Sumaru City, Kazumi Kiba voit son ami d'enfance Rihito disparaître après la visite d'une étrange boutique de masques, puis le retrouve entouré de démons. Un manga de Naotsugu Matsueda, qui se passe quelques mois avant Persona 2: Eternal Punishment, publié en français par Delcourt. Persona France lui consacre un dossier complet.",
-    "traduction": "Éditions Delcourt",
+    "traduction": "Élodie Lepelletier (Delcourt)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona:_Tsumi_to_Batsu",
     "links": "",
     "status": "green",
@@ -454,7 +454,7 @@ const megatenData = [
     ],
     "developer": "Naotsugu Matsueda (Auteur)",
     "publisher": "Éditions Delcourt",
-    "localization": "Éditions Delcourt"
+    "localization": "Élodie Lepelletier (Delcourt)"
   },
   {
     "series": "Persona",
@@ -462,7 +462,7 @@ const megatenData = [
     "title": "Persona 3 (Manga)",
     "platform": "Manga",
     "notes": "Adaptation officielle en manga dessinée par Shuji Sogabe. Minato Arisato découvre la terrible réalité de la 25ème heure et rejoint l'escouade SEES pour gravir les étages du Tartarus, dans une relecture fidèle, poignante et sublimée de l'aventure d'origine.",
-    "traduction": "Mana Books",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_3_(Manga)",
     "links": "https://www.mangacollec.com/series/9a8f7908-ef7a-4ec0-a63b-29b80c2a7a19",
     "status": "green",
@@ -482,7 +482,7 @@ const megatenData = [
     ],
     "developer": "Shuji Sogabe (Dessinateur)",
     "publisher": "Éditions Mana Books",
-    "localization": "Éditions Mana Books"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -490,7 +490,7 @@ const megatenData = [
     "title": "Persona 4 (Manga)",
     "platform": "Manga",
     "notes": "Dessiné avec brio par Shuji Sogabe, ce manga retrace l'enquête palpitante de Soji Seta et ses amis face aux meurtres inexpliqués d'Inaba. Un condensé d'humour, d'amitié sincère et d'action surnaturelle face aux ombres de la Midnight Channel.",
-    "traduction": "Mana Books",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_(Manga)",
     "links": "https://www.mangacollec.com/series/51e68258-09f1-4a1c-b70d-66e70ce6f9fb",
     "status": "green",
@@ -510,7 +510,7 @@ const megatenData = [
     ],
     "developer": "Shuji Sogabe (Dessinateur)",
     "publisher": "Éditions Mana Books",
-    "localization": "Éditions Mana Books"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -518,7 +518,7 @@ const megatenData = [
     "title": "Persona 5 (Manga)",
     "platform": "Manga",
     "notes": "Le manga officiel d'Hisato Murasaki suivant le parcours d'Akira Kurusu et des Voleurs Fantômes de Cœurs. Entre injustice sociétale, camaraderie et métamorphoses spectaculaires dans le Metaverse, un récit percutant sur la rébellion et la liberté.",
-    "traduction": "Mana Books",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_(Manga)",
     "links": "https://www.mangacollec.com/series/bd1a0ad7-fd8a-4796-82d7-d50678566738",
     "status": "green",
@@ -538,7 +538,7 @@ const megatenData = [
     ],
     "developer": "Hisato Murasaki (Dessinateur)",
     "publisher": "Éditions Mana Books",
-    "localization": "Éditions Mana Books"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Persona",
@@ -563,7 +563,7 @@ const megatenData = [
     "title": "Persona 3 The Movie",
     "platform": "Film, Blu-ray",
     "notes": "Tétralogie cinématographique adaptant l'histoire de Persona 3 (Spring of Birth, Midsummer Knight's Dream, Falling Down, Winter of Rebirth). Produite par AIC ASTA et A-1 Pictures, la saga retrace le combat de Makoto Yuki et de l'escouade SEES durant la 25e heure. Les films arrivent en édition physique officielle en France chez l'éditeur All The Anime en DVD et Blu-ray en VOSTFR, avec une sortie du premier film fixée au 4 novembre.",
-    "traduction": "All The Anime (VOSTFR)",
+    "traduction": "Sous-titres officiels (traducteur non crédité) — All The Anime",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_3_The_Movie",
     "links": "https://www.alltheanime.fr/collections/persona-3",
     "status": "green",
@@ -578,7 +578,7 @@ const megatenData = [
     ],
     "developer": "AIC ASTA / A-1 Pictures",
     "publisher": "All The Anime / Aniplex",
-    "localization": "All The Anime (VOSTFR)"
+    "localization": "Sous-titres officiels (traducteur non crédité) — All The Anime"
   },
   {
     "series": "Persona",
@@ -586,7 +586,7 @@ const megatenData = [
     "title": "Persona 4 The Animation",
     "platform": "Série Animée",
     "notes": "Adaptation animée culte du jeu vidéo par le studio AIC A.S.T.A. Avec une mise en scène pleine d'énergie et d'humour, l'animé suit la vie lycéenne de Yu Narukami et les affrontements contre les Shadows dans le monde de la télévision. La série a été diffusée en France avec des sous-titres officiels (VOSTFR). Parallèlement, un doublage bénévole (Fandub VF) mené par FreezyWeakBa a été réalisé sur les 8 premiers épisodes.",
-    "traduction": "Sous-titres VOSTFR (Kazé) • Fandub VF (FreezyWeakBa, en cours)",
+    "traduction": "Sous-titres officiels (traducteur non crédité) — Kazé • Fandub VF (FreezyWeakBa, en cours)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_The_Animation",
     "links": "https://www.youtube.com/watch?v=59wM1R9OCJE&list=PLR3iderK-Pc8",
     "linkLabel": "Voir le fandub VF sur YouTube",
@@ -602,7 +602,7 @@ const megatenData = [
     ],
     "developer": "AIC A.S.T.A. (Studio d'animation)",
     "publisher": "Kazé / Aniplex",
-    "localization": "Sous-titres VOSTFR (Kazé) • Fandub VF (FreezyWeakBa, en cours)",
+    "localization": "Sous-titres officiels (traducteur non crédité) — Kazé • Fandub VF (FreezyWeakBa, en cours)",
     "videos": [
       {
         "id": "59wM1R9OCJE",
@@ -616,7 +616,7 @@ const megatenData = [
     "title": "Persona 4 The Golden Animation",
     "platform": "Série Animée",
     "notes": "Série animée produite par A-1 Pictures centrée sur les événements additionnels de la version Golden. L'histoire met à l'honneur Marie, jeune fille amnésique liée au destin d'Inaba, à travers de nouvelles scènes de vie chaleureuses et des combats inédits. Disponible en streaming officiel VOSTFR sur Crunchyroll.",
-    "traduction": "Crunchyroll",
+    "traduction": "Sous-titres officiels (traducteur non crédité) — Crunchyroll",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_The_Golden_Animation",
     "links": "https://www.crunchyroll.com/fr/series/GR9P3GND6/persona4-the-golden-animation",
     "status": "green",
@@ -636,7 +636,7 @@ const megatenData = [
     ],
     "developer": "A-1 Pictures (Studio d'animation)",
     "publisher": "Aniplex / Atlus",
-    "localization": "Crunchyroll (VOSTFR)"
+    "localization": "Sous-titres officiels (traducteur non crédité) — Crunchyroll"
   },
   {
     "series": "Persona",
@@ -644,7 +644,7 @@ const megatenData = [
     "title": "Persona 5 The Animation",
     "platform": "Série Animée",
     "notes": "Produite par CloverWorks, cette série animée relate la double vie de Ren Amamiya, lycéen ordinaire le jour et gentleman cambrioleur insaisissable la nuit aux côtés des Voleurs Fantômes, traquant la noirceur enfouie dans le cœur des puissants. Disponible en streaming officiel VOSTFR sur Crunchyroll et Amazon Prime Video.",
-    "traduction": "Crunchyroll & Prime Video",
+    "traduction": "Sous-titres officiels (traducteur non crédité) — Crunchyroll et Prime Video",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_The_Animation",
     "links": "https://www.crunchyroll.com/fr/series/G6VDWKM76/persona5-the-animation",
     "status": "green",
@@ -669,7 +669,7 @@ const megatenData = [
     ],
     "developer": "CloverWorks (Studio d'animation)",
     "publisher": "Aniplex / Atlus",
-    "localization": "Crunchyroll & Prime Video (VOSTFR)"
+    "localization": "Sous-titres officiels (traducteur non crédité) — Crunchyroll et Prime Video"
   },
   {
     "series": "Persona",
@@ -677,7 +677,7 @@ const megatenData = [
     "title": "Persona 5 The Animation : The Day Breakers",
     "platform": "OAV, Épisode Spécial",
     "notes": "Épisode spécial prologue de 24 minutes produit par le studio A-1 Pictures diffusé avant le lancement du jeu Persona 5. Il met en scène une mission inédite des Voleurs Fantômes (Phantom Thieves) ciblant le gang de cambrioleurs dirigé par Kazuya Makigami. Disponible en streaming officiel VOSTFR sur Crunchyroll.",
-    "traduction": "Crunchyroll",
+    "traduction": "Sous-titres officiels (traducteur non crédité) — Crunchyroll",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_5_The_Animation_The_Day_Breakers",
     "links": "https://www.crunchyroll.com/fr/series/G6VNXNE4R/persona5-the-animation--the-day-breakers-",
     "status": "green",
@@ -692,7 +692,7 @@ const megatenData = [
     ],
     "developer": "A-1 Pictures (Studio d'animation)",
     "publisher": "Aniplex / Atlus",
-    "localization": "Crunchyroll (VOSTFR)"
+    "localization": "Sous-titres officiels (traducteur non crédité) — Crunchyroll"
   },
   {
     "series": "Shin Megami Tensei",
@@ -769,7 +769,7 @@ const megatenData = [
     "title": "Shin Megami Tensei III Nocturne HD Remaster",
     "platform": "PS4, NS, PC",
     "notes": "Édition remasterisée en haute définition du RPG post-apocalyptique mythique d'Atlus. Recrutez et fusionnez des démons, négociez avec des divinités et forgez votre propre Raison dans un monde dévasté où seuls les plus forts survivent.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_III%3A_Nocturne",
     "links": "",
     "status": "green",
@@ -794,7 +794,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "SEGA / Atlus"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Shin Megami Tensei",
@@ -819,7 +819,7 @@ const megatenData = [
     "title": "Shin Megami Tensei V: Vengeance",
     "platform": "NS, PS4, PS5, XB1, XSX, PC",
     "notes": "Version définitive de SMT V offrant deux voies narratives distinctes : le 'Canon de la Création' original et le 'Canon de la Vengeance', une tragédie dramatique introduisant de nouvelles divinités, des zones inexplorées et le personnage de Yoko Hiromine.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei_V%3A_Vengeance",
     "links": "",
     "status": "green",
@@ -849,7 +849,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Shin Megami Tensei",
@@ -880,7 +880,7 @@ const megatenData = [
     "title": "Shin Megami Tensei: if...",
     "platform": "Manga",
     "notes": "Le lycée Karukozaka est soudainement arraché à notre dimension et précipité dans les Enfers par un élève assoiffé de vengeance. Accompagné d'un camarade et d'un programme d'invocation, traversez les donjons des péchés capitaux pour retrouver le chemin du monde réel. Le manga adapte le jeu Super Famicom de 1994, sorti seulement au Japon : le jeu n'existe pas en français, seule une fan-traduction anglaise permet d'y jouer.",
-    "traduction": "Éditions Ki-oon",
+    "traduction": "GB One ; adaptation Ahmed Agne et Cécile Pournin (Ki-oon)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei%3A_if...",
     "links": "https://www.mangacollec.com/series/eba211ec-e750-49f5-a9cf-b80fb62c6fde",
     "status": "green",
@@ -895,7 +895,7 @@ const megatenData = [
     ],
     "developer": "Kazuaki Yanagisawa",
     "publisher": "Ki-oon",
-    "localization": "Éditions Ki-oon"
+    "localization": "GB One ; adaptation Ahmed Agne et Cécile Pournin (Ki-oon)"
   },
   {
     "series": "Shin Megami Tensei",
@@ -903,7 +903,7 @@ const megatenData = [
     "title": "Shin Megami Tensei: Kahn",
     "platform": "Manga",
     "notes": "Suite directe en manga des événements de Shin Megami Tensei if... Dix ans après la catastrophe du lycée, Nobu et ses compagnons se retrouvent de nouveau plongés dans les conflits démoniaques et les intrigues occultes dessinées par Kazuaki Yanagisawa.",
-    "traduction": "Éditions Ki-oon",
+    "traduction": "GB One (vol. 1, 2, 4, 5), Isabelle Eloy (vol. 6) ; adaptation Ahmed Agne et Cécile Pournin (Ki-oon)",
     "wiki": "https://megamitensei.fandom.com/wiki/Shin_Megami_Tensei%3A_Kahn",
     "links": "https://www.mangacollec.com/series/4d3d52db-f4ed-49dd-9124-5ec53ab7d5d7",
     "status": "green",
@@ -923,7 +923,7 @@ const megatenData = [
     ],
     "developer": "Kazuaki Yanagisawa",
     "publisher": "Ki-oon",
-    "localization": "Éditions Ki-oon"
+    "localization": "GB One (vol. 1, 2, 4, 5), Isabelle Eloy (vol. 6) ; adaptation Ahmed Agne et Cécile Pournin (Ki-oon)"
   },
   {
     "series": "Shin Megami Tensei",
@@ -954,7 +954,7 @@ const megatenData = [
     "title": "Soul Hackers 2",
     "platform": "PS4, PS5, XB1, XSX, PC",
     "notes": "Dans l'ombre d'un Tokyo cyberpunk, deux invocateurs de démons influents sont assassinés. Ringo, une conscience artificielle née de la mer d'informations Aion, s'incarne parmi les mortels et pirate leur âme pour les ressusciter et empêcher la fin du monde.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Soul_Hackers_2",
     "links": "",
     "status": "green",
@@ -979,7 +979,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Devil Summoner",
@@ -987,7 +987,7 @@ const megatenData = [
     "title": "Raidou Remastered - The Mystery of the Soulless Army",
     "platform": "PS4, PS5, NS, NS2, XSX, PC",
     "notes": "Dans un Tokyo des années 1920 à l'ère Taishō, Raidou Kuzunoha XIV officie comme détective privé tout en protégeant secrètement la capitale impériale en tant qu'invocateur de démons. Une enquête rétro-futuriste fascinante mêlant combats en temps réel et complots occultes.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Devil_Summoner%3A_Raidou_Kuzunoha_vs._The_Soulless_Army",
     "links": "https://store.steampowered.com/app/2288350/RAIDOU_Remastered_The_Mystery_of_the_Soulless_Army/",
     "status": "green",
@@ -1022,7 +1022,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Majin Tensei",
@@ -1193,7 +1193,7 @@ const megatenData = [
     "title": "Metaphor: ReFantazio",
     "platform": "PC, PS4, PS5, NS2, XSX",
     "notes": "Nouveau RPG magistral des créateurs de Persona (Katsura Hashino, Shigenori Soejima, Shoji Meguro). Dans le royaume d'Euchronie secoué par l'assassinat du souverain, participez au grand tournoi royal pour rallier les peuples, éveiller vos Archétypes héroïques et briser la malédiction pesant sur le prince.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Metaphor%3A_ReFantazio",
     "links": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/",
     "status": "green",
@@ -1223,7 +1223,7 @@ const megatenData = [
     ],
     "developer": "Studio Zero (Atlus)",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)",
+    "localization": "Officielle (traducteur non crédité)",
     "captures": []
   },
   {
@@ -1232,7 +1232,7 @@ const megatenData = [
     "title": "Metaphor: ReFantazio (Manga)",
     "platform": "Manga",
     "notes": "Adaptation manga officielle du monde médiéval et onirique d'Euchronie. Suivez le jeune orphelin de la tribu des eldas et la fée Gallica dans leur lutte acharnée contre les préjugés et la tyrannie pour conquérir le trône.",
-    "traduction": "Éditions Mana Books",
+    "traduction": "Gabrielle Monchau (Mana Books)",
     "wiki": "https://megamitensei.fandom.com/wiki/Metaphor%3A_ReFantazio_(Manga)",
     "links": "https://mana-books.com/catalogues/metaphor-refantazio",
     "status": "green",
@@ -1252,7 +1252,7 @@ const megatenData = [
     ],
     "developer": "Yoichi Amano (Dessinateur)",
     "publisher": "Éditions Mana Books",
-    "localization": "Éditions Mana Books"
+    "localization": "Gabrielle Monchau (Mana Books)"
   },
   {
     "series": "Catherine",
@@ -1260,7 +1260,7 @@ const megatenData = [
     "title": "Catherine: Full Body",
     "platform": "PS4, NS",
     "notes": "Vincent Brooks est partagé entre Katherine, sa fiancée de longue date, et Catherine, la séductrice envoûtante surgie de nulle part. L'arrivée d'une mystérieuse jeune pianiste vient encore compliquer ce dilemme. Entre angoisses sentimentales le jour et cauchemars d'escalade mortels la nuit, quel sera votre idéal ?",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Catherine",
     "links": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Catherine-Full-Body-1747973.html",
     "status": "green",
@@ -1280,7 +1280,7 @@ const megatenData = [
     ],
     "developer": "Studio Zero & Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Catherine",
@@ -1288,7 +1288,7 @@ const megatenData = [
     "title": "Catherine Classic",
     "platform": "PC",
     "notes": "Catherine : une histoire d'amour, de trahison et de peur de s'engager. Les créateurs de la série Persona vous plongent dans un jeu d'action-aventure pour adultes truffé d'énigmes vertigineuses, disponible dans toute sa splendeur sur PC. L'amour est-il mort ? Atteins le sommet ou meurs dans la tentative.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://megamitensei.fandom.com/wiki/Catherine",
     "links": "https://store.steampowered.com/app/893180/Catherine_Classic/",
     "status": "green",
@@ -1303,7 +1303,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Etrian Odyssey",
@@ -1311,7 +1311,7 @@ const megatenData = [
     "title": "Etrian Odyssey HD",
     "platform": "NS, PC",
     "notes": "Au bord de la paisible cité d'Etria s'ouvre un gouffre menant aux profondeurs du Labyrinthe d'Yggdrasil. Créez votre guilde d'explorateurs sur mesure, cartographiez les étages case par case sur votre journal de bord et défiez les redoutables F.O.E dans ce dungeon crawler classique remis au goût du jour.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://etrian.fandom.com/wiki/Etrian_Odyssey",
     "links": "https://store.steampowered.com/app/1868180/Etrian_Odyssey_HD/",
     "status": "green",
@@ -1331,7 +1331,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Etrian Odyssey",
@@ -1339,7 +1339,7 @@ const megatenData = [
     "title": "Etrian Odyssey II HD",
     "platform": "NS, PC",
     "notes": "Prenez la direction du grand-duché de Lagaard et lancez-vous à l'assaut de l'arbre mythique en quête du château céleste flottant parmi les nuages. Personnalisez votre groupe d'aventuriers et explorez des strates remplies de secrets ancestraux et de pièges mortels.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://etrian.fandom.com/wiki/Etrian_Odyssey_II:_Heroes_of_Lagaard",
     "links": "https://store.steampowered.com/app/1868170/Etrian_Odyssey_II_HD/",
     "status": "green",
@@ -1359,7 +1359,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Etrian Odyssey",
@@ -1367,7 +1367,7 @@ const megatenData = [
     "title": "Etrian Odyssey III HD",
     "platform": "NS, PC",
     "notes": "Dans la cité côtière d'Armoroad, les ruines d'une civilisation engloutie reposent sous les flots. Entre exploration des profondeurs océaniques et expéditions maritimes à bord de votre propre navire, tracez votre route à travers les abysses pour percer le secret d'un pouvoir légendaire.",
-    "traduction": "SEGA / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://etrian.fandom.com/wiki/Etrian_Odyssey_III:_The_Drowned_City",
     "links": "https://store.steampowered.com/app/1810820/Etrian_Odyssey_III_HD/",
     "status": "green",
@@ -1387,7 +1387,7 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Trauma Center",
@@ -1395,7 +1395,7 @@ const megatenData = [
     "title": "Trauma Center: Under the Knife",
     "platform": "Nintendo DS",
     "notes": "Le jeune chirurgien Derek Stiles découvre qu'il est l'héritier du don mystique de la Main d'Orphée. Face à l'émergence du TAC-X, un parasite médical biologique conçu par un groupe bioterroriste, maniez le scalpel, le laser et les instruments chirurgicaux avec précision sur l'écran tactile pour sauver des vies en danger critique.",
-    "traduction": "Nintendo / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://traumacentergame.fandom.com/wiki/Trauma_Center:_Under_the_Knife",
     "links": "",
     "status": "green",
@@ -1412,7 +1412,7 @@ const megatenData = [
     "title": "Trauma Center: Second Opinion",
     "platform": "Wii",
     "notes": "Redécouvrez le baptême du feu du Dr Derek Stiles et l'histoire inédite de Nozomi Weaver. Grâce à la reconnaissance de mouvements, opérez à cœur ouvert, suturez les plaies et neutralisez des souches virales mortelles dans une course effrénée contre la montre.",
-    "traduction": "Nintendo / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://traumacentergame.fandom.com/wiki/Trauma_Center:_Second_Opinion",
     "links": "",
     "status": "green",
@@ -1429,7 +1429,7 @@ const megatenData = [
     "title": "Trauma Center: New Blood",
     "platform": "Wii",
     "notes": "En Alaska, les docteurs Markus Vaughn et Valerie Blaylock mettent leurs talents au service d'un hôpital de fortune avant d'être confrontés à la menace biologique du virus Stigma. Une aventure médicale sous haute tension proposant un mode coopération à deux chirurgiens.",
-    "traduction": "Nintendo / Atlus",
+    "traduction": "Officielle (traducteur non crédité)",
     "wiki": "https://traumacentergame.fandom.com/wiki/Trauma_Center:_New_Blood",
     "links": "",
     "status": "green",

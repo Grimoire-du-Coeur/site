@@ -3,22 +3,28 @@
 Sources :
 - www/data.js : pour chaque œuvre, le champ facultatif "videos"
   (liste de {"id": <id YouTube>, "titre": <légende>}) produit le bloc « En vidéo ».
+  Le champ facultatif "captures" (liste de {"fichier": <nom>.webp, "legende": <texte>})
+  produit le bloc « En images », placé juste avant « En vidéo ».
   Une boutique Steam, PlayStation, Xbox, Switch ou Switch 2 dans "stores" ajoute
   l'emplacement du tableau des prix, rempli par le navigateur à partir de
   www/prix.json (mis à jour chaque jour par tools/prix.py).
 - tools/comparatifs.json : les tableaux « Quelle version choisir ? ».
 
-Chaque bloc vit entre deux marqueurs (<!-- videos --> … <!-- /videos -->, etc.) :
+Chaque bloc vit entre deux marqueurs (<!-- captures --> … <!-- /captures -->, <!-- videos --> … <!-- /videos -->, etc.) :
 le script les crée, les met à jour ou les retire.
 Le niveau /jeux/ du fil d'Ariane, visible et JSON-LD, porte le libellé du catalogue.
 
 Le script vérifie aussi que chaque œuvre a sa fiche, que le titre de la fiche
-correspond, qu'aucune section n'est vide et que les vignettes existent.
+correspond, qu'aucune section n'est vide et que les vignettes et les captures existent.
 
     python tools/fiches.py          met les fiches à jour
     python tools/fiches.py --check  signale ce qui n'est pas à jour (code 1)
 
 Les vignettes vidéo sont dans www/images/videos/<id>.webp (480x360).
+Les captures sont dans www/images/captures/<fichier>.webp (1280x720) et leur
+version pour la grille dans www/images/captures/m/<fichier>.webp (640x360).
+Seules nos propres captures des versions françaises sont admises : aucune
+capture officielle ni de Steam.
 Lancez ensuite tools/finition.py, qui recalcule les ?v= des images.
 """
 import html
@@ -101,6 +107,40 @@ def bloc_videos(videos, nl):
             f'          <div class="videos">{"".join(cartes)}</div>{nl}          <!-- /videos -->')
 
 
+NOM_CAPTURE = re.compile(r"[a-z0-9][a-z0-9-]*\.webp")
+
+
+def captures_valables(slug, captures, problemes):
+    """Captures bien formées ; signale nom invalide, légende absente, image manquante."""
+    bonnes = []
+    for c in captures:
+        f = c.get("fichier") if isinstance(c, dict) else None
+        if not isinstance(f, str) or not NOM_CAPTURE.fullmatch(f):
+            problemes.append(f"{slug} : capture au nom de fichier invalide ({f!r})")
+            continue
+        l = c.get("legende")
+        if not isinstance(l, str) or not l.strip():
+            problemes.append(f"{slug} : capture sans légende ({f})")
+            continue
+        for rel in (f"images/captures/{f}", f"images/captures/m/{f}"):
+            if not (WWW / rel).is_file():
+                problemes.append(f"{slug} : image manquante {rel}")
+        bonnes.append({"fichier": f, "legende": l.strip()})
+    return bonnes
+
+
+def bloc_captures(captures, nl):
+    cartes = []
+    for c in captures:
+        f, l = c["fichier"], esc(c["legende"])
+        cartes.append(
+            f'<a href="../../images/captures/{f}">'
+            f'<img src="../../images/captures/m/{f}" alt="{l}" loading="lazy" width="640" height="360">'
+            f'<span>{l}</span></a>')
+    return (f"<!-- captures -->{nl}          <h2>En images</h2>{nl}"
+            f'          <div class="captures">{"".join(cartes)}</div>{nl}          <!-- /captures -->')
+
+
 FR = {True: ("oui", "En français"), False: ("non", "Pas en français"), "patch": ("patch", "Patch de fans"), "encours": ("encours", "Patch FR en cours")}
 
 
@@ -180,9 +220,17 @@ def traiter(e, comparatifs, ecrire, problemes):
     neuf = s
     neuf = poser(neuf, "videos", bloc_videos(videos, nl) if videos else "",
                  ['<p class="work-src">', fin_texte], nl)
+    captures = captures_valables(slug, e.get("captures") or [], problemes)
+    # Les captures doivent toujours précéder directement les vidéos, quel que
+    # soit l'ordre d'ajout : un bloc déjà posé ailleurs est retiré puis replacé.
+    if ("<!-- captures -->" in neuf and "<!-- videos -->" in neuf
+            and not re.search(r"<!-- /captures -->\s*<!-- videos -->", neuf)):
+        neuf = poser(neuf, "captures", "", [], nl)
+    neuf = poser(neuf, "captures", bloc_captures(captures, nl) if captures else "",
+                 ["<!-- videos -->", fin_texte], nl)
     vs = comparatifs.get(slug)
     neuf = poser(neuf, "comparatif", bloc_comparatif(slug, vs, nl) if vs else "",
-                 ["<!-- videos -->", '<p class="work-src">', fin_texte], nl)
+                 ["<!-- captures -->", "<!-- videos -->", '<p class="work-src">', fin_texte], nl)
     vendu = any(st.get("icon") in ("steam", "playstation", "xbox", "switch", "switch2") for st in e.get("stores") or [])
     neuf = poser(neuf, "prix", bloc_prix(slug, nl) if vendu else "",
                  ['<p class="work-report">'], nl)
@@ -194,7 +242,7 @@ def traiter(e, comparatifs, ecrire, problemes):
     if ecrire:
         p.write_bytes(neuf.encode("utf-8"))
     else:
-        problemes.append(f"{slug} : blocs générés pas à jour (vidéos, comparatif, prix ou fil d'Ariane)")
+        problemes.append(f"{slug} : blocs générés pas à jour (captures, vidéos, comparatif, prix ou fil d'Ariane)")
     return True
 
 

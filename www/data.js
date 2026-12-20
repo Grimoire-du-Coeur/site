@@ -100,7 +100,8 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "SEGA (Officielle) • Projet Golden (Patch PS Vita)"
+    "localization": "SEGA (Officielle) • Projet Golden (Patch PS Vita)",
+    "captures": []
   },
   {
     "series": "Persona",
@@ -214,7 +215,8 @@ const megatenData = [
     ],
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "SEGA Localisation (FR)",
+    "captures": []
   },
   {
     "series": "Persona",
@@ -1235,7 +1237,8 @@ const megatenData = [
     ],
     "developer": "Studio Zero (Atlus)",
     "publisher": "SEGA",
-    "localization": "SEGA Localisation (FR)"
+    "localization": "SEGA Localisation (FR)",
+    "captures": []
   },
   {
     "series": "Metaphor: ReFantazio",

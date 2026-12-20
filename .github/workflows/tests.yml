@@ -1,5 +1,5 @@
 # Tests automatiques : moteurs du patcher web, garde d'accès de sync_discord_icon.php
-# et mesure des clics (clic.php, stats/).
+# et mesure des clics (clic.php, stats/), bloc « En images » des fiches.
 # Rien n'est déployé ici.
 name: Tests
 
@@ -68,6 +68,18 @@ jobs:
           python-version: '3.12'
       - name: Le collecteur de liens inclut les boutiques de prix.json
         run: python tools/tests_liens/test_liens_externes.py
+
+  captures:
+    name: Captures des fiches (bloc « En images », hors ligne)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Le bloc « En images » est généré, ordonné, retiré et contrôlé sur une copie temporaire
+        run: python tools/tests_captures/test_captures.py
 
   garde-php:
     name: Garde d'accès de sync_discord_icon.php

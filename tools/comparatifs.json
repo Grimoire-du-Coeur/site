@@ -95,7 +95,7 @@
     "fiches": ["shin-megami-tensei-v-fr", "shin-megami-tensei-v-vengeance-fr"],
     "versions": [
       {"nom": "Shin Megami Tensei V", "consoles": "Switch", "francais": true, "fiche": "shin-megami-tensei-v-fr", "note": "Le jeu d'origine, sorti en 2021."},
-      {"nom": "Shin Megami Tensei V: Vengeance", "consoles": "Switch, Switch 2, PS4, PS5, Xbox, PC", "francais": true, "fiche": "shin-megami-tensei-v-vengeance-fr", "note": "La version complète, sortie en 2024 : l'histoire d'origine, plus une seconde histoire au choix."}
+      {"nom": "Shin Megami Tensei V: Vengeance", "consoles": "Switch, PS4, PS5, Xbox, PC", "francais": true, "fiche": "shin-megami-tensei-v-vengeance-fr", "note": "La version complète, sortie en 2024 : l'histoire d'origine, plus une seconde histoire au choix."}
     ]
   },
   "trauma-center": {

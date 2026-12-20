@@ -385,7 +385,7 @@ const megatenData = [
   {
     "series": "Persona",
     "subcategory": "Spin-offs Persona",
-    "title": "Persona 3: Dancing Moon Night",
+    "title": "Persona 3: Dancing in Moonlight",
     "platform": "PS4",
     "notes": "Convoqués par Elizabeth dans l'ambiance féerique de la Velvet Room, les membres du SEES sont invités à exprimer leurs émotions et à célébrer leur complicité sur le dancefloor. Un jeu de rythme survitaminé porté par les remixes légendaires de la bande-son de Persona 3.",
     "traduction": "SEGA / Atlus",
@@ -408,7 +408,7 @@ const megatenData = [
   {
     "series": "Persona",
     "subcategory": "Spin-offs Persona",
-    "title": "Persona 5: Dancing Star Night",
+    "title": "Persona 5: Dancing in Starlight",
     "platform": "PS4",
     "notes": "Joker et les Voleurs Fantômes enflamment la scène de la Velvet Room le temps d'une nuit de fête organisée par les mystérieuses jumelles Caroline et Justine. Exécutez des chorégraphies stylées et débloquez une multitude de tenues au son des morceaux les plus emblématiques de Persona 5.",
     "traduction": "SEGA / Atlus",
@@ -586,23 +586,14 @@ const megatenData = [
     "title": "Persona 4 The Animation",
     "platform": "Série Animée",
     "notes": "Adaptation animée culte du jeu vidéo par le studio AIC A.S.T.A. Avec une mise en scène pleine d'énergie et d'humour, l'animé suit la vie lycéenne de Yu Narukami et les affrontements contre les Shadows dans le monde de la télévision. La série a été diffusée en France avec des sous-titres officiels (VOSTFR). Parallèlement, un doublage bénévole (Fandub VF) mené par FreezyWeakBa a été réalisé sur les 8 premiers épisodes.",
-    "traduction": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)",
+    "traduction": "Sous-titres VOSTFR (Kazé) • Fandub VF (FreezyWeakBa, en cours)",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_The_Animation",
-    "links": "https://anime-sama.to/catalogue/persona/saison2/",
+    "links": "https://www.youtube.com/watch?v=59wM1R9OCJE&list=PLR3iderK-Pc8",
+    "linkLabel": "Voir le fandub VF sur YouTube",
     "status": "green",
     "folder_name": "persona-4-the-animation-vostfr",
     "coverUrl": "covers/persona-4-the-animation-vostfr.webp",
     "stores": [
-      {
-        "name": "Anime-Sama (VOSTFR / Fandub VF)",
-        "url": "https://anime-sama.to/catalogue/persona/saison2/",
-        "icon": "anime"
-      },
-      {
-        "name": "YouTube (Fandub VF - 8 épisodes)",
-        "url": "https://www.youtube.com/watch?v=59wM1R9OCJE&list=PLR3iderK-Pc8",
-        "icon": "anime"
-      },
       {
         "name": "JustWatch (Disponibilité)",
         "url": "https://www.justwatch.com/us/tv-show/persona-4-the-animation",
@@ -610,8 +601,8 @@ const megatenData = [
       }
     ],
     "developer": "AIC A.S.T.A. (Studio d'animation)",
-    "publisher": "Aniplex / Atlus",
-    "localization": "Sous-titres VOSTFR (officiels) • Fandub VF (en cours)",
+    "publisher": "Kazé / Aniplex",
+    "localization": "Sous-titres VOSTFR (Kazé) • Fandub VF (FreezyWeakBa, en cours)",
     "videos": [
       {
         "id": "59wM1R9OCJE",
@@ -624,8 +615,8 @@ const megatenData = [
     "subcategory": "Animations Persona",
     "title": "Persona 4 The Golden Animation",
     "platform": "Série Animée",
-    "notes": "Série animée produite par A-1 Pictures centrée sur les événements additionnels de la version Golden. L'histoire met à l'honneur Marie, jeune fille amnésique liée au destin d'Inaba, à travers de nouvelles scènes de vie chaleureuses et des combats inédits. Disponible en streaming officiel VOSTFR sur Crunchyroll et Amazon Prime Video.",
-    "traduction": "Crunchyroll & Prime Video",
+    "notes": "Série animée produite par A-1 Pictures centrée sur les événements additionnels de la version Golden. L'histoire met à l'honneur Marie, jeune fille amnésique liée au destin d'Inaba, à travers de nouvelles scènes de vie chaleureuses et des combats inédits. Disponible en streaming officiel VOSTFR sur Crunchyroll.",
+    "traduction": "Crunchyroll",
     "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_The_Golden_Animation",
     "links": "https://www.crunchyroll.com/fr/series/GR9P3GND6/persona4-the-golden-animation",
     "status": "green",
@@ -638,11 +629,6 @@ const megatenData = [
         "icon": "crunchyroll"
       },
       {
-        "name": "Prime Video (VOSTFR)",
-        "url": "https://www.primevideo.com/-/fr/detail/0FUD0J8NO15EG1606VEHMOVNX5",
-        "icon": "primevideo"
-      },
-      {
         "name": "JustWatch (Disponibilité)",
         "url": "https://www.justwatch.com/fr/serie/persona-4-the-golden-animation",
         "icon": "justwatch"
@@ -650,7 +636,7 @@ const megatenData = [
     ],
     "developer": "A-1 Pictures (Studio d'animation)",
     "publisher": "Aniplex / Atlus",
-    "localization": "Crunchyroll & Prime Video (VOSTFR)"
+    "localization": "Crunchyroll (VOSTFR)"
   },
   {
     "series": "Persona",
@@ -1435,7 +1421,7 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo / Atlus",
-    "localization": "Nintendo of Europe (Localisation Officielle)"
+    "localization": "Officielle (traducteur non crédité)"
   },
   {
     "series": "Trauma Center",

@@ -102,7 +102,6 @@
     const anime = it.subcategory === "Animations Persona" || /anim|film|oav/.test(fold(it.platform));
     let label = "Voir le projet";
     if (t.includes("persona 4: golden") || t.includes("persona 4 golden")) label = "Patch PS Vita (Projet Golden)";
-    else if (t.includes("persona 4 the animation")) label = "Regarder sur Anime-Sama";
     else if (url.endsWith(".pdf")) label = "Télécharger le roman (PDF)";
     else if (url.includes("blogspot.com")) label = "Lire le roman sur Blogspot";
     else if (url.includes("mangadex.org")) label = "Lire sur MangaDex";
@@ -112,7 +111,6 @@
     else if (url.includes("alltheanime.fr")) label = "Chez All The Anime";
     else if (url.includes("crunchyroll.com")) label = "Regarder sur Crunchyroll";
     else if (url.includes("primevideo.com")) label = "Regarder sur Prime Video";
-    else if (url.includes("anime-sama")) label = "Regarder sur Anime-Sama";
     else if (url.includes("youtube.com")) label = "Regarder sur YouTube";
     else if (url.includes("x.com") || url.includes("twitter.com")) label = "Suivre le projet sur X";
     else if (anime) label = "Regarder l'animé";

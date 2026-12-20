@@ -41,13 +41,27 @@ function statsPage($corps) {
     echo '<meta name="robots" content="noindex, nofollow">' . "\n";
     echo '<title>Chiffres</title>' . "\n";
     echo '<style>'
-        . 'body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem;color:#222;background:#fafafa}'
-        . 'table{border-collapse:collapse;width:100%}'
-        . 'th,td{border:1px solid #bbb;padding:.35rem .6rem;text-align:right}'
+        . ':root{color-scheme:dark;--black:#000;--ink:#0c0c0d;--white:#fff;--text:#e8e5de;--dim:#a3a09a;--faint:#6f6c67;--rule:#26252a;--heart:#e2243f;--heart-hover:#c41730;--s-wip:#ff4d64;--display:"Zen Old Mincho",Georgia,serif;--ui:"Zen Kaku Gothic New","Segoe UI",system-ui,sans-serif}'
+        . '@font-face{font-family:"Zen Kaku Gothic New";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463") format("woff2")}'
+        . '@font-face{font-family:"Zen Kaku Gothic New";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/zen-kaku-gothic-new-700-latin.woff2?v=3b4ec72f") format("woff2")}'
+        . '@font-face{font-family:"Zen Old Mincho";font-style:normal;font-weight:900;font-display:swap;src:url("../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8") format("woff2")}'
+        . '*{box-sizing:border-box}'
+        . 'html{background:var(--black)}'
+        . 'body{margin:2rem auto;max-width:60rem;padding:0 1rem;background:var(--black);color:var(--text);font:400 16px/1.65 var(--ui);-webkit-font-smoothing:antialiased}'
+        . 'h1,h2{font-family:var(--display);font-weight:900;line-height:1.15;color:var(--white);margin:0 0 1.5rem}'
+        . 'h1{font-size:clamp(2rem,6vw,3rem)}'
+        . '.defile{overflow-x:auto}'
+        . 'table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}'
+        . 'th,td{border:1px solid var(--rule);padding:.45rem .7rem;text-align:right;white-space:nowrap}'
         . 'th:first-child,td:first-child{text-align:left}'
-        . 'thead th,tfoot td,td.total,th.total{background:#eee;font-weight:bold}'
-        . '.note{color:#555;font-size:.9rem}.erreur{color:#a00}'
-        . 'input,button{font:inherit;padding:.4rem .6rem;margin:.2rem 0}'
+        . 'thead th,tfoot td,td.total,th.total{background:var(--ink);color:var(--white);font-weight:700}'
+        . '.note{color:var(--dim);font-size:.9rem}'
+        . '.erreur{color:var(--s-wip);font-weight:700}'
+        . 'input,button{font:inherit;color:inherit;max-width:100%;padding:.5rem .7rem;margin:.2rem 0;border-radius:2px}'
+        . 'input{background:var(--ink);border:1px solid var(--faint)}'
+        . 'button{background:var(--heart);border:1px solid var(--heart);color:var(--white);font-weight:700;cursor:pointer}'
+        . 'button:hover{background:var(--heart-hover);border-color:var(--heart-hover)}'
+        . ':focus-visible{outline:2px solid var(--white);outline-offset:3px}'
         . '</style></head><body>' . "\n";
     echo '<h1>Chiffres</h1>' . "\n";
     echo $corps;
@@ -148,7 +162,7 @@ foreach ($moisListe as $m) {
 }
 $totalGeneral = 0;
 
-$t = '<table><thead><tr><th>Carte</th>';
+$t = '<div class="defile" tabindex="0" role="region" aria-label="Chiffres par mois"><table><thead><tr><th>Carte</th>';
 foreach ($moisListe as $m) {
     $t .= '<th>' . statsEchappe($m) . '</th>';
 }
@@ -172,7 +186,7 @@ $t .= '</tbody><tfoot><tr><td>Total</td>';
 foreach ($moisListe as $m) {
     $t .= '<td>' . statsEchappe($totauxMois[$m]) . '</td>';
 }
-$t .= '<td>' . statsEchappe($totalGeneral) . '</td></tr></tfoot></table>';
+$t .= '<td>' . statsEchappe($totalGeneral) . '</td></tr></tfoot></table></div>';
 $t .= '<p class="note">Chiffres indicatifs : un clic compté n\'identifie personne ; des robots peuvent en ajouter.</p>';
 
 http_response_code(200);

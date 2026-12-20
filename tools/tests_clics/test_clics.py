@@ -123,6 +123,30 @@ def partie_a():
         trouves = [t for t in INTERDITS if t in texte]
         verifier("%s : aucun terme d'identification" % nom, bool(texte) and not trouves, ", ".join(trouves))
 
+    # Présentation de stats : polices du site, rien d'extérieur, pas de fond clair, CSS sans apostrophe
+    css_site = lire(WWW / "grimoire.css")
+    empreintes = re.findall(r"fonts/[a-z0-9-]+\.woff2\?v=[0-9a-f]{8}", stats)
+    absentes = [e for e in empreintes if e not in css_site]
+    verifier("stats/index.php : >= 3 polices ?v= identiques à grimoire.css",
+             len(empreintes) >= 3 and not absentes, "%d trouvées, absentes de grimoire.css : %s" % (len(empreintes), ", ".join(absentes)))
+    debut_style = stats.find("<style>")
+    fin_style = stats.find("</style>", debut_style + 1) if debut_style >= 0 else -1
+    zone_style = stats[debut_style:fin_style] if 0 <= debut_style < fin_style else ""
+    exterieur = [t for t in ("http://", "https://", "//") if t in zone_style] + \
+                [t for t in ("<script", "<link") if t in stats]
+    verifier("stats/index.php : aucune ressource extérieure (style, script, link)",
+             bool(zone_style) and not exterieur, ", ".join(exterieur))
+    clairs = [c for c in ("#fafafa", "#eee", "#bbb", "background:#fff") if c in stats]
+    verifier("stats/index.php : aucune couleur claire (#fafafa, #eee, #bbb, background:#fff)", not clairs, ", ".join(clairs))
+    fautives = []
+    for ligne in zone_style.split("\n")[1:]:
+        lit = re.match(r"^\s*(?:\.\s*)?'(.*)'(?:\s*\.\s*\"\\n\")?\s*;?\s*$", ligne)
+        if "</style>" in ligne:
+            break
+        if lit and "'" in lit.group(1):
+            fautives.append(ligne.strip()[:40])
+    verifier("stats/index.php : aucune apostrophe dans le CSS", bool(zone_style) and not fautives, " | ".join(fautives))
+
     # Chemins des fichiers hors de www/
     verifier("clic.php : dirname(__DIR__) . '/.grimoire_clics.json'",
              "dirname(__DIR__) . '/.grimoire_clics.json'" in clic)

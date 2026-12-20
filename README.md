@@ -187,6 +187,7 @@ Le carrousel « Nos autres traductions » de l'accueil compte les clics sur ses 
 - **Les 16 clés** : les slugs `pq2`, `smt2`, `synchronicity` et `jack-bros`, chacun avec `jaquette`, `titre`, `bouton` et `fiche` (4 x 4).
 - **Ajouter une carte** : poser l'attribut `data-clic` sur ses liens dans `www/index.html`, puis ajouter ses clés à la liste autorisée de `clic.php`. `tools/tests_clics/test_clics.py` vérifie que les deux restent d'accord.
 - **Voir les chiffres** : `/stats/`, protégé par un mot de passe.
+- **Apparence de `/stats/`** : style intégré à `www/stats/index.php` (couleurs et polices du site, sans JS). `finition.py` ne lit pas les `.php` : si une police de `www/fonts/` change, recopier à la main son `?v=` depuis `www/grimoire.css` (`test_clics.py` le vérifie).
 - **Créer le mot de passe** : chene génère le hachage en une commande, puis envoie le fichier par SFTP dans le dossier au-dessus de la racine du site (à côté du dossier du site, pas dedans) :
 
 ```bash

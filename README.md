@@ -80,6 +80,7 @@ python tools/verifier_statuts.py    # même statut partout pour chaque œuvre
 python tools/tests_patcher/test_patcher.py
 node tools/tests_patcher/test_navigateur.mjs   # la vraie page du patcher dans Chrome headless, /patcher/ et /en/patcher/ (option --page fr|en) (en local, hors CI ; variable CHROME si Chrome est ailleurs)
 node tools/tests_carrousel/test_carrousel_tactile.mjs   # le carrousel « Nos autres traductions » de l'accueil au doigt (émulation tactile Android), à la souris, aux flèches et au clavier dans Chrome headless (en local, hors CI ; variable CHROME si Chrome est ailleurs) ; couvre aussi la mesure des clics : une balise (`sendBeacon`) par clic sur la carte du centre, aucune au glissé, sur une carte latérale, aux flèches ni au clavier, et rien de cassé si `sendBeacon` manque
+node tools/tests_carrousel/test_mur_fonds.mjs   # le mur de fonds de l'accueil dans Chrome headless (bureau et mobile) : bandeau jamais plus haut que le fichier, bon fichier (1920 ou 800), cadrage lu dans `tools/cadrages.json`, dos qui tient dans la jaquette (« le dos tient dans la jaquette »), poids des images chargées (en local, hors CI) ; options `--racine` (dossier du site), `--captures` (dossier des captures d'écran), `--filtre` (ne lancer que les cas dont le nom contient le texte, par exemple `poids`)
 python tools/tests_clics/test_clics.py   # clic.php et stats/ : clés, attributs data-clic de l'accueil (toujours) ; partie PHP sautée avec un message clair si php est absent, `--exiger-php` la rend obligatoire (CI)
 python tools/tests_sorties/test_sorties.py   # version mise en avant, bandeau de l'accueil, ordre et contenu du changelog (hors ligne)
 python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.json inclus (hors ligne)
@@ -101,6 +102,8 @@ Chaque fond de fiche a deux fichiers, en WebP avec perte (yuv420p, qualité 75) 
 - `www/images/heroes/m/<slug>-800.webp` en 800x258.
 
 `tools/accueil.py` et le carrousel de l'accueil reconnaissent un fond à l'existence de `www/images/heroes/<slug>.webp` : pour un nouveau slug, aucun changement de code, il suffit de créer les deux fichiers et de relancer les outils. En revanche, le `<img class="work-bg">` de la fiche, dans `www/jeux/<slug>/index.html`, s'écrit à la main (avec son propre `object-position`).
+
+Sur le mur de l'accueil, le fond s'affiche en bandeau, jamais plus haut que ce que permet le fichier. Le carrousel prend le fichier 1920 complet quand la densité de l'écran l'exige, sinon la variante 800. Le cadrage (`object-position`) est lu dans `tools/cadrages.json` : un nouveau slug sur le mur demande d'y ajouter une ligne, que `tools/accueil.py` valide. L'URL du fond est portée par l'attribut `data-fond` (empreinte ajoutée par `finition.py`, vérifiée par `verifier_liens.py`).
 
 Toute image SteamGridDB doit être créditée dans `www/mentions-legales.html`, section « Fonds d'écran des fiches (SteamGridDB) » : titre, auteur, lien vers la page du hero.
 

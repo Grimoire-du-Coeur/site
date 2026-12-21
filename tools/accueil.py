@@ -5,7 +5,7 @@ est écrit dans la page par ce script.
   - la phrase sous le titre (« 56 œuvres recensées, dont… ») ;
   - le statut de chaque projet maison (data-status-of) ;
   - la phrase et la liste des séries du bloc « Universo Atlus FR » ;
-  - le mur de jaquettes : à la une d'abord (DEBUT), puis l'ordre du catalogue : séries dans l'ordre de /jeux/, jeux dans l'ordre de data.js ; les onglets gardent cet ordre ;
+  - le mur de jaquettes (cadrage de chaque bannière : tools/cadrages.json, data-pos sur la carte et object-position sur .cf-shot ; fond de la bande : data-fond, empreinte ajoutée par finition.py) : à la une d'abord (DEBUT), puis l'ordre du catalogue : séries dans l'ordre de /jeux/, jeux dans l'ordre de data.js ; les onglets gardent cet ordre ;
   - le JSON-LD ItemList du catalogue (script data-accueil="catalogue-ld"), une entrée par œuvre dans l'ordre de data.js.
 python tools/accueil.py          → met l'accueil à jour
 python tools/accueil.py --check  → échoue si l'accueil n'est plus à jour
@@ -58,6 +58,12 @@ def resume(t, n=150):
 DOS = {k: v for k, v in json.loads((Path(__file__).with_name("dos_jaquettes.json")).read_text(encoding="utf-8")).items() if not k.startswith("_")}
 
 
+CADRAGES = {k: v for k, v in json.loads((Path(__file__).with_name("cadrages.json")).read_text(encoding="utf-8")).items() if not k.startswith("_")}
+for _k, _v in CADRAGES.items():
+    if not re.fullmatch(r"\d{1,3}% \d{1,3}%", _v):
+        sys.exit(f"accueil : cadrages.json, « {_k} » : « {_v} » n'est pas de la forme « X% Y% »")
+
+
 def dos_texte(t, n=330):
     """Le dos de la jaquette : les premières phrases du résumé, jamais plus de n signes, coupées proprement."""
     t = re.sub(r"\s+", " ", t).strip()
@@ -75,12 +81,13 @@ def carte(e):
     consoles = ", ".join(LISIBLE.get(c.strip(), c.strip()) for c in e["platform"].split(",") if c.strip())
     hero = (WWW / "images/heroes" / f"{slug}.webp").exists()
     shot = f"images/heroes/m/{slug}-800.webp" if hero else e["coverUrl"]
+    pos = CADRAGES.get(slug)
     return (f'<li data-serie="{famille(e)}" data-slug="{slug}" data-statut="{cls}" data-statut-nom="{nom}" data-consoles="{esc(consoles)}"'
-            + (' data-hero=""' if hero else "") + '>'
+            + (f' data-fond="images/heroes/{slug}.webp"' if hero else "") + (f' data-pos="{pos}"' if pos else "") + '>'
             f'<div class="cf"><div class="cf-tilt"><div class="cf-in">'
             f'<a class="cf-front" href="jeux/{slug}/"><img src="{e["coverUrl"]}" alt="{esc(e["title"])}" width="200" height="300" loading="lazy" decoding="async"></a>'
             f'<div class="cf-back">'
-            f'<div class="cf-shot"><img data-src="{shot}" alt="" width="800" height="258" decoding="async"></div>'
+            f'<div class="cf-shot"><img data-src="{shot}" alt="" width="800" height="258" decoding="async"' + (f' style="object-position:{pos}"' if pos else "") + '></div>'
             f'<div class="cf-body"><p class="cf-t">{esc(e["title"])}</p>'
             f'<p class="cf-syn">{esc(dos_texte(DOS.get(slug) or e["notes"], 140))}</p>'
             f'<a class="cf-link" href="jeux/{slug}/" tabindex="-1">Voir la fiche</a></div></div>'
@@ -128,6 +135,9 @@ def main():
     place = {e["folder_name"]: i for i, e in enumerate(data)}
     jeux.sort(key=lambda e: (debut[e["folder_name"]], 0, 0) if e["folder_name"] in debut
               else (len(debut), serie_rang.get(e["series"], len(serie_rang)), place[e["folder_name"]]))
+    inconnus = sorted(set(CADRAGES) - {e["folder_name"] for e in jeux})
+    if inconnus:
+        sys.exit("accueil : cadrages.json contient des slugs absents du mur : " + ", ".join(inconnus))
     lis = "".join(carte(e) for e in jeux)
     s = re.sub(r'(<ul class="cat-wall" data-accueil="mur"[^>]*>).*?(</ul>)', lambda m: m.group(1) + lis + m.group(2), s, flags=re.S)
     s = re.sub(r'(<a [^>]*data-accueil="bouton-catalogue">)[^<]*', lambda m: m.group(1) + f"Ouvrir le catalogue ({len(data)} œuvres)", s)

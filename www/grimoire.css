@@ -707,11 +707,6 @@ input, textarea { caret-color: var(--heart); }
 @media (max-width: 760px) {
   .hero-media img { object-position: 50% 30% !important; }
 }
-/* v14.1 : sur téléphone, la barre du catalogue se range quand on descend */
-.tools { transition: transform .25s ease; }
-@media (max-width: 760px) {
-  .tools.tools-away { transform: translateY(calc(-100% - var(--top-h))); }
-}
 /* v14.1 : accueil plus court, bandeaux de série moins hauts */
 .series-banner { min-height: 46svh; }
 @media (max-width: 760px) {
@@ -729,10 +724,6 @@ input, textarea { caret-color: var(--heart); }
   #universo-catalog:not(.compact) .sub { margin-bottom: 24px; }
   #universo-catalog:not(.compact) .sub:last-child { margin-bottom: 0; }
 }
-/* v14.1 : sur téléphone, la présentation d'une série tient en trois lignes */
-@media (max-width: 760px) {
-  #universo-catalog:not(.compact) .series-banner p:not(.start) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
-}
 /* v14.2 : sur téléphone, le bouton du patch arrive tout de suite sous le titre */
 .lead-short { display: none; }
 @media (max-width: 760px) {
@@ -745,17 +736,24 @@ input, textarea { caret-color: var(--heart); }
   .series-banner img { object-position: var(--mpos) !important; }
 }
 /* ===================== v18 : fonds sans « noir fondu » ===================== */
-/* bandeaux de série (PC) : l'illustration en entier, au bon format, plus recadrée ni assombrie ;
-   seul le bas se fond dans la page, et le titre vient mordre dessus comme sur l'accueil */
+/* bandeaux de série (PC) : illustration entière à son propre ratio, bas fondu dans la page ;
+   titre et texte posés sur sa gauche à distance fixe du haut ; dégradé à gauche pour la lisibilité (site#84) */
 @media (min-width: 761px) {
-  #universo-catalog:not(.compact) .series-banner { display: block; min-height: 0; overflow: hidden; }
-  #universo-catalog:not(.compact) .series-banner::before { display: none; }
-  #universo-catalog:not(.compact) .series-banner > img { position: relative; inset: auto; z-index: 0; display: block; width: 100%; height: auto; aspect-ratio: 1920 / 620; min-height: 260px; max-height: 58svh; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
-  #universo-catalog:not(.compact) .series-banner > .wrap { position: relative; z-index: 2; margin-top: clamp(-150px, -8vw, -56px); padding-bottom: clamp(24px, 4vh, 48px); }
+  #universo-catalog:not(.compact) .series-banner { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+  #universo-catalog:not(.compact) .series-banner::before { display: block; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 34%, rgba(0,0,0,0) 62%); }
+  #universo-catalog:not(.compact) .series-banner > img { grid-area: 1 / 1; align-self: start; position: relative; inset: auto; z-index: 0; display: block; width: 100%; height: auto; aspect-ratio: 1920 / 620; min-height: 260px; max-height: 58svh; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+  #universo-catalog:not(.compact) .series-banner > .wrap { grid-area: 1 / 1; align-self: start; position: relative; z-index: 2; margin-top: 0; padding-bottom: clamp(24px, 4vh, 48px); }
   #universo-catalog:not(.compact) .series-banner h3 { text-shadow: 0 2px 24px rgba(0,0,0,.55); }
   /* Metaphor : l'illustration a un grand fond blanc à gauche, on ne garde que les personnages */
   #universo-catalog:not(.compact) .series-banner > img[src*="images/series/metaphor"] { transform: scale(1.6); transform-origin: 100% 42%; }
+  /* Metaphor : l'image agrandie descend jusqu'à environ 1,35 fois sa hauteur de mise en page ; le bandeau doit être au moins aussi haut pour que le fondu se termine */
+  #universo-catalog:not(.compact) .series-banner:has(> img[src*="images/series/metaphor"]) { min-height: calc(1.35 * clamp(260px, 32.3vw, 58svh)); }
 }
+/* site#84 lot 3 : même espace au-dessus du titre pour toutes les séries (PC et téléphone), bandeaux du catalogue sans hauteur minimale */
+#universo-catalog { --ban-top: clamp(72px, 10vw, 168px); }
+@media (max-width: 760px) { #universo-catalog { --ban-top: clamp(56px, 18vw, 96px); } }
+#universo-catalog .series-banner { min-height: 0; }
+#universo-catalog .series-banner > .wrap { padding-top: var(--ban-top); }
 /* Covers FR dans Persona : même principe que les panneaux des projets (Jack Bros.) : la vignette tirée au sort couvre toute la bande */
 .duo > .duo-wide { grid-template-columns: auto minmax(0, 620px); justify-content: start; align-items: start; min-height: clamp(340px, 46vw, 520px); align-content: end; }
 .duo .duo-wide .duo-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 40%; }

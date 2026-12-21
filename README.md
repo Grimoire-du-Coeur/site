@@ -36,7 +36,7 @@ www/
 ├── patcher/                 patcher xdelta, IPS, BPS, UPS, PPF et APS, 100 % dans le navigateur
 ├── en/                      accueil en anglais (en/) et patcher en anglais (en/patcher/)
 ├── guide-ppsspp/            réglages de l'émulateur PSP, captures à l'appui
-├── faq.html  videos.html  partenaires.html  mentions-legales.html  kit-presse.html
+├── faq.html  videos.html  partenaires.html  mentions-legales.html  kit-presse.html  credits.html
 ├── data.js                  le catalogue : la source de vérité des œuvres et de leurs statuts
 ├── grimoire.css  pages.css  styles ; les pages chargent site.min.css
 ├── grimoire.js  pages.js    scripts ; les pages chargent les .min.js

@@ -499,7 +499,7 @@ a.entry:hover .t { text-decoration: underline; }
 .wp-best .wp-now { color: #5fd38d; }
 .wp-table th a { flex-wrap: wrap; }
 .wp-best th a::after { content: "le moins cher"; flex-basis: 100%; padding-left: 24px; color: #5fd38d; font-size: 12px; line-height: 1.2; }
-.work-price .wp-src { margin: 8px 0 0; color: var(--dim); font-size: 12.5px; }
+.work-price .wp-src { margin: 14px 0 0; color: var(--dim); font-size: 12.5px; }
 .work-price .wp-src a { color: var(--text); }
 /* page des promos */
 .promos-lead { max-width: 760px; }
@@ -680,6 +680,7 @@ a.entry:hover .t { text-decoration: underline; }
 /* fiches : prix du jour v2 */
 .wp-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
 .wp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--rule); }
+.wp-row:last-child { border-bottom: 1px solid var(--rule); }
 .wp-shop { min-width: 0; }
 .wp-shop a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
 .wp-shop a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }

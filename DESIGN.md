@@ -115,6 +115,7 @@ Le lien « Plus » « Covers FR dans Persona » s'affiche « Covers FR » à 480
 
 ### Listes
 Listes à filets (une ligne fine entre chaque élément) plutôt que des cartes : versions, œuvres de `/jeux/`, chemins de fichiers.
+Sur les fiches, la liste « Prix du jour » se ferme par un filet sous sa dernière boutique, avec 14 px avant la ligne « Prix vérifiés… », et les icônes des boutons de boutique sont des marques carrées lisibles à 18 px.
 
 ### Catalogue (« Les jeux Atlus en français »)
 Le h1 est « Les jeux Atlus en français » ; le sous-titre « Universo Atlus FR » est en `.head-sub` (texte simple, gras, ni capitales, ni pastille, ni rouge) ; le fil d'Ariane dit « Jeux Atlus en français ».

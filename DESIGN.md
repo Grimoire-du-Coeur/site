@@ -110,6 +110,8 @@ Angles presque droits : 2 px sur les boutons, 0 sur les images. Seules les icôn
 
 ### Navigation
 En-tête commun à toutes les pages, écrit par `tools/entete.py` (ne pas le modifier à la main) : logo, cinq rubriques (Nos traductions, Catalogue, Promos, Patcher, Aide), bouton Discord, recherche. Rubrique en cours soulignée en rouge. Sur téléphone, menu plein écran : rubriques en serif, liens secondaires sur deux colonnes, Discord en bas. Ne pas ajouter de sixième rubrique : le reste va dans `PLUS`.
+Le lien « Plus » « Covers FR dans Persona » s'affiche « Covers FR » à 480 px et moins (`.nav-long`, écrit par `tools/entete.py`). Barre des séries de l'accueil : groupe centré, pause réduite à une icône, fondu sur toute la largeur à la place d'une boîte.
+
 
 ### Listes
 Listes à filets (une ligne fine entre chaque élément) plutôt que des cartes : versions, œuvres de `/jeux/`, chemins de fichiers.

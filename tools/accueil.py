@@ -5,7 +5,7 @@ est écrit dans la page par ce script.
   - la phrase sous le titre (« 56 œuvres recensées, dont… ») ;
   - le statut de chaque projet maison (data-status-of) ;
   - la phrase et la liste des séries du bloc « Universo Atlus FR » ;
-  - le mur de jaquettes (cadrage de chaque bannière : tools/cadrages.json, data-pos sur la carte et object-position sur .cf-shot ; fond de la bande : data-fond, empreinte ajoutée par finition.py) : à la une d'abord (DEBUT), puis l'ordre du catalogue : séries dans l'ordre de /jeux/, jeux dans l'ordre de data.js ; les onglets gardent cet ordre ;
+  - le mur de jaquettes (cadrage de chaque bannière : tools/cadrages.json, data-pos sur la carte et object-position sur .cf-shot ; fond de la bande : data-fond, empreinte ajoutée par finition.py) : à la une d'abord (DEBUT), puis l'ordre du catalogue : séries dans l'ordre de /jeux/, jeux dans l'ordre de data.js ; les onglets gardent cet ordre (onglet « smt » : la série « Shin Megami Tensei » seule, sans Tokyo Mirage Sessions #FE Encore, un crossover ; Devil Summoner, Digital Devil Story, Last Bible, Majin Tensei et TMS vont dans « Les autres ») ;
   - le JSON-LD ItemList du catalogue (script data-accueil="catalogue-ld"), une entrée par œuvre dans l'ordre de data.js.
 python tools/accueil.py          → met l'accueil à jour
 python tools/accueil.py --check  → échoue si l'accueil n'est plus à jour
@@ -27,9 +27,12 @@ STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fa
 
 # carrousel de l'accueil : à la une d'abord (DEBUT, le premier est au centre), puis l'ordre du catalogue :
 # séries dans l'ordre de /jeux/ (ORDER de grimoire.js), jeux dans l'ordre de data.js ; les onglets gardent cet ordre.
+# Onglet « smt » = série SERIE_SMT seule, moins HORS_SMT ; toutes les autres séries (hors Persona) vont dans « autres ».
 DEBUT = ["persona-5-royal-fr", "persona-3-reload-fr", "metaphor-refantazio-fr", "shin-megami-tensei-v-vengeance-fr",
          "persona-4-golden-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "persona-2-innocent-sin-psp-fr", "soul-hackers-2-fr"]
-FAMILLE_SMT = {"Shin Megami Tensei", "Devil Summoner", "Digital Devil Story", "Last Bible", "Majin Tensei"}
+SERIE_SMT = "Shin Megami Tensei"
+# Tokyo Mirage Sessions #FE Encore est un crossover (Fire Emblem x SMT) : il va dans « Les autres », pas dans l'onglet SMT.
+HORS_SMT = {"tokyo-mirage-sessions-fe-encore-fr"}
 LISIBLE = {"NS": "Switch", "NS2": "Switch 2", "XB1": "Xbox One", "XSX": "Xbox Series", "PSX": "PS1"}
 
 
@@ -45,7 +48,9 @@ def ordre_series():
 
 
 def famille(e):
-    return "persona" if e["series"] == "Persona" else "smt" if e["series"] in FAMILLE_SMT else "autres"
+    if e["series"] == "Persona":
+        return "persona"
+    return "smt" if e["series"] == SERIE_SMT and e["folder_name"] not in HORS_SMT else "autres"
 
 
 def resume(t, n=150):
@@ -138,6 +143,9 @@ def main():
     inconnus = sorted(set(CADRAGES) - {e["folder_name"] for e in jeux})
     if inconnus:
         sys.exit("accueil : cadrages.json contient des slugs absents du mur : " + ", ".join(inconnus))
+    absents = sorted(HORS_SMT - {e["folder_name"] for e in jeux})
+    if absents:
+        sys.exit("accueil : HORS_SMT contient des slugs absents du mur : " + ", ".join(absents))
     lis = "".join(carte(e) for e in jeux)
     s = re.sub(r'(<ul class="cat-wall" data-accueil="mur"[^>]*>).*?(</ul>)', lambda m: m.group(1) + lis + m.group(2), s, flags=re.S)
     s = re.sub(r'(<a [^>]*data-accueil="bouton-catalogue">)[^<]*', lambda m: m.group(1) + f"Ouvrir le catalogue ({len(data)} œuvres)", s)

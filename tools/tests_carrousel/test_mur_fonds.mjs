@@ -29,6 +29,21 @@
 //     rectangle retourné d'environ 276x124 (tolérance 2 px) ;
 //   poids (bureau, mobile) : chargement, 3 s, mur amené au centre de l'écran, 3 s, sans retourner ; somme des encodedDataLength par
 //     URL d'image unique (le banc désactive le cache) ; total et sous-total heroes/series ; au plus 2 fichiers images/heroes/m/.
+//   barre_series (bureau, mobile) : bouton pause sans texte (textContent vide), état initial « Reprendre le défilement » + aria-pressed
+//     true, un clic « Mettre en pause le défilement » + false, deux clics retour au départ, boîte >= 24x24 ; barre sans boîte
+//     (.cat-tabs sans background-image ni couleur, ::before au moins aussi large que clientWidth), hauteur 50,6 ± 1 px ; centrage des
+//     onglets (bureau : centre de .cat-tabs-in à ± 1 px du milieu ; mobile : idem ou onglets défilants calés à gauche du cadre) ;
+//     mobile, zone non fondue = [gauche de .cat-tabs-in, droite - scroll-padding-right] (le fondu est lu en CSS, > 0) : (a) au repos
+//     (défilement 0) le bord droit de [data-filtre="smt"] y est inclus ; (b) après un clic sur smt, puis sur autres, le bouton
+//     aria-pressed est entièrement dans la zone (gauche >= gauche - 0,5, droite <= droite - fondu + 0,5) ; --captures : mobile_barre_repos.png ;
+//     onglet smt : les data-slug du mur = ceux calculés dans Node depuis www/data.js (série « Shin Megami Tensei », Jeux|Spin-offs,
+//     avec jaquette, sans tokyo-mirage-sessions-fe-encore-fr, comme tools/accueil.py), aucun tokyo-mirage ; onglet autres : tous les
+//     autres jeux hors Persona, dont TMS, Devil Summoner, Last Bible, Majin Tensei, Digital Devil Story ; capture <profil>_barre ;
+//   menu_mobile (mobile, puis bureau en fin de cas) : sur / et /en/, #navToggle ouvert : tous les #navPlus a de même hauteur (± 0,5 px),
+//     exactement deux valeurs de left, rangées de deux liens de même top ; le lien Covers a pour textContent le libellé complet
+//     (« Covers FR dans Persona » / « French covers in Persona »), son .nav-long fait au plus 1 px ; nom accessible par CDP
+//     Accessibility.getPartialAXTree (repli textContent) ; même chose avec la largeur forcée à 320 ; bureau : après un clic sur
+//     .nav-more, .nav-long fait plus de 20 px de large ; capture mobile_menu.
 // Avant chaque capture, document.activeElement est flouté (sinon l'anneau de focus du .click() scripté apparaît).
 // Dans chaque cas : aucune exception JS non capturée, aucune requête non GET vers le serveur local ; le réseau est isolé
 // (seules les requêtes vers le serveur local, data:, blob: et about: passent ; le fetch Discord du chargement est bloqué,
@@ -205,6 +220,14 @@ async function principal() {
         await dormir(100);
       }
       throw new Error("le mur ne s'est pas initialisé");
+    }
+    // chargement neuf d'une page quelconque (sans attendre le mur)
+    async function ouvrirPage(chemin) {
+      const p = new Promise((r) => { chargee = r; });
+      await P("Page.navigate", { url: S.base + chemin });
+      await Promise.race([p, dormir(15000)]);
+      chargee = null;
+      await dormir(400);
     }
     async function attendre(expr, ms, pas = 50) {
       const t0 = Date.now();
@@ -512,6 +535,149 @@ async function principal() {
         if (nM > 2) ec.push(`${nM} fichiers images/heroes/m/ chargés, 2 au plus attendus`);
         if (!poids.size) ec.push("aucune image comptée (encodedDataLength absent ?)");
         return { ec, detail: `total images ${total} o (${mo(total)}), heroes+series ${sousHeroes + sousSeries} o (${mo(sousHeroes + sousSeries)}), ${poids.size} images, ${nM} fichier(s) heroes/m` };
+      }],
+
+      ["barre_series", ["bureau", "mobile"], async (pf, sortie) => {
+        const ec = [];
+        // jeux attendus par onglet, calculés dans Node depuis www/data.js (même filtre que tools/accueil.py)
+        const src = fs.readFileSync(path.join(a.racine || RACINE_DEFAUT, "data.js"), "utf8");
+        const data = new Function(src + "\nreturn megatenData;")();
+        const jeux = data.filter((e) => /^(Jeux|Spin-offs)/.test(e.subcategory) && e.coverUrl);
+        const smtAttendu = new Set(jeux.filter((e) => e.series === "Shin Megami Tensei" && e.folder_name !== "tokyo-mirage-sessions-fe-encore-fr").map((e) => e.folder_name));
+        const autresAttendu = new Set(jeux.filter((e) => e.series !== "Persona" && !smtAttendu.has(e.folder_name)).map((e) => e.folder_name));
+        const egaux = (x, y) => x.size === y.size && [...x].every((v) => y.has(v));
+        await ouvrir();
+        await S.eval(`document.querySelector('.cat-tabs').scrollIntoView({block:'center',behavior:'instant'});true`);
+        await dormir(500);
+        const b = await S.eval(`(()=>{const p=document.querySelector('.cat-pause'),t=document.querySelector('.cat-tabs'),ti=document.querySelector('.cat-tabs-in'),
+          cs=getComputedStyle(t),be=getComputedStyle(t,'::before'),r=p.getBoundingClientRect(),tr=t.getBoundingClientRect(),ir=ti.getBoundingClientRect(),w=ti.parentElement.getBoundingClientRect(),cw=document.documentElement.clientWidth;
+          return {texte:p.textContent.trim(),label:p.getAttribute('aria-label'),pressed:p.getAttribute('aria-pressed'),bw:r.width,bh:r.height,
+            bg:cs.backgroundImage,bgc:cs.backgroundColor,beW:parseFloat(be.width),cw,h:tr.height,centre:ir.left+ir.width/2,gauche:ir.left,wrapG:tr.left,
+            defile:ti.scrollWidth>ti.clientWidth,
+            smtRight:document.querySelector('[data-filtre="smt"]').getBoundingClientRect().right,irRight:ir.right,fondu:parseFloat(getComputedStyle(ti).scrollPaddingRight)||0}})()`);
+        sortie.push(`  bouton ${arrondi(b.bw)}x${arrondi(b.bh)} | « ${b.label} » ${b.pressed} | barre h ${arrondi(b.h, 2)} | centre ${arrondi(b.centre)} / ${b.cw / 2} | ::before ${arrondi(b.beW)} / ${b.cw} | fond ${b.bg} ${b.bgc}`);
+        if (b.texte !== "") ec.push(`bouton pause : textContent « ${b.texte} » (vide attendu)`);
+        if (b.label !== "Reprendre le défilement" || b.pressed !== "true") ec.push(`état initial « ${b.label} » aria-pressed ${b.pressed}`);
+        if (b.bw < 24 || b.bh < 24) ec.push(`bouton ${arrondi(b.bw)}x${arrondi(b.bh)} < 24x24`);
+        const etat = () => S.eval(`(()=>{const p=document.querySelector('.cat-pause');return p.getAttribute('aria-pressed')+'|'+p.getAttribute('aria-label')})()`);
+        await S.eval(`document.querySelector('.cat-pause').click();true`);
+        const e1 = await etat();
+        if (e1 !== "false|Mettre en pause le défilement") ec.push(`après un clic : ${e1}`);
+        await S.eval(`document.querySelector('.cat-pause').click();true`);
+        const e2 = await etat();
+        if (e2 !== "true|Reprendre le défilement") ec.push(`après deux clics : ${e2}`);
+        if (b.bg !== "none") ec.push(`.cat-tabs background-image ${b.bg}, none attendu`);
+        if (!/^(transparent|rgba\(0,\s*0,\s*0,\s*0\))$/.test(b.bgc)) ec.push(`.cat-tabs background-color ${b.bgc}, transparent attendu`);
+        if (!(b.beW + 0.5 >= b.cw)) ec.push(`::before ${arrondi(b.beW)} px < clientWidth ${b.cw}`);
+        if (Math.abs(b.h - 50.6) > 1) ec.push(`hauteur de la barre ${arrondi(b.h, 2)}, 50,6 ± 1 attendu`);
+        const centre = Math.abs(b.centre - b.cw / 2) <= 1;
+        if (pf === "bureau") { if (!centre) ec.push(`centre des onglets ${arrondi(b.centre)} / ${b.cw / 2}`); }
+        else if (!centre && !(b.defile && Math.abs(b.gauche - b.wrapG) <= 1)) ec.push(`onglets ni centrés (${arrondi(b.centre)} / ${b.cw / 2}) ni calés à gauche (${arrondi(b.gauche)} / ${arrondi(b.wrapG)}, défile ${b.defile})`);
+        // mobile : zone non fondue = [gauche, droite - fondu], fondu lu dans scroll-padding-right
+        const zone = () => S.eval(`(()=>{const ti=document.querySelector('.cat-tabs-in'),ir=ti.getBoundingClientRect(),p=ti.querySelector('button[aria-pressed="true"]'),r=p&&p.getBoundingClientRect();
+          return {gauche:ir.left,droite:ir.right,fondu:parseFloat(getComputedStyle(ti).scrollPaddingRight)||0,nom:p&&p.dataset.filtre,pg:r&&r.left,pd:r&&r.right}})()`);
+        const pressedDansZone = async (apres) => {
+          const z = await zone();
+          const lim = z.droite - z.fondu;
+          sortie.push(`  après ${apres} : bouton ${z.nom} ${arrondi(z.pg, 1)} → ${arrondi(z.pd, 1)} / zone nette ${arrondi(z.gauche, 1)} → ${arrondi(lim, 1)} (fondu ${arrondi(z.fondu, 1)})`);
+          if (z.pg === null || z.pg < z.gauche - 0.5 || z.pd > lim + 0.5) ec.push(`après ${apres} : bouton pressé ${z.nom} ${arrondi(z.pg, 1)} → ${arrondi(z.pd, 1)} hors de la zone non fondue ${arrondi(z.gauche, 1)} → ${arrondi(lim, 1)} (fondu ${arrondi(z.fondu, 1)})`);
+        };
+        if (pf === "mobile") {
+          const lim = b.irRight - b.fondu;
+          sortie.push(`  repos : bord droit smt ${arrondi(b.smtRight, 1)} / limite non fondue ${arrondi(lim, 1)} (fondu ${arrondi(b.fondu, 1)})`);
+          if (!(b.fondu > 0)) ec.push(`fondu ${b.fondu} px (scroll-padding-right > 0 attendu sur .cat-tabs-in)`);
+          if (b.smtRight > lim + 0.5) ec.push(`au repos, le bord droit de « Shin Megami Tensei » ${arrondi(b.smtRight, 1)} dépasse la limite non fondue ${arrondi(lim, 1)} (bord droit ${arrondi(b.irRight, 1)} - fondu ${arrondi(b.fondu, 1)}), de ${arrondi(b.smtRight - lim, 1)} px`);
+          if (a.captures) {
+            const r = await S.eval(`(()=>{const r=document.querySelector('.cat-tabs').getBoundingClientRect();return {y:Math.max(0,r.top-30+scrollY),h:r.height+60}})()`);
+            await S.eval(JS_BLUR);
+            const sh = await P("Page.captureScreenshot", { format: "png", clip: { x: 0, y: r.y, width: PROFILS[pf].largeur, height: r.h, scale: 1 } });
+            fs.writeFileSync(path.join(path.resolve(a.captures), `${pf}_barre_repos.png`), Buffer.from(sh.data, "base64"));
+          }
+        }
+        // onglets : jeux du mur
+        const slugs = () => S.eval(`[...new Set([...document.querySelectorAll('.cat-wall li')].map(l=>l.dataset.slug))]`);
+        await S.eval(`document.querySelector('[data-filtre="smt"]').click();true`);
+        await dormir(1500);
+        if (pf === "mobile") await pressedDansZone("clic smt");
+        const smt = new Set(await slugs());
+        sortie.push(`  onglet smt : ${smt.size} jeux (attendu ${smtAttendu.size})`);
+        if (!egaux(smt, smtAttendu)) ec.push(`onglet smt : en trop ${[...smt].filter((s) => !smtAttendu.has(s)).join(",") || "-"} ; manquants ${[...smtAttendu].filter((s) => !smt.has(s)).join(",") || "-"}`);
+        if ([...smt].some((s) => s.includes("tokyo-mirage"))) ec.push("onglet smt : contient Tokyo Mirage Sessions");
+        if (a.captures) {
+          const r = await S.eval(`(()=>{const r=document.querySelector('.cat-tabs').getBoundingClientRect();return {y:Math.max(0,r.top-30+scrollY),h:r.height+60}})()`);
+          await S.eval(JS_BLUR);
+          const sh = await P("Page.captureScreenshot", { format: "png", clip: { x: 0, y: r.y, width: PROFILS[pf].largeur, height: r.h, scale: 1 } });
+          fs.writeFileSync(path.join(path.resolve(a.captures), `${pf}_barre.png`), Buffer.from(sh.data, "base64"));
+        }
+        await S.eval(`document.querySelector('[data-filtre="autres"]').click();true`);
+        await dormir(1500);
+        if (pf === "mobile") await pressedDansZone("clic autres");
+        const autres = new Set(await slugs());
+        sortie.push(`  onglet autres : ${autres.size} jeux (attendu ${autresAttendu.size})`);
+        if (!egaux(autres, autresAttendu)) ec.push(`onglet autres : en trop ${[...autres].filter((s) => !autresAttendu.has(s)).join(",") || "-"} ; manquants ${[...autresAttendu].filter((s) => !autres.has(s)).join(",") || "-"}`);
+        const serieDe = new Map(jeux.map((e) => [e.folder_name, e.series]));
+        const motifs = [["Tokyo Mirage Sessions", (s) => /^tokyo-mirage/.test(s), 1], ["Devil Summoner", (s) => serieDe.get(s) === "Devil Summoner", 2], ["Last Bible", (s) => serieDe.get(s) === "Last Bible", 3], ["Majin Tensei", (s) => serieDe.get(s) === "Majin Tensei", 1], ["Digital Devil Story", (s) => serieDe.get(s) === "Digital Devil Story", 1]];
+        for (const [nom, ok, mini] of motifs) {
+          const n = [...autres].filter(ok).length;
+          if (n < mini) ec.push(`onglet autres : ${nom} ${n} jeu(x), ${mini} au moins attendu(s)`);
+        }
+        return { ec, detail: `bouton ${arrondi(b.bw)}x${arrondi(b.bh)}, barre ${arrondi(b.h, 2)} px, smt ${smt.size}, autres ${autres.size}` };
+      }],
+
+      ["menu_mobile", ["mobile"], async (pf, sortie) => {
+        const ec = [];
+        const JS_MENU = `(()=>{const l=[...document.querySelectorAll('#navPlus a')],r=l.map(a=>a.getBoundingClientRect()),cv=l.find(a=>a.querySelector('.nav-long')),lg=cv&&cv.querySelector('.nav-long').getBoundingClientRect();
+          return {n:l.length,h:r.map(x=>x.height),left:r.map(x=>x.left),top:r.map(x=>x.top),cvTexte:cv?cv.textContent:null,lgW:lg?lg.width:null,lgH:lg?lg.height:null,cw:document.documentElement.clientWidth}})()`;
+        const nom = async () => {
+          try {
+            const o = await P("Runtime.evaluate", { expression: `[...document.querySelectorAll('#navPlus a')].find(a=>a.querySelector('.nav-long'))` });
+            await P("Accessibility.enable");
+            const t = await P("Accessibility.getPartialAXTree", { objectId: o.result.objectId, fetchRelatives: false });
+            const n = t.nodes && t.nodes[0] && t.nodes[0].name && t.nodes[0].name.value;
+            if (n) return [n, "AX"];
+          } catch { /* repli */ }
+          return [null, "textContent"];
+        };
+        const verifier = async (page, libelle, larg) => {
+          await ouvrirPage(page);
+          if (larg) await P("Emulation.setDeviceMetricsOverride", { width: larg, height: PROFILS.mobile.hauteur, deviceScaleFactor: PROFILS.mobile.dpr, mobile: true });
+          if (larg) await ouvrirPage(page);
+          await S.eval(`document.getElementById('navToggle').click();true`);
+          await dormir(500);
+          const m = await S.eval(JS_MENU);
+          const et = `${page}${larg ? " @" + larg : ""}`;
+          if (!m.n) { ec.push(`${et} : aucun lien dans #navPlus`); return; }
+          const hMin = Math.min(...m.h), hMax = Math.max(...m.h);
+          const lefts = [...new Set(m.left.map((x) => Math.round(x * 2) / 2))];
+          const tops = new Map();
+          m.top.forEach((t) => { const k = Math.round(t * 2) / 2; tops.set(k, (tops.get(k) || 0) + 1); });
+          sortie.push(`  ${et} | ${m.n} liens, hauteurs ${arrondi(hMin, 2)}..${arrondi(hMax, 2)}, colonnes ${lefts.join("/")}, rangées ${tops.size}, .nav-long ${arrondi(m.lgW, 2)}x${arrondi(m.lgH, 2)}`);
+          if (hMax - hMin > 0.5) ec.push(`${et} : hauteurs inégales ${arrondi(hMin, 2)}..${arrondi(hMax, 2)}`);
+          if (lefts.length !== 2) ec.push(`${et} : ${lefts.length} valeurs de left (${lefts.join(",")}), 2 attendues`);
+          if (tops.size !== Math.ceil(m.n / 2) || [...tops.values()].some((c) => c > 2)) ec.push(`${et} : rangées mal formées (${[...tops.values()].join(",")}) pour ${m.n} liens`);
+          if (m.cvTexte !== libelle) ec.push(`${et} : lien covers « ${m.cvTexte} », « ${libelle} » attendu`);
+          if (m.lgW === null || m.lgW > 1 || m.lgH > 1) ec.push(`${et} : .nav-long ${arrondi(m.lgW, 2)}x${arrondi(m.lgH, 2)} > 1 px`);
+          const [ax, via] = await nom();
+          if (ax !== null && ax.trim() !== libelle) ec.push(`${et} : nom accessible « ${ax} » (${via}), « ${libelle} » attendu`);
+          sortie.push(`  ${et} | nom accessible (${via}) : ${ax === null ? m.cvTexte : ax}`);
+          if (!larg && page === "/") await capturerEcran("mobile_menu");
+        };
+        const FR = "Covers FR dans Persona", EN = "French covers in Persona";
+        await verifier("/", FR, 0);
+        await verifier("/en/", EN, 0);
+        await verifier("/", FR, 320);
+        await verifier("/en/", EN, 320);
+        // bureau : « Plus » déplié, la fin du libellé est visible
+        await profil("bureau");
+        for (const [page, lib] of [["/", FR], ["/en/", EN]]) {
+          await ouvrirPage(page);
+          await S.eval(`document.querySelector('.nav-more').click();true`);
+          await dormir(400);
+          const w = await S.eval(`(()=>{const e=document.querySelector('.nav-plus .nav-long');return e?e.getBoundingClientRect().width:null})()`);
+          sortie.push(`  bureau ${page} | .nav-long ${arrondi(w, 1)} px`);
+          if (w === null || !(w > 20)) ec.push(`bureau ${page} : .nav-long ${arrondi(w, 1)} px, plus de 20 attendus`);
+        }
+        return { ec, detail: "menu ouvert : / et /en/ à 375 et 320 px, puis « Plus » sur bureau" };
       }],
     ];
 

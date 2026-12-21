@@ -468,6 +468,7 @@
       const b = e.target.closest("[data-filtre]");
       if (!b || b.getAttribute("aria-pressed") === "true") return;
       $$("[data-filtre]", tabs).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      b.scrollIntoView({ inline: "nearest", block: "nearest", behavior: calme ? "auto" : "smooth" });
       const liste = b.dataset.filtre === "tout" ? tous : tous.filter(li => li.dataset.serie === b.dataset.filtre);
       rendre(liste, liste[0]);
       dernier = Date.now();
@@ -476,8 +477,9 @@
     // il tourne seul toutes les quatre secondes, sauf quand on le regarde de près ou qu'on vient d'y toucher
     const majPause = () => {
       pauseBtn.setAttribute("aria-pressed", String(pause));
-      pauseBtn.querySelector("span").textContent = pause ? "Lecture" : "Pause";
-      pauseBtn.setAttribute("aria-label", pause ? "Faire tourner le carrousel" : "Arrêter le carrousel");
+      const t = pause ? "Reprendre le défilement" : "Mettre en pause le défilement";
+      pauseBtn.setAttribute("aria-label", t);
+      pauseBtn.title = t;
     };
     majPause();
     pauseBtn.addEventListener("click", () => { pause = !pause; majPause(); dernier = 0; });

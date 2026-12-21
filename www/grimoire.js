@@ -614,24 +614,6 @@
       ta.remove();
     }
   }
-  /* barre de recherche du catalogue, sur téléphone : elle s'efface quand on descend et revient dès qu'on remonte */
-  const tools = $(".tools");
-  if (tools) {
-    const small = matchMedia("(max-width: 760px)");
-    let lastY = scrollY, ticking = false;
-    addEventListener("scroll", () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = scrollY, d = y - lastY;
-        if (!small.matches || tools.contains(document.activeElement) || document.querySelector(".pick-pop:not([hidden])")) tools.classList.remove("tools-away");
-        else if (d > 8) tools.classList.add("tools-away");
-        else if (d < -8) tools.classList.remove("tools-away");
-        if (Math.abs(d) > 8) lastY = y;
-        ticking = false;
-      });
-    }, { passive: true });
-  }
 
   /* ---------- Démarrage ---------- */
   updateCounts();

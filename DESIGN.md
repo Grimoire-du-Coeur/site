@@ -119,6 +119,7 @@ Listes à filets (une ligne fine entre chaque élément) plutôt que des cartes 
 ### Catalogue (« Les jeux Atlus en français »)
 Le h1 est « Les jeux Atlus en français » ; le sous-titre « Universo Atlus FR » est en `.head-sub` (texte simple, gras, ni capitales, ni pastille, ni rouge) ; le fil d'Ariane dit « Jeux Atlus en français ».
 Grille de jaquettes 2:3 sous un grand bandeau par série, sur `/jeux/` seulement. L'accueil n'en montre qu'une entrée (recherche + liste des séries) : ses chiffres et statuts sont écrits par `tools/accueil.py`.
+Sur `/jeux/`, la barre d'outils reste collée sous l'en-tête à toutes les largeurs et ne se cache jamais au défilement. Les bandeaux de série placent le titre à distance fixe du haut (`--ban-top`), l'illustration reste entière avec un dégradé à gauche sur ordinateur, et la présentation de la série n'est jamais tronquée.
 
 ### Pages par console
 `/consoles/<console>/`, écrites par `tools/consoles.py` depuis `data.js` : liste à filets (jaquette, titre, plateformes, statut, prix du jour de la boutique de la console). Les liens « par console » de l'accueil et de `/jeux/` sont remplis par le même script.

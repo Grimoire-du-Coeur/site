@@ -98,7 +98,8 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
         s = re.sub(rf'(<meta {attr} content=")[^"]*', lambda m: m.group(1) + e_(titre + " | Grimoire du Cœur", quote=True), s)
     s = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, s)
     s = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, s)
-    s = re.sub(r"\s*<style>.*?</style>", "", s, flags=re.S)
+    # Les styles propres au modèle sont retirés ; l'opt-in view-transition posé par tools/finition.py est conservé.
+    s = re.sub(r"\s*<style>(?!@view-transition).*?</style>", "", s, flags=re.S)
     s = s.replace('"../', '"../../')
     s = re.sub(r'<nav class="crumbs".*?</nav>',
                f'<nav class="crumbs" aria-label="Fil d\'Ariane"><div class="wrap"><ol><li><a href="../../">Accueil</a></li>'

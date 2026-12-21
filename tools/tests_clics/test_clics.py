@@ -224,7 +224,8 @@ class Serveur:
         if os.name != "nt":
             env["PHP_CLI_SERVER_WORKERS"] = "4"  # requêtes réellement parallèles : exerce flock
         self.proc = subprocess.Popen(
-            [self.php, "-S", "127.0.0.1:%d" % self.port, "-t", str(self.docroot)],
+            # opcache coupé : sinon un runner lent met en cache le fichier de hash réécrit par les tests
+            [self.php, "-d", "opcache.enable=0", "-S", "127.0.0.1:%d" % self.port, "-t", str(self.docroot)],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         limite = time.time() + 10
         while time.time() < limite:

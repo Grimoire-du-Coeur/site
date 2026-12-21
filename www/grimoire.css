@@ -850,12 +850,9 @@ input, textarea { caret-color: var(--heart); }
   .cat-series { columns: 2; column-gap: 20px; }
 }
 /* ---------- Passage d'une page à l'autre : fondu court (navigateurs récents) ---------- */
-@view-transition { navigation: auto; }
+/* l'activation est dans le head de chaque page, écrite par tools/finition.py */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
 .top { view-transition-name: entete; }
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
 .find-field input::-webkit-search-cancel-button, .cat-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
 .cat-h { font: 700 16px/1.3 var(--ui); color: var(--white); margin: 34px 0 12px; }

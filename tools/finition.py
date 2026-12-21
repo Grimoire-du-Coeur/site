@@ -155,7 +155,7 @@ for n in ("grimoire", "pages"):
     put(WWW / f"{n}.min.js", jsmin(read(WWW / f"{n}.js")))
 
 # 3. empreintes : d'abord les fichiers cités, puis ceux qui les citent
-attr = re.compile(r'\b(src|href|data-src|data-mob|data-search|content|poster)="([^"]+)"')
+attr = re.compile(r'\b(src|href|data-src|data-mob|data-search|content|poster|data-fond)="([^"]+)"')
 srcset = re.compile(r'\b((?:data-|image)?srcset)="([^"]+)"')
 cssurl = re.compile(r'url\((["\']?)([^)"\']+)\1\)')
 jsstr = re.compile(r'(["\'`])((?:\.\./)*(?:images|covers|fonts)/[^"\'`?]+\.(?:webp|png|jpe?g|svg|gif))(?:\?v=[0-9a-f]{8})?\1')

@@ -14,7 +14,7 @@ SITE = "https://personalegrimoireducoeur.fr/"
 HTACCESS = WWW / ".htaccess"
 if "--htaccess" in sys.argv:
     HTACCESS = Path(sys.argv[sys.argv.index("--htaccess") + 1])
-ref = re.compile(r'\b(?:href|src|data-src|data-mob|poster)="([^"]+)"')
+ref = re.compile(r'\b(?:href|src|data-src|data-mob|poster|data-fond)="([^"]+)"')
 srcset = re.compile(r'\b(?:imagesrcset|srcset|data-srcset)="([^"]+)"')
 ids = {}
 

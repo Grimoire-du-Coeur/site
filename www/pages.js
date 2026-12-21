@@ -303,7 +303,7 @@
     const zone = flow.closest(".cat"), boite = flow.closest(".cat-flow");
     const tous = [...flow.children], tabs = $(".cat-tabs"), pauseBtn = $(".cat-pause");
     const capT = $(".cat-cap-t"), capM = $(".cat-cap-m");
-    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, petit = matchMedia("(max-width: 760px)");
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let items = [], n = 0, pas = 1, premier = 0, centre = null, iCentre = 0, actifs = new Set(), raf = 0, fin = 0;
     let promos = null, tir = null, survol = false, vu = false, dernier = 0, pause = true, doigt = false, portee = 8, bloqueMur = 0, bougeT = 0;
 
@@ -327,23 +327,27 @@
     const amb = [0, 1].map(() => {
       const im = new Image();
       im.className = "cat-amb"; im.alt = ""; im.decoding = "async";
-      zone.insertBefore(im, zone.querySelector(".wrap"));
+      boite.insertBefore(im, tabs);
       return im;
     });
     let ambI = 0, ambT = 0;
+    const bandeau = li => { const img = li.querySelector(".cf-shot img"); if (img && !img.getAttribute("src")) img.src = img.dataset.src; };
     const fond = li => {
       clearTimeout(ambT);
       ambT = setTimeout(() => {
-        const slug = li.dataset.slug, hero = li.hasAttribute("data-hero");
-        if (!hero) {  // sans illustration : le fond fixe .cat-bg reste visible
+        bandeau(li);
+        const full = li.dataset.fond;
+        if (!full) {  // sans illustration : le fond fixe .cat-bg reste visible
           amb.forEach(a => { a.classList.remove("on"); delete a.dataset.src; });
           return;
         }
-        const src = `images/heroes/${petit.matches ? "m/" + slug + "-800" : slug}.webp`;
-        if (amb[ambI].dataset.src === src) return;
         const im = amb[ambI ^ 1];
+        const large = Math.max(im.offsetWidth, im.offsetHeight * 1920 / 620) * devicePixelRatio > 800;
+        const src = large ? full : li.querySelector(".cf-shot img").dataset.src;
+        if (amb[ambI].dataset.src === src) return;
         im.onload = () => { if (im.dataset.src !== src) return; amb[ambI].classList.remove("on"); im.classList.add("on"); ambI ^= 1; };
         im.dataset.src = src;
+        im.style.objectPosition = li.dataset.pos || "";
         im.src = src;
       }, 260);
     };
@@ -366,9 +370,7 @@
     const tourner = (li, oui) => {
       li.classList.toggle("flip", oui);
       li.querySelectorAll(".cf-link").forEach(el => { el.tabIndex = oui ? 0 : -1; });
-      if (!oui) return;
-      const img = li.querySelector(".cf-shot img");
-      if (img && !img.getAttribute("src")) img.src = img.dataset.src;
+      if (oui) bandeau(li);
     };
     const changer = (li, i) => {
       if (centre) { centre.classList.remove("is-centre"); tourner(centre, false); const f = centre.querySelector(".cf-front"); if (f) f.tabIndex = -1; }
@@ -590,7 +592,7 @@
   }, 1000));
 
   /* illustrations suivantes de l'accueil : chargées après la page, pour ne pas retarder la première */
-  const later = $$("img[data-src]");
+  const later = $$("img[data-src]").filter(im => !im.closest(".cf-shot"));
   if (later.length) addEventListener("load", () => setTimeout(() => later.forEach(im => { im.src = (matchMedia("(max-width: 760px)").matches && im.dataset.mob) || im.dataset.src; }), 1200));
 
   /* visionneuse : toute image marquée data-lb s'agrandit dans la page.

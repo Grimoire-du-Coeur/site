@@ -1,6 +1,6 @@
 {
- "date": "2026-12-19",
- "maj": "2026-12-19T06:12Z",
+ "date": "2026-12-21",
+ "maj": "2026-12-21T07:17Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -10,10 +10,11 @@
     "url": "https://store.steampowered.com/app/1113000/Persona_4_Golden/"
    },
    "playstation": {
-    "prix": "19,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA33874_00-DAYLIGHT00000000"
+    "prix": "9,99 €",
+    "initial": "19,99 €",
+    "remise": 50,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA33874_00-DAYLIGHT00000000",
+    "fin": "2027-01-08T23:59:00Z"
    },
    "xbox": {
     "prix": "19,99 €",
@@ -119,10 +120,11 @@
     "url": "https://store.steampowered.com/app/1382330/Persona_5_Strikers/"
    },
    "playstation": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA20040_00-BSTUBCUSA2004000"
+    "prix": "17,99 €",
+    "initial": "59,99 €",
+    "remise": 70,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA20040_00-BSTUBCUSA2004000",
+    "fin": "2027-01-08T23:59:00Z"
    },
    "switch": {
     "prix": "59,99 €",
@@ -261,10 +263,11 @@
     "url": "https://store.steampowered.com/app/1777620/Soul_Hackers_2/"
    },
    "playstation": {
-    "prix": "59,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA03744_00-SOULHACKERS00PS5"
+    "prix": "11,99 €",
+    "initial": "59,99 €",
+    "remise": 80,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA03744_00-SOULHACKERS00PS5",
+    "fin": "2027-01-08T23:59:00Z"
    },
    "xbox": {
     "prix": "59,99 €",
@@ -314,10 +317,11 @@
     "url": "https://store.steampowered.com/app/2679460/Metaphor_ReFantazio/"
    },
    "playstation": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/concept/10001029"
+    "prix": "25,99 €",
+    "initial": "39,99 €",
+    "remise": 35,
+    "url": "https://store.playstation.com/fr-fr/concept/10001029",
+    "fin": "2027-01-08T23:59:00Z"
    },
    "xbox": {
     "prix": "25,99 €",
@@ -341,10 +345,11 @@
     "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch/Catherine-Full-Body-1747973.html"
    },
    "playstation": {
-    "prix": "39,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA15036_00-CATHERINEFBEU009"
+    "prix": "7,99 €",
+    "initial": "39,99 €",
+    "remise": 80,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA15036_00-CATHERINEFBEU009",
+    "fin": "2027-01-08T23:59:00Z"
    }
   },
   "catherine-classic-fr": {

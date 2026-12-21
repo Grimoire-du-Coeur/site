@@ -90,7 +90,7 @@
   }
   const ICONS = {
     steam: "images/platforms/steam.webp?v=0cdf3cc4", playstation: "images/platforms/playstation.webp?v=dabb2e3c", xbox: "images/platforms/xbox.webp?v=b98b50c3",
-    switch: "images/platforms/switch.webp?v=723c24a1", switch2: "images/platforms/switch.webp?v=723c24a1", manabooks: "images/platforms/manabooks-icon.webp?v=190c5706", mangacollec: "images/platforms/mangacollec.svg?v=2732ab0e"
+    switch: "images/platforms/switch.webp?v=723c24a1", switch2: "images/platforms/switch.webp?v=723c24a1", manabooks: "images/platforms/manabooks-icon.webp?v=d27b8a1f", mangacollec: "images/platforms/mangacollec.svg?v=2732ab0e"
   };
   function mainLink(it) {
     if (fold(it.title).includes("innocent sin")) return { url: "p2is/", label: "Page du patch P2IS FR", local: true };

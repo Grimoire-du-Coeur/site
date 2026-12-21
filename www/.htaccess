@@ -46,7 +46,8 @@ AddDefaultCharset UTF-8
     RewriteRule ^faq$ https://personalegrimoireducoeur.fr/faq.html [L,R=301]
     RewriteRule ^patch-notes(\.html)?$ https://personalegrimoireducoeur.fr/p2is/patch-notes.html [L,R=301]
     # pages retirees -> page du patch
-    RewriteRule ^(p2is/)?credits(\.html)?$ https://personalegrimoireducoeur.fr/p2is/#equipe [NE,L,R=301]
+    RewriteRule ^p2is/credits(\.html)?$ https://personalegrimoireducoeur.fr/p2is/#equipe [NE,L,R=301]
+    RewriteRule ^credits$ https://personalegrimoireducoeur.fr/credits.html [L,R=301]
     RewriteRule ^(p2is/)?beta(\.html)?$ https://personalegrimoireducoeur.fr/p2is/ [L,R=301]
     RewriteRule ^(p2is/)?comparaison(\.html)?$ https://personalegrimoireducoeur.fr/p2is/#captures [NE,L,R=301]
     RewriteRule ^(p2is/)?histoire(\.html)?$ https://personalegrimoireducoeur.fr/p2is/ [L,R=301]

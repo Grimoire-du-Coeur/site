@@ -6,7 +6,11 @@ build_site.py n'est plus à jour). Ce script fait les étapes qui restaient à l
   2. site.min.css, grimoire.min.js, pages.min.js refaits depuis les sources ;
   3. empreintes ?v=… recalculées partout (Cloudflare garde les fichiers un an :
      un fichier modifié doit changer d'adresse pour s'afficher tout de suite) ;
-  4. nom du cache du service worker mis à jour.
+  4. nom du cache du service worker mis à jour ;
+  5. chaque page qui charge site.min.css reçoit l'opt-in view-transition en ligne, sur sa propre
+     ligne juste avant le lien de la feuille : celui de la feuille externe arrivait trop tard dans
+     environ la moitié des navigations (InvalidStateError à l'arrivée). Il se change ici seulement,
+     jamais dans grimoire.css.
 
 python tools/finition.py --check  ne modifie rien et échoue si une étape a été oubliée
 (c'est ce que lancent les vérifications automatiques des pull requests).
@@ -155,6 +159,8 @@ attr = re.compile(r'\b(src|href|data-src|data-mob|data-search|content|poster)="(
 srcset = re.compile(r'\b((?:data-|image)?srcset)="([^"]+)"')
 cssurl = re.compile(r'url\((["\']?)([^)"\']+)\1\)')
 jsstr = re.compile(r'(["\'`])((?:\.\./)*(?:images|covers|fonts)/[^"\'`?]+\.(?:webp|png|jpe?g|svg|gif))(?:\?v=[0-9a-f]{8})?\1')
+OPT_IN = '<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
+FEUILLE = re.compile(r'(?:[ \t]*<style>@view-transition[^<]*</style>\r?\n)?([ \t]*)(<link rel="stylesheet" href="[^"]*site\.min\.css[^"]*">)(\r?\n)')
 
 for f in sorted(WWW.glob("*.css")):
     put(f, cssurl.sub(lambda m: f"url({m.group(1)}{versioned(m.group(2), f.parent)}{m.group(1)})", current(f)))
@@ -172,6 +178,9 @@ for f in sorted(WWW.rglob("*.html")):
     s = srcset.sub(lambda m: m.group(1) + '="' + ", ".join(
         " ".join([versioned(p.split()[0], d)] + p.split()[1:]) for p in m.group(2).split(",")) + '"', s)
     s = cssurl.sub(lambda m: f"url({m.group(1)}{versioned(m.group(2), d)}{m.group(1)})", s)
+    s = FEUILLE.sub(lambda m: m.group(1) + OPT_IN + m.group(3) + m.group(1) + m.group(2) + m.group(3), s)
+    if "site.min.css" in s and (s.count(OPT_IN) != 1 or s.find(OPT_IN) > s.index("site.min.css")):
+        sys.exit(f"Page {f.relative_to(WWW).as_posix()} : l'opt-in view-transition doit figurer une seule fois, avant le lien site.min.css.")
     put(f, s)
 
 # 4. service worker : fichiers du patcher mis en cache, et nom du cache tiré de leurs empreintes

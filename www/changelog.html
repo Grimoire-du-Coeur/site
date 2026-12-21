@@ -62,7 +62,8 @@
   </script>
   <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.min.css?v=e7139e38">
+  <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <link rel="stylesheet" href="site.min.css?v=e7998605">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -98,8 +99,15 @@
     </section>
     <section class="band" style="border-top:0;padding-top:40px">
       <div class="wrap"><h2 class="sr-only">Toutes les versions du site</h2><ol class="timeline">
+        <li id="v16-41">
+          <div class="when"><b>v16.41</b><time datetime="2026-12-21">21 déc. 2026</time><span class="by">Par <a href="https://github.com/RimuruLeThug" rel="noopener noreferrer" target="_blank">RimuruLeThug</a></span><span class="latest">Version actuelle</span></div>
+          <div class="body"><h3>Animations : un fondu entre les pages plus fiable</h3><ul class="tags"><li>Animations</li></ul><ul>
+            <li>Le fondu entre deux pages est désormais activé dans chaque page elle-même et non plus dans la feuille de style, ce qui supprime une erreur intermittente à l&#x27;arrivée sur une page.</li>
+            <li>La préférence de mouvement réduit reste respectée.</li>
+          </ul></div>
+        </li>
         <li id="v16-40">
-          <div class="when"><b>v16.40</b><time datetime="2026-12-21">21 déc. 2026</time><span class="by">Par <a href="https://github.com/RimuruLeThug" rel="noopener noreferrer" target="_blank">RimuruLeThug</a></span><span class="latest">Version actuelle</span></div>
+          <div class="when"><b>v16.40</b><time datetime="2026-12-21">21 déc. 2026</time><span class="by">Par <a href="https://github.com/RimuruLeThug" rel="noopener noreferrer" target="_blank">RimuruLeThug</a></span></div>
           <div class="body"><h3>Catalogue : une page pour les crédits des versions françaises</h3><ul class="tags"><li>Catalogue</li></ul><ul>
             <li>Nouvelle page <a href="credits.html">Crédits des versions françaises</a> : pour seize jeux, toute l&#x27;équipe de localisation européenne, avec la page MobyGames de chaque version en source.</li>
             <li>Les crédits ont été relevés sur MobyGames par chenetulipe.</li>

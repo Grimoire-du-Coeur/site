@@ -59,8 +59,10 @@ python tools/consoles.py   # pages par console, si data.js ou prix.json a chang�
 python tools/entete.py     # même en-tête et même menu sur toutes les pages
 python tools/accueil.py    # chiffres et statuts de l'accueil, tirés de data.js
 python tools/sitemap.py    # sitemap.xml : dates (lastmod) à jour et pages ajoutées
-python tools/finition.py   # data.min.js, site.min.css, *.min.js et les ?v= des liens
+python tools/finition.py   # data.min.js, site.min.css, *.min.js, les ?v= des liens et l'activation des transitions de page (view-transition) dans le <head>
 ```
+
+Les transitions de page (view-transition) sont activées en ligne dans le `<head>` de chaque page, écrites par `finition.py`, jamais dans `grimoire.css` (qui ne garde que les règles d'animation).
 
 Chaque mise à jour du site ajoute une entrée en haut de `www/changelog.html`, et « Version actuelle » passe à cette entrée. Le bandeau de l'accueil reprend tout seul cette première entrée (`tools/sorties.py`, lancé par `prix.yml` quatre fois par jour) : rien à faire à la main. Une nouvelle page apparaît dans le bandeau par son entrée de changelog. Aucune adresse e-mail, aucun chemin de fichier, aucune clé dans le changelog : `test_sorties.py` les refuse.
 

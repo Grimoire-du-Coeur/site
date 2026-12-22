@@ -22,20 +22,22 @@ const MAX_OCTETS_TOTAL = 18 * 1024 * 1024;
 const TYPES_IMAGES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 // Jeu -> dépôt GitHub. La table est ici, pas côté navigateur : on ne peut pas viser un autre dépôt.
-// Sans dépôt propre, le signalement va sur le site, avec une étiquette du jeu.
-const SITE = "Grimoire-du-Coeur/site";
+// Le dépôt du site est privé : ses tickets répondraient 404 aux visiteurs. Les jeux sans dépôt public à eux,
+// le site lui-même et « autre » vont donc dans le dépôt public `signalements`, avec une étiquette.
+// p2ep ira dans le dépôt de DenshoTrad dès qu'il existera.
+const SIGNALEMENTS = DEPOT_CAPTURES;
 // « Autre » est accepté pour tous les jeux ; « libre » accepte n'importe quel texte.
 const PPSSPP = ["PPSSPP PC", "PPSSPP Steam Deck", "PPSSPP Mac", "PPSSPP Linux", "PPSSPP Android", "PPSSPP iOS", "PSP", "PS Vita"];
 const JEUX = {
   p2is: { nom: "Persona 2: Innocent Sin", depot: "Grimoire-du-Coeur/P2-IS-FR-PSP", supports: PPSSPP },
   p1: { nom: "Persona 1 (PSP)", depot: "Grimoire-du-Coeur/P1-FR-PSP", supports: PPSSPP },
-  p2ep: { nom: "Persona 2: Eternal Punishment", depot: SITE, etiquette: "jeu : Persona 2 Eternal Punishment", supports: PPSSPP },
+  p2ep: { nom: "Persona 2: Eternal Punishment", depot: SIGNALEMENTS, etiquette: "jeu : Persona 2 Eternal Punishment", supports: PPSSPP },
   jackbros: { nom: "Jack Bros.", depot: "Grimoire-du-Coeur/JackBros-FR-VB", supports: ["Mednafen", "RetroArch", "Virtual Boy"] },
   smt2: { nom: "Shin Megami Tensei II", depot: "Grimoire-du-Coeur/SMT-II-FR-PSX", supports: ["DuckStation", "PS1", "PS2"] },
-  synchro: { nom: "Synchronicity Prologue", depot: SITE, etiquette: "jeu : Synchronicity Prologue", supports: ["PC"] },
+  synchro: { nom: "Synchronicity Prologue", depot: SIGNALEMENTS, etiquette: "jeu : Synchronicity Prologue", supports: ["PC"] },
   pq2: { nom: "Persona Q2", depot: "Grimoire-du-Coeur/PQ2-FR-3DS", supports: ["Azahar / Citra", "Nintendo 3DS"] },
-  site: { nom: "Le site lui-même", depot: SITE, supports: ["Ordinateur", "Téléphone", "Tablette"] },
-  autre: { nom: "Autre jeu ou autre patch", depot: SITE, etiquette: "autre jeu", supports: [], libre: true },
+  site: { nom: "Le site lui-même", depot: SIGNALEMENTS, etiquette: "le site", supports: ["Ordinateur", "Téléphone", "Tablette"] },
+  autre: { nom: "Autre jeu ou autre patch", depot: SIGNALEMENTS, etiquette: "autre jeu", supports: [], libre: true },
 };
 
 const TYPES = {
@@ -157,7 +159,8 @@ async function traiter(request, env, cors) {
   const texteNormalise = description.toLowerCase().replace(/\s+/g, " ").trim();
   const cleDoublon = "doublon:" + (await empreinte(type + "\n" + cleJeu + "\n" + autreJeu.toLowerCase() + "\n" + texteNormalise));
   const ancien = ticketConnu(await kvLire(env, cleDoublon));
-  if (ancien) {
+  // Un ticket mémorisé dans un autre dépôt (ancienne table des jeux) est ignoré.
+  if (ancien && ancien.url.startsWith("https://github.com/" + jeu.depot + "/issues/")) {
     try {
       const res = await github(env, "POST", "/repos/" + jeu.depot + "/issues/" + ancien.numero + "/comments", {
         body: TYPES[type].encore + (contact ? "\n\nContact : " + cellule(contact) : ""),

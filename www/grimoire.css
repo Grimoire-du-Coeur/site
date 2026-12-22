@@ -655,7 +655,7 @@ html { scrollbar-color: #3a3940 #000; }
 /* V13 : « Nouveau » en simple mot après le titre (la pastille rouge sur la jaquette faisait « IA ») */
 .new-tag { margin-left: 4px; color: var(--heart); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 .entry .t .new-tag { display: block; margin: 2px 0 0; }
-/* déc. 2026 : covers d'IQC en bande pleine largeur sous Discord / PersonaDLE, vignette YouTube tirée au sort en fond */
+/* déc. 2026 : covers de l'ICCF (ex-IQC) en bande pleine largeur sous Discord / PersonaDLE, vignette YouTube tirée au sort en fond */
 .duo > .duo-wide { grid-column: 1 / -1; position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--rule); }
 .duo > .duo-wide + div, .duo > div + .duo-wide { border-left: 0; }
 .duo .duo-wide .duo-bg { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 56%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 35%; }

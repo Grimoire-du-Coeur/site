@@ -657,12 +657,13 @@ a.entry:hover .t { text-decoration: underline; }
 
 /* Covers FR : créateurs, installation, autre cover */
 .makers { border-top: 1px solid var(--rule); }
-.maker { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px clamp(20px, 3vw, 40px); align-items: center; padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--rule); }
+.maker { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px clamp(20px, 3vw, 40px); align-items: start; padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--rule); }
 .maker img { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; background: var(--ink); }
 .maker h3 { font: 900 clamp(32px, 4vw, 52px)/1 var(--display); color: var(--white); margin: 0 0 6px; letter-spacing: -.01em; }
 .maker-role { margin: 0 0 14px; color: var(--dim); font-weight: 700; font-size: 15px; }
-.maker-body p:last-child { margin: 0; max-width: 62ch; }
-.maker-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; justify-content: flex-end; }
+.maker-body p:not(.maker-role) { margin: 0; max-width: 62ch; }
+.maker-body p:not(.maker-role) + p:not(.maker-role) { margin-top: 12px; }
+.maker-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; justify-content: flex-end; align-self: center; }
 @media (max-width: 860px) {
   .maker { grid-template-columns: 72px minmax(0, 1fr); }
   .maker img { width: 72px; height: 72px; }

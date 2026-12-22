@@ -1,6 +1,6 @@
 # Tests automatiques : moteurs du patcher web, garde d'accès de sync_discord_icon.php
 # et mesure des clics (clic.php, stats/), bloc « En images » des fiches,
-# Worker du formulaire « Signaler » (hors ligne). Rien n'est déployé ici.
+# Worker et page du formulaire « Signaler » (hors ligne). Rien n'est déployé ici.
 name: Tests
 
 on:
@@ -110,7 +110,7 @@ jobs:
         run: python tools/tests_clics/test_clics.py --exiger-php
 
   signaler:
-    name: Worker « Signaler » (champs, limites, doublons, hors ligne)
+    name: Worker et page « Signaler » (champs, limites, doublons, hors ligne)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -119,3 +119,5 @@ jobs:
         run: node --version
       - name: Le Worker est appelé par son fetch, avec un faux GitHub et un faux KV
         run: node tools/tests_signaler/test_worker.mjs
+      - name: La page et le Worker ont les mêmes jeux, supports et limites
+        run: node tools/tests_signaler/test_page.mjs

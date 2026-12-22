@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Signaler un bug dans une traduction | Grimoire du Cœur</title>
-  <meta name="description" content="Un bug, une faute ou un plantage dans une de nos traductions ? Remplissez ce formulaire : le ticket est créé sur GitHub pour l'équipe, sans compte à ouvrir.">
+  <title>Signaler un bug ou faire une suggestion | Grimoire du Cœur</title>
+  <meta name="description" content="Un bug dans une de nos traductions, ou une idée pour le site ? Remplissez ce formulaire : le ticket est créé sur GitHub pour l'équipe, sans compte à ouvrir.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://personalegrimoireducoeur.fr/signaler/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
-  <meta property="og:title" content="Signaler un bug dans une traduction | Grimoire du Cœur">
-  <meta property="og:description" content="Un bug, une faute ou un plantage dans une de nos traductions ? Remplissez ce formulaire : le ticket est créé sur GitHub pour l'équipe, sans compte à ouvrir.">
+  <meta property="og:title" content="Signaler un bug ou faire une suggestion | Grimoire du Cœur">
+  <meta property="og:description" content="Un bug dans une de nos traductions, ou une idée pour le site ? Remplissez ce formulaire : le ticket est créé sur GitHub pour l'équipe, sans compte à ouvrir.">
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/signaler/">
   <meta property="og:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
   <meta property="og:image:type" content="image/jpeg">
@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="Le Grimoire du Cœur : Persona et Shin Megami Tensei en français">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Signaler un bug dans une traduction | Grimoire du Cœur">
-  <meta name="twitter:description" content="Un bug, une faute ou un plantage dans une de nos traductions ? Remplissez ce formulaire : le ticket est créé sur GitHub pour l'équipe, sans compte à ouvrir.">
+  <meta name="twitter:title" content="Signaler un bug ou faire une suggestion | Grimoire du Cœur">
+  <meta name="twitter:description" content="Un bug dans une de nos traductions, ou une idée pour le site ? Remplissez ce formulaire : le ticket est créé sur GitHub pour l'équipe, sans compte à ouvrir.">
   <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg?v=18d21c6d">
   <meta name="twitter:image:alt" content="Le Grimoire du Cœur : Persona et Shin Megami Tensei en français">
   <meta name="theme-color" content="#000000">
@@ -42,26 +42,28 @@
     .sig-form .champ { display: grid; gap: 6px; min-width: 0; }
     .sig-form label, .sig-form .etiq { font: 700 15px/1.4 var(--ui); color: var(--white); }
     .sig-form .sig-aide { color: var(--dim); font-size: 14.5px; margin: 0; }
-    .sig-form input[type=text], .sig-form select, .sig-form textarea { width: 100%; font: 400 16px/1.5 var(--ui); background: var(--ink); border: 1px solid #3a3940; border-radius: 2px; padding: 12px 14px; color: var(--white); }
+    .sig-form input[type=text], .sig-form select, .sig-form textarea { width: 100%; font: 400 16px/1.5 var(--ui); background: var(--ink); border: 1px solid #6f6c67; border-radius: 2px; padding: 12px 14px; color: var(--white); }
+    .sig-form ::placeholder { color: var(--dim); opacity: 1; }
     .sig-form textarea { min-height: 170px; resize: vertical; }
     .sig-form input:focus, .sig-form select:focus, .sig-form textarea:focus, .sig-file:focus-within { outline: 2px solid var(--white); outline-offset: 2px; border-color: var(--white); }
-    .sig-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+    .sig-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
     .sig-file { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .sig-file input[type=file] { max-width: 100%; color: var(--dim); font: 400 14.5px var(--ui); }
-    .sig-file input[type=file]::file-selector-button { font: 700 15px var(--ui); background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.35); border-radius: 2px; padding: 10px 16px; margin-right: 12px; cursor: pointer; }
+    .sig-file input[type=file]::file-selector-button { font: 700 15px var(--ui); background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.35); border-radius: 2px; padding: 10px 16px; min-height: 44px; margin-right: 12px; cursor: pointer; }
     .sig-file input[type=file]::file-selector-button:hover { border-color: var(--white); }
     .apercus { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
     .apercus:empty { display: none; }
     .apercus li { display: grid; gap: 6px; border: 1px solid var(--rule); padding: 8px; background: var(--ink); }
     .apercus img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
     .ap-info { color: var(--dim); font-size: 13.5px; }
-    .ap-retirer { font: 700 14px var(--ui); background: transparent; color: var(--white); border: 1px solid var(--rule); border-radius: 2px; padding: 8px; cursor: pointer; }
+    .ap-retirer { min-height: 44px; font: 700 14px var(--ui); background: transparent; color: var(--white); border: 1px solid var(--rule); border-radius: 2px; padding: 8px; cursor: pointer; }
     .ap-retirer:hover, .ap-retirer:focus-visible { border-color: var(--white); }
     .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .sig-actions { display: grid; gap: 16px; justify-items: start; }
     .sig-actions .btn-heart { padding: 16px 28px; font-size: 16px; }
     .sig-actions .btn-heart:disabled { background: #1c1b20; color: var(--faint); cursor: not-allowed; }
     .statut { margin: 0; padding: 16px 18px; border: 1px solid var(--rule); background: var(--ink); max-width: 720px; overflow-wrap: anywhere; }
+    .statut-erreur { border-color: var(--heart); color: var(--white); }
     .statut[hidden], .secours[hidden], .piege[hidden] { display: none; }
     .statut ul { margin: 0; padding-left: 18px; }
     .statut a, .secours a:not(.btn) { color: var(--white); }
@@ -69,9 +71,20 @@
     .secours h2 { font: 900 clamp(24px, 3vw, 32px)/1.1 var(--display); color: var(--white); margin: 0 0 10px; }
     .secours p { margin: 0 0 16px; color: var(--text); }
     .secours .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .sig-type { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .sig-type legend { padding: 0; }
+    .sig-radios { display: flex; flex-wrap: wrap; column-gap: 26px; }
+    .sig-type label, .sig-form .sig-case { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; justify-self: start; gap: 10px; cursor: pointer; }
+    .sig-type input, .sig-case input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--heart); }
+    .sig-form .sig-type input:focus:not(:focus-visible), .sig-form .sig-case input:focus:not(:focus-visible) { outline: none; }
+    .sig-type input:focus-visible, .sig-case input:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+    .sig-form input:disabled { opacity: .5; }
+    .sig-erreur { margin: 0; padding-left: 10px; border-left: 3px solid var(--heart); color: var(--white); font: 400 14.5px/1.5 var(--ui); white-space: pre-line; overflow-wrap: anywhere; }
+    .sig-form [aria-invalid="true"][aria-invalid] { border: 1px solid var(--heart); }
     @media (max-width: 560px) { .sig-2 { grid-template-columns: minmax(0, 1fr); gap: 26px; } .sig-actions .btn-heart { width: 100%; } }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://personalegrimoireducoeur.fr/"},{"@type":"ListItem","position":2,"name":"Signaler un bug","item":"https://personalegrimoireducoeur.fr/signaler/"}]}</script>
+  <noscript><style>.sig-form{display:none}</style></noscript>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://personalegrimoireducoeur.fr/"},{"@type":"ListItem","position":2,"name":"Signaler ou suggérer","item":"https://personalegrimoireducoeur.fr/signaler/"}]}</script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -93,74 +106,88 @@
     </div>
   </header>
 
-  <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Signaler un bug</li></ol></div></nav>
+  <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Signaler ou suggérer</li></ol></div></nav>
   <main id="contenu">
     <section class="sig-hero">
       <div class="wrap">
         <h1>Signaler un bug</h1>
-        <p class="lead">Une faute, un texte coupé, un plantage dans une de nos traductions ? Décrivez-le ici. Le ticket est créé pour l'équipe sur GitHub, et il n'y a aucun compte à ouvrir. Pour discuter plutôt qu'écrire un ticket, le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> est ouvert.</p>
+        <p class="lead"><span id="sig-accroche">Une faute, un texte coupé, un plantage dans une de nos traductions&nbsp;? Décrivez-le ici. Le ticket est créé pour l'équipe sur GitHub, et il n'y a aucun compte à ouvrir.</span> Pour discuter plutôt qu'écrire un ticket, le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord</a> est ouvert.</p>
       </div>
     </section>
 
     <section class="band" style="border-top:0;padding-top:clamp(24px,4vw,40px)">
       <div class="wrap">
+        <noscript><p class="statut">Ce formulaire a besoin de JavaScript. Sans lui, écrivez-nous sur le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a>.</p></noscript>
         <form class="sig-form" id="form-signalement" novalidate>
-          <div class="champ">
-            <label for="jeu">Jeu concerné</label>
-            <select id="jeu" name="jeu" required>
-              <option value="p2is">Persona 2: Innocent Sin</option>
-              <option value="p1">Persona 1 (PSP)</option>
-              <option value="jackbros">Jack Bros.</option>
-              <option value="smt2">Shin Megami Tensei II</option>
-              <option value="synchro">Synchronicity Prologue</option>
-              <option value="pq2">Persona Q2</option>
-              <option value="site">Le site lui-même</option>
-            </select>
-          </div>
-
-          <div class="sig-2">
-            <div class="champ">
-              <label for="version">Version du patch (facultatif)</label>
-              <input type="text" id="version" name="version" maxlength="60" placeholder="Par exemple : 1.2" autocomplete="off">
+          <fieldset class="sig-type"><legend class="etiq">Que voulez-vous faire&nbsp;?</legend>
+            <div class="sig-radios">
+              <label><input type="radio" id="type-bug" name="type" value="bug" checked> Signaler un bug</label>
+              <label><input type="radio" id="type-suggestion" name="type" value="suggestion"> Faire une suggestion</label>
             </div>
-            <div class="champ">
-              <label for="support">Support</label>
-              <select id="support" name="support">
-                <option value="">Je ne sais pas</option>
-                <option>PPSSPP PC</option>
-                <option>PPSSPP Android</option>
-                <option>PPSSPP iOS</option>
-                <option>PSP</option>
-                <option>PS Vita</option>
-                <option>Autre</option>
-              </select>
+          </fieldset>
+
+          <div class="champ">
+            <label for="jeu" id="label-jeu">Jeu concerné</label>
+            <select id="jeu" name="jeu" required></select>
+            <p class="sig-erreur" id="err-jeu" hidden></p>
+          </div>
+
+          <div class="champ" id="champ-autre-jeu" hidden>
+            <label for="autre-jeu">Nom du jeu ou du patch</label>
+            <input type="text" id="autre-jeu" name="autre_jeu" maxlength="80" autocomplete="off" disabled>
+            <p class="sig-erreur" id="err-autre-jeu" hidden></p>
+          </div>
+
+          <div class="sig-2" id="bloc-version-support">
+            <div class="champ" id="champ-version">
+              <div class="champ" id="bloc-version-choix">
+                <label for="version-choix">Version du patch</label>
+                <select id="version-choix" name="version_choix"></select>
+                <p class="sig-erreur" id="err-version-choix" hidden></p>
+              </div>
+              <div class="champ" id="bloc-version-texte" hidden>
+                <label for="version-texte" id="label-version-texte">Version du patch</label>
+                <input type="text" id="version-texte" name="version_texte" maxlength="60" placeholder="Par exemple&nbsp;: 1.2" autocomplete="off" disabled>
+                <p class="sig-erreur" id="err-version-texte" hidden></p>
+              </div>
+              <label class="sig-case" id="bloc-version-inconnue" hidden><input type="checkbox" id="version-inconnue" name="version_inconnue"> Je ne sais pas</label>
+            </div>
+            <div class="champ" id="champ-support">
+              <label for="support" id="label-support">Support</label>
+              <select id="support" name="support"></select>
+              <input type="text" id="support-libre" name="support_libre" maxlength="40" autocomplete="off" hidden disabled>
             </div>
           </div>
 
-          <div class="champ">
-            <label for="lieu">Où étiez-vous dans le jeu ? (facultatif)</label>
-            <input type="text" id="lieu" name="lieu" maxlength="200" placeholder="Par exemple : chapitre 2, dans la boutique de Sumaru" autocomplete="off">
+          <div class="champ" id="champ-lieu">
+            <label for="lieu" id="label-lieu">Où en étiez-vous dans le jeu&nbsp;?</label>
+            <input type="text" id="lieu" name="lieu" maxlength="200" placeholder="Par exemple&nbsp;: chapitre 2, dans la boutique de Sumaru" autocomplete="off">
+            <p class="sig-erreur" id="err-lieu" hidden></p>
           </div>
 
           <div class="champ">
-            <label for="description">Description du problème</label>
+            <label for="description" id="label-description">Description du problème</label>
             <textarea id="description" name="description" required minlength="20" maxlength="5000" aria-describedby="desc-aide desc-compteur"></textarea>
             <p class="sig-aide" id="desc-aide">Ce que vous avez vu, ce que vous attendiez, et comment le retrouver.</p>
             <p class="sig-aide" id="desc-compteur"></p>
+            <p class="sig-erreur" id="err-description" hidden></p>
           </div>
 
           <div class="champ">
             <span class="etiq" id="etiq-captures">Captures d'écran (facultatif)</span>
-            <p class="sig-aide" id="captures-aide">Jusqu'à 4 images JPG, PNG ou WebP, 4 Mo chacune. Les plus lourdes sont allégées automatiquement.</p>
+            <p class="sig-aide" id="captures-aide">Jusqu'à 8 images JPG, PNG ou WebP, 4 Mo chacune, 18 Mo en tout. Les images trop lourdes sont allégées automatiquement avant l'envoi.</p>
             <div class="sig-file"><input type="file" id="captures" name="captures" accept="image/jpeg,image/png,image/webp" multiple aria-labelledby="etiq-captures" aria-describedby="captures-aide images-info"></div>
             <p class="sig-aide" id="images-info" aria-live="polite"></p>
+            <p class="sig-erreur" id="err-captures" hidden></p>
             <ul class="apercus" id="apercus"></ul>
           </div>
 
           <div class="champ">
-            <label for="discord">Votre pseudo Discord (facultatif)</label>
-            <input type="text" id="discord" name="discord" maxlength="60" autocomplete="off" aria-describedby="discord-aide">
-            <p class="sig-aide" id="discord-aide">Pour que l'équipe puisse vous poser une question. Le ticket est public : n'écrivez rien de privé.</p>
+            <label for="contact">Votre pseudo Discord ou GitHub</label>
+            <input type="text" id="contact" name="contact" maxlength="60" autocomplete="off" required aria-describedby="contact-aide">
+            <p class="sig-aide" id="contact-aide">Pour que l'équipe puisse vous poser une question et vous remercier. Le ticket est public&nbsp;: n'écrivez rien de privé.</p>
+            <p class="sig-erreur" id="err-contact" hidden></p>
+            <label class="sig-case"><input type="checkbox" id="sans-compte" name="sans_compte"> Je n'ai ni Discord ni GitHub</label>
           </div>
 
           <div class="piege" aria-hidden="true">
@@ -174,7 +201,7 @@
           </div>
         </form>
 
-        <p class="statut" id="statut" role="status" aria-live="polite" hidden style="margin-top:26px"></p>
+        <p class="statut" id="statut" role="status" aria-live="polite" tabindex="-1" hidden style="margin-top:26px"></p>
 
         <div class="secours" id="secours" hidden>
           <h2>Une autre façon d'envoyer</h2>
@@ -230,7 +257,7 @@
     </div>
   </footer>
   <script src="../data.min.js?v=afb178e4" defer></script>
-  <script src="signaler.js?v=a647db9b" defer></script>
+  <script src="signaler.js?v=3c59ac8b" defer></script>
   <script src="../pages.min.js?v=2f6b536e" defer></script>
 </body>
 </html>

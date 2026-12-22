@@ -89,6 +89,7 @@ python tools/tests_liens/test_liens_externes.py   # liens des boutiques de prix.
 python tools/tests_p1_sortie/test_p1_sortie.py   # page préparée de Persona 1 (hors ligne)
 python tools/tests_captures/test_captures.py   # bloc « En images » des fiches : création, mise à jour, retrait, image manquante (hors ligne, sur une copie temporaire)
 node tools/tests_signaler/test_worker.mjs   # Worker « Signaler » : champs, jeux, supports, captures, limites et doublons, avec un faux GitHub et un faux KV (hors ligne)
+node tools/tests_signaler/test_page.mjs   # page « Signaler » : mêmes jeux, supports et limites que le Worker, champs envoyés et HTML du formulaire (hors ligne ; options `--worker` et `--page` pour viser une autre copie)
 ```
 
 L'aller-retour sur une vraie ISO (`--iso`, `--xdelta`, `--mauvais-jeu`, `--travail`) se lance à la main avec sa propre ISO et ne va jamais dans la CI.

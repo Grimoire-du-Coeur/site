@@ -3,8 +3,9 @@
 La page `www/signaler/` envoie le formulaire à `https://personalegrimoireducoeur.fr/api/signaler`.
 Ce Worker Cloudflare répond sur cette adresse. Il reçoit les **signalements de bugs** et les
 **suggestions** : il vérifie l'anti-robot Turnstile, range les captures dans le dépôt public
-`Grimoire-du-Coeur/signalements`, puis ouvre le ticket dans le dépôt du jeu, au nom de
-l'application GitHub **Grimoire Signalements**.
+`Grimoire-du-Coeur/signalements`, puis ouvre le ticket au nom de l'application GitHub
+**Grimoire Signalements** : dans le dépôt du jeu, ou dans le dépôt public `signalements` pour les jeux
+sans dépôt public, le site et « autre ». Le dépôt `site` est privé et ne reçoit rien.
 
 Les requêtes `/api/*` passent par le Worker avant OVH : aucun DNS à toucher, le reste du site ne change pas.
 
@@ -12,7 +13,7 @@ Les requêtes `/api/*` passent par le Worker avant OVH : aucun DNS à toucher, l
 
 | Élément | Où | Secret ? |
 |---|---|---|
-| Application GitHub « Grimoire Signalements » (Issues et Contents en lecture-écriture), installée sur l'organisation avec les dépôts P2-IS-FR-PSP, P1-FR-PSP, JackBros-FR-VB, SMT-II-FR-PSX, PQ2-FR-3DS, site et signalements | Paramètres de l'organisation > Developer settings > GitHub Apps | non |
+| Application GitHub « Grimoire Signalements » (Issues et Contents en lecture-écriture), installée sur l'organisation avec les dépôts P2-IS-FR-PSP, P1-FR-PSP, JackBros-FR-VB, SMT-II-FR-PSX, PQ2-FR-3DS et signalements (les tickets sont écrits dans ces cinq dépôts de jeux et dans `signalements` ; le Worker n'a plus besoin de `site`) | Paramètres de l'organisation > Developer settings > GitHub Apps | non |
 | `GITHUB_APP_ID` : l'identifiant de l'application | `wrangler.toml`, section `[vars]` | non |
 | `GITHUB_APP_PRIVATE_KEY` : le fichier `.pem` généré par GitHub, collé tel quel (le Worker accepte le format `BEGIN RSA PRIVATE KEY`, aucune conversion à faire) | Cloudflare > Workers > signaler-grimoire > Settings > Variables and Secrets, type **Secret** | **oui** |
 | Widget Turnstile « Signaler un bug », domaine `personalegrimoireducoeur.fr`, mode Managed | Cloudflare > Turnstile | |
@@ -24,10 +25,11 @@ Les secrets ne vont jamais dans le dépôt.
 
 ### Étiquettes à créer sur GitHub
 
-- `suggestion` dans les six dépôts : site, P2-IS-FR-PSP, P1-FR-PSP, JackBros-FR-VB, SMT-II-FR-PSX et PQ2-FR-3DS.
-- `jeu : Persona 2 Eternal Punishment` et `autre jeu` dans le dépôt site.
+- `signalement` et `suggestion` dans les cinq dépôts de jeux (P2-IS-FR-PSP, P1-FR-PSP, JackBros-FR-VB, SMT-II-FR-PSX, PQ2-FR-3DS) et dans `signalements`.
+- `jeu : Persona 2 Eternal Punishment`, `jeu : Synchronicity Prologue`, `le site` et `autre jeu` dans `signalements`.
 
 Si GitHub refuse le ticket à cause d'une étiquette absente (réponse 422), le Worker le crée sans aucune étiquette.
+Un tel ticket n'a aucune étiquette, mais son titre nomme toujours le jeu.
 
 ## Champs acceptés
 
@@ -42,8 +44,8 @@ Le formulaire est envoyé en `multipart/form-data`.
 | `support` | non | 40 caractères | Une valeur non prévue pour ce jeu est ignorée, sans erreur. |
 | `lieu` | non | 200 caractères | Endroit dans le jeu. |
 | `description` | oui | 5000 caractères | Au moins 20 caractères. |
-| `contact` | non | 60 caractères | Pseudo Discord ou GitHub. L'ancien nom `discord` est encore accepté. |
-| `images` | non | 8 fichiers | JPG, PNG ou WebP, 4 Mo chacun, 18 Mo en tout. |
+| `contact` | non | 60 caractères | Pseudo Discord ou GitHub. Facultatif pour le Worker ; la page le demande, sauf si « Je n'ai ni Discord ni GitHub » est cochée, et alors rien n'est envoyé. L'ancien nom `discord` est encore accepté. |
+| `images` | non | 8 fichiers | JPG, PNG ou WebP, 4 Mo chacun, 18 Mo en tout. La page allège les images lourdes avant l'envoi ; les limites du Worker ne changent pas. |
 | `turnstile` | oui | | Jeton anti-robot de Turnstile. |
 | `site_web` | non | | Champ caché servant de piège à robots : il doit rester vide. |
 
@@ -53,13 +55,15 @@ Le formulaire est envoyé en `multipart/form-data`.
 |---|---|---|---|---|
 | `p2is` | Persona 2: Innocent Sin | `P2-IS-FR-PSP` | | liste PPSSPP |
 | `p1` | Persona 1 (PSP) | `P1-FR-PSP` | | liste PPSSPP |
-| `p2ep` | Persona 2: Eternal Punishment | `site` | `jeu : Persona 2 Eternal Punishment` | liste PPSSPP |
+| `p2ep` | Persona 2: Eternal Punishment | `signalements` | `jeu : Persona 2 Eternal Punishment` | liste PPSSPP |
 | `smt2` | Shin Megami Tensei II | `SMT-II-FR-PSX` | | DuckStation, PS1, PS2 |
 | `jackbros` | Jack Bros. | `JackBros-FR-VB` | | Mednafen, RetroArch, Virtual Boy |
 | `pq2` | Persona Q2 | `PQ2-FR-3DS` | | Azahar / Citra, Nintendo 3DS |
-| `synchro` | Synchronicity Prologue | `site` | `jeu : Synchronicity Prologue` | PC |
-| `site` | Le site lui-même | `site` | | Ordinateur, Téléphone, Tablette |
-| `autre` | Autre jeu ou autre patch | `site` | `autre jeu` | texte libre |
+| `synchro` | Synchronicity Prologue | `signalements` | `jeu : Synchronicity Prologue` | PC |
+| `site` | Le site lui-même | `signalements` | `le site` | Ordinateur, Téléphone, Tablette |
+| `autre` | Autre jeu ou autre patch | `signalements` | `autre jeu` | texte libre |
+
+`p2ep` ira dans le dépôt de DenshoTrad dès qu'il existera.
 
 Liste PPSSPP : PPSSPP PC, PPSSPP Steam Deck, PPSSPP Mac, PPSSPP Linux, PPSSPP Android, PPSSPP iOS, PSP, PS Vita.
 La valeur « Autre » est acceptée pour tous les jeux.
@@ -86,7 +90,7 @@ Le Worker répond en JSON :
 - 5 envois par connexion et par heure.
 - 30 tickets créés par jour en tout ; ensuite, les personnes sont renvoyées vers Discord (https://discord.gg/personafr).
 - 10 refus de la limite horaire en une heure : la connexion est bloquée 24 h.
-- Doublons : même type, même jeu et même texte (sans tenir compte des majuscules ni des espaces) dans les 30 jours : un commentaire est ajouté au ticket existant, sans nouveau ticket. Si le commentaire échoue, un ticket normal est créé. Un doublon compte dans les 5 envois par heure, mais pas dans les 30 tickets par jour.
+- Doublons : même type, même jeu et même texte (sans tenir compte des majuscules ni des espaces) dans les 30 jours : un commentaire est ajouté au ticket existant, sans nouveau ticket. Si le commentaire échoue, un ticket normal est créé. Un ticket mémorisé qui se trouve dans un autre dépôt est ignoré et un ticket normal est créé. Un doublon compte dans les 5 envois par heure, mais pas dans les 30 tickets par jour.
 
 Toutes les limites, sauf celles des captures, ont besoin de l'espace KV `LIMITES`.
 Elles sont vérifiées après Turnstile et avant tout envoi de capture.

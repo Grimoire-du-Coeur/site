@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ORIGINE = "https://personalegrimoireducoeur.fr";
 const ADRESSE = ORIGINE + "/api/signaler";
 const ORG = "Grimoire-du-Coeur";
-const SITE = ORG + "/site";
+const DEPOT_PRIVE = ORG + "/site"; // seulement pour vérifier que rien n'y va, et pour l'ancien doublon
 const DEPOT_CAPTURES = ORG + "/signalements";
 const IP_DOREE = "203.0.113.7";
 const HEURE = 3600000;
@@ -297,14 +297,14 @@ ajoute("compat", "requête de référence de la page actuelle", async (c) => {
 
 ajoute("compat", "jeu site sans support ni image", async (c) => {
   const t = await c.ticket({ ...DOREE, jeu: "site", support: "" });
-  egal(t.depot, SITE, "dépôt");
-  egal(t.etiquettes, ["signalement"], "étiquettes");
+  egal(t.depot, DEPOT_CAPTURES, "dépôt");
+  egal(t.etiquettes, ["signalement", "le site"], "étiquettes");
   egal(c.puts().length, 0, "PUT");
 });
 
 ajoute("compat", "jeu synchro sans support ni image", async (c) => {
   const t = await c.ticket({ ...DOREE, jeu: "synchro", support: "" });
-  egal(t.depot, SITE, "dépôt");
+  egal(t.depot, DEPOT_CAPTURES, "dépôt");
   egal(t.etiquettes, ["signalement", "jeu : Synchronicity Prologue"], "étiquettes");
 });
 
@@ -398,9 +398,9 @@ for (const [nom, type] of [["type inconnu traité comme un bug", "nimporte"], ["
 }
 
 // jeux
-ajoute("jeux", "p2ep va sur le site avec son étiquette", async (c) => {
+ajoute("jeux", "p2ep va dans signalements avec son étiquette", async (c) => {
   const t = await c.ticket({ jeu: "p2ep" });
-  egal(t.depot, SITE, "dépôt");
+  egal(t.depot, DEPOT_CAPTURES, "dépôt");
   egal(t.etiquettes, ["signalement", "jeu : Persona 2 Eternal Punishment"], "étiquettes");
   verifie(t.titre.startsWith("[Signalement] Persona 2: Eternal Punishment : "), "titre : " + t.titre);
 });
@@ -412,9 +412,9 @@ ajoute("jeux", "autre sans autre_jeu refusé", async (c) => {
   egal(c.issues().length, 0, "tickets");
 });
 
-ajoute("jeux", "autre avec un nom : site, étiquette, titre et tableau", async (c) => {
+ajoute("jeux", "autre avec un nom : signalements, étiquette, titre et tableau", async (c) => {
   const t = await c.ticket({ jeu: "autre", autre_jeu: "Mon Patch" });
-  egal(t.depot, SITE, "dépôt");
+  egal(t.depot, DEPOT_CAPTURES, "dépôt");
   egal(t.etiquettes, ["signalement", "autre jeu"], "étiquettes");
   verifie(t.titre.startsWith("[Signalement] Mon Patch : "), "titre : " + t.titre);
   egal(t.table[LIGNE_AUTRE], "Mon Patch", "ligne du nom");
@@ -439,6 +439,39 @@ ajoute("jeux", "autre : support libre gardé et coupé à 40", async (c) => {
   const long = "0123456789".repeat(6);
   const coupe = await c.ticket({ jeu: "autre", autre_jeu: "Mon Patch", support: long });
   egal(coupe.table.Support, long.slice(0, 40), "support long");
+});
+
+ajoute("jeux", "suggestion pour le site : signalements et étiquettes", async (c) => {
+  const t = await c.ticket({ type: "suggestion", jeu: "site" });
+  egal(t.depot, DEPOT_CAPTURES, "dépôt");
+  egal(t.etiquettes, ["suggestion", "le site"], "étiquettes");
+});
+
+const DEPOT_PAR_JEU = {
+  p2is: ORG + "/P2-IS-FR-PSP",
+  p1: ORG + "/P1-FR-PSP",
+  p2ep: DEPOT_CAPTURES,
+  jackbros: ORG + "/JackBros-FR-VB",
+  smt2: ORG + "/SMT-II-FR-PSX",
+  synchro: DEPOT_CAPTURES,
+  pq2: ORG + "/PQ2-FR-3DS",
+  site: DEPOT_CAPTURES,
+  autre: DEPOT_CAPTURES,
+};
+
+ajoute("jeux", "les neuf jeux : bon dépôt, doublon compris, rien dans le dépôt privé", async (c) => {
+  for (const [jeu, depot] of Object.entries(DEPOT_PAR_JEU)) {
+    c.neuf();
+    const champs = { ...champsDuJeu(jeu), description: "Même texte envoyé deux fois pour " + jeu + "." };
+    const premier = await c.ticket(champs, { photos: images(1) });
+    egal(premier.depot, depot, "dépôt de " + jeu);
+    const r = await c.envoyer(champs, { photos: images(1) });
+    statut(r, 200);
+    egal(r.json.doublon, true, "drapeau doublon de " + jeu);
+    egal(c.commentaires().at(-1).depot, depot, "dépôt du commentaire de " + jeu);
+  }
+  const prive = c.github().filter((a) => a.url.includes("/repos/" + DEPOT_PRIVE + "/"));
+  egal(prive.map((a) => a.url), [], "appels vers le dépôt privé");
 });
 
 ajoute("jeux", "jeu=constructor refusé", async (c) => {
@@ -506,6 +539,12 @@ ajoute("contact", "sans contact, pas de ligne", async (c) => {
   const t = await c.ticket({});
   egal(t.table[LIGNE_CONTACT], undefined, "ligne du contact");
   egal(t.table["Pseudo Discord"], undefined, "ancien libellé");
+});
+
+ajoute("contact", "suggestion sans contact ni discord : ticket créé", async (c) => {
+  const t = await c.ticket({ type: "suggestion", contact: undefined, discord: undefined });
+  egal(t.r.statut, 200, "statut");
+  egal(t.table[LIGNE_CONTACT], undefined, "ligne du contact");
 });
 
 // captures
@@ -683,6 +722,18 @@ ajoute("doublons", "valeur mal formée en mémoire : ticket normal", async (c) =
   egal(cles.length, 1, "clés doublon: dans le KV");
   c.kv.donnees.set(cles[0], { valeur: "pas du JSON{", expire: Infinity });
   const t = await c.ticket({ description: TEXTE });
+  egal(t.r.json.doublon, undefined, "drapeau doublon");
+});
+
+ajoute("doublons", "ancien ticket dans le dépôt privé : nouveau ticket, aucun commentaire", async (c) => {
+  await c.ticket({ jeu: "site", description: TEXTE });
+  const cles = [...c.kv.donnees.keys()].filter((k) => k.startsWith("doublon:"));
+  egal(cles.length, 1, "clés doublon: dans le KV");
+  const ancien = { numero: 7, url: "https://github.com/" + DEPOT_PRIVE + "/issues/7" };
+  c.kv.donnees.set(cles[0], { valeur: JSON.stringify(ancien), expire: Infinity });
+  const t = await c.ticket({ jeu: "site", description: TEXTE });
+  egal(t.depot, DEPOT_CAPTURES, "dépôt");
+  egal(c.commentaires().length, 0, "commentaires");
   egal(t.r.json.doublon, undefined, "drapeau doublon");
 });
 

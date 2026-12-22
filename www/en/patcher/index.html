@@ -240,15 +240,18 @@
     <section class="band" id="how">
       <div class="wrap">
         <div class="band-head">
-          <h2>How to apply a patch</h2>
+          <h2>How to apply an .xdelta, .ips, .bps, .ups, .ppf or .aps patch</h2>
           <p>A patch only holds the differences between the original game and the modified one. It only works on the exact version of the game its author intended.</p>
         </div>
         <div class="prose">
           <ol>
             <li><strong>Check your game version.</strong> The project page gives the expected region and ID (for example <code>ULES-01557</code> for Persona 2). With a <code>.bps</code> or <code>.ups</code> patch, the patcher checks the CRC32 of the game itself and tells you if it is the wrong version. A <code>.cso</code> must be decompressed to <code>.iso</code> first.</li>
             <li><strong>Drop the game, then the patch</strong> in the two boxes above, and start the patch.</li>
-            <li><strong>Get the patched game.</strong> It is a new file: your original game is not modified. Keep it, as future versions of the patch will apply on top of it.</li>
+            <li><strong>Get the patched game.</strong> It is a new file: your original game is not modified. Keep the original, as future versions of the patch will apply to it.</li>
           </ol>
+          <p><strong>A checksum or source file error?</strong> The game is not the right version, or it has already been modified. Start again from a clean copy.</p>
+          <p>The patcher works on computers, Android and iPhone. <code>.xdelta</code> (VCDIFF) patches go through xdelta3, compiled for the browser; the other formats are read by the site's own code.</p>
+          <p><strong>Which format for which console?</strong> <code>.bps</code> is mostly used for the SNES and GBA. <code>.ppf</code> comes from the PlayStation 1. <code>.ips</code> is the oldest (NES, SNES, Mega Drive). <code>.ups</code> is its successor, with a CRC32 check. <code>.aps</code> exists in N64 and GBA versions. <code>.xdelta</code> is used for large games (PSP, PS2, GameCube and DS images).</p>
           <p>Read more in French: <a href="../../patcher/" hreflang="fr">This page in French</a>, <a href="../../faq.html#q5" hreflang="fr">F.A.Q (in French)</a>.</p>
         </div>
       </div>
@@ -264,6 +267,7 @@
             <li><strong>Free.</strong> No account, no installation.</li>
             <li><strong>Nothing is uploaded.</strong> The game and the patch stay on your device: the work is done in the browser, with xdelta3 compiled to WebAssembly.</li>
             <li><strong>On computers and phones.</strong> Windows, macOS, Linux, Android and iPhone.</li>
+            <li><strong>Even offline.</strong> Once the page has loaded, the patcher keeps working without a connection.</li>
             <li><strong>Any game.</strong> It reads <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> and <code>.aps</code> patches, not only ours.</li>
           </ul>
           <p>The game is not provided: you need your own copy of the ISO or ROM, and the patch file of the project you are interested in.</p>

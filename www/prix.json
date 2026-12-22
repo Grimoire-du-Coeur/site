@@ -1,6 +1,6 @@
 {
- "date": "2026-12-21",
- "maj": "2026-12-21T07:17Z",
+ "date": "2026-12-22",
+ "maj": "2026-12-22T00:57Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -63,11 +63,10 @@
     "url": "https://store.steampowered.com/app/1687950/Persona_5_Royal/"
    },
    "playstation": {
-    "prix": "17,99 €",
-    "initial": "59,99 €",
-    "remise": 70,
-    "url": "https://store.playstation.com/fr-fr/concept/10002771",
-    "fin": "2026-12-21T23:59:00Z"
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/concept/10002771"
    },
    "xbox": {
     "prix": "17,99 €",
@@ -141,11 +140,10 @@
     "url": "https://store.steampowered.com/app/2254740/Persona_5_Tactica/"
    },
    "playstation": {
-    "prix": "17,99 €",
-    "initial": "59,99 €",
-    "remise": 70,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA16196_00-P5TPS5EU00000000",
-    "fin": "2026-12-21T23:59:00Z"
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA16196_00-P5TPS5EU00000000"
    },
    "xbox": {
     "prix": "59,99 €",
@@ -227,11 +225,10 @@
     "url": "https://store.steampowered.com/app/1875830/Shin_Megami_Tensei_V_Vengeance/"
    },
    "playstation": {
-    "prix": "17,99 €",
-    "initial": "59,99 €",
-    "remise": 70,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000",
-    "fin": "2026-12-21T23:59:00Z"
+    "prix": "59,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-PPSA15717_00-SMTVDXEU00000000"
    },
    "xbox": {
     "prix": "17,99 €",

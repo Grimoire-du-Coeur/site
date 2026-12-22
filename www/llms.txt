@@ -34,7 +34,7 @@ Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur 
 - [Patcher en ligne](https://personalegrimoireducoeur.fr/patcher/): applique un patch .xdelta, .ips, .bps, .ups, .ppf ou .aps dans le navigateur (online xdelta patcher), sans rien envoyer en ligne.
 - [Guide PPSSPP](https://personalegrimoireducoeur.fr/guide-ppsspp/): installer et régler l'émulateur PSP pas à pas.
 - [FAQ](https://personalegrimoireducoeur.fr/faq.html): appliquer un patch, Persona 2, Persona 1, Jack Bros., Shin Megami Tensei II, Synchronicity Prologue et le site.
-- [Covers FR dans Persona](https://personalegrimoireducoeur.fr/iqc-covers/): Mod PC Reloaded-II et outil Covers Lab pour jouer avec les covers françaises d'IQC et de MegaTraducteur FR dans les jeux Persona.
+- [Covers FR dans Persona](https://personalegrimoireducoeur.fr/iqc-covers/): Mod PC Reloaded-II et outil Covers Lab pour jouer avec les covers françaises de l'ICCF (ex-IQC) et de MegaTraducteur FR dans les jeux Persona.
 
 ## Le site
 

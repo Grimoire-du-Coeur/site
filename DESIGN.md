@@ -100,7 +100,7 @@ Aucune ombre décorative. La profondeur vient des dégradés noirs posés sur le
 
 ## Shapes
 
-Angles presque droits : 2 px sur les boutons, 0 sur les images. Seules les icônes de communauté (Discord, PersonaDLE, IQC) sont arrondies (18 px).
+Angles presque droits : 2 px sur les boutons, 0 sur les images. Seules les icônes de communauté (Discord, PersonaDLE, ICCF ex-IQC) sont arrondies (18 px).
 
 ## Components
 

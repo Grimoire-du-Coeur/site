@@ -1,6 +1,6 @@
 # Tests automatiques : moteurs du patcher web, garde d'accès de sync_discord_icon.php
-# et mesure des clics (clic.php, stats/), bloc « En images » des fiches.
-# Rien n'est déployé ici.
+# et mesure des clics (clic.php, stats/), bloc « En images » des fiches,
+# Worker du formulaire « Signaler » (hors ligne). Rien n'est déployé ici.
 name: Tests
 
 on:
@@ -108,3 +108,14 @@ jobs:
         run: php --version && php -l www/clic.php && php -l www/stats/index.php
       - name: Liste des clés, compteur, refus et mot de passe de la page des chiffres
         run: python tools/tests_clics/test_clics.py --exiger-php
+
+  signaler:
+    name: Worker « Signaler » (champs, limites, doublons, hors ligne)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Node est présent
+        run: node --version
+      - name: Le Worker est appelé par son fetch, avec un faux GitHub et un faux KV
+        run: node tools/tests_signaler/test_worker.mjs

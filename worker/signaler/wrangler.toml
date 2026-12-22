@@ -12,12 +12,17 @@ routes = [
 # Identifiant de l'application GitHub « Grimoire Signalements » (pas un secret).
 GITHUB_APP_ID = "6301047"
 
-# Limite de débit par connexion (facultatif) :
-# 1) créer un espace KV nommé LIMITES dans Cloudflare ;
-# 2) mettre son identifiant ci-dessous, puis retirer les "#".
-# [[kv_namespaces]]
-# binding = "LIMITES"
-# id = "REMPLACER_PAR_L_ID_DU_KV"
+# Espace KV LIMITES. Il sert à :
+# - limiter à 5 envois par connexion et par heure ;
+# - limiter à 30 tickets par jour en tout ;
+# - bloquer une adresse (automatiquement ou à la main) ;
+# - repérer les doublons (même texte envoyé deux fois).
+# Sans identifiant, "npx wrangler deploy" crée l'espace au premier déploiement et écrit son
+# identifiant ici (à commiter ensuite). Pour reprendre un espace qui existe déjà, ajoutez
+# sous "binding" une ligne : id = "son identifiant".
+# https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning
+[[kv_namespaces]]
+binding = "LIMITES"
 
 # Les secrets TURNSTILE_SECRET et GITHUB_APP_PRIVATE_KEY se posent dans le tableau de bord
 # Cloudflare (Workers > signaler-grimoire > Settings > Variables and Secrets, type « Secret »).

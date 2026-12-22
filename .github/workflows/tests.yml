@@ -16,8 +16,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  patcher:
-    name: Patcher web (IPS, BPS, UPS, PPF, APS)
+  # Un seul job : GitHub facture chaque job a la minute entamee. Huit petits jobs
+  # coutaient huit minutes pour une minute de tests, et ont vide le quota de
+  # decembre 2026. Une etape qui echoue n'empeche pas les suivantes de tourner.
+  tests:
+    name: Tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,98 +29,41 @@ jobs:
         with:
           python-version: '3.12'
       - name: Node est présent (sans lui, la moitié JavaScript des tests serait sautée)
+        if: ${{ !cancelled() }}
         run: node --version
       - name: Tests du patcher (décodeur Python de référence + vrai patcher.js sous Node)
+        if: ${{ !cancelled() }}
         run: |
           set -o pipefail
           python tools/tests_patcher/test_patcher.py | tee "$RUNNER_TEMP/patcher.txt"
           grep -q 'JS : OK' "$RUNNER_TEMP/patcher.txt" || { echo "::error::La partie JavaScript des tests du patcher n'a pas tourné."; exit 1; }
-
-  sorties:
-    name: Dernières nouvelles (choix de la version du patch, hors ligne)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
       - name: Le label de version et le lien .xdelta restent sur la même version
+        if: ${{ !cancelled() }}
         run: python tools/tests_sorties/test_sorties.py
-
-  p1-sortie:
-    name: Sortie de Persona 1 (page préparée, hors ligne)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
       - name: Sans sortie rien ne change ; avec une sortie la page est remplie depuis GitHub
+        if: ${{ !cancelled() }}
         run: python tools/tests_p1_sortie/test_p1_sortie.py
-
-  liens-externes:
-    name: Liens externes (hors ligne)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
       - name: Le collecteur de liens inclut les boutiques de prix.json
+        if: ${{ !cancelled() }}
         run: python tools/tests_liens/test_liens_externes.py
-
-  captures:
-    name: Captures des fiches (bloc « En images », hors ligne)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
       - name: Le bloc « En images » est généré, ordonné, retiré et contrôlé sur une copie temporaire
+        if: ${{ !cancelled() }}
         run: python tools/tests_captures/test_captures.py
-
-  garde-php:
-    name: Garde d'accès de sync_discord_icon.php
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
       - name: Syntaxe PHP
+        if: ${{ !cancelled() }}
         run: php --version && php -l www/sync_discord_icon.php
       - name: Sans jeton valable, tout appel HTTP est refusé
+        if: ${{ !cancelled() }}
         run: python tools/tests_sync_discord/test_garde.py --exiger-php
-
-  clics-php:
-    name: Mesure des clics (clic.php et stats/)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
       - name: Syntaxe PHP
+        if: ${{ !cancelled() }}
         run: php --version && php -l www/clic.php && php -l www/stats/index.php
       - name: Liste des clés, compteur, refus et mot de passe de la page des chiffres
+        if: ${{ !cancelled() }}
         run: python tools/tests_clics/test_clics.py --exiger-php
-
-  signaler:
-    name: Worker et page « Signaler » (champs, limites, doublons, hors ligne)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Node est présent
-        run: node --version
       - name: Le Worker est appelé par son fetch, avec un faux GitHub et un faux KV
+        if: ${{ !cancelled() }}
         run: node tools/tests_signaler/test_worker.mjs
       - name: La page et le Worker ont les mêmes jeux, supports et limites
+        if: ${{ !cancelled() }}
         run: node tools/tests_signaler/test_page.mjs

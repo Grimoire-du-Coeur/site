@@ -101,7 +101,7 @@ def bloc_videos(videos, nl):
         i, t = v["id"], esc(v["titre"])
         cartes.append(
             f'<a href="https://youtu.be/{i}" data-yt="{i}" target="_blank" rel="noopener noreferrer">'
-            f'<div class="thumb"><img src="../../images/videos/{i}.webp" alt="{t}" loading="lazy" width="480" height="360"></div>'
+            f'<div class="thumb"><img src="../../images/videos/{i}.webp" alt="" loading="lazy" width="480" height="360"></div>'
             f'<span>{t}</span></a>')
     return (f"<!-- videos -->{nl}          <h2>En vidéo</h2>{nl}"
             f'          <div class="videos">{"".join(cartes)}</div>{nl}          <!-- /videos -->')

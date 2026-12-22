@@ -1,5 +1,26 @@
 [
  {
+  "tag": "v1.2.1",
+  "nom": "v1.2.1 – Patch FR (Correction de quelques bugs)",
+  "date": "2026-12-22T10:23:20Z",
+  "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v1.2.1",
+  "notes": "## Description :\r\n**Mise à jour 1.2.1 !** Une petite version qui corrige quelques bugs signalés depuis la v1.2.\r\n\r\n## Contenu de la release :\r\n* **`P2IS_FR_v1.2.1.xdelta`** – Patch à appliquer sur l'ISO européenne originale (`ULES01557`).\r\n* **`P2IS-HD-FR-v1.2.1.zip`** – Pack HD FR pour PPSSPP (optionnel, inchangé depuis la v1.0).\r\n\r\n---\r\n\r\n## Nouveautés de la v1.2.1 :\r\n\r\n### 1. Correction de la cinématique de fin\r\n* **Les sous-titres** sortaient de l'écran : une partie des phrases ne se voyait pas. Ils s'affichent maintenant en entier.\r\n\r\n### 2. Traduction de quelques derniers textes\r\n* Les descriptions des rumeurs à l'agence Kuzunoha et quelques menus encore en anglais sont traduits.\r\n\r\n### 3. Correction de quelques bugs d'affichage\r\n* **Espaces manquants** dans certaines répliques : corrigés.\r\n* **Objets, lieux et bestiaire** : des noms et descriptions coupés sont réécrits, et des numéros ou bonus disparus sont de retour.\r\n\r\n*Tous les correctifs de la v1.2, de la v1.1, de la v1.0 et des bêtas sont inclus.*\r\n\r\n---\r\n\r\n## Problèmes connus :\r\n* **Climax Theater (mode Quête)** : toujours en anglais. Il sera traduit plus tard, avec les quêtes DLC.\r\n* **Le poème de la cinématique de l'écran-titre** et le générique de l'ouverture sont encore en anglais, tout comme le panneau de l'agence Kuzunoha.\r\n* **Quelques équipements** portent le même nom (plusieurs « Chapeau » différents).\r\n* **Ne lancez pas « Données inst. » (Install Data)** sur l'ISO patchée : le jeu repasserait en anglais.\r\n\r\n---\r\n\r\n## « La ROM ne se lance pas » / « ISO corrompu » ?\r\nLe patch a presque toujours été appliqué sur la mauvaise ISO, ou il a été interrompu :\r\n* Votre ISO d'origine doit être l'européenne **non modifiée** : `ULES01557`, **1 131 184 128 octets**, CRC32 **`1B2E13FF`**.\r\n* Le fichier patché doit faire **exactement 1 134 483 456 octets** (CRC32 `05323EA3`). S'il est plus petit, refaites le patch, de préférence sur PC.\r\n* Une ISO américaine (`ULUS10584`), un `.cso` ou une ISO déjà patchée (v1.0, v1.1 ou v1.2 comprises) ne fonctionneront pas : repartez toujours de l'ISO originale.\r\n\r\n---\r\n\r\n## Remerciements :\r\n* Un grand merci à @Harn0 et à @Seb180212, qui m'ont aidé à retrouver ces bugs !\r\n* Merci aussi à toute la commu du Discord pour vos parties, vos captures et vos retours.\r\n\r\n---\r\n\r\n## Installation :\r\n* **Étape 1 (Patch de l'ISO) :** Appliquez le fichier `P2IS_FR_v1.2.1.xdelta` sur votre ISO européenne originale sans mod préalable (`ULES01557`) via notre [Patcher Web](https://personalegrimoireducoeur.fr/patcher/) ou avec DeltaPatcher.\r\n* **Étape 2 (Jouer) :** l'ISO patchée se joue telle quelle sur PPSSPP, PSP et PS Vita : les accents sont dans le jeu. Un caractère japonais à la place d'une lettre accentuée est un bug, signalez-le.\r\n* **Étape 3 (Pack HD - Optionnel pour PPSSPP) :**\r\n  1. Téléchargez le pack HD anglais de **Karasu** sur GameBanana (version `ULUS10584`) et renommez son dossier `ULUS10584` en `ULES01557`.\r\n  2. Placez-le dans `PSP/TEXTURES/` de PPSSPP.\r\n  3. Décompressez `P2IS-HD-FR-v1.2.1.zip` au même endroit et **remplacez les fichiers** (images françaises + `textures.ini`).\r\n  4. Activez l'option *\"Remplacer les textures\"* dans les paramètres graphiques de PPSSPP.\r\n\r\n## Remontée des retours :\r\nSi vous croisez un plantage, une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !\r\n\r\n",
+  "fichiers": [
+   {
+    "nom": "P2IS-HD-FR-v1.2.1.zip",
+    "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2.1/P2IS-HD-FR-v1.2.1.zip",
+    "taille": 2702649,
+    "dl": 1
+   },
+   {
+    "nom": "P2IS_FR_v1.2.1.xdelta",
+    "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2.1/P2IS_FR_v1.2.1.xdelta",
+    "taille": 33879191,
+    "dl": 3
+   }
+  ]
+ },
+ {
   "tag": "v1.2",
   "nom": "v1.2 – Patch FR (Correction de crashs, derniers dialogues traduits)",
   "date": "2026-12-17T16:09:28Z",
@@ -10,13 +31,13 @@
     "nom": "P2IS-HD-FR-v1.2.zip",
     "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2/P2IS-HD-FR-v1.2.zip",
     "taille": 2702649,
-    "dl": 46
+    "dl": 47
    },
    {
     "nom": "P2IS_FR_v1.2.xdelta",
     "url": "https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2/P2IS_FR_v1.2.xdelta",
     "taille": 33855635,
-    "dl": 92
+    "dl": 93
    }
   ]
  },

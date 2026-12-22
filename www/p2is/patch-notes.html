@@ -105,7 +105,7 @@
       <div class="wrap">
         <div>
           <h1>Notes <br>de version</h1>
-          <p class="lead">Dernière version : <span data-release="version">v1.2</span>. Chaque version publiée du patch, de la première bêta jouable de juillet 2026 à la v1.2, avec ce qu'elle corrige. Les notes viennent directement des versions publiées sur GitHub.</p>
+          <p class="lead">Dernière version : <span data-release="version">v1.2.1</span>. Chaque version publiée du patch, de la première bêta jouable de juillet 2026 à la v1.2.1, avec ce qu'elle corrige. Les notes viennent directement des versions publiées sur GitHub.</p>
           
         </div>
       </div>
@@ -113,8 +113,39 @@
     <section class="band" style="border-top:0;padding-top:40px">
       <div class="wrap">
         <h2 class="sr-only">Toutes les versions du patch</h2><ol class="timeline" data-releases>
+        <li id="v1-2-1">
+          <div class="when"><b>v1.2.1</b><time datetime="2026-12-22">22 décembre 2026</time><span class="latest">Dernière version</span></div>
+          <div class="body">
+            <h3>Correction de quelques bugs</h3>
+            <p><strong>Mise à jour 1.2.1 !</strong> Une petite version qui corrige quelques bugs signalés depuis la v1.2.</p>
+            <p>Fichiers : <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2.1/P2IS-HD-FR-v1.2.1.zip">P2IS-HD-FR-v1.2.1.zip</a>, <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/download/v1.2.1/P2IS_FR_v1.2.1.xdelta">P2IS_FR_v1.2.1.xdelta</a>. <a href="https://github.com/Grimoire-du-Coeur/P2-IS-FR-PSP/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer">Page de la version sur GitHub</a></p>
+            <details><summary>Lire toutes les notes</summary><div class="more"><p><strong>Mise à jour 1.2.1 !</strong> Une petite version qui corrige quelques bugs signalés depuis la v1.2.</p>
+<h4>Contenu de la release</h4>
+<ul><li><strong><code>P2IS_FR_v1.2.1.xdelta</code></strong> – Patch à appliquer sur l'ISO européenne originale (<code>ULES01557</code>).</li><li><strong><code>P2IS-HD-FR-v1.2.1.zip</code></strong> – Pack HD FR pour PPSSPP (optionnel, inchangé depuis la v1.0).</li></ul>
+<h4>Nouveautés de la v1.2.1</h4>
+<h4>1. Correction de la cinématique de fin</h4>
+<ul><li><strong>Les sous-titres</strong> sortaient de l'écran : une partie des phrases ne se voyait pas. Ils s'affichent maintenant en entier.</li></ul>
+<h4>2. Traduction de quelques derniers textes</h4>
+<ul><li>Les descriptions des rumeurs à l'agence Kuzunoha et quelques menus encore en anglais sont traduits.</li></ul>
+<h4>3. Correction de quelques bugs d'affichage</h4>
+<ul><li><strong>Espaces manquants</strong> dans certaines répliques : corrigés.</li><li><strong>Objets, lieux et bestiaire</strong> : des noms et descriptions coupés sont réécrits, et des numéros ou bonus disparus sont de retour.</li></ul>
+<p><em>Tous les correctifs de la v1.2, de la v1.1, de la v1.0 et des bêtas sont inclus.</em></p>
+<h4>Problèmes connus</h4>
+<ul><li><strong>Climax Theater (mode Quête)</strong> : toujours en anglais. Il sera traduit plus tard, avec les quêtes DLC.</li><li><strong>Le poème de la cinématique de l'écran-titre</strong> et le générique de l'ouverture sont encore en anglais, tout comme le panneau de l'agence Kuzunoha.</li><li><strong>Quelques équipements</strong> portent le même nom (plusieurs « Chapeau » différents).</li><li><strong>Ne lancez pas « Données inst. » (Install Data)</strong> sur l'ISO patchée : le jeu repasserait en anglais.</li></ul>
+<h4>« La ROM ne se lance pas » / « ISO corrompu » ?</h4>
+<p>Le patch a presque toujours été appliqué sur la mauvaise ISO, ou il a été interrompu :</p>
+<ul><li>Votre ISO d'origine doit être l'européenne <strong>non modifiée</strong> : <code>ULES01557</code>, <strong>1 131 184 128 octets</strong>, CRC32 <strong><code>1B2E13FF</code></strong>.</li><li>Le fichier patché doit faire <strong>exactement 1 134 483 456 octets</strong> (CRC32 <code>05323EA3</code>). S'il est plus petit, refaites le patch, de préférence sur PC.</li><li>Une ISO américaine (<code>ULUS10584</code>), un <code>.cso</code> ou une ISO déjà patchée (v1.0, v1.1 ou v1.2 comprises) ne fonctionneront pas : repartez toujours de l'ISO originale.</li></ul>
+<h4>Remerciements</h4>
+<ul><li>Un grand merci à @Harn0 et à @Seb180212, qui m'ont aidé à retrouver ces bugs !</li><li>Merci aussi à toute la commu du Discord pour vos parties, vos captures et vos retours.</li></ul>
+<h4>Installation</h4>
+<ul><li><strong>Étape 1 (Patch de l'ISO) :</strong> Appliquez le fichier <code>P2IS_FR_v1.2.1.xdelta</code> sur votre ISO européenne originale sans mod préalable (<code>ULES01557</code>) via notre <a href="https://personalegrimoireducoeur.fr/patcher/" target="_blank" rel="noopener noreferrer">Patcher Web</a> ou avec DeltaPatcher.</li><li><strong>Étape 2 (Jouer) :</strong> l'ISO patchée se joue telle quelle sur PPSSPP, PSP et PS Vita : les accents sont dans le jeu. Un caractère japonais à la place d'une lettre accentuée est un bug, signalez-le.</li><li><strong>Étape 3 (Pack HD - Optionnel pour PPSSPP) :</strong></li></ul>
+<p>1. Téléchargez le pack HD anglais de <strong>Karasu</strong> sur GameBanana (version <code>ULUS10584</code>) et renommez son dossier <code>ULUS10584</code> en <code>ULES01557</code>. 2. Placez-le dans <code>PSP/TEXTURES/</code> de PPSSPP. 3. Décompressez <code>P2IS-HD-FR-v1.2.1.zip</code> au même endroit et <strong>remplacez les fichiers</strong> (images françaises + <code>textures.ini</code>). 4. Activez l'option <em>"Remplacer les textures"</em> dans les paramètres graphiques de PPSSPP.</p>
+<h4>Remontée des retours</h4>
+<p>Si vous croisez un plantage, une faute, un texte en anglais, une phrase coupée ou un bug d'affichage, signalez-le sur le Discord ou ouvrez une issue sur GitHub !</p></div></details>
+          </div>
+        </li>
         <li id="v1-2">
-          <div class="when"><b>v1.2</b><time datetime="2026-12-17">17 décembre 2026</time><span class="latest">Dernière version</span></div>
+          <div class="when"><b>v1.2</b><time datetime="2026-12-17">17 décembre 2026</time></div>
           <div class="body">
             <h3>Patch FR</h3>
             <p><strong>Mise à jour 1.2 !</strong> Cette version corrige les plantages signalés depuis la v1.1, traduit quelques derniers dialogues et répare de nombreux petits bugs d'affichage.</p>

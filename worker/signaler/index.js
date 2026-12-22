@@ -1,8 +1,9 @@
-// Worker Cloudflare : reçoit le formulaire « Signaler un bug » et crée une issue GitHub.
+// Worker Cloudflare : reçoit le formulaire « Signaler un bug » (et les suggestions) et crée une issue GitHub.
 // Il répond sur https://personalegrimoireducoeur.fr/api/signaler (route du site, aucun DNS à toucher).
 // Il agit au nom de l'application GitHub « Grimoire Signalements », installée sur l'organisation.
 // Variable : GITHUB_APP_ID. Secrets : TURNSTILE_SECRET, GITHUB_APP_PRIVATE_KEY (le .pem de l'application).
-// KV facultatif : LIMITES (5 envois par connexion et par heure).
+// KV facultatif : LIMITES (5 envois par connexion et par heure, 30 tickets par jour en tout,
+// blocage de 24 h après des refus répétés ou posé à la main, repérage des doublons sur 30 jours).
 
 const ORIGINES_AUTORISEES = ["https://personalegrimoireducoeur.fr", "http://localhost:8000"];
 const ORG = "Grimoire-du-Coeur";
@@ -10,7 +11,12 @@ const HOTE_TURNSTILE = "personalegrimoireducoeur.fr";
 
 const DEPOT_CAPTURES = "Grimoire-du-Coeur/signalements";
 const LIMITE_PAR_HEURE = 5;
-const MAX_IMAGES = 4;
+const LIMITE_PAR_JOUR = 30;
+const REFUS_AVANT_BLOCAGE = 10;
+const DUREE_BLOCAGE = 86400;
+const DUREE_DOUBLON = 30 * 86400;
+const DISCORD = "https://discord.gg/personafr";
+const MAX_IMAGES = 8;
 const MAX_OCTETS_IMAGE = 4 * 1024 * 1024;
 const MAX_OCTETS_TOTAL = 18 * 1024 * 1024;
 const TYPES_IMAGES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -18,17 +24,38 @@ const TYPES_IMAGES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "w
 // Jeu -> dépôt GitHub. La table est ici, pas côté navigateur : on ne peut pas viser un autre dépôt.
 // Sans dépôt propre, le signalement va sur le site, avec une étiquette du jeu.
 const SITE = "Grimoire-du-Coeur/site";
+// « Autre » est accepté pour tous les jeux ; « libre » accepte n'importe quel texte.
+const PPSSPP = ["PPSSPP PC", "PPSSPP Steam Deck", "PPSSPP Mac", "PPSSPP Linux", "PPSSPP Android", "PPSSPP iOS", "PSP", "PS Vita"];
 const JEUX = {
-  p2is: { nom: "Persona 2: Innocent Sin", depot: "Grimoire-du-Coeur/P2-IS-FR-PSP" },
-  p1: { nom: "Persona 1 (PSP)", depot: "Grimoire-du-Coeur/P1-FR-PSP" },
-  jackbros: { nom: "Jack Bros.", depot: "Grimoire-du-Coeur/JackBros-FR-VB" },
-  smt2: { nom: "Shin Megami Tensei II", depot: "Grimoire-du-Coeur/SMT-II-FR-PSX" },
-  synchro: { nom: "Synchronicity Prologue", depot: SITE, etiquette: "jeu : Synchronicity Prologue" },
-  pq2: { nom: "Persona Q2", depot: "Grimoire-du-Coeur/PQ2-FR-3DS" },
-  site: { nom: "Le site lui-même", depot: SITE },
+  p2is: { nom: "Persona 2: Innocent Sin", depot: "Grimoire-du-Coeur/P2-IS-FR-PSP", supports: PPSSPP },
+  p1: { nom: "Persona 1 (PSP)", depot: "Grimoire-du-Coeur/P1-FR-PSP", supports: PPSSPP },
+  p2ep: { nom: "Persona 2: Eternal Punishment", depot: SITE, etiquette: "jeu : Persona 2 Eternal Punishment", supports: PPSSPP },
+  jackbros: { nom: "Jack Bros.", depot: "Grimoire-du-Coeur/JackBros-FR-VB", supports: ["Mednafen", "RetroArch", "Virtual Boy"] },
+  smt2: { nom: "Shin Megami Tensei II", depot: "Grimoire-du-Coeur/SMT-II-FR-PSX", supports: ["DuckStation", "PS1", "PS2"] },
+  synchro: { nom: "Synchronicity Prologue", depot: SITE, etiquette: "jeu : Synchronicity Prologue", supports: ["PC"] },
+  pq2: { nom: "Persona Q2", depot: "Grimoire-du-Coeur/PQ2-FR-3DS", supports: ["Azahar / Citra", "Nintendo 3DS"] },
+  site: { nom: "Le site lui-même", depot: SITE, supports: ["Ordinateur", "Téléphone", "Tablette"] },
+  autre: { nom: "Autre jeu ou autre patch", depot: SITE, etiquette: "autre jeu", supports: [], libre: true },
 };
 
-const SUPPORTS = ["PPSSPP PC", "PPSSPP Android", "PPSSPP iOS", "PSP", "PS Vita", "Autre"];
+const TYPES = {
+  bug: {
+    prefixe: "[Signalement]",
+    etiquette: "signalement",
+    pied: "Signalement envoyé depuis le formulaire du site (personalegrimoireducoeur.fr/signaler/).",
+    trop: "Trop de signalements depuis votre connexion. Réessayez dans une heure.",
+    capture: "Capture d'un signalement",
+    encore: "Signalé de nouveau depuis le formulaire du site.",
+  },
+  suggestion: {
+    prefixe: "[Suggestion]",
+    etiquette: "suggestion",
+    pied: "Suggestion envoyée depuis le formulaire du site (personalegrimoireducoeur.fr/signaler/).",
+    trop: "Trop de suggestions depuis votre connexion. Réessayez dans une heure.",
+    capture: "Capture d'une suggestion",
+    encore: "Suggestion reçue de nouveau depuis le formulaire du site.",
+  },
+};
 
 export default {
   async fetch(request, env) {
@@ -69,20 +96,26 @@ async function traiter(request, env, cors) {
   // Pot de miel : un humain ne remplit pas ce champ caché. On répond « ok » pour ne rien apprendre aux robots.
   if (texte(form, "site_web", 200)) return json(200, { ok: true, url: "https://github.com/Grimoire-du-Coeur" }, cors);
 
-  const jeu = JEUX[texte(form, "jeu", 30)];
+  const cleJeu = texte(form, "jeu", 30);
+  const jeu = Object.hasOwn(JEUX, cleJeu) ? JEUX[cleJeu] : null;
   if (!jeu) return reponse(400, "Choisissez un jeu dans la liste.", cors);
+
+  const type = texte(form, "type", 20) === "suggestion" ? "suggestion" : "bug";
+  const autreJeu = cleJeu === "autre" ? texte(form, "autre_jeu", 80).replace(/\s+/g, " ") : "";
+  if (cleJeu === "autre" && !autreJeu) return reponse(400, "Indiquez le nom du jeu ou du patch.", cors);
 
   const description = texte(form, "description", 5000);
   if (description.length < 20) return reponse(400, "La description doit faire au moins 20 caractères.", cors);
 
-  const supportBrut = texte(form, "support", 40);
-  const support = SUPPORTS.includes(supportBrut) ? supportBrut : "";
+  const brut = texte(form, "support", 40);
+  const support = jeu.libre || brut === "Autre" || jeu.supports.includes(brut) ? brut : "";
   const version = texte(form, "version", 60);
-  const lieu = texte(form, "lieu", 200);
-  const discord = texte(form, "discord", 60);
+  const lieu = type === "suggestion" ? "" : texte(form, "lieu", 200);
+  // L'ancien champ « discord » reste lu : la page en ligne l'envoie encore.
+  const contact = texte(form, "contact", 60) || texte(form, "discord", 60);
 
   const images = form.getAll("images").filter((f) => f && typeof f === "object" && "size" in f && f.size > 0);
-  if (images.length > MAX_IMAGES) return reponse(400, "Quatre images au maximum.", cors);
+  if (images.length > MAX_IMAGES) return reponse(400, "Huit images au maximum.", cors);
   let total = 0;
   for (const f of images) {
     if (!TYPES_IMAGES[f.type]) return reponse(400, "Les images doivent être en JPG, PNG ou WebP.", cors);
@@ -99,24 +132,53 @@ async function traiter(request, env, cors) {
     return reponse(403, "La vérification anti-robot a échoué. Rechargez la page et réessayez.", cors);
   }
 
-  if (env.LIMITES && ip) {
-    const cle = "ip:" + ip + ":" + Math.floor(Date.now() / 3600000);
-    const n = Number((await env.LIMITES.get(cle)) || 0);
-    if (n >= LIMITE_PAR_HEURE) return reponse(429, "Trop de signalements depuis votre connexion. Réessayez dans une heure.", cors);
-    await env.LIMITES.put(cle, String(n + 1), { expirationTtl: 3700 });
+  // Limites : après Turnstile, avant tout dépôt d'image. Sans KV (ou KV en panne), on laisse passer.
+  const maintenant = Date.now();
+  const heure = Math.floor(maintenant / 3600000);
+  const jour = new Date(maintenant).toISOString().slice(0, 10);
+  if (ip) {
+    if ((await kvLire(env, "bloque:" + ip)) !== null) return reponse(429, "Votre connexion est bloquée pour le moment. Écrivez-nous sur Discord : " + DISCORD, cors);
+    const cle = "ip:" + ip + ":" + heure;
+    const n = Number((await kvLire(env, cle)) || 0);
+    if (n >= LIMITE_PAR_HEURE) {
+      const cleRefus = "refus:" + ip + ":" + heure;
+      const refus = Number((await kvLire(env, cleRefus)) || 0) + 1;
+      await kvEcrire(env, cleRefus, String(refus), 3700);
+      if (refus >= REFUS_AVANT_BLOCAGE) await kvEcrire(env, "bloque:" + ip, "auto", DUREE_BLOCAGE);
+      return reponse(429, TYPES[type].trop, cors);
+    }
+    await kvEcrire(env, cle, String(n + 1), 3700);
+  }
+  const cleJour = "jour:" + jour;
+  const duJour = Number((await kvLire(env, cleJour)) || 0);
+  if (duJour >= LIMITE_PAR_JOUR) return reponse(429, "Le formulaire a déjà reçu beaucoup de messages aujourd'hui. Écrivez-nous sur Discord : " + DISCORD, cors);
+
+  // Doublon : même type, même jeu et même texte depuis moins de 30 jours, on commente le ticket existant.
+  const texteNormalise = description.toLowerCase().replace(/\s+/g, " ").trim();
+  const cleDoublon = "doublon:" + (await empreinte(type + "\n" + cleJeu + "\n" + autreJeu.toLowerCase() + "\n" + texteNormalise));
+  const ancien = ticketConnu(await kvLire(env, cleDoublon));
+  if (ancien) {
+    try {
+      const res = await github(env, "POST", "/repos/" + jeu.depot + "/issues/" + ancien.numero + "/comments", {
+        body: TYPES[type].encore + (contact ? "\n\nContact : " + cellule(contact) : ""),
+      });
+      if (res.ok) return json(200, { ok: true, url: ancien.url, doublon: true }, cors);
+      console.error("Commentaire de doublon refusé", res.status);
+    } catch {
+      console.error("Commentaire de doublon impossible");
+    }
   }
 
   // Images : on vérifie les premiers octets, puis on les dépose dans le dépôt des captures.
   const liens = [];
-  const maintenant = new Date();
-  const dossier = maintenant.getUTCFullYear() + "/" + String(maintenant.getUTCMonth() + 1).padStart(2, "0");
+  const dossier = jour.slice(0, 4) + "/" + jour.slice(5, 7);
   for (const f of images) {
     const octets = new Uint8Array(await f.arrayBuffer());
     const ext = TYPES_IMAGES[f.type];
     if (!signatureValide(octets, ext)) return reponse(400, "Une des images n'est pas un vrai fichier JPG, PNG ou WebP.", cors);
     const chemin = dossier + "/" + crypto.randomUUID() + "." + ext;
     const res = await github(env, "PUT", "/repos/" + DEPOT_CAPTURES + "/contents/" + chemin, {
-      message: "Capture d'un signalement",
+      message: TYPES[type].capture,
       content: base64(octets),
     });
     if (!res.ok) {
@@ -127,9 +189,10 @@ async function traiter(request, env, cors) {
     liens.push((data.content && data.content.download_url) || "https://raw.githubusercontent.com/" + DEPOT_CAPTURES + "/main/" + chemin);
   }
 
-  const titre = "[Signalement] " + jeu.nom + " : " + debut(description, 70);
-  const corps = construireCorps({ jeu, version, support, lieu, discord, description, liens });
-  const etiquettes = ["signalement"];
+  const nomTitre = cleJeu === "autre" ? autreJeu : jeu.nom;
+  const titre = TYPES[type].prefixe + " " + neutraliser(nomTitre) + " : " + debut(description, 70);
+  const corps = construireCorps({ type, jeu, autreJeu, version, support, lieu, contact, description, liens });
+  const etiquettes = [TYPES[type].etiquette];
   if (jeu.etiquette) etiquettes.push(jeu.etiquette);
 
   let res = await github(env, "POST", "/repos/" + jeu.depot + "/issues", { title: titre, body: corps, labels: etiquettes });
@@ -139,16 +202,53 @@ async function traiter(request, env, cors) {
     return reponse(502, "Le ticket n'a pas pu être créé. Réessayez plus tard ou passez par Discord.", cors);
   }
   const issue = await res.json();
+  await kvEcrire(env, cleJour, String(duJour + 1), 172800);
+  await kvEcrire(env, cleDoublon, JSON.stringify({ numero: issue.number, url: issue.html_url }), DUREE_DOUBLON);
   return json(200, { ok: true, url: issue.html_url }, cors);
 }
 
-function construireCorps({ jeu, version, support, lieu, discord, description, liens }) {
+// Les seuls accès au KV. Ni la clé ni le message d'erreur dans les journaux : ils peuvent contenir l'adresse IP.
+async function kvLire(env, cle) {
+  if (!env.LIMITES) return null;
+  try {
+    return await env.LIMITES.get(cle);
+  } catch {
+    console.error("KV LIMITES illisible");
+    return null;
+  }
+}
+async function kvEcrire(env, cle, valeur, duree) {
+  if (!env.LIMITES) return;
+  try {
+    await env.LIMITES.put(cle, valeur, { expirationTtl: duree });
+  } catch {
+    console.error("KV LIMITES non modifiable");
+  }
+}
+
+async function empreinte(s) {
+  const octets = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+  return Array.from(octets, (o) => o.toString(16).padStart(2, "0")).join("");
+}
+
+// Ticket mémorisé pour un doublon, ou null si la valeur est absente ou mal formée.
+function ticketConnu(valeur) {
+  try {
+    const { numero, url } = JSON.parse(valeur);
+    return Number.isInteger(numero) && numero > 0 && typeof url === "string" && url.startsWith("https://github.com/") ? { numero, url } : null;
+  } catch {
+    return null;
+  }
+}
+
+function construireCorps({ type, jeu, autreJeu, version, support, lieu, contact, description, liens }) {
   const lignes = [
     ["Jeu", jeu.nom],
+    ["Nom du jeu ou du patch", autreJeu],
     ["Version du patch", version],
     ["Support", support],
     ["Endroit dans le jeu", lieu],
-    ["Pseudo Discord", discord],
+    ["Pseudo Discord ou GitHub", contact],
   ].filter(([, v]) => v);
   let md = "| Info | Valeur |\n| --- | --- |\n";
   for (const [k, v] of lignes) md += "| " + k + " | " + cellule(v) + " |\n";
@@ -157,7 +257,7 @@ function construireCorps({ jeu, version, support, lieu, discord, description, li
     md += "\n## Captures d'écran\n\n";
     liens.forEach((u, i) => { md += "![Capture " + (i + 1) + "](" + u + ")\n\n"; });
   }
-  md += "\n---\nSignalement envoyé depuis le formulaire du site (personalegrimoireducoeur.fr/signaler/).\n";
+  md += "\n---\n" + TYPES[type].pied + "\n";
   return md;
 }
 

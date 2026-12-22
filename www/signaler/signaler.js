@@ -17,7 +17,7 @@
   var LIMITES = { images: 8, octetsImage: 4 * 1024 * 1024, octetsTotal: 18 * 1024 * 1024, autreJeu: 80, description: 5000, descriptionMin: 20, support: 40, version: 60, lieu: 200, contact: 60 };
   // À chaque nouvelle version publiée d'un patch : l'ajouter ici, la plus récente en premier.
   var VERSIONS = {
-    p2is: ["v1.2", "v1.1", "v1.0", "Version bêta (0.x)"],
+    p2is: ["v1.2.1", "v1.2", "v1.1", "v1.0", "Version bêta (0.x)"],
     jackbros: ["v1.0.0"],
     synchro: ["v1.0"]
   };

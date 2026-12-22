@@ -23,6 +23,7 @@ GITHUB_APP_ID = "6301047"
 # https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning
 [[kv_namespaces]]
 binding = "LIMITES"
+id = "c6a3c1f362744713b72e711d447bb978"
 
 # Les secrets TURNSTILE_SECRET et GITHUB_APP_PRIVATE_KEY se posent dans le tableau de bord
 # Cloudflare (Workers > signaler-grimoire > Settings > Variables and Secrets, type « Secret »).

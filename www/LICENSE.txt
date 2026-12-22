@@ -1,0 +1,34 @@
+Grimoire du Cœur : code et textes du site personalegrimoireducoeur.fr
+Copyright (c) 2024-2026 l'équipe du Grimoire du Cœur et ses contributeurs
+(liste des contributeurs : historique Git de ce dépôt)
+
+Le code du site (HTML, CSS, JavaScript, outils Python, scripts PHP, y compris le
+patcher web `www/patcher/patcher.js` et sa page) et les textes rédigés par
+l'équipe appartiennent au Grimoire du Cœur.
+Les icônes de l'interface (chevrons, loupe, menu, lecture/pause…) sont dessinées par l'équipe et suivent la licence du site.
+
+Ce que vous pouvez faire
+Les réutiliser à des fins non commerciales, en citant le Grimoire du Cœur et en
+renvoyant vers https://personalegrimoireducoeur.fr/.
+Toute autre utilisation demande notre accord écrit.
+
+Ce qui n'est PAS couvert par ce fichier (chaque élément garde sa licence) :
+- xdelta3 (`www/patcher/xdelta3.js`, `xdelta3.wasm`, `xdelta3.worker.js`) :
+  Joshua MacDonald, licence Apache 2.0. Le texte de la licence est fourni dans
+  `www/patcher/LICENSE-xdelta3.txt`.
+- Le code d'exécution Emscripten inclus dans ces fichiers : licences MIT et
+  University of Illinois/NCSA. Le texte des deux licences est fourni dans
+  `www/patcher/LICENSE-emscripten.txt`.
+- La prise en charge LZMA compilée avec xdelta3 : liblzma (XZ Utils), dans le domaine public jusqu'à la version 5.4, sous licence 0BSD depuis la version 5.6.
+- Les polices Zen Old Mincho et Zen Kaku Gothic New (`www/fonts/`) :
+  SIL Open Font License 1.1.
+- Les jaquettes, visuels, logos et noms des jeux : propriété d'ATLUS, de SEGA et
+  de leurs ayants droit, utilisés pour présenter les œuvres.
+- Le logo Discord, les logos des plateformes et des boutiques
+  (`www/images/platforms/` : PlayStation, Nintendo, Steam, Xbox, Windows,
+  Mana Books…) et le logo Mangacollec (`www/images/platforms/mangacollec.svg`) :
+  marques de leurs propriétaires.
+- Les illustrations de fans (par exemple les fonds venus de SteamGridDB),
+  les avatars des partenaires et les vignettes vidéo : propriété de leurs auteurs,
+  crédités dans les mentions légales.
+- Les patchs de traduction : licence indiquée dans le dépôt de chaque projet.

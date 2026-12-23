@@ -102,6 +102,12 @@ Aucune ombre décorative. La profondeur vient des dégradés noirs posés sur le
 
 Angles presque droits : 2 px sur les boutons, 0 sur les images. Seules les icônes de communauté (Discord, PersonaDLE, ICCF ex-IQC) sont arrondies (18 px).
 
+## Icônes
+
+Un seul jeu, « Lame » : formes pleines, pointes nettes, barres penchées, dans un carré de 24. Les 16 tracés sont dans `tools/icones.json` ; toutes les flèches ont la même pointe. Couleur du texte (`fill="currentColor"`), jamais de contour. Ne pas ajouter d'icône d'un autre style, ni de flèche écrite au clavier (→, ›). Les logos de marques gardent leur dessin officiel.
+
+Boutons à icône (flèches, fermer, pause, retour en haut) : carrés noirs, contour blanc fin, 2 px d'arrondi, blancs avec l'icône noire au survol.
+
 ## Components
 
 ### Buttons

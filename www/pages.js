@@ -128,7 +128,7 @@
       box.setAttribute("aria-label", "Chercher dans le Grimoire");
       box.innerHTML = `<div class="find-panel"><div class="find-field">${findBtn.querySelector("svg").outerHTML}` +
         `<input type="search" placeholder="Chercher un jeu, un manga, un animé…" autocomplete="off" spellcheck="false" aria-label="Chercher un jeu, un manga, un animé">` +
-        `<button class="find-close" type="button" aria-label="Fermer la recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
+        `<button class="find-close" type="button" aria-label="Fermer la recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.9 18L7 19.1L20.1 6L17 4.9zM3.9 6L17 19.1L20.1 18L7 4.9z"/></svg></button></div>` +
         `<div class="find-body"></div></div>`;
       document.body.appendChild(box);
       input = $("input", box); body = $(".find-body", box);
@@ -610,9 +610,9 @@
     box.setAttribute("aria-label", "Image agrandie");
     box.innerHTML = `<div class="lb-stage"><img alt="" decoding="async"></div>
       <div class="lb-bar"><p class="lb-cap"></p><span class="lb-count"></span><div class="lb-actions"></div></div>
-      <button class="lb-close" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <button class="lb-nav lb-prev" type="button" aria-label="Image précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="lb-nav lb-next" type="button" aria-label="Image suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+      <button class="lb-close" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.9 18L7 19.1L20.1 6L17 4.9zM3.9 6L17 19.1L20.1 18L7 4.9z"/></svg></button>
+      <button class="lb-nav lb-prev" type="button" aria-label="Image précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1 12L17 2.1L6 12L17 21.9z"/></svg></button>
+      <button class="lb-nav lb-next" type="button" aria-label="Image suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9 12L7 21.9L18 12L7 2.1z"/></svg></button>`;
     document.body.appendChild(box);
     const img = $("img", box), cap = $(".lb-cap", box), count = $(".lb-count", box), acts = $(".lb-actions", box);
     let group = [], i = 0, last = null;
@@ -673,7 +673,7 @@
     const up = document.createElement("button");
     up.className = "to-top"; up.type = "button"; up.hidden = true;
     up.setAttribute("aria-label", "Revenir en haut de la page");
-    up.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    up.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 6.4L20.1 10.5L12 1.5L3.9 10.5zM13.4 7L13 4.5L11 4.5L10.6 7L12 22.5z"/></svg>';
     document.body.appendChild(up);
     let ticking = false;
     addEventListener("scroll", () => {

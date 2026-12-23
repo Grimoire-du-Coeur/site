@@ -61,6 +61,9 @@ jobs:
       - name: Liste des clés, compteur, refus et mot de passe de la page des chiffres
         if: ${{ !cancelled() }}
         run: python tools/tests_clics/test_clics.py --exiger-php
+      - name: Une pull request non relue ne part pas en ligne
+        if: ${{ !cancelled() }}
+        run: node --test tools/tests_validation/test_validation.mjs
       - name: Le Worker est appelé par son fetch, avec un faux GitHub et un faux KV
         if: ${{ !cancelled() }}
         run: node tools/tests_signaler/test_worker.mjs

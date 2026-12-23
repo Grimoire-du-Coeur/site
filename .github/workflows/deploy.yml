@@ -29,7 +29,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Rien ne part en ligne sans la relecture d'une autre personne de l'equipe (voir DEPLOIEMENT.md).
+  validation:
+    name: Validation de la mise en ligne
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # l'historique de main sert a retrouver chaque pull request
+          persist-credentials: false
+      # Un essai a blanc ou une simple liste ne met rien en ligne : rien a verifier.
+      - name: Toutes les pull requests sont-elles relues ?
+        if: ${{ !inputs.essai_a_blanc && !inputs.lister_seulement }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VALIDEURS: ${{ vars.VALIDEURS }}
+        run: node tools/validation_deploiement.mjs
+
   deployer:
+    needs: validation
     runs-on: ubuntu-latest
     environment: production
     steps:

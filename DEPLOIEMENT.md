@@ -1,6 +1,18 @@
 # Déploiement automatique sur OVH
 
-À chaque merge sur `main`, GitHub pousse le contenu de `www/` sur l'hébergement OVH.
+À chaque merge sur `main`, GitHub pousse le contenu de `www/` sur l'hébergement OVH, **si tout ce qui part a été relu**.
+
+## Qui valide une mise en ligne
+
+Le job « Validation de la mise en ligne » (`tools/validation_deploiement.mjs`) passe avant chaque envoi. Une pull
+request compte comme relue si une personne de l'équipe **autre que son auteur** a approuvé son dernier commit, ou l'a
+fusionnée. Sinon, rien ne part et le job cite la PR en cause.
+
+- **C'est bloqué ?** Quelqu'un d'autre approuve la PR, même déjà fusionnée, puis on relance le job.
+- **Le robot des prix** passe tout seul, mais il n'emporte pas une PR non relue : les prix attendent aussi.
+- **L'équipe** est dans la variable `VALIDEURS` du dépôt (des pseudos GitHub séparés par des espaces). Sans elle, la
+  liste écrite dans le script s'applique.
+- **Un essai à blanc** ou l'affichage de l'arborescence distante ne demandent aucune validation.
 
 ---
 

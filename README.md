@@ -57,6 +57,7 @@ Lancer dans cet ordre (Python 3, depuis la racine du dépôt) :
 ```bash
 python tools/consoles.py   # pages par console, si data.js ou prix.json a changé
 python tools/entete.py     # même en-tête et même menu sur toutes les pages
+python tools/actualites.py # actualités : un article = un fichier dans tools/actualites/ (mode d'emploi en tête du script)
 python tools/accueil.py    # chiffres et statuts de l'accueil, tirés de data.js
 python tools/sitemap.py    # sitemap.xml : dates (lastmod) à jour et pages ajoutées
 python tools/finition.py   # data.min.js, site.min.css, *.min.js, les ?v= des liens et l'activation des transitions de page (view-transition) dans le <head>

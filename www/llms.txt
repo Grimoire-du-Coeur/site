@@ -28,6 +28,8 @@ Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur 
 - [Jeux en français sur les anciennes consoles](https://personalegrimoireducoeur.fr/consoles/retro/)
 - [Actualités](https://personalegrimoireducoeur.fr/actualites/): les nouvelles de Persona, Shin Megami Tensei et des jeux Atlus, avec leurs sources.
 - [Prochaines sorties](https://personalegrimoireducoeur.fr/prochaines-sorties/): jeux Atlus annoncés, dates, consoles et présence du français.
+- [Persona 4 Revival en français](https://personalegrimoireducoeur.fr/persona-4-revival/): langues, date, consoles, prix, éditions, différences avec Golden.
+- [Dans quel ordre jouer](https://personalegrimoireducoeur.fr/dans-quel-ordre/): ordre conseillé des Persona et des Shin Megami Tensei.
 - [Par où commencer](https://personalegrimoireducoeur.fr/par-ou-commencer/): trois questions pour choisir un premier jeu en français.
 - [Promos du moment](https://personalegrimoireducoeur.fr/promos/): prix relevés quatre fois par jour sur Steam, PlayStation Store, Xbox et Nintendo eShop, avec la date de fin de chaque promo.
 - [Données du catalogue (JSON)](https://personalegrimoireducoeur.fr/ai-catalog.json)

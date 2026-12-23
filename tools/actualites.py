@@ -1,4 +1,5 @@
-"""Fabrique la page Actualités, une page par article et le flux RSS.
+"""Fabrique la page Actualités, une page par article, le flux RSS, et place les derniers articles
+sur l'accueil (bloc <!-- actus -->) et sur les fiches des jeux concernés.
 
 Un article = un fichier tools/actualites/AAAA-MM-JJ-nom.html :
     titre: Le titre
@@ -8,6 +9,7 @@ Un article = un fichier tools/actualites/AAAA-MM-JJ-nom.html :
     sujet: Persona 4 Revival
     auteur: chenetulipe
     source: Nom du site | https://…      (une ligne par source, le lien est facultatif)
+    fiches: persona-5-royal-fr, …        (facultatif : fiches /jeux/ où l'article est annoncé)
     brouillon: oui                       (facultatif : pas publié)
     ---
     <p>Le texte, en HTML simple.</p>
@@ -22,6 +24,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from fiches import poser
 
 RACINE = Path(__file__).resolve().parent.parent
 WWW = RACINE / "www"
@@ -68,6 +72,10 @@ def lire(f):
         sys.exit(f"{f.name} : image introuvable, www/{a['image']}")
     a["l"], a["h"] = taille(WWW / a["image"])
     a["brouillon"] = a.get("brouillon", "").lower() == "oui"
+    a["fiches"] = [s.strip() for s in a.get("fiches", "").split(",") if s.strip()]
+    for s in a["fiches"]:
+        if not (WWW / "jeux" / s / "index.html").is_file():
+            sys.exit(f"{f.name} : fiche inconnue, {s}")
     return a
 
 
@@ -95,6 +103,48 @@ def carte(a, r):
     return (f'<li class="actu"><a href="{r}actualites/{a["slug"]}/"><img src="{r}{a["image"]}" alt="" width="{a["l"]}" height="{a["h"]}" loading="lazy">'
             f'<span class="actu-txt"><span class="actu-meta">{e(a["sujet"])}<time datetime="{a["date"]}">{a["jour"]}</time></span>'
             f'<b>{e(a["titre"])}{" (brouillon)" if a["brouillon"] else ""}</b><span>{e(a["resume"])}</span></span></a></li>')
+
+
+def bloc_accueil(arts):
+    if not arts:
+        return "<!-- actus --><!-- /actus -->"
+    return ('<!-- actus -->\n    <section class="accueil-actus" aria-labelledby="actusTitle">\n      <div class="wrap">\n'
+            '        <h2 id="actusTitle">Actualités</h2>\n        <ul class="actus">' + "".join(carte(a, "") for a in arts[:2]) + "</ul>\n"
+            '        <div class="actions"><a class="btn btn-line" href="actualites/">Toutes les actualités</a>'
+            '<a class="btn btn-line" href="persona-4-revival/">Persona 4 Revival en français</a></div>\n'
+            "      </div>\n    </section>\n    <!-- /actus -->")
+
+
+def bloc_fiche(arts, nl):
+    lis = "".join(f'<li><a href="../../actualites/{a["slug"]}/">{e(a["titre"])}</a> <time datetime="{a["date"]}">{a["jour"]}</time></li>' for a in arts[:3])
+    return f'<!-- actus -->{nl}          <h2>Dans l\'actualité</h2>{nl}          <ul class="work-actus">{lis}</ul>{nl}          <!-- /actus -->'
+
+
+def placer(arts, ecrire):
+    """accueil et fiches : renvoie les pages qui ont changé"""
+    faits = []
+    p = WWW / "index.html"
+    s = p.read_bytes().decode("utf-8")
+    nl = "\r\n" if "\r\n" in s else "\n"
+    voulu = bloc_accueil(arts).replace("\n", nl)
+    neuf, n = re.subn(r"<!-- actus -->.*?<!-- /actus -->",
+                      lambda m: m[0] if sans_empreintes(m[0]) == sans_empreintes(voulu) else voulu, s, flags=re.S)
+    if n != 1:
+        sys.exit("actualites : le bloc <!-- actus --> manque dans www/index.html")
+    pages = [(p, s, neuf)]
+    for p in sorted((WWW / "jeux").glob("*/index.html")):
+        s = p.read_bytes().decode("utf-8")
+        nl = "\r\n" if "\r\n" in s else "\n"
+        siens = [a for a in arts if p.parent.name in a["fiches"]]
+        neuf = poser(s, "actus", bloc_fiche(siens, nl) if siens else "",
+                     ["<!-- comparatif -->", "<!-- captures -->", "<!-- videos -->", '<p class="work-src">'], nl)
+        pages.append((p, s, neuf))
+    for p, s, neuf in pages:
+        if neuf != s:
+            faits.append(p.relative_to(WWW).as_posix())
+            if ecrire:
+                p.write_bytes(neuf.encode("utf-8"))
+    return faits
 
 
 def sans_empreintes(s):
@@ -126,7 +176,7 @@ def main():
         <h1>Actualités</h1>
         <p class="lead promos-lead">Les nouvelles de Persona, de Shin Megami Tensei et des autres jeux Atlus : ce qui est annoncé, ce qui sort, et si ce sera en français. Les dates sont réunies dans <a href="../prochaines-sorties/">Prochaines sorties</a>.</p>
         {'<ul class="actus">' + chr(10) + "          " + liste + chr(10) + "        </ul>" if arts else vide}
-        <p class="actus-flux">Pour ne rien rater : le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a> ou le <a href="flux.xml">flux RSS</a>.</p>
+        <p class="actus-flux">Pour ne rien rater, rejoignez le <a href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">Discord du Grimoire</a>.</p>
       </div>
     </section>
   </main>''')
@@ -187,6 +237,7 @@ def main():
             if not check:
                 f.unlink()
                 f.parent.rmdir()
+    a_refaire += placer(arts, not check)
     if check and a_refaire:
         print("À refaire avec « python tools/actualites.py » :", *a_refaire, sep="\n  ")
         sys.exit(1)

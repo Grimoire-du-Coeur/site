@@ -28,12 +28,13 @@
   const toggle = $("#navToggle"), nav = $("#siteNav");
   if (toggle && nav) {
     const icon = toggle.querySelector("path");
+    const traits = icon && icon.getAttribute("d");  // le tracé écrit par tools/entete.py, remis à la fermeture
     const setMenu = open => {
       nav.classList.toggle("open", open);
       document.documentElement.classList.toggle("nav-open", open);  // la page dessous ne défile plus
       toggle.setAttribute("aria-expanded", open);
       toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-      if (icon) icon.setAttribute("d", open ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16");
+      if (icon) icon.setAttribute("d", open ? "M3.9 18L7 19.1L20.1 6L17 4.9zM3.9 6L17 19.1L20.1 18L7 4.9z" : traits);
     };
     toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
     nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });

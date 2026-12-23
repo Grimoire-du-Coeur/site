@@ -118,6 +118,7 @@ button, input, select { font: inherit; color: inherit; }
   html.nav-open { overflow: hidden; }
 }
 @keyframes navIn { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 350px) { .brand { gap: 8px; } .brand span { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav.open .nav-main { transition: none; animation: none; transform: none; }
 }

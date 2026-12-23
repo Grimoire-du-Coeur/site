@@ -17,7 +17,7 @@ export const CONTEXTE = "Validation de la mise en ligne";
 // main au moment où la règle a été écrite (PR #113) : ce qui précède n'est pas revérifié.
 export const DEPART = "a5b60c52642436f6977987c3fb56eb559cdede0c";
 const VALIDEURS_PAR_DEFAUT = "CodeByHaamza chenetulipe RimuruLeThug vikmorp gc-ultimate117 acepliplp";
-const SANS_RELECTURE = ["codebyhaamza"];
+const SANS_RELECTURE = ["codebyhaamza", "chenetulipe"];
 const ROBOT = "github-actions[bot]";
 const DECISIONS = new Set(["APPROVED", "CHANGES_REQUESTED", "DISMISSED"]);
 

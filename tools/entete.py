@@ -25,6 +25,7 @@ PLUS = [
     ("Actualités", "actualites/"),
     ("Prochaines sorties", "prochaines-sorties/"),
     ("Par où commencer ?", "par-ou-commencer/"),
+    ("Dans quel ordre jouer ?", "dans-quel-ordre/"),
     ("Guide PPSSPP", "guide-ppsspp/"),
     ("Covers FR dans Persona", "iqc-covers/"),
     ("Vidéos", "videos.html"),
@@ -35,7 +36,7 @@ PLUS = [
 
 # pages anglaises (www/en/) : libellés traduits, les liens restent ceux du site
 EN_MENU = {"traductions": "Our translations", "catalogue": "Catalogue", "promos": "Deals", "patcher": "Patcher", "aide": "FAQ"}
-EN_PLUS = {"Actualités": "News (in French)", "Prochaines sorties": "Upcoming games", "Par où commencer ?": "Where to start",
+EN_PLUS = {"Actualités": "News (in French)", "Prochaines sorties": "Upcoming games", "Par où commencer ?": "Where to start", "Dans quel ordre jouer ?": "Play order (in French)",
            "Guide PPSSPP": "PPSSPP guide", "Covers FR dans Persona": "French covers in Persona", "Vidéos": "Videos",
            "Partenaires": "Partners", "Jeux par console": "Games by console", "Changelog": "Changelog"}
 # forme courte sur petit écran : le début reste visible, le reste est masqué en CSS (.nav-long)

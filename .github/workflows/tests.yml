@@ -70,3 +70,6 @@ jobs:
       - name: La page et le Worker ont les mêmes jeux, supports et limites
         if: ${{ !cancelled() }}
         run: node tools/tests_signaler/test_page.mjs
+      - name: Menu sur téléphone (vrai Chrome, ouverture et fermeture)
+        if: ${{ !cancelled() }}
+        run: node tools/tests_menu/test_menu.mjs

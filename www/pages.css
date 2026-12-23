@@ -295,6 +295,11 @@
 .work-band { border-top: 0; }
 .work-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(28px, 5vw, 72px); align-items: start; }
 .work-text { max-width: 68ch; }
+/* ordinateur : le texte garde sa largeur, les trois images prennent toute la colonne */
+@media (min-width: 1180px) {
+  .work-text { max-width: none; }
+  .work-text > :not(.captures) { max-width: 548px; }
+}
 .work-text h2, .work-more { font: 900 clamp(24px, 2.4vw, 32px)/1.1 var(--display); color: var(--white); margin: 0 0 14px; }
 .work-text h2:not(:first-child) { margin-top: 40px; }
 .work-text p, .work-text li { font-size: 17px; }

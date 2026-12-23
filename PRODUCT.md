@@ -47,7 +47,7 @@ Le seul annuaire francophone complet de l'univers Atlus, tenu par une équipe qu
 
 ## Evidence on Hand
 
-- Jaquettes (`www/covers/`), illustrations officielles et de SteamGridDB (`www/images/series/`, `www/images/heroes/`), captures des patchs en jeu (`www/images/captures/`).
+- Jaquettes (`www/covers/`), illustrations officielles et de SteamGridDB (`www/images/series/`, `www/images/heroes/`), captures des patchs en jeu et images créditées des versions françaises (`www/images/captures/`).
 - Vidéos des créateurs partenaires (page Vidéos). Des tutoriels vidéo de chenetulipe, jeu par jeu, sont prévus.
 - Aucun témoignage de joueur : n'en inventer aucun. N'inventer aucun fait sur une personne.
 

@@ -61,7 +61,9 @@ def lire_reel(mod):
     r.entrees = {e["folder_name"]: copy.deepcopy(e) for e in mod.charger() if e["folder_name"] in SLUGS}
     r.comparatifs = copy.deepcopy(mod.charger_comparatifs())
     r.groupes = json.loads(COMPARATIFS_REEL.read_text(encoding="utf-8")) if COMPARATIFS_REEL.exists() else {}
-    r.fiches = {s: p.read_bytes() for s, p in FICHES_REELLES.items()}
+    # Les scénarios partent de fiches sans captures : le bloc réel, s'il existe, est ôté de la copie en mémoire.
+    r.fiches = {s: re.sub(rb"[ \t]*<!-- captures -->.*?<!-- /captures -->\r?\n?", b"", p.read_bytes(), flags=re.S)
+                for s, p in FICHES_REELLES.items()}
     for s in SLUGS:
         exige(s in r.entrees, f"{s} absent de data.js")
     exige(P4G in r.comparatifs, "préparation : pas de comparatif pour persona-4-golden-fr")
@@ -464,6 +466,28 @@ def sc11(mod, reel):
             b.close()
 
 
+def sc12(mod, reel):
+    credit = {"nom": "Tom & Jerry (YouTube)", "lien": "https://www.youtube.com/watch?v=abc&t=12s"}
+    b = Banc(mod, reel)
+    try:
+        captures = deux_captures(P4G)
+        captures[0]["credit"] = credit
+        b.images(*[c["fichier"] for c in captures])
+        egal(b.lancer(P4G, captures), (True, []), "crédit valide")
+        s = b.texte(P4G)
+        verifie_bloc(s, P4G, captures)
+        egal(nb(s, "<small>Image : "), 1, "nombre de crédits")
+        exige('<small>Image : <a href="https://www.youtube.com/watch?v=abc&amp;t=12s" target="_blank" '
+              'rel="noopener noreferrer">Tom &amp; Jerry (YouTube)</a></small>' in s, "crédit mal écrit ou mal échappé")
+        for faux in (None, "Tom", {}, {"nom": "Tom"}, {"nom": " ", "lien": credit["lien"]},
+                     {"nom": "Tom", "lien": "javascript:alert(1)"}):
+            captures[0]["credit"] = faux
+            _, pb = b.lancer(P4G, captures, ecrire=False)
+            exige(f"{P4G} : crédit de capture incomplet ({captures[0]['fichier']})" in pb, f"crédit {faux!r} non signalé : {pb}")
+    finally:
+        b.close()
+
+
 def sc10(mod, reel, avant):
     egal(empreintes(), avant, "le dépôt a changé (data.js, fiches ou images/captures)")
 
@@ -492,6 +516,7 @@ def main():
         ("8  copie CRLF : bloc en CRLF, aucun \\n nu", sc8),
         ("9  main() --check sur un arbre réduit : code 1 si image manquante", sc9),
         ("11 captures puis vidéo ajoutée plus tard : captures juste avant les vidéos, comme en un passage ; retrait : fiche d'origine", sc11),
+        ("12 crédit : lien et nom échappés, crédit incomplet signalé", sc12),
     ]
     echecs = 0
     for nom, fn in scenarios:

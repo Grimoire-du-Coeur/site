@@ -80,6 +80,8 @@ def current(path):
 # 1. catalogue
 src = read(WWW / "data.js")
 data = json.loads(src[src.index("["):src.rindex("]") + 1])
+for e in data:
+    e.pop("captures", None)  # ne sert qu'à tools/fiches.py, inutile dans le navigateur
 put(WWW / "data.min.js", "const megatenData=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 # 2. fichiers compactés

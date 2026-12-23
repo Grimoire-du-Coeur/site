@@ -564,7 +564,7 @@ html { scrollbar-color: #3a3940 #000; }
 .pick-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 14px; background: var(--ink); border: 1px solid #3a3940; border-radius: 2px; color: var(--white); font-size: 14px; cursor: pointer; white-space: nowrap; }
 .pick-btn:hover, .pick-btn[aria-expanded="true"] { border-color: rgba(255,255,255,.55); }
 .pick-series { width: 190px; justify-content: space-between; }
-.pick-series::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim); transform: translateY(-2px) rotate(45deg); flex: none; }
+.pick-series::after { content: ""; width: 12px; height: 12px; color: var(--dim); background: currentColor; -webkit-mask: var(--i-droite) center/contain no-repeat; mask: var(--i-droite) center/contain no-repeat; transform: rotate(90deg); flex: none; }
 .pick-series .sm { display: none; }
 /* le point « tri ou filtre actif » se pose sur le bouton sans l'élargir : la barre ne bouge pas */
 .pick-opts { position: relative; }
@@ -621,7 +621,7 @@ html { scrollbar-color: #3a3940 #000; }
 /* V12 : fiche, « page complète » mise en avant ; favoris et lien séparés des boutiques */
 .sheet-page { display: grid; gap: 4px; margin: 0 0 24px; padding: 14px 18px; border: 1px solid #3a3940; border-left: 3px solid var(--sc, var(--heart)); background: rgba(255,255,255,.03); color: var(--text); text-decoration: none; transition: background-color .15s; }
 .sheet-page b { color: var(--white); font-size: 17px; }
-.sheet-page b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.sheet-page b::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 8px; background: currentColor; -webkit-mask: var(--i-droite) center/contain no-repeat; mask: var(--i-droite) center/contain no-repeat; vertical-align: -1px; }
 .sheet-page span { color: var(--dim); font-size: 14.5px; }
 .sheet-page:hover { background: rgba(255,255,255,.07); }
 .sheet-tools { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
@@ -1023,7 +1023,7 @@ p + .cons-nav { margin-top: 26px; }
 .news-bar .news-kind::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); display: block !important; }
 .news-bar .is-new .news-kind::before { background: var(--heart); box-shadow: 0 0 10px rgba(226,36,63,.8); }
 .news-bar .news-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--white); font-weight: 400; }
-.news-bar .news-item::after { content: "→"; flex: none; color: var(--dim); transition: transform .2s, color .2s; }
+.news-bar .news-item::after { content: ""; flex: none; width: 15px; height: 15px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M17.6 12L13.5 20.1L22.5 12L13.5 3.9zM17 13.4L19.5 13L19.5 11L17 10.6L1.5 12z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M17.6 12L13.5 20.1L22.5 12L13.5 3.9zM17 13.4L19.5 13L19.5 11L17 10.6L1.5 12z'/%3E%3C/svg%3E") center/contain no-repeat; color: var(--dim); transition: transform .2s, color .2s; }
 .news-bar .news-item:hover .news-text { text-decoration: underline; text-underline-offset: 3px; }
 .news-bar .news-item:hover::after { transform: translateX(3px); color: var(--white); }
 @media (max-width: 760px) { .news-bar .news-item { font-size: 13px; gap: 9px; } .news-bar .news-kind { font-size: 12px; } }

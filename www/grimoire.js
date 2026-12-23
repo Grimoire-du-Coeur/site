@@ -245,7 +245,7 @@
     });
   }
   const sid = name => "serie-" + fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  const heart = '<svg class="fav" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-label="Dans vos favoris"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+  const heart = '<svg class="fav" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-label="Dans vos favoris"><path d="M21.8 11.8L20.6 5L16 2.6L12 6.8L8 2.6L3.4 5L2.2 11.8L12 21.8z"/></svg>';
 
   const opened = new Set();
   document.addEventListener("click", e => {
@@ -487,9 +487,9 @@
         </div>
       </div>
       <nav class="sheet-nav" aria-label="Autres fiches">
-        <button type="button" class="sn-prev" data-go="${prev ? slugOf(prev) : ""}" ${prev ? `aria-label="Fiche précédente : ${esc(prev.title)}"` : "hidden"}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${esc(prev ? prev.title : "")}</span></button>
+        <button type="button" class="sn-prev" data-go="${prev ? slugOf(prev) : ""}" ${prev ? `aria-label="Fiche précédente : ${esc(prev.title)}"` : "hidden"}><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1 12L17 2.1L6 12L17 21.9z"/></svg><span>${esc(prev ? prev.title : "")}</span></button>
         <span class="sn-pos">${i + 1} / ${list.length}</span>
-        <button type="button" class="sn-next" data-go="${next ? slugOf(next) : ""}" ${next ? `aria-label="Fiche suivante : ${esc(next.title)}"` : "hidden"}><span>${esc(next ? next.title : "")}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="sn-next" data-go="${next ? slugOf(next) : ""}" ${next ? `aria-label="Fiche suivante : ${esc(next.title)}"` : "hidden"}><span>${esc(next ? next.title : "")}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9 12L7 21.9L18 12L7 2.1z"/></svg></button>
       </nav>`;
 
     $("[data-close]", sheet).onclick = closeSheet;

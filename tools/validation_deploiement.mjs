@@ -7,6 +7,7 @@
 // Une PR est validée si une personne de VALIDEURS (variable du dépôt) autre que son auteur :
 //   - a approuvé son dernier commit (un commit ajouté après coup annule l'approbation) ;
 //   - ou l'a fusionnée elle-même.
+// Les PR des personnes de SANS_RELECTURE passent sans approbation, quand elles les fusionnent elles-mêmes.
 // Les commits du robot des prix passent s'ils ne touchent que www/ et tools/sorties.json.
 
 import { execFileSync } from "node:child_process";
@@ -16,6 +17,7 @@ export const CONTEXTE = "Validation de la mise en ligne";
 // main au moment où la règle a été écrite (PR #110) : ce qui précède n'est pas revérifié.
 export const DEPART = "2d5be2bb33603aedc7707dcd422ac36ece61ebb1";
 const VALIDEURS_PAR_DEFAUT = "CodeByHaamza chenetulipe RimuruLeThug vikmorp gc-ultimate117 acepliplp";
+const SANS_RELECTURE = ["codebyhaamza"];
 const ROBOT = "github-actions[bot]";
 const DECISIONS = new Set(["APPROVED", "CHANGES_REQUESTED", "DISMISSED"]);
 
@@ -26,6 +28,7 @@ export function lireValideurs(texte) {
 
 export function prValidee(pr, avis, valideurs) {
   const auteur = pr.user?.login?.toLowerCase();
+  if (SANS_RELECTURE.includes(auteur) && pr.merged_by?.login?.toLowerCase() === auteur) return true;
   const autres = valideurs.filter((v) => v !== auteur);
   const derniers = new Map();
   for (const a of avis) {

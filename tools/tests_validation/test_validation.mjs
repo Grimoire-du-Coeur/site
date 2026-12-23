@@ -29,6 +29,14 @@ test("l'auteur ne peut pas valider sa propre PR", () => {
   assert.equal(prValidee(pr(), [avis("Chene")], VALIDEURS), false);
 });
 
+test("Hamza met en ligne ses propres PR sans approbation, mais pas celles des autres", () => {
+  const equipe = lireValideurs("");
+  const sienne = { user: { login: "CodeByHaamza" }, merged_by: { login: "CodeByHaamza" } };
+  assert.equal(prValidee(pr(sienne), [], equipe), true);
+  assert.equal(prValidee(pr({ ...sienne, merged_by: { login: "Inconnu" } }), [], equipe), false);
+  assert.equal(prValidee(pr({ user: { login: "RimuruLeThug" }, merged_by: { login: "RimuruLeThug" } }), [], equipe), false);
+});
+
 test("une approbation du dernier commit, ou une fusion par quelqu'un d'autre, valide", () => {
   assert.equal(prValidee(pr(), [avis("Hamza")], VALIDEURS), true);
   assert.equal(prValidee(pr({ merged_by: { login: "hamza" } }), [], VALIDEURS), true);

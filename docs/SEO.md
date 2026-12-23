@@ -4,7 +4,7 @@ Ce document résume l'audit SEO de personalegrimoireducoeur.fr, ce qui a été c
 
 ## 1. Périmètre et données
 
-Les chiffres viennent du rapport Search Console publié dans l'issue n° 33 du dépôt.
+Les chiffres viennent du rapport Search Console du 26/11 au 09/12/2026.
 
 | Requête ou page | Constat |
 |---|---|
@@ -168,7 +168,7 @@ Sitemap : `www/sitemap.xml` contient 82 URL, toutes avec `lastmod` (avant, 73 su
 2. Inspecter les URL suivantes et cliquer sur "Demander une indexation" : `/patcher/`, `/jeux/persona-4-golden-fr/`, `/p1/`, `/jeux/persona-1-psp-fr/`, `/en/`.
 3. Ouvrir le rapport "Pages" et regarder les URL exclues (explorée non indexée, doublon, etc.).
 4. Passer le Rich Results Test sur `/`, `/patcher/`, `/faq.html` et une fiche de jeu.
-5. Comparer le rapport du 1er janvier avec celui de l'issue n° 33 pour "xdelta patcher online", Persona 4 Golden, Persona 3 Reload et /p1/.
+5. Comparer le rapport du 1er janvier avec celui du 26/11 au 09/12/2026 pour "xdelta patcher online", Persona 4 Golden, Persona 3 Reload et /p1/.
 6. Décider si Persona 2 reste en "Fan-trad en cours" dans `data.js` maintenant que le patch est sorti (v1.1).
 7. Images Open Graph par jeu : aujourd'hui les fiches partagent une image commune, une image par jeu améliorerait les aperçus.
 8. Ajouter si vous le souhaitez une entrée au changelog.

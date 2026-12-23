@@ -26,7 +26,7 @@ l'espace OVH. Il peut faire la chaîne de bout en bout, et **plus rien ne circul
 ```
 
 C'est la meilleure option : zéro secret échangé, et tu n'as même pas besoin de voir
-les identifiants OVH. Le message tout prêt est dans [`MESSAGE-CHENE.md`](MESSAGE-CHENE.md).
+les identifiants OVH.
 
 ### Voie B — tu fabriques la clé, chene l'installe
 

@@ -600,6 +600,7 @@
   /* visionneuse : toute image marquée data-lb s'agrandit dans la page.
      Les images d'un même groupe (data-lb="nom") défilent ensemble ; le conteneur [data-lb-actions]
      le plus proche fournit les boutons affichés sous l'image (fiche du jeu, installation…). */
+  $$(".captures > div > a").forEach(a => { a.dataset.lb = "captures"; });
   const triggers = $$("[data-lb]");
   if (triggers.length) {
     const box = document.createElement("div");

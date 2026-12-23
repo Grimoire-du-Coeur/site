@@ -123,8 +123,10 @@ ffmpeg -v error -y -i <source> -vf "scale=800:258:flags=lanczos,format=yuv420p" 
 Une fiche affiche un bloc « En images » à partir du champ `captures` de son entrée dans `data.js`. Chaque capture a ce format :
 
 ```
-{"fichier": "<fichier>.webp", "legende": "…"}
+{"fichier": "<fichier>.webp", "legende": "…", "credit": {"nom": "<auteur>", "lien": "https://…"}}
 ```
+
+`credit` est obligatoire pour une image qui n'est pas de nous, et absent pour les nôtres. Le lien mène à la vidéo ou à la page d'origine, au bon moment si possible (`&t=…s`).
 
 Une liste vide, ou l'absence du champ, n'affiche rien.
 
@@ -135,7 +137,12 @@ Chaque capture a deux fichiers, tirés d'une source en 16:9 (recadrer d'abord si
 
 Les noms sont en minuscules, avec des tirets.
 
-La règle : uniquement nos propres captures, prises sur les versions françaises. Aucune capture officielle ou de Steam, même en attendant mieux, et aucune image provisoire.
+La règle :
+
+- le jeu doit être en français à l'image, sans webcam ni gros habillage ;
+- nos propres captures d'abord ; à défaut, une image d'une vidéo, d'une équipe de traduction ou de l'éditeur, toujours créditée sur la fiche et dans `www/mentions-legales.html`, section « Images des fiches » ;
+- aucune capture de Steam ;
+- si un auteur demande le retrait de son image, on la retire.
 
 Les anciennes captures des patchs, sur les pages de projets, restent dans le même dossier avec leurs miniatures `mini/`.
 

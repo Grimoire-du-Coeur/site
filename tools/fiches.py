@@ -3,7 +3,8 @@
 Sources :
 - www/data.js : pour chaque œuvre, le champ facultatif "videos"
   (liste de {"id": <id YouTube>, "titre": <légende>}) produit le bloc « En vidéo ».
-  Le champ facultatif "captures" (liste de {"fichier": <nom>.webp, "legende": <texte>})
+  Le champ facultatif "captures" (liste de {"fichier": <nom>.webp, "legende": <texte>,
+  "credit": {"nom": <auteur>, "lien": <page d'origine>}}, crédit absent pour nos images)
   produit le bloc « En images », placé juste avant « En vidéo ».
   Une boutique Steam, PlayStation, Xbox, Switch ou Switch 2 dans "stores" ajoute
   l'emplacement du tableau des prix, rempli par le navigateur à partir de
@@ -23,8 +24,8 @@ correspond, qu'aucune section n'est vide et que les vignettes et les captures ex
 Les vignettes vidéo sont dans www/images/videos/<id>.webp (480x360).
 Les captures sont dans www/images/captures/<fichier>.webp (1280x720) et leur
 version pour la grille dans www/images/captures/m/<fichier>.webp (640x360).
-Seules nos propres captures des versions françaises sont admises : aucune
-capture officielle ni de Steam.
+Le jeu doit y être en français. Toute image qui n'est pas de nous porte le champ
+"credit" et figure dans www/mentions-legales.html ; aucune capture de Steam.
 Lancez ensuite tools/finition.py, qui recalcule les ?v= des images.
 """
 import html
@@ -125,7 +126,15 @@ def captures_valables(slug, captures, problemes):
         for rel in (f"images/captures/{f}", f"images/captures/m/{f}"):
             if not (WWW / rel).is_file():
                 problemes.append(f"{slug} : image manquante {rel}")
-        bonnes.append({"fichier": f, "legende": l.strip()})
+        bonne = {"fichier": f, "legende": l.strip()}
+        if "credit" in c:
+            k = c["credit"]
+            nom, lien = (k.get("nom"), k.get("lien")) if isinstance(k, dict) else (None, None)
+            if not isinstance(nom, str) or not nom.strip() or not isinstance(lien, str) or not lien.startswith("https://"):
+                problemes.append(f"{slug} : crédit de capture incomplet ({f})")
+                continue
+            bonne["credit"] = {"nom": nom.strip(), "lien": lien}
+        bonnes.append(bonne)
     return bonnes
 
 
@@ -133,10 +142,13 @@ def bloc_captures(captures, nl):
     cartes = []
     for c in captures:
         f, l = c["fichier"], esc(c["legende"])
+        k = c.get("credit")
+        credit = (f'<small>Image : <a href="{esc(k["lien"])}" target="_blank" rel="noopener noreferrer">'
+                  f'{esc(k["nom"])}</a></small>') if k else ""
         cartes.append(
-            f'<a href="../../images/captures/{f}">'
+            f'<div><a href="../../images/captures/{f}">'
             f'<img src="../../images/captures/m/{f}" alt="{l}" loading="lazy" width="640" height="360">'
-            f'<span>{l}</span></a>')
+            f'<span>{l}</span></a>{credit}</div>')
     return (f"<!-- captures -->{nl}          <h2>En images</h2>{nl}"
             f'          <div class="captures">{"".join(cartes)}</div>{nl}          <!-- /captures -->')
 

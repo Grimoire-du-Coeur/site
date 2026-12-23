@@ -14,7 +14,21 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "Hamza & Le Grimoire du Cœur"
+    "localization": "Hamza & Le Grimoire du Cœur",
+    "captures": [
+      {
+        "fichier": "persona-1-psp-fr-1.webp",
+        "legende": "L'écran titre"
+      },
+      {
+        "fichier": "persona-1-psp-fr-2.webp",
+        "legende": "Un dialogue dans une salle de classe"
+      },
+      {
+        "fichier": "persona-1-psp-fr-3.webp",
+        "legende": "La citation du papillon"
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -45,6 +59,20 @@ const megatenData = [
         "id": "wxEEJYjx2Sw",
         "titre": "Le projet de traduction : comment contribuer ?"
       }
+    ],
+    "captures": [
+      {
+        "fichier": "persona-2-innocent-sin-psp-fr-1.webp",
+        "legende": "Lisa parle à Tatsuya"
+      },
+      {
+        "fichier": "persona-2-innocent-sin-psp-fr-2.webp",
+        "legende": "Le menu de combat"
+      },
+      {
+        "fichier": "persona-2-innocent-sin-psp-fr-3.webp",
+        "legende": "Philémon accueille le groupe"
+      }
     ]
   },
   {
@@ -62,7 +90,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "DenshoTrad"
+    "localization": "DenshoTrad",
+    "captures": [
+      {
+        "fichier": "persona-2-eternal-punishment-psp-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "DenshoTrad (X)",
+          "lien": "https://x.com/DenshoTrad/status/2067026649267249462"
+        }
+      },
+      {
+        "fichier": "persona-2-eternal-punishment-psp-fr-2.webp",
+        "legende": "Le Rituel de Kotodama",
+        "credit": {
+          "nom": "DenshoTrad (X)",
+          "lien": "https://x.com/DenshoTrad/status/2067026649267249462"
+        }
+      },
+      {
+        "fichier": "persona-2-eternal-punishment-psp-fr-3.webp",
+        "legende": "Un choix de réponse à la rédaction",
+        "credit": {
+          "nom": "DenshoTrad (X)",
+          "lien": "https://x.com/DenshoTrad/status/2067026649267249462"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -101,7 +155,32 @@ const megatenData = [
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
     "localization": "Keywords International (version PC) : Alvina Veillon, Marie Gros, Nicolas Fanthou, Olivier Parrot, Philippe Colin, Thierry Soual, Valérie Congy • Projet Golden (patch PS Vita)",
-    "captures": []
+    "captures": [
+      {
+        "fichier": "persona-4-golden-fr-1.webp",
+        "legende": "Dojima accueille le héros à la gare",
+        "credit": {
+          "nom": "Miyü-më Channel (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=XhomKBsnRK4"
+        }
+      },
+      {
+        "fichier": "persona-4-golden-fr-2.webp",
+        "legende": "L'arrêt à la station-service",
+        "credit": {
+          "nom": "Maître Dryagan (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=DtJ2DJT5FWs"
+        }
+      },
+      {
+        "fichier": "persona-4-golden-fr-3.webp",
+        "legende": "Le centre-ville d'Inaba",
+        "credit": {
+          "nom": "ryo-gameplay (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=SFUM_Y5bRCA"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -139,7 +218,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "persona-3-portable-p3p-fr-1.webp",
+        "legende": "Junpei vient se présenter",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=Zk-c93Hj0lE"
+        }
+      },
+      {
+        "fichier": "persona-3-portable-p3p-fr-2.webp",
+        "legende": "Un choix de réponse face à Yukari",
+        "credit": {
+          "nom": "Rayek World (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=UOFUp2Nrmh4"
+        }
+      },
+      {
+        "fichier": "persona-3-portable-p3p-fr-3.webp",
+        "legende": "Fuuka au dortoir",
+        "credit": {
+          "nom": "Maître Dryagan (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=IuDhmTPCWho"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -177,7 +282,33 @@ const megatenData = [
     ],
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
-    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)"
+    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)",
+    "captures": [
+      {
+        "fichier": "persona-5-royal-fr-1.webp",
+        "legende": "Le combat contre l'Ombre de Kamoshida",
+        "credit": {
+          "nom": "J-R Le Génie (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=W7sA-_5xEqY"
+        }
+      },
+      {
+        "fichier": "persona-5-royal-fr-2.webp",
+        "legende": "Kamoshida au lycée",
+        "credit": {
+          "nom": "J-R Le Génie (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=W7sA-_5xEqY"
+        }
+      },
+      {
+        "fichier": "persona-5-royal-fr-3.webp",
+        "legende": "Ryuji et Ann pendant une cinématique",
+        "credit": {
+          "nom": "Discover Games (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=6A3TJyFrsaQ"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -216,7 +347,32 @@ const megatenData = [
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
     "localization": "Officielle (traducteur non crédité)",
-    "captures": []
+    "captures": [
+      {
+        "fichier": "persona-3-reload-fr-1.webp",
+        "legende": "Jack Frost se présente",
+        "credit": {
+          "nom": "Nintendo France (© ATLUS / SEGA)",
+          "lien": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Persona-3-Reload-2882297.html"
+        }
+      },
+      {
+        "fichier": "persona-3-reload-fr-2.webp",
+        "legende": "La gare d'Iwatodai",
+        "credit": {
+          "nom": "Nintendo France (© ATLUS / SEGA)",
+          "lien": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Persona-3-Reload-2882297.html"
+        }
+      },
+      {
+        "fichier": "persona-3-reload-fr-3.webp",
+        "legende": "Yukari en cuisine au dortoir",
+        "credit": {
+          "nom": "Nintendo France (© ATLUS / SEGA)",
+          "lien": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Persona-3-Reload-2882297.html"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -233,7 +389,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "yo_2ds"
+    "localization": "yo_2ds",
+    "captures": [
+      {
+        "fichier": "persona-q-shadow-of-the-labyrinth-fr-1.webp",
+        "legende": "Zen rassure Rei",
+        "credit": {
+          "nom": "Équipe Yo-3DS",
+          "lien": "https://yo-3ds.github.io/"
+        }
+      },
+      {
+        "fichier": "persona-q-shadow-of-the-labyrinth-fr-2.webp",
+        "legende": "Elizabeth présente la Chambre de Velours",
+        "credit": {
+          "nom": "Équipe Yo-3DS",
+          "lien": "https://yo-3ds.github.io/"
+        }
+      },
+      {
+        "fichier": "persona-q-shadow-of-the-labyrinth-fr-3.webp",
+        "legende": "Le groupe découvre la Chambre de Velours",
+        "credit": {
+          "nom": "Équipe Yo-3DS",
+          "lien": "https://yo-3ds.github.io/"
+        }
+      }
+    ]
   },
   {
     "stores": [],
@@ -251,7 +433,25 @@ const megatenData = [
     "status": "orange",
     "folder_name": "persona-q2-new-cinema-labyrinth-fr",
     "coverUrl": "covers/persona-q2-new-cinema-labyrinth-fr.webp",
-    "publisher": "Atlus"
+    "publisher": "Atlus",
+    "captures": [
+      {
+        "fichier": "persona-q2-new-cinema-labyrinth-fr-1.webp",
+        "legende": "Morgana réveille le héros"
+      },
+      {
+        "fichier": "persona-q2-new-cinema-labyrinth-fr-2.webp",
+        "legende": "Un choix de réponse"
+      },
+      {
+        "fichier": "persona-q2-new-cinema-labyrinth-fr-3.webp",
+        "legende": "Haru, Ryuji et le héros",
+        "credit": {
+          "nom": "Hykalys (TikTok)",
+          "lien": "https://www.tiktok.com/@hykalys/photo/7717376918420655393"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -284,7 +484,33 @@ const megatenData = [
     ],
     "developer": "Omega Force (Koei Tecmo) & Atlus",
     "publisher": "SEGA",
-    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)"
+    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)",
+    "captures": [
+      {
+        "fichier": "persona-5-scramble-the-phantom-strikers-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "GamingNewZ GNZ (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=MSbUGkOBGl0"
+        }
+      },
+      {
+        "fichier": "persona-5-scramble-the-phantom-strikers-fr-2.webp",
+        "legende": "Le menu principal",
+        "credit": {
+          "nom": "Vinaki (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=RpdTdapeWkw"
+        }
+      },
+      {
+        "fichier": "persona-5-scramble-the-phantom-strikers-fr-3.webp",
+        "legende": "Ryuji s'interroge sur une voix",
+        "credit": {
+          "nom": "Vinaki (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=RpdTdapeWkw&t=4384s"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -322,7 +548,33 @@ const megatenData = [
     ],
     "developer": "P-Studio (Atlus)",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "persona-5-tactica-fr-1.webp",
+        "legende": "Erina, Morgana et Joker",
+        "credit": {
+          "nom": "Sevolund (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=gdZVKmGgIjY"
+        }
+      },
+      {
+        "fichier": "persona-5-tactica-fr-2.webp",
+        "legende": "Le début d'un tour",
+        "credit": {
+          "nom": "Sevolund (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=gdZVKmGgIjY&t=383s"
+        }
+      },
+      {
+        "fichier": "persona-5-tactica-fr-3.webp",
+        "legende": "Haru et Ryuji face à Joker",
+        "credit": {
+          "nom": "NoustVod (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=tUHcr0lm4iQ"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -346,6 +598,32 @@ const megatenData = [
       {
         "id": "hrvpKlM_OwA",
         "titre": "Le projet, présenté par Gyotre"
+      }
+    ],
+    "captures": [
+      {
+        "fichier": "persona-5-the-phantom-x-fr-1.webp",
+        "legende": "La fiche de Kotone Shiomi",
+        "credit": {
+          "nom": "Gyotre (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=hrvpKlM_OwA&t=233s"
+        }
+      },
+      {
+        "fichier": "persona-5-the-phantom-x-fr-2.webp",
+        "legende": "L'équipement d'Ann",
+        "credit": {
+          "nom": "Gyotre (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=hrvpKlM_OwA&t=252s"
+        }
+      },
+      {
+        "fichier": "persona-5-the-phantom-x-fr-3.webp",
+        "legende": "La description d'une compétence",
+        "credit": {
+          "nom": "Gyotre (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=hrvpKlM_OwA&t=274s"
+        }
       }
     ]
   },
@@ -380,7 +658,33 @@ const megatenData = [
     ],
     "developer": "Arc System Works & Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "persona-4-arena-ultimax-fr-1.webp",
+        "legende": "Yu et Nanako devant la gare",
+        "credit": {
+          "nom": "Maître Dryagan (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=EuKqi14Bot8&t=1185s"
+        }
+      },
+      {
+        "fichier": "persona-4-arena-ultimax-fr-2.webp",
+        "legende": "Yosuke à Junes",
+        "credit": {
+          "nom": "Maître Dryagan (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=EuKqi14Bot8&t=2167s"
+        }
+      },
+      {
+        "fichier": "persona-4-arena-ultimax-fr-3.webp",
+        "legende": "Teddie après une victoire",
+        "credit": {
+          "nom": "Edouard_EMB (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=8oN5qRi6-Q8"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -403,7 +707,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "persona-3-dancing-moon-night-fr-1.webp",
+        "legende": "Aigis raconte son réveil",
+        "credit": {
+          "nom": "Revan (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=WP_AC-VOYtE&t=199s"
+        }
+      },
+      {
+        "fichier": "persona-3-dancing-moon-night-fr-2.webp",
+        "legende": "Un choix de réponse face à Junpei",
+        "credit": {
+          "nom": "Revan (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=WP_AC-VOYtE&t=277s"
+        }
+      },
+      {
+        "fichier": "persona-3-dancing-moon-night-fr-3.webp",
+        "legende": "Mitsuru demande pourquoi il faut danser",
+        "credit": {
+          "nom": "Revan (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=WP_AC-VOYtE&t=432s"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -426,7 +756,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "persona-5-dancing-star-night-fr-1.webp",
+        "legende": "Ann, Morgana et Ryuji",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=vi9_eiFcSVM&t=118s"
+        }
+      },
+      {
+        "fichier": "persona-5-dancing-star-night-fr-2.webp",
+        "legende": "Caroline trouve le groupe trop bruyant",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=vi9_eiFcSVM&t=229s"
+        }
+      },
+      {
+        "fichier": "persona-5-dancing-star-night-fr-3.webp",
+        "legende": "Haru rencontre Caroline et Justine",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=vi9_eiFcSVM&t=293s"
+        }
+      }
+    ]
   },
   {
     "series": "Persona",
@@ -709,7 +1065,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Terminus Traduction"
+    "localization": "Terminus Traduction",
+    "captures": [
+      {
+        "fichier": "shin-megami-tensei-1-psx-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-1-psx-fr-2.webp",
+        "legende": "Une voix pose ses questions",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-1-psx-fr-3.webp",
+        "legende": "Le message reçu dans la chambre",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      }
+    ]
   },
   {
     "stores": [],
@@ -744,7 +1126,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Horologium"
+    "localization": "Horologium",
+    "captures": [
+      {
+        "fichier": "shin-megami-tensei-iv-fr-1.webp",
+        "legende": "Mido à la Cathédrale des ombres",
+        "credit": {
+          "nom": "Horologium (X)",
+          "lien": "https://x.com/SECHOROLOGIUM"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-iv-fr-2.webp",
+        "legende": "Le vendeur du marché noir",
+        "credit": {
+          "nom": "Horologium (X)",
+          "lien": "https://x.com/SECHOROLOGIUM"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-iv-fr-3.webp",
+        "legende": "Une négociation avec un Basilic",
+        "credit": {
+          "nom": "Horologium (X)",
+          "lien": "https://x.com/SECHOROLOGIUM"
+        }
+      }
+    ]
   },
   {
     "series": "Shin Megami Tensei",
@@ -761,7 +1169,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Ghostlight / Ubisoft (Europe), Atlus (Japon)",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "shin-megami-tensei-lucifers-call-fr-1.webp",
+        "legende": "Une rencontre au parc",
+        "credit": {
+          "nom": "Ostrava (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=e21iwxbmXvo"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-lucifers-call-fr-2.webp",
+        "legende": "Une âme se confie",
+        "credit": {
+          "nom": "Ostrava (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=ShR3KtllTOM"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-lucifers-call-fr-3.webp",
+        "legende": "Le tour des ennemis en combat",
+        "credit": {
+          "nom": "Ostrava (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=ShR3KtllTOM"
+        }
+      }
+    ]
   },
   {
     "series": "Shin Megami Tensei",
@@ -794,7 +1228,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA / Atlus",
-    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)"
+    "localization": "Traducteurs non crédités • Chefs de projet FR : Laura Gourdin, Anne-Sophie Mailliez (Synthesis)",
+    "captures": [
+      {
+        "fichier": "shin-megami-tensei-iii-nocturne-hd-remaster-fr-1.webp",
+        "legende": "Isamu",
+        "credit": {
+          "nom": "Les let's play de Silver (fr) (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=ZPooQ2XYF0A"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-iii-nocturne-hd-remaster-fr-2.webp",
+        "legende": "« Dans un nouveau monde façonné… »",
+        "credit": {
+          "nom": "Les let's play de Silver (fr) (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=l8JmYpbdaAo"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-iii-nocturne-hd-remaster-fr-3.webp",
+        "legende": "Kin-Ki menace le héros",
+        "credit": {
+          "nom": "Les let's play de Silver (fr) (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=l8JmYpbdaAo"
+        }
+      }
+    ]
   },
   {
     "series": "Shin Megami Tensei",
@@ -811,7 +1271,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo (Europe) / Atlus",
-    "localization": "Nintendo of Europe : Clémence Dieryck, Claire Stalter, Véronique Schneider, Sylvain Gsell, PTW International UK Ltd."
+    "localization": "Nintendo of Europe : Clémence Dieryck, Claire Stalter, Véronique Schneider, Sylvain Gsell, PTW International UK Ltd.",
+    "captures": [
+      {
+        "fichier": "shin-megami-tensei-v-fr-1.webp",
+        "legende": "Une cinématique sous-titrée",
+        "credit": {
+          "nom": "Xatus (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=BRIkd_aSUIQ"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-v-fr-2.webp",
+        "legende": "Un ange face au héros",
+        "credit": {
+          "nom": "Otakugame FR (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=lnBOQTVvvgo"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-v-fr-3.webp",
+        "legende": "Aogami tend la main",
+        "credit": {
+          "nom": "Kouryu (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=vaI6JAP9e3o"
+        }
+      }
+    ]
   },
   {
     "series": "Shin Megami Tensei",
@@ -849,7 +1335,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "PxlHrt : Gwladys Gaye-Williams, Geoffrey Ruaux, Marc Eybert-Guillon, Ronan Salon, Alexis Barroso, Sasha Boucheron"
+    "localization": "PxlHrt : Gwladys Gaye-Williams, Geoffrey Ruaux, Marc Eybert-Guillon, Ronan Salon, Alexis Barroso, Sasha Boucheron",
+    "captures": [
+      {
+        "fichier": "shin-megami-tensei-v-vengeance-fr-1.webp",
+        "legende": "La compétence « Porte de la mort »",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=FMIYELGsSKk"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-v-vengeance-fr-2.webp",
+        "legende": "Aogami conseille le héros",
+        "credit": {
+          "nom": "DavidGaming (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=hMkceteQ9H0&t=1937s"
+        }
+      },
+      {
+        "fichier": "shin-megami-tensei-v-vengeance-fr-3.webp",
+        "legende": "Un combat contre un Slime",
+        "credit": {
+          "nom": "DavidGaming (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=hMkceteQ9H0&t=3160s"
+        }
+      }
+    ]
   },
   {
     "series": "Shin Megami Tensei",
@@ -872,7 +1384,33 @@ const megatenData = [
     ],
     "developer": "Atlus / Intelligent Systems",
     "publisher": "Nintendo",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "tokyo-mirage-sessions-fe-encore-fr-1.webp",
+        "legende": "Itsuki discute avec Tsubasa",
+        "credit": {
+          "nom": "NipponGames (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=Hf50pc_HADQ&t=642s"
+        }
+      },
+      {
+        "fichier": "tokyo-mirage-sessions-fe-encore-fr-2.webp",
+        "legende": "Tsubasa se présente",
+        "credit": {
+          "nom": "NipponGames (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=Hf50pc_HADQ&t=1966s"
+        }
+      },
+      {
+        "fichier": "tokyo-mirage-sessions-fe-encore-fr-3.webp",
+        "legende": "Un combat",
+        "credit": {
+          "nom": "NipponGames (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=Hf50pc_HADQ&t=1801s"
+        }
+      }
+    ]
   },
   {
     "series": "Shin Megami Tensei",
@@ -979,7 +1517,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "PxlHrt : Gwladys Gaye, Anthony Teixeira"
+    "localization": "PxlHrt : Gwladys Gaye, Anthony Teixeira",
+    "captures": [
+      {
+        "fichier": "soul-hackers-2-fr-1.webp",
+        "legende": "Ringo",
+        "credit": {
+          "nom": "PowerJ - Let's Player (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=lJmy_GTiW1k"
+        }
+      },
+      {
+        "fichier": "soul-hackers-2-fr-2.webp",
+        "legende": "Ringo dans une cinématique",
+        "credit": {
+          "nom": "Miyü-më Channel (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=f55UNSXs2BY"
+        }
+      },
+      {
+        "fichier": "soul-hackers-2-fr-3.webp",
+        "legende": "Les compétences en combat",
+        "credit": {
+          "nom": "GUIDEC62 GAMING (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=ngCFsiqOnOo"
+        }
+      }
+    ]
   },
   {
     "series": "Devil Summoner",
@@ -1022,7 +1586,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "raidou-remastered-the-mystery-of-the-soulless-army-fr-1.webp",
+        "legende": "Narumi parle de Raspoutine",
+        "credit": {
+          "nom": "Yoru (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=Sv4quIiZ7bE"
+        }
+      },
+      {
+        "fichier": "raidou-remastered-the-mystery-of-the-soulless-army-fr-2.webp",
+        "legende": "Raidou lance une attaque",
+        "credit": {
+          "nom": "Yoru (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=fAg_4weXKQ0"
+        }
+      },
+      {
+        "fichier": "raidou-remastered-the-mystery-of-the-soulless-army-fr-3.webp",
+        "legende": "Une négociation avec Nue",
+        "credit": {
+          "nom": "Yoru (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=tuJpLWPhs3A&t=1301s"
+        }
+      }
+    ]
   },
   {
     "series": "Majin Tensei",
@@ -1039,7 +1629,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "Terminus Traduction"
+    "localization": "Terminus Traduction",
+    "captures": [
+      {
+        "fichier": "majin-tensei-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "majin-tensei-fr-2.webp",
+        "legende": "La fin d'un combat",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "majin-tensei-fr-3.webp",
+        "legende": "Les talents d'une unité sur la carte",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      }
+    ]
   },
   {
     "series": "Last Bible",
@@ -1056,7 +1672,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "Terminus Traduction"
+    "localization": "Terminus Traduction",
+    "captures": [
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-fr-2.webp",
+        "legende": "L'introduction",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-fr-3.webp",
+        "legende": "Une discussion à la banque",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      }
+    ]
   },
   {
     "series": "Last Bible",
@@ -1073,7 +1715,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "Terminus Traduction"
+    "localization": "Terminus Traduction",
+    "captures": [
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-ii-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-ii-fr-2.webp",
+        "legende": "L'introduction",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-ii-fr-3.webp",
+        "legende": "Le marchand d'armes d'Ein",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      }
+    ]
   },
   {
     "series": "Last Bible",
@@ -1090,7 +1758,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Atlus",
-    "localization": "Terminus Traduction"
+    "localization": "Terminus Traduction",
+    "captures": [
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-special-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-special-fr-2.webp",
+        "legende": "La sauvegarde à l'hospice Pontanus",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      },
+      {
+        "fichier": "megami-tensei-gaiden-last-bible-special-fr-3.webp",
+        "legende": "Le menu de combat",
+        "credit": {
+          "nom": "Terminus Traduction",
+          "lien": "https://terminus.romhack.net/"
+        }
+      }
+    ]
   },
   {
     "series": "Digital Devil Story",
@@ -1145,7 +1839,33 @@ const megatenData = [
     "status": "orange",
     "folder_name": "digital-devil-story-megami-tensei-famicom-fr",
     "coverUrl": "covers/digital-devil-story-megami-tensei-famicom-fr.webp",
-    "publisher": "Namco"
+    "publisher": "Namco",
+    "captures": [
+      {
+        "fichier": "digital-devil-story-megami-tensei-famicom-fr-1.webp",
+        "legende": "L'introduction, avec Nakajima",
+        "credit": {
+          "nom": "Bouzou (X)",
+          "lien": "https://x.com/Bouzou_92/status/2119462682235400342"
+        }
+      },
+      {
+        "fichier": "digital-devil-story-megami-tensei-famicom-fr-2.webp",
+        "legende": "La répartition des points de Yumiko",
+        "credit": {
+          "nom": "Bouzou (X)",
+          "lien": "https://x.com/Bouzou_92/status/2119462682235400342"
+        }
+      },
+      {
+        "fichier": "digital-devil-story-megami-tensei-famicom-fr-3.webp",
+        "legende": "Le menu pendant l'exploration",
+        "credit": {
+          "nom": "Bouzou (X)",
+          "lien": "https://x.com/Bouzou_92/status/2119462682235400342"
+        }
+      }
+    ]
   },
   {
     "series": "Digital Devil Saga",
@@ -1184,6 +1904,20 @@ const megatenData = [
       {
         "id": "0wa2-KVE9Sg",
         "titre": "Découverte du patch v1.0"
+      }
+    ],
+    "captures": [
+      {
+        "fichier": "jack-bros-virtual-boy-fr-1.webp",
+        "legende": "L'écran titre"
+      },
+      {
+        "fichier": "jack-bros-virtual-boy-fr-2.webp",
+        "legende": "Pixie parle à Jack"
+      },
+      {
+        "fichier": "jack-bros-virtual-boy-fr-3.webp",
+        "legende": "La Forêt des Fées"
       }
     ]
   },
@@ -1224,7 +1958,32 @@ const megatenData = [
     "developer": "Studio Zero (Atlus)",
     "publisher": "SEGA",
     "localization": "Synthesis : Ellénita Gomez Ales, Fabrice Brunon, Fabrice Maurel, Jean-Philippe Schnée, Julien Meunier-Sanquer, Philippe Colin, Tim Ganassi",
-    "captures": []
+    "captures": [
+      {
+        "fichier": "metaphor-refantazio-fr-1.webp",
+        "legende": "Une rencontre dans un donjon",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=XGlnQ51RQlo"
+        }
+      },
+      {
+        "fichier": "metaphor-refantazio-fr-2.webp",
+        "legende": "Gallica indique la première étape",
+        "credit": {
+          "nom": "Xabab (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=TbAQGQUuFus&t=1334s"
+        }
+      },
+      {
+        "fichier": "metaphor-refantazio-fr-3.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "Honinbo_ (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=90zqx06Dtk0"
+        }
+      }
+    ]
   },
   {
     "series": "Metaphor: ReFantazio",
@@ -1280,7 +2039,33 @@ const megatenData = [
     ],
     "developer": "Studio Zero & Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "catherine-full-body-fr-1.webp",
+        "legende": "Vincent rêve un peu",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=wDrGSDvXCdQ"
+        }
+      },
+      {
+        "fichier": "catherine-full-body-fr-2.webp",
+        "legende": "Vincent assure que tout va bien",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=wDrGSDvXCdQ"
+        }
+      },
+      {
+        "fichier": "catherine-full-body-fr-3.webp",
+        "legende": "Un ami félicite Vincent à sa façon",
+        "credit": {
+          "nom": "At0miumVOD (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=wDrGSDvXCdQ"
+        }
+      }
+    ]
   },
   {
     "series": "Catherine",
@@ -1303,7 +2088,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "catherine-classic-fr-1.webp",
+        "legende": "Erica prend la commande au Stray Sheep",
+        "credit": {
+          "nom": "Adranmelech (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=8n3DVGm8ALs"
+        }
+      },
+      {
+        "fichier": "catherine-classic-fr-2.webp",
+        "legende": "Une voix mystérieuse s'adresse à Vincent",
+        "credit": {
+          "nom": "Tenko (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=wQgLcnpCvcE"
+        }
+      },
+      {
+        "fichier": "catherine-classic-fr-3.webp",
+        "legende": "Erica raconte une rumeur à table",
+        "credit": {
+          "nom": "Toffytof (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=4dRkgd7sjgI"
+        }
+      }
+    ]
   },
   {
     "series": "Etrian Odyssey",
@@ -1331,7 +2142,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi"
+    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi",
+    "captures": [
+      {
+        "fichier": "etrian-odyssey-1-hd-fr-1.webp",
+        "legende": "L'arrivée à Etria",
+        "credit": {
+          "nom": "Jolan Live (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=huE3dVRlcmM"
+        }
+      },
+      {
+        "fichier": "etrian-odyssey-1-hd-fr-2.webp",
+        "legende": "Le choix du portrait, ici pour un troubadour",
+        "credit": {
+          "nom": "Jolan Live (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=huE3dVRlcmM"
+        }
+      },
+      {
+        "fichier": "etrian-odyssey-1-hd-fr-3.webp",
+        "legende": "Une marchande dans sa boutique",
+        "credit": {
+          "nom": "Jolan Live (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=huE3dVRlcmM&t=8454s"
+        }
+      }
+    ]
   },
   {
     "series": "Etrian Odyssey",
@@ -1359,7 +2196,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi"
+    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi",
+    "captures": [
+      {
+        "fichier": "etrian-odyssey-2-hd-fr-1.webp",
+        "legende": "L'entrée au 23e étage",
+        "credit": {
+          "nom": "Lucilia (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=VN2DCivK9uI"
+        }
+      },
+      {
+        "fichier": "etrian-odyssey-2-hd-fr-2.webp",
+        "legende": "Un combat contre deux monstres",
+        "credit": {
+          "nom": "Lucilia (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=VN2DCivK9uI"
+        }
+      },
+      {
+        "fichier": "etrian-odyssey-2-hd-fr-3.webp",
+        "legende": "Le choix du portrait, ici pour un guérisseur",
+        "credit": {
+          "nom": "Kabuki76 (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=0L6efLHdq4o"
+        }
+      }
+    ]
   },
   {
     "series": "Etrian Odyssey",
@@ -1387,7 +2250,33 @@ const megatenData = [
     ],
     "developer": "Atlus",
     "publisher": "SEGA",
-    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi"
+    "localization": "Keywords International : Anaïs Bonino, Fabrice Brunon, Fabrice Maurel, Lucas Saïdi",
+    "captures": [
+      {
+        "fichier": "etrian-odyssey-3-hd-fr-1.webp",
+        "legende": "L'écran titre",
+        "credit": {
+          "nom": "Kabuki76 (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=EkWkyF4gBOI&t=4242s"
+        }
+      },
+      {
+        "fichier": "etrian-odyssey-3-hd-fr-2.webp",
+        "legende": "Une discussion en ville",
+        "credit": {
+          "nom": "Kabuki76 (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=EkWkyF4gBOI&t=385s"
+        }
+      },
+      {
+        "fichier": "etrian-odyssey-3-hd-fr-3.webp",
+        "legende": "Le menu de combat",
+        "credit": {
+          "nom": "Kabuki76 (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=EkWkyF4gBOI&t=3107s"
+        }
+      }
+    ]
   },
   {
     "series": "Trauma Center",
@@ -1404,7 +2293,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "trauma-center-under-the-knife-ds-fr-1.webp",
+        "legende": "L'annonce d'une urgence",
+        "credit": {
+          "nom": "hunkUC (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=stvebuAS_7E"
+        }
+      },
+      {
+        "fichier": "trauma-center-under-the-knife-ds-fr-2.webp",
+        "legende": "Une opération en cours",
+        "credit": {
+          "nom": "hunkUC (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=stvebuAS_7E"
+        }
+      },
+      {
+        "fichier": "trauma-center-under-the-knife-ds-fr-3.webp",
+        "legende": "Le début d'une opération",
+        "credit": {
+          "nom": "hunkUC (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=tyS6IkaO1-o"
+        }
+      }
+    ]
   },
   {
     "series": "Trauma Center",
@@ -1421,7 +2336,33 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "trauma-center-second-opinion-wii-fr-1.webp",
+        "legende": "La fin d'une extraction",
+        "credit": {
+          "nom": "Astérion (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=FRH_ZeLEhLI"
+        }
+      },
+      {
+        "fichier": "trauma-center-second-opinion-wii-fr-2.webp",
+        "legende": "Une discussion au cabinet",
+        "credit": {
+          "nom": "Astérion (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=FRH_ZeLEhLI"
+        }
+      },
+      {
+        "fichier": "trauma-center-second-opinion-wii-fr-3.webp",
+        "legende": "Une discussion à Caduceus",
+        "credit": {
+          "nom": "Loup Moustachu (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=7XDZRw8CDNc"
+        }
+      }
+    ]
   },
   {
     "series": "Trauma Center",
@@ -1438,6 +2379,32 @@ const megatenData = [
     "stores": [],
     "developer": "Atlus",
     "publisher": "Nintendo / Atlus",
-    "localization": "Officielle (traducteur non crédité)"
+    "localization": "Officielle (traducteur non crédité)",
+    "captures": [
+      {
+        "fichier": "trauma-center-new-blood-wii-fr-1.webp",
+        "legende": "Un débat à la télévision",
+        "credit": {
+          "nom": "hunkUC (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=YVlmzdCmCtc&t=305s"
+        }
+      },
+      {
+        "fichier": "trauma-center-new-blood-wii-fr-2.webp",
+        "legende": "Une discussion à l'hôpital",
+        "credit": {
+          "nom": "hunkUC (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=YVlmzdCmCtc"
+        }
+      },
+      {
+        "fichier": "trauma-center-new-blood-wii-fr-3.webp",
+        "legende": "Une opération commentée en direct",
+        "credit": {
+          "nom": "hunkUC (YouTube)",
+          "lien": "https://www.youtube.com/watch?v=YVlmzdCmCtc&t=1196s"
+        }
+      }
+    ]
   }
 ];

@@ -1108,4 +1108,33 @@
       }).catch(() => { busy = false; });
     }, 6000);
   });
+  // page « Par où commencer » : classe les jeux selon les réponses, qui restent dans l'adresse pour pouvoir la partager
+  const choixForm = $("[data-choix]");
+  if (choixForm) {
+    const liste = $("[data-choix-liste]"), titre = $("[data-choix-titre]"), jeux = [...liste.children];
+    const noms = ["console", "envie", "temps"];
+    const montrer = () => {
+      const r = Object.fromEntries(noms.map(n => [n, (choixForm.querySelector(`input[name="${n}"]:checked`) || {}).value]));
+      const note = li => {
+        const d = li.dataset, envies = d.envie.split(" ");
+        return (r.envie ? (envies[0] === r.envie ? 4 : envies.includes(r.envie) ? 3 : 0) : 0) - (r.temps ? Math.abs(d.duree - r.temps) * 1.5 : 0);
+      };
+      const tri = jeux.map((li, i) => ({ li, i, n: note(li) }))
+        .filter(o => (!r.console || o.li.dataset.mach.split(" ").includes(r.console)) && (!r.envie || o.li.dataset.envie.split(" ").includes(r.envie)))
+        .sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 3);
+      jeux.forEach(li => { li.hidden = true; });
+      tri.forEach(o => { o.li.hidden = false; liste.append(o.li); });
+      titre.textContent = noms.every(n => r[n]) ? "Nos conseils pour vous" : "Nos conseils pour débuter";
+      const q = new URLSearchParams(Object.entries(r).filter(([, v]) => v)).toString();
+      history.replaceState(null, "", q ? "?" + q : location.pathname);
+    };
+    new URLSearchParams(location.search).forEach((v, n) => {
+      const i = noms.includes(n) && [...choixForm.elements].find(x => x.name === n && x.value === v);
+      if (i) i.checked = true;
+    });
+    choixForm.hidden = false;
+    choixForm.addEventListener("change", montrer);
+    choixForm.addEventListener("submit", ev => ev.preventDefault());
+    montrer();
+  }
 })();

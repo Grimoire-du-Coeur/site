@@ -22,6 +22,9 @@ MENU = [
 ]
 # liens de plus : sous les rubriques sur téléphone, dans le menu « Plus » sur ordinateur
 PLUS = [
+    ("Actualités", "actualites/"),
+    ("Prochaines sorties", "prochaines-sorties/"),
+    ("Par où commencer ?", "par-ou-commencer/"),
     ("Guide PPSSPP", "guide-ppsspp/"),
     ("Covers FR dans Persona", "iqc-covers/"),
     ("Vidéos", "videos.html"),
@@ -32,7 +35,8 @@ PLUS = [
 
 # pages anglaises (www/en/) : libellés traduits, les liens restent ceux du site
 EN_MENU = {"traductions": "Our translations", "catalogue": "Catalogue", "promos": "Deals", "patcher": "Patcher", "aide": "FAQ"}
-EN_PLUS = {"Guide PPSSPP": "PPSSPP guide", "Covers FR dans Persona": "French covers in Persona", "Vidéos": "Videos",
+EN_PLUS = {"Actualités": "News (in French)", "Prochaines sorties": "Upcoming games", "Par où commencer ?": "Where to start",
+           "Guide PPSSPP": "PPSSPP guide", "Covers FR dans Persona": "French covers in Persona", "Vidéos": "Videos",
            "Partenaires": "Partners", "Jeux par console": "Games by console", "Changelog": "Changelog"}
 # forme courte sur petit écran : le début reste visible, le reste est masqué en CSS (.nav-long)
 COURT = {"Covers FR dans Persona": ("Covers FR", " dans Persona")}

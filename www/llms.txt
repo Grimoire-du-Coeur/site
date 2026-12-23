@@ -26,6 +26,9 @@ Le site ne distribue aucun jeu, aucune ISO ni ROM : chaque patch s'applique sur 
 - [Jeux en français sur Xbox](https://personalegrimoireducoeur.fr/consoles/xbox/)
 - [Jeux en français sur PSP et PS Vita](https://personalegrimoireducoeur.fr/consoles/psp/)
 - [Jeux en français sur les anciennes consoles](https://personalegrimoireducoeur.fr/consoles/retro/)
+- [Actualités](https://personalegrimoireducoeur.fr/actualites/): les nouvelles de Persona, Shin Megami Tensei et des jeux Atlus, avec leurs sources.
+- [Prochaines sorties](https://personalegrimoireducoeur.fr/prochaines-sorties/): jeux Atlus annoncés, dates, consoles et présence du français.
+- [Par où commencer](https://personalegrimoireducoeur.fr/par-ou-commencer/): trois questions pour choisir un premier jeu en français.
 - [Promos du moment](https://personalegrimoireducoeur.fr/promos/): prix relevés quatre fois par jour sur Steam, PlayStation Store, Xbox et Nintendo eShop, avec la date de fin de chaque promo.
 - [Données du catalogue (JSON)](https://personalegrimoireducoeur.fr/ai-catalog.json)
 

@@ -29,11 +29,13 @@ test("l'auteur ne peut pas valider sa propre PR", () => {
   assert.equal(prValidee(pr(), [avis("Chene")], VALIDEURS), false);
 });
 
-test("Hamza met en ligne ses propres PR sans approbation, mais pas celles des autres", () => {
+test("Hamza et chenetulipe mettent en ligne leurs propres PR sans approbation, mais pas celles des autres", () => {
   const equipe = lireValideurs("");
-  const sienne = { user: { login: "CodeByHaamza" }, merged_by: { login: "CodeByHaamza" } };
-  assert.equal(prValidee(pr(sienne), [], equipe), true);
-  assert.equal(prValidee(pr({ ...sienne, merged_by: { login: "Inconnu" } }), [], equipe), false);
+  for (const login of ["CodeByHaamza", "chenetulipe"]) {
+    const sienne = { user: { login }, merged_by: { login } };
+    assert.equal(prValidee(pr(sienne), [], equipe), true);
+    assert.equal(prValidee(pr({ ...sienne, merged_by: { login: "Inconnu" } }), [], equipe), false);
+  }
   assert.equal(prValidee(pr({ user: { login: "RimuruLeThug" }, merged_by: { login: "RimuruLeThug" } }), [], equipe), false);
 });
 

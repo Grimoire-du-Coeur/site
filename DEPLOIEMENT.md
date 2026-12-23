@@ -8,7 +8,7 @@ Le job « Validation de la mise en ligne » (`tools/validation_deploiement.mjs`)
 request compte comme relue si une personne de l'équipe **autre que son auteur** a approuvé son dernier commit, ou l'a
 fusionnée. Sinon, rien ne part et le job cite la PR en cause.
 
-- **Hamza** (`SANS_RELECTURE` dans le script) met en ligne ses propres pull requests sans approbation.
+- **Hamza et chenetulipe** (`SANS_RELECTURE` dans le script) mettent en ligne leurs propres pull requests sans approbation.
 - **C'est bloqué ?** Quelqu'un d'autre approuve la PR, même déjà fusionnée, puis on relance le job.
 - **Le robot des prix** passe tout seul, mais il n'emporte pas une PR non relue : les prix attendent aussi.
 - **L'équipe** est dans la variable `VALIDEURS` du dépôt (des pseudos GitHub séparés par des espaces). Sans elle, la

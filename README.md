@@ -33,7 +33,7 @@ www/
 ├── jeux/                    une fiche par œuvre du catalogue, plus la liste complète
 ├── consoles/                « en français sur Switch, PlayStation, PC… », une page par console
 ├── promos/                  prix du jour et promos des jeux en français
-├── patcher/                 patcher xdelta, IPS, BPS, UPS, PPF et APS, 100 % dans le navigateur
+├── patcher/                 patcher xdelta, IPS, BPS, UPS, PPF, APS, RUP et BDF, 100 % dans le navigateur
 ├── en/                      accueil en anglais (en/) et patcher en anglais (en/patcher/)
 ├── guide-ppsspp/            réglages de l'émulateur PSP, captures à l'appui
 ├── faq.html  videos.html  partenaires.html  mentions-legales.html  kit-presse.html  credits.html

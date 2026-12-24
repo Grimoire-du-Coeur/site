@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Patcher xdelta en ligne (online xdelta patcher) : IPS, BPS, UPS, PPF</title>
-  <meta name="description" content="Patcher xdelta en ligne : appliquez un patch .xdelta, IPS, BPS, UPS, PPF ou APS à votre jeu dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
+  <title>Patcher xdelta en ligne (online web patcher) : IPS, BPS, UPS</title>
+  <meta name="description" content="Patcher xdelta en ligne et gratuit : appliquez un patch .xdelta, IPS, BPS, UPS, PPF, APS, RUP ou BDF dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
   <meta name="author" content="Le Grimoire du Cœur">
   <link rel="canonical" href="https://personalegrimoireducoeur.fr/patcher/">
   <link rel="alternate" hreflang="fr" href="https://personalegrimoireducoeur.fr/patcher/">
@@ -16,8 +16,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Persona : Le Grimoire du Cœur">
-  <meta property="og:title" content="Patcher xdelta en ligne (online xdelta patcher) : IPS, BPS, UPS, PPF">
-  <meta property="og:description" content="Patcher xdelta en ligne : appliquez un patch .xdelta, IPS, BPS, UPS, PPF ou APS à votre jeu dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
+  <meta property="og:title" content="Patcher xdelta en ligne (online web patcher) : IPS, BPS, UPS">
+  <meta property="og:description" content="Patcher xdelta en ligne et gratuit : appliquez un patch .xdelta, IPS, BPS, UPS, PPF, APS, RUP ou BDF dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
   <meta property="og:url" content="https://personalegrimoireducoeur.fr/patcher/">
   <meta property="og:locale" content="fr_FR">
 
@@ -30,8 +30,8 @@
   <meta name="twitter:image" content="https://personalegrimoireducoeur.fr/images/og/patcher.jpg?v=751c37b2">
   <meta name="twitter:image:alt" content="Patcher en ligne : Appliquer un patch sans rien installer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Patcher xdelta en ligne (online xdelta patcher) : IPS, BPS, UPS, PPF">
-  <meta name="twitter:description" content="Patcher xdelta en ligne : appliquez un patch .xdelta, IPS, BPS, UPS, PPF ou APS à votre jeu dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
+  <meta name="twitter:title" content="Patcher xdelta en ligne (online web patcher) : IPS, BPS, UPS">
+  <meta name="twitter:description" content="Patcher xdelta en ligne et gratuit : appliquez un patch .xdelta, IPS, BPS, UPS, PPF, APS, RUP ou BDF dans le navigateur, même sur téléphone. Aucun fichier envoyé.">
 
   <meta name="theme-color" content="#000000">
 
@@ -55,8 +55,8 @@
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Windows, macOS, Linux, Android, iOS",
     "browserRequirements": "Navigateur récent avec WebAssembly",
-    "featureList": ["xdelta (VCDIFF)", "IPS", "BPS", "UPS", "PPF", "APS"],
-    "description": "Outil web de patch de ROM et ISO en ligne 100% local, pour n'importe quel jeu, compatible avec les formats xdelta3, IPS, BPS, UPS, PPF et APS. Conçu et développé par chenetulipe pour la communauté Atlus FR.",
+    "featureList": ["xdelta (VCDIFF)", "IPS", "BPS", "UPS", "PPF", "APS", "RUP (NINJA 2.0)", "BDF (bsdiff)"],
+    "description": "Outil web de patch de ROM et ISO en ligne 100% local, pour n'importe quel jeu, compatible avec les formats xdelta3, IPS, BPS, UPS, PPF, APS, RUP et BDF. Conçu et développé par chenetulipe pour la communauté Atlus FR.",
     "url": "https://personalegrimoireducoeur.fr/patcher/",
     "author": {
       "@type": "Person",
@@ -101,7 +101,7 @@
       "name": "Quels formats de patch sont acceptés ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Le patcher lit les patchs .xdelta (VCDIFF, aussi .vcdiff), .ips, .bps, .ups, .ppf et .aps. Le format est reconnu à son contenu, puis à l'extension. Une archive (.zip, .7z, .rar) doit d'abord être extraite, et une ISO compressée (.cso) convertie en .iso."
+        "text": "Le patcher lit les patchs .xdelta (VCDIFF, aussi .vcdiff), .ips, .bps, .ups, .ppf, .aps, .rup et .bdf (aussi .bsdiff). Le format est reconnu à son contenu, puis à l'extension. Une archive (.zip, .7z, .rar) doit d'abord être extraite, et une ISO compressée (.cso) convertie en .iso."
       }
     },
     {
@@ -142,7 +142,13 @@
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-  <link rel="stylesheet" href="../site.min.css?v=072cb8d2">
+  <link rel="stylesheet" href="../site.min.css?v=6216aac7">
+  <style>
+    .table-paths { width: 100%; border-collapse: collapse; margin: 8px 0 0; font-size: 15.5px; }
+    .table-paths th, .table-paths td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .table-paths th { color: var(--white); font-weight: 700; white-space: nowrap; }
+    @media (max-width: 560px) { .table-paths, .table-paths tbody, .table-paths tr, .table-paths th, .table-paths td { display: block; } .table-paths th { padding-bottom: 2px; border-bottom: 0; } .table-paths td { padding-top: 0; } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -156,7 +162,7 @@
         <a class="nav-main" href="../patcher/" data-sec="patcher" aria-current="page">Patcher</a>
         <a class="nav-main" href="../faq.html" data-sec="aide">FAQ</a>
         <button class="nav-more" type="button" aria-expanded="false" aria-controls="navPlus">Plus<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.9L2.1 7L12 18L21.9 7z"/></svg></button>
-        <div class="nav-plus" id="navPlus"><a href="../actualites/">Actualités</a><a href="../prochaines-sorties/">Prochaines sorties</a><a href="../par-ou-commencer/">Par où commencer<span class="nav-long"> ?</span></a><a href="../dans-quel-ordre/">Dans quel ordre<span class="nav-long"> jouer ?</span></a><a href="../guide-ppsspp/">Guide PPSSPP</a><a href="../iqc-covers/">Covers FR<span class="nav-long"> dans Persona</span></a><a href="../videos.html">Vidéos</a><a href="../partenaires.html">Partenaires</a><a href="../consoles/switch/">Jeux par console</a><a href="../changelog.html">Changelog</a><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="nav-plus" id="navPlus"><a href="../actualites/">Actualités</a><a href="../prochaines-sorties/">Prochaines sorties</a><a href="../par-ou-commencer/">Par où commencer<span class="nav-long"> ?</span></a><a href="../dans-quel-ordre/">Dans quel ordre<span class="nav-long"> jouer ?</span></a><a href="../ma-collection/">Ma collection</a><a href="../guide-ppsspp/">Guide PPSSPP</a><a href="../iqc-covers/">Covers FR<span class="nav-long"> dans Persona</span></a><a href="../videos.html">Vidéos</a><a href="../partenaires.html">Partenaires</a><a href="../consoles/switch/">Jeux par console</a><a href="../changelog.html">Changelog</a><a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Rejoindre le Discord</a>
       </nav>
       <button class="nav-search" type="button" data-search="../data.min.js?v=17a29681" aria-label="Chercher un jeu, un manga, un animé"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 1.8a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4zM11 3.7a5.6 5.6 0 1 1 0 11.2 5.6 5.6 0 0 1 0-11.2zM20.4 22.8L22.8 20.4L16.6 14.3L14.3 16.6z"/></svg><span>Chercher un jeu</span></button>
@@ -171,7 +177,7 @@
       <div class="wrap">
         <div>
           <h1>Patcher xdelta en ligne</h1>
-          <p class="lead">Appliquez un patch <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> ou <code>.aps</code> sur votre copie d'un jeu, directement dans le navigateur. Cela marche pour tous les jeux, pas seulement ceux du Grimoire. Rien n'est envoyé sur un serveur : vos fichiers restent sur votre appareil.</p>
+          <p class="lead">Appliquez un patch <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>, <code>.rup</code> ou <code>.bdf</code> sur votre copie d'un jeu, directement dans le navigateur. Cela marche pour tous les jeux, pas seulement ceux du Grimoire. Rien n'est envoyé sur un serveur : vos fichiers restent sur votre appareil.</p>
           
         </div>
       </div>
@@ -193,9 +199,9 @@
             <span class="dropzone-file-info" id="infoRom"></span>
           </div>
           <div class="patcher-dropzone" id="zonePatch" role="button" tabindex="0">
-            <input type="file" id="inputPatch" hidden accept=".xdelta,.vcdiff,.ips,.bps,.ups,.ppf,.aps">
+            <input type="file" id="inputPatch" hidden accept=".xdelta,.vcdiff,.ips,.bps,.ups,.ppf,.aps,.rup,.bdf,.bsdiff">
             <h2 class="dropzone-title"><b>2.</b> Le patch</h2>
-            <p class="dropzone-sub" id="labelPatch">Le fichier du projet : .xdelta, .ips, .bps, .ups, .ppf ou .aps.</p>
+            <p class="dropzone-sub" id="labelPatch">Le fichier du projet : .xdelta, .ips, .bps, .ups, .ppf, .aps, .rup ou .bdf.</p>
             <span class="dropzone-file-info" id="infoPatch"></span>
           </div>
         </div>
@@ -221,7 +227,7 @@
           <p>Ce que le patcher accepte, ce qu'il fait de vos fichiers, et que faire quand un patch est refusé.</p>
         </div>
         <div class="faq">
-          <details id="pq-formats"><summary>Quels formats de patch sont acceptés ?</summary><div class="answer"><p>Le patcher lit les patchs .xdelta (VCDIFF, aussi .vcdiff), .ips, .bps, .ups, .ppf et .aps. Le format est reconnu à son contenu, puis à l'extension.</p><p>Une archive (.zip, .7z, .rar) doit d'abord être extraite, et une ISO compressée (.cso) convertie en .iso.</p></div></details>
+          <details id="pq-formats"><summary>Quels formats de patch sont acceptés ?</summary><div class="answer"><p>Le patcher lit les patchs .xdelta (VCDIFF, aussi .vcdiff), .ips, .bps, .ups, .ppf, .aps, .rup et .bdf (aussi .bsdiff). Le format est reconnu à son contenu, puis à l'extension.</p><p>Une archive (.zip, .7z, .rar) doit d'abord être extraite, et une ISO compressée (.cso) convertie en .iso.</p></div></details>
           <details id="pq-envoi"><summary>Mon jeu est-il envoyé sur Internet ?</summary><div class="answer"><p>Non. Le navigateur lit les fichiers directement sur votre appareil et rien n'est envoyé sur un serveur.</p><p>Votre jeu d'origine n'est pas modifié : le patcher télécharge un nouveau fichier, dont le nom se termine par « (patché) ».</p></div></details>
           <details id="pq-memoire"><summary>Quelle taille de jeu, combien de mémoire ?</summary><div class="answer"><p>Pour un patch .xdelta, le jeu est lu par blocs de 4 Mio et le résultat est écrit dans l'espace de stockage privé du navigateur quand il est disponible : prévoyez alors de l'espace disque libre à peu près égal à la taille du jeu patché. Sinon, le résultat est assemblé en mémoire.</p><p>Pour les autres formats, le jeu, le patch et le résultat sont gardés en mémoire : comptez au moins deux fois la taille du jeu.</p><p>Au-delà de 2 Go, le patcher vous prévient ; sur téléphone, il demande confirmation avant de continuer.</p></div></details>
           <details id="pq-duree"><summary>Combien de temps ça prend ?</summary><div class="answer"><p>Cela dépend de votre appareil et de la taille du fichier, nous ne pouvons pas donner de durée. Une barre de progression s'affiche, avec la vitesse en Mo/s pour un patch .xdelta.</p></div></details>
@@ -234,19 +240,36 @@
     <section class="band" id="comment">
       <div class="wrap">
         <div class="band-head">
-          <h2>Appliquer un patch .xdelta, .ips, .bps, .ups ou .ppf</h2>
+          <h2>Comment appliquer un patch</h2>
           <p>Un patch ne contient que les différences entre le jeu d'origine et le jeu modifié. Il ne marche que sur la version exacte du jeu prévue par son auteur.</p>
         </div>
         <div class="prose">
           <ol>
-            <li><strong>Vérifiez la version de votre jeu.</strong> La page du projet indique la région et l'identifiant attendus (par exemple <code>ULES01557</code> pour Persona 2). Avec un patch <code>.bps</code> ou <code>.ups</code>, le patcher vérifie lui-même le CRC32 du jeu et vous dit si ce n'est pas la bonne version. Un <code>.cso</code> doit d'abord être décompressé en <code>.iso</code>.</li>
+            <li><strong>Vérifiez la version de votre jeu.</strong> La page du projet indique la région et l'identifiant attendus (par exemple <code>ULES01557</code> pour Persona 2). Avec un patch <code>.bps</code>, <code>.ups</code> ou <code>.rup</code>, le patcher vérifie lui-même que c'est le bon jeu et vous dit si ce n'est pas la bonne version. Un <code>.cso</code> doit d'abord être décompressé en <code>.iso</code>.</li>
             <li><strong>Déposez le jeu, puis le patch</strong> dans les deux cases ci-dessus, et lancez le patch.</li>
             <li><strong>Récupérez le fichier patché.</strong> C'est un nouveau fichier : votre jeu d'origine n'est pas modifié. Gardez-le, les prochaines versions du patch s'appliqueront sur lui.</li>
           </ol>
           <p><strong>Une erreur de « checksum » ou de fichier source ?</strong> Le jeu n'est pas la bonne version, ou il a déjà été modifié. Repartez d'une copie propre. Les autres cas sont dans la <a href="../faq.html#q5">F.A.Q</a>.</p>
-          <p>Le patcher fonctionne sur ordinateur, sur Android et sur iPhone. Les patchs <code>.xdelta</code> (VCDIFF) passent par xdelta3, compilé pour le navigateur ; les autres formats sont lus par le code du site. Le format est reconnu à son contenu, pas seulement à l'extension.</p>
-          <p><strong>Quel format pour quelle console ?</strong> Le <code>.bps</code> sert surtout pour la SNES et la GBA. Le <code>.ppf</code> vient de la PlayStation 1. Le <code>.ips</code> est le plus ancien (NES, SNES, Mega Drive). Le <code>.ups</code> est son successeur, avec un contrôle CRC32. Le <code>.aps</code> existe en version N64 et GBA. Le <code>.xdelta</code> sert pour les gros jeux (ISO de PSP, PS2, GameCube, DS).</p>
+          <p>Le patcher fonctionne sur ordinateur, sur Android et sur iPhone. Les patchs <code>.xdelta</code> (VCDIFF) passent par xdelta3, compilé pour le navigateur ; les autres formats sont lus par notre propre code, <a href="https://github.com/Grimoire-du-Coeur/patcher" target="_blank" rel="noopener noreferrer">publié sur GitHub</a>. Le format est reconnu à son contenu, pas seulement à l'extension.</p>
         </div>
+      </div>
+    </section>
+    <section class="band" id="formats">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Quel patch pour quel jeu ?</h2>
+          <p>Le format dépend surtout de la console et de l'âge du patch. Vous n'avez rien à choisir : le patcher le reconnaît tout seul.</p>
+        </div>
+          <table class="table-paths">
+            <tr><th scope="row"><code>.xdelta</code></th><td>Les gros jeux : ISO de PSP, PS2, GameCube, et jeux DS. Une copie qui ne correspond pas est refusée pendant l'application.</td></tr>
+            <tr><th scope="row"><code>.ips</code></th><td>Le plus ancien : NES, SNES, Mega Drive. Il ne permet pas de vérifier que c'est le bon jeu.</td></tr>
+            <tr><th scope="row"><code>.bps</code></th><td>Surtout la SNES et la GBA. Le jeu et le résultat sont vérifiés (CRC32).</td></tr>
+            <tr><th scope="row"><code>.ups</code></th><td>Le successeur du <code>.ips</code>, avec vérification du jeu. Appliqué au jeu déjà patché, il rend le jeu d'origine.</td></tr>
+            <tr><th scope="row"><code>.ppf</code></th><td>Les images de CD de la PlayStation 1, versions 1, 2 et 3 du format.</td></tr>
+            <tr><th scope="row"><code>.aps</code></th><td>La Nintendo 64 et la GBA, deux formats différents qui portent le même nom.</td></tr>
+            <tr><th scope="row"><code>.rup</code></th><td>L'outil NINJA 2.0, pour des traductions plus anciennes. Le jeu est vérifié (MD5), et le patch marche aussi dans l'autre sens.</td></tr>
+            <tr><th scope="row"><code>.bdf</code></th><td>Les patchs faits avec bsdiff, parfois nommés <code>.bsdiff</code>. Il ne permet pas de vérifier que c'est le bon jeu.</td></tr>
+          </table>
       </div>
     </section>
     <section class="band" id="xdelta-en-ligne">
@@ -261,10 +284,10 @@
             <li><strong>Rien n'est envoyé.</strong> Le jeu et le patch restent sur votre appareil : le calcul se fait dans le navigateur, avec xdelta3 compilé en WebAssembly.</li>
             <li><strong>Sur ordinateur et sur téléphone.</strong> Windows, macOS, Linux, Android et iPhone.</li>
             <li><strong>Même sans connexion.</strong> Une fois la page chargée, le patcher continue de marcher hors ligne.</li>
-            <li><strong>Pour n'importe quel jeu.</strong> Il lit les patchs <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> et <code>.aps</code>, pas seulement ceux du Grimoire.</li>
+            <li><strong>Pour n'importe quel jeu.</strong> Il lit les patchs <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>, <code>.rup</code> et <code>.bdf</code>, pas seulement ceux du Grimoire.</li>
           </ul>
           <p>Le jeu n'est pas fourni : il vous faut votre propre copie de l'ISO ou de la ROM, et le fichier de patch du projet qui vous intéresse.</p>
-          <p lang="en"><strong>In English:</strong> a free online xdelta patcher and ROM patcher for any game, supporting xdelta (VCDIFF), IPS, BPS, UPS, PPF and APS patches. Drop your original ISO or ROM, then the <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code> or <code>.aps</code> file, and download the patched game. Everything runs in your browser: no file is uploaded, and it works on phones too. <a href="../en/patcher/" hreflang="en">Use the patcher in English</a>.</p>
+          <p lang="en"><strong>In English:</strong> a free online xdelta patcher and ROM patcher for any game, supporting xdelta (VCDIFF), IPS, BPS, UPS, PPF, APS, RUP and BDF patches. Drop your original ISO or ROM, then the <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>, <code>.rup</code> or <code>.bdf</code> file, and download the patched game. Everything runs in your browser: no file is uploaded, and it works on phones too. <a href="../en/patcher/" hreflang="en">Use the patcher in English</a>.</p>
         </div>
       </div>
     </section>
@@ -312,7 +335,9 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="../mentions-legales.html#mentions">Mentions légales</a>, <a href="../mentions-legales.html#cgu">CGU</a>, <a href="../mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="../pages.min.js?v=3aee44af" defer></script>
-  <script src="patcher.js?v=df07d3b8" defer></script>
+  <script src="../pages.min.js?v=2512c55c" defer></script>
+  <script src="patcher.js?v=44fb9340" defer></script>
+  <script src="formats/rup.js?v=e2aa278b" defer></script>
+  <script src="formats/bdf.js?v=38207d12" defer></script>
 </body>
 </html>

@@ -59,6 +59,8 @@ PAGES = {
     "dans-quel-ordre/": ("dans-quel-ordre", "Dans quel ordre jouer ?", "Les Persona et les Shin Megami Tensei",
                          jaquettes("persona-1-psp-fr", "persona-2-innocent-sin-psp-fr", "persona-2-eternal-punishment-psp-fr", "persona-3-reload-fr", "persona-4-golden-fr", "persona-5-royal-fr",
                                    "shin-megami-tensei-1-psx-fr", "shin-megami-tensei-ii-psx-fr", "shin-megami-tensei-iii-nocturne-hd-remaster-fr", "shin-megami-tensei-iv-fr", "shin-megami-tensei-v-vengeance-fr")),
+    "ma-collection/": ("ma-collection", "Ma collection", "Finis, en cours, pour plus tard",
+                       jaquettes("persona-3-reload-fr", "persona-5-royal-fr", "persona-2-innocent-sin-psp-fr", "metaphor-refantazio-fr", "persona-4-golden-fr", "catherine-full-body-fr")),
     "jeux/": ("catalogue", "Les jeux Atlus en français", "Jeux, mangas, romans et animés", None),
     "promos/": ("promos", "Promos du moment", "Les jeux Atlus en français, moins chers",
                 jaquettes("persona-5-royal-fr", "persona-3-reload-fr", "persona-4-golden-fr", "metaphor-refantazio-fr", "soul-hackers-2-fr", "persona-5-tactica-fr", "shin-megami-tensei-v-vengeance-fr", "persona-5-scramble-the-phantom-strikers-fr")),

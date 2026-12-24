@@ -672,6 +672,52 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
   }));
 
+  /* « Ma collection » : l'état choisi pour chaque œuvre, gardé dans ce navigateur seulement.
+     <div data-coll="slug"> reçoit les trois boutons (fiches, fenêtre du catalogue, page /ma-collection/). */
+  const collCle = "grimoire_collection_v1", collEtats = [["plus-tard", "Plus tard"], ["cours", "En cours"], ["fini", "Terminé"]];
+  const collLire = () => {
+    try {
+      const c = JSON.parse(localStorage.getItem(collCle));
+      return c && typeof c === "object" && !Array.isArray(c) ? c : {};
+    } catch (e) { return {}; }
+  };
+  const collEcrire = c => { try { localStorage.setItem(collCle, JSON.stringify(c)); return true; } catch (e) { return false; } };
+  const collPoser = (r = document) => {
+    const c = collLire();
+    $$("[data-coll]", r).forEach(d => {
+      if (!d.firstElementChild) {
+        d.classList.add("coll-choix");
+        d.setAttribute("role", "group");
+        d.setAttribute("aria-label", "Ma collection");
+        d.innerHTML = collEtats.filter(([e]) => e === "plus-tard" || !d.hasAttribute("data-coll-avenir"))
+          .map(([e, nom]) => `<button type="button" data-etat="${e}">${nom}</button>`).join("");
+      }
+      $$("button", d).forEach(b => b.setAttribute("aria-pressed", String(c[d.dataset.coll] === b.dataset.etat)));
+    });
+  };
+  window.maCollection = {
+    CLE: collCle, tout: collLire, poser: collPoser,
+    remplacer: c => { collEcrire(c); collPoser(); }
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-coll] button");
+    if (!b) return;
+    const slug = b.closest("[data-coll]").dataset.coll, c = collLire();
+    if (c[slug] === b.dataset.etat) delete c[slug]; else c[slug] = b.dataset.etat;
+    collEcrire(c);
+    collPoser();
+    document.dispatchEvent(new CustomEvent("macollection"));
+  });
+  // fiches /jeux/<œuvre>/ : les boutons se rangent sous ceux de la fiche
+  const collFiche = location.pathname.match(/\/jeux\/([a-z0-9-]+)\/(?:index\.html)?$/), collAncre = $(".work-head .actions");
+  if (collFiche && collAncre) {
+    const p = document.createElement("div");
+    p.className = "coll-fiche";
+    p.innerHTML = `<a href="../../ma-collection/">Ma collection</a><div data-coll="${collFiche[1]}"${$(".work-head .status.soon") ? " data-coll-avenir" : ""}></div>`;
+    collAncre.after(p);
+  }
+  collPoser();
+
   /* retour en haut : sur téléphone, après un long défilement ; caché quand une fiche ou la visionneuse est ouverte */
   if (matchMedia("(max-width: 760px)").matches) {
     const up = document.createElement("button");

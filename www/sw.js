@@ -2,8 +2,8 @@
    - pages : toujours redemandées au serveur ; la copie ne sert que hors connexion ;
    - fichiers avec empreinte (?v=…) : repris de la copie, ils ne changent jamais à adresse égale ;
    - le patcher est copié dès l'installation : il marche ensuite sans réseau. */
-const CACHE = "grimoire-e9d9c499";
-const PRECACHE = ["/", "/patcher/", "/en/patcher/", "/images/logo.svg?v=b2542802", "/fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8", "/fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463", "/site.min.css?v=072cb8d2", "/pages.min.js?v=3aee44af", "/patcher/patcher.js?v=df07d3b8", "/patcher/xdelta3.worker.js?v=10.7", "/patcher/xdelta3.js", "/patcher/xdelta3.wasm"];
+const CACHE = "grimoire-c4ab5000";
+const PRECACHE = ["/", "/patcher/", "/en/patcher/", "/images/logo.svg?v=b2542802", "/fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8", "/fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463", "/site.min.css?v=6216aac7", "/pages.min.js?v=2512c55c", "/patcher/patcher.js?v=44fb9340", "/patcher/formats/rup.js?v=e2aa278b", "/patcher/formats/bdf.js?v=38207d12", "/patcher/xdelta3.worker.js?v=10.7", "/patcher/xdelta3.js", "/patcher/xdelta3.wasm"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });

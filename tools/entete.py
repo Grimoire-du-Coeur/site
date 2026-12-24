@@ -26,6 +26,7 @@ PLUS = [
     ("Prochaines sorties", "prochaines-sorties/"),
     ("Par où commencer ?", "par-ou-commencer/"),
     ("Dans quel ordre jouer ?", "dans-quel-ordre/"),
+    ("Ma collection", "ma-collection/"),
     ("Guide PPSSPP", "guide-ppsspp/"),
     ("Covers FR dans Persona", "iqc-covers/"),
     ("Vidéos", "videos.html"),
@@ -37,11 +38,11 @@ PLUS = [
 # pages anglaises (www/en/) : libellés traduits, les liens restent ceux du site
 EN_MENU = {"traductions": "Our translations", "catalogue": "Catalogue", "promos": "Deals", "patcher": "Patcher", "aide": "FAQ"}
 EN_PLUS = {"Actualités": "News (in French)", "Prochaines sorties": "Upcoming games", "Par où commencer ?": "Where to start", "Dans quel ordre jouer ?": "Play order (in French)",
-           "Guide PPSSPP": "PPSSPP guide", "Covers FR dans Persona": "French covers in Persona", "Vidéos": "Videos",
+           "Ma collection": "My collection (in French)", "Guide PPSSPP": "PPSSPP guide", "Covers FR dans Persona": "French covers in Persona", "Vidéos": "Videos",
            "Partenaires": "Partners", "Jeux par console": "Games by console", "Changelog": "Changelog"}
 # forme courte sur petit écran : le début reste visible, le reste est masqué en CSS (.nav-long)
 COURT = {"Covers FR dans Persona": ("Covers FR", " dans Persona"), "Dans quel ordre jouer ?": ("Dans quel ordre", " jouer ?"), "Par où commencer ?": ("Par où commencer", " ?")}
-EN_COURT = {"Play order (in French)": ("Play order", " (in French)"), "News (in French)": ("News", " (in French)"), "French covers in Persona": ("French covers", " in Persona")}
+EN_COURT = {"My collection (in French)": ("My collection", " (in French)"), "Play order (in French)": ("Play order", " (in French)"), "News (in French)": ("News", " (in French)"), "French covers in Persona": ("French covers", " in Persona")}
 
 
 def libelle(n, en):
@@ -60,7 +61,7 @@ BURGER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" ar
 
 def rubrique(rel):
     """rubrique du menu à marquer pour une page (chemin depuis www/)"""
-    if rel.startswith(("jeux/", "consoles/")):
+    if rel.startswith(("jeux/", "consoles/", "ma-collection/")):
         return "catalogue"
     if rel.startswith(("p2is/", "p1/", "smt2/", "synchronicity/", "jack-bros/", "iqc-covers/")):
         return "traductions"

@@ -60,7 +60,7 @@
   <link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-  <link rel="stylesheet" href="site.min.css?v=1ed5ffb5">
+  <link rel="stylesheet" href="site.min.css?v=46939a47">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -89,7 +89,7 @@
       <div class="wrap">
         <div>
           <h1>Mentions légales</h1>
-          <p class="lead">Qui édite le site, qui l'héberge, d'où viennent les images, ce que vous pouvez faire avec les patchs, et ce qui arrive à vos données : aucun cookie, aucun traceur, aucune donnée personnelle collectée en dehors du formulaire « Signaler un bug ou faire une suggestion » ; seul un compteur anonyme de clics existe sur l'accueil.</p>
+          <p class="lead">Qui édite le site, qui l'héberge, d'où viennent les images, ce que vous pouvez faire avec les patchs, et ce qui arrive à vos données : aucun traceur, aucune donnée personnelle collectée en dehors du formulaire « Signaler un bug ou faire une suggestion » et de la connexion facultative avec Discord ; seul un compteur anonyme de clics existe sur l'accueil.</p>
           
         </div>
       </div>
@@ -229,9 +229,9 @@
 <p>Les textes rédigés par l'équipe et le code du site peuvent être réutilisés à des fins non commerciales, en citant le Grimoire du Cœur et en renvoyant vers le site. Le détail figure dans le <a href="LICENSE.txt">fichier de licence</a> et le code est public sur <a href="https://github.com/Grimoire-du-Coeur/site" target="_blank" rel="noopener noreferrer">GitHub</a>. Les icônes de l'interface sont dessinées par l'équipe et suivent la même licence. Les patchs de traduction et leurs outils sont publiés sous la licence indiquée dans chaque dépôt GitHub (par exemple CC BY-NC-SA 4.0 pour Persona 2: Innocent Sin). Les éléments appartenant à ATLUS, SEGA ou à des tiers ne sont pas concernés par cette autorisation : les jaquettes, visuels, logos et noms des jeux appartiennent à ATLUS, à SEGA et à leurs ayants droit ; le logo Discord, les logos des plateformes et des boutiques (PlayStation, Nintendo, Steam, Xbox, Windows, Mana Books) et le logo Mangacollec sont des marques de leurs propriétaires. Le logo et les visuels du <a href="kit-presse.html">kit presse</a> peuvent être utilisés pour présenter le Grimoire du Cœur, dans une vidéo, un article ou un message.</p>
 
 <h2 id="confidentialite">7. Données personnelles et confidentialité</h2>
-<p>Le site respecte le Règlement général sur la protection des données (RGPD, règlement UE 2016/679) et la loi Informatique et Libertés. Il n'a ni compte utilisateur, ni publicité, ni cookie. Son seul formulaire, « Signaler un bug ou faire une suggestion », est décrit plus bas.</p>
+<p>Le site respecte le Règlement général sur la protection des données (RGPD, règlement UE 2016/679) et la loi Informatique et Libertés. Il n'a ni publicité ni traceur. Il fonctionne sans compte et sans cookie ; la connexion avec Discord, facultative, est décrite plus bas, comme le formulaire « Signaler un bug ou faire une suggestion ».</p>
 <h3>Ce qui reste dans votre navigateur</h3>
-<p>Ces informations sont enregistrées uniquement sur votre appareil, ne sont jamais envoyées au site et peuvent être effacées à tout moment en vidant les données du site dans votre navigateur :</p>
+<p>Ces informations sont enregistrées uniquement sur votre appareil, ne sont jamais envoyées au site (sauf si vous vous connectez avec Discord : voir <a href="#compte">la connexion facultative</a>) et peuvent être effacées à tout moment en vidant les données du site dans votre navigateur :</p>
 <ul>
   <li><strong>vos favoris</strong> du catalogue (stockage local, clé <code>grimoire_favorites_v1</code>), conservés jusqu'à ce que vous les retiriez ;</li>
   <li><strong>votre collection</strong> (stockage local, clé <code>grimoire_collection_v1</code>, et sa présentation, clé <code>grimoire_collection_style_v1</code>), conservée jusqu'à ce que vous l'effaciez. Si vous copiez son lien, la liste est écrite dans le lien lui-même, dans une partie que le navigateur n'envoie pas au site ;</li>
@@ -240,10 +240,21 @@
   <li><strong>une copie des pages déjà consultées et du patcher</strong> (site installable), pour qu'ils restent utilisables sans connexion. Elle est remplacée à chaque nouvelle version du site.</li>
 </ul>
 <p>Ces mécanismes servent uniquement au fonctionnement demandé par l'utilisateur ; ils ne nécessitent donc pas de consentement préalable (article 82 de la loi Informatique et Libertés).</p>
+<h3 id="compte">La connexion avec Discord (facultative)</h3>
+<p>Sur la page <a href="ma-collection/">Ma collection</a>, vous pouvez vous connecter avec Discord pour retrouver votre collection sur plusieurs appareils. Tant que vous ne le faites pas, rien n'est envoyé.</p>
+<ul>
+  <li><strong>Ce que Discord transmet :</strong> votre identifiant, votre pseudo et votre avatar, après votre accord. Le site ne demande ni votre adresse e-mail, ni vos messages, ni la liste de vos serveurs, et ne voit jamais votre mot de passe. L'autorisation donnée par Discord est rendue aussitôt après la lecture de ces informations.</li>
+  <li><strong>Ce qui est gardé :</strong> ces trois informations, votre collection et sa présentation, vos favoris, les dates de création et de dernière visite du compte, et la liste des sessions ouvertes (sous une forme qui ne permet pas de les réutiliser).</li>
+  <li><strong>Pourquoi :</strong> uniquement pour vous rendre votre collection (exécution du service que vous demandez). Ces données ne sont ni publiées, ni vendues, ni transmises à d'autres.</li>
+  <li><strong>Où :</strong> chez Cloudflare, dans des centres de données situés dans l'Union européenne. Cloudflare étant une société américaine, elle peut intervenir comme sous-traitant depuis les États-Unis.</li>
+  <li><strong>Combien de temps :</strong> jusqu'à ce que vous supprimiez le compte, ou deux ans après votre dernière visite connectée. Des copies techniques de secours de Cloudflare peuvent subsister jusqu'à 30 jours.</li>
+  <li><strong>Cookies :</strong> deux cookies strictement nécessaires, posés seulement si vous vous connectez : l'un sécurise l'aller-retour avec Discord (10 minutes), l'autre garde votre session (90 jours). Votre adresse IP sert à limiter les essais répétés ; le site ne l'enregistre pas.</li>
+  <li><strong>Supprimer ou récupérer vos données :</strong> dans « Mon compte », sur la page Ma collection. Vous pouvez aussi retirer l'application dans Discord, Paramètres, « Applications autorisées ».</li>
+</ul>
 <h3>Services tiers contactés par votre navigateur</h3>
 <p>Pour afficher certaines informations à jour, votre navigateur contacte directement ces services, qui reçoivent alors votre adresse IP et les informations techniques de votre navigateur :</p>
 <ul>
-  <li><strong>Discord</strong> (discord.com, cdn.discordapp.com), sur l'accueil : nombre de membres et icône du serveur. <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Discord</a>.</li>
+  <li><strong>Discord</strong> (discord.com, cdn.discordapp.com), sur l'accueil : nombre de membres et icône du serveur ; si vous vous connectez, la page d'accord de Discord et votre avatar. <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Discord</a>.</li>
   <li><strong>GitHub</strong> (api.github.com) : sur la page Persona 2, le numéro, la date, le lien et le nombre de téléchargements de la dernière version. Le téléchargement d'un patch se fait aussi depuis GitHub. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Déclaration de confidentialité de GitHub</a>.</li>
   <li><strong>Cloudflare</strong>, sur toutes les pages : les visites passent par ses serveurs. <a href="https://www.cloudflare.com/fr-fr/privacypolicy/" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Cloudflare</a>.</li>
   <li><strong>YouTube</strong>, seulement si vous cliquez sur une vidéo : le lecteur est chargé depuis youtube-nocookie.com, le mode de YouTube qui ne dépose pas de cookie avant la lecture. <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Règles de confidentialité de Google</a>.</li>
@@ -271,7 +282,7 @@
 <h3>Le serveur Discord</h3>
 <p>Le serveur Discord est un service distinct, régi par les conditions et la politique de confidentialité de Discord. Les messages qui y sont publiés relèvent de leurs auteurs et des règles du serveur.</p>
 <h3>Vos droits</h3>
-<p>Le site ne détient aucune donnée vous concernant en dehors des journaux techniques et des compteurs anti-abus du formulaire décrits plus haut ; le compteur de clics ne contient rien qui permette de vous reconnaître. Vous pouvez néanmoins exercer vos droits d'accès, de rectification, d'effacement, d'opposition et de limitation en écrivant à <!--email_off--><a href="mailto:chenetulipe@gmail.com">chenetulipe@gmail.com</a><!--/email_off-->, et introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>, 3 place de Fontenoy, 75007 Paris).</p>
+<p>Le site ne détient aucune donnée vous concernant en dehors des journaux techniques, des compteurs anti-abus du formulaire et, si vous vous êtes connecté, de votre compte, décrits plus haut ; le compteur de clics ne contient rien qui permette de vous reconnaître. Vous pouvez néanmoins exercer vos droits d'accès, de rectification, d'effacement, d'opposition et de limitation en écrivant à <!--email_off--><a href="mailto:chenetulipe@gmail.com">chenetulipe@gmail.com</a><!--/email_off-->, et introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>, 3 place de Fontenoy, 75007 Paris).</p>
 
 <h2>8. Responsabilité</h2>
 <p>Les informations du site (dates, plateformes, statut des traductions) sont données de bonne foi et vérifiées autant que possible, mais peuvent contenir des erreurs ou ne plus être à jour. L'éditeur ne peut être tenu responsable d'un dommage lié à l'utilisation du site, des patchs ou du patcher, ni du contenu des sites tiers vers lesquels il renvoie. Signalez toute erreur sur le Discord ou par e-mail : elle sera corrigée.</p>
@@ -281,7 +292,7 @@
 
 <h2>10. Droit applicable</h2>
 <p>Les présentes mentions sont régies par le droit français. En cas de litige, et à défaut de solution amiable, les tribunaux français seront compétents.</p>
-<p><em>Dernière mise à jour : 22 décembre 2026.</em></p>
+<p><em>Dernière mise à jour : 24 décembre 2026.</em></p>
 </div></div>
     </section>
   </main>
@@ -328,6 +339,6 @@
       <p class="legal">Persona, Shin Megami Tensei et les titres, logos et personnages associés appartiennent à ATLUS et SEGA. Ce site bénévole et non lucratif recense les traductions francophones dans un but de documentation et de préservation, et ne distribue aucun jeu. <a href="mentions-legales.html#mentions">Mentions légales</a>, <a href="mentions-legales.html#cgu">CGU</a>, <a href="mentions-legales.html#confidentialite">confidentialité</a>.</p>
     </div>
   </footer>
-  <script src="pages.min.js?v=e62f5adb" defer></script>
+  <script src="pages.min.js?v=6e05358c" defer></script>
 </body>
 </html>

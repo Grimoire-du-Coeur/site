@@ -1,0 +1,39 @@
+name = "compte-grimoire"
+main = "index.js"
+compatibility_date = "2026-12-01"
+# Seule la route ci-dessous répond : pas d'adresse workers.dev ni d'adresses d'aperçu.
+workers_dev = false
+preview_urls = false
+
+# Plus précise que « /api/* » (worker/signaler), cette route passe avant elle.
+routes = [
+  { pattern = "personalegrimoireducoeur.fr/api/compte*", zone_name = "personalegrimoireducoeur.fr" }
+]
+
+[vars]
+SITE = "https://personalegrimoireducoeur.fr"
+# Identifiant public de l'application Discord « Le Grimoire du Cœur » (pas un secret).
+DISCORD_CLIENT_ID = "1585633002149646389"
+
+# Un objet durable par compte, stocké dans l'Union européenne (juridiction « eu », voir index.js).
+[[durable_objects.bindings]]
+name = "COMPTES"
+class_name = "Compte"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Compte"]
+
+# Par adresse IP : 10 connexions par minute. Par compte : 120 demandes par minute.
+[[ratelimits]]
+name = "LIMITE_CONNEXION"
+namespace_id = "7201"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "LIMITE_COMPTE"
+namespace_id = "7202"
+simple = { limit = 120, period = 60 }
+
+# Le secret DISCORD_CLIENT_SECRET se pose avec « npx wrangler secret put DISCORD_CLIENT_SECRET »
+# (depuis ce dossier). Il ne se met jamais dans ce fichier.

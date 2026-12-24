@@ -56,7 +56,7 @@
     };
   };
   const lireStyle = () => { try { return styleNet(JSON.parse(localStorage.getItem(CLE_STYLE))); } catch (e) { return styleNet(null); } };
-  const garderStyle = s => { try { localStorage.setItem(CLE_STYLE, JSON.stringify(s)); } catch (e) {} };
+  const garderStyle = s => { try { localStorage.setItem(CLE_STYLE, JSON.stringify(s)); } catch (e) {} document.dispatchEvent(new CustomEvent("grimoire:garde")); };
   const en64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const de64 = t => { try { return new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), x => x.charCodeAt(0))); } catch (e) { return ""; } };
 
@@ -129,6 +129,7 @@
       ? "C'est la liste de la personne qui vous a envoyé ce lien. La vôtre n'a pas changé."
       : "Rangez les jeux, mangas et animés Atlus que vous avez finis, commencés ou gardés pour plus tard.";
     $("#collMoi").hidden = !!recue;
+    montrerCompte();
     $("#collRecue").hidden = !recue;
     $("#collVider").hidden = !total;
     $("#collPerso").hidden = $("#collPartage").hidden = !total || perso;
@@ -300,7 +301,7 @@
   });
   dialogue.addEventListener("click", e => { if (e.target === dialogue) dialogue.close(); });
   $("#collVider").addEventListener("click", () => {
-    if (confirm("Effacer toute votre collection ? C'est définitif.")) { C.remplacer({}); garderStyle(styleNet(null)); montrer(); scrollTo(0, 0); }
+    if (confirm(C.compte.etat().connecte ? "Effacer toute votre collection, ici et dans votre compte ? C'est définitif." : "Effacer toute votre collection ? C'est définitif.")) { C.remplacer({}); garderStyle(styleNet(null)); montrer(); scrollTo(0, 0); }
   });
   const quitter = () => { recue = null; history.replaceState(null, "", location.pathname); montrer(); scrollTo(0, 0); };
   $("#collGarder").addEventListener("click", () => {
@@ -308,6 +309,43 @@
     C.remplacer(recue.etats); garderStyle(recue.style); quitter();
   });
   $("#collRetour").addEventListener("click", quitter);
+  /* --- le compte, facultatif --- */
+  const PROBLEMES = {
+    refus: "Connexion annulée. Rien n'a changé.",
+    erreur: "La connexion n'a pas marché. Réessayez dans un moment.",
+    attendre: "Trop d'essais. Attendez une minute, puis réessayez.",
+    session: "Vous n'êtes plus connecté. Votre collection est toujours sur cet appareil.",
+    reseau: "Pas de réponse du serveur. Vos changements sont gardés ici et partiront à la prochaine visite."
+  };
+  const boite = $("#compteDialogue"), dansBoite = $("#compteDit");
+  function montrerCompte() {
+    const e = C.compte.etat(), zone = $("#collCompte");
+    zone.hidden = !!recue || perso;
+    $("#compteOuvrir").classList.toggle("connecte", e.connecte);
+    $("#compteOuvrir span").textContent = e.connecte ? "Mon compte" : "Se connecter avec Discord";
+    $("#compteNom").textContent = e.connecte ? `Enregistrée dans le compte de ${e.pseudo}.` : "Gardée sur cet appareil seulement.";
+    const img = $("#compteAvatar");
+    img.hidden = !e.avatar;
+    if (e.avatar && img.getAttribute("src") !== e.avatar) img.src = e.avatar;
+    $("#compteProbleme").textContent = PROBLEMES[e.probleme] || "";
+    $("#compteSans").hidden = e.connecte;
+    $("#compteAvec").hidden = !e.connecte;
+    $("#compteTitre").textContent = e.connecte ? `Connecté : ${e.pseudo}` : "Se connecter avec Discord";
+  }
+  $("#compteAvatar").addEventListener("error", e => { e.target.hidden = true; });
+  document.addEventListener("macompte", montrerCompte);
+  $("#compteOuvrir").addEventListener("click", () => { dansBoite.textContent = ""; boite.showModal(); });
+  boite.addEventListener("click", e => { if (e.target === boite) boite.close(); });
+  const agir = (bouton, quoi, reussi) => $(bouton).addEventListener("click", async e => {
+    if (bouton === "#compteEffacer" && !confirm("Supprimer votre compte et tout ce qu'il contient ? C'est définitif. La collection affichée ici reste sur cet appareil.")) return;
+    e.target.disabled = true;
+    try { await C.compte[quoi](); boite.close(); montrer(); dire(reussi); }
+    catch (err) { dansBoite.textContent = "Le serveur n'a pas répondu. Rien n'a été changé, réessayez dans un moment."; }
+    e.target.disabled = false;
+  });
+  agir("#compteQuitter", "quitter", "Vous êtes déconnecté. Votre collection reste dans votre compte.");
+  agir("#compteEffacer", "effacer", "Votre compte est supprimé. La collection reste sur cet appareil.");
+
   const depuisAdresse = () => { recue = lire(location.hash.slice(1)); tri = ""; montrer(); };
   addEventListener("hashchange", depuisAdresse);
   addEventListener("storage", e => { if (!recue && ([C.CLE, CLE_STYLE, null].includes(e.key))) montrer(); });

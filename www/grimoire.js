@@ -61,6 +61,7 @@
     const f = favs(), i = f.indexOf(slug);
     i >= 0 ? f.splice(i, 1) : f.push(slug);
     try { localStorage.setItem(FAV_KEY, JSON.stringify(f)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("grimoire:garde"));
     updateCounts();
     if (filter === "favorites") renderCatalog();
     else $$(`.entry[data-slug="${slug}"] .fav`).forEach(el => el.toggleAttribute("hidden", !isFav(slug)));

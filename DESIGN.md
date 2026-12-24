@@ -115,7 +115,11 @@ Boutons à icône (flèches, fermer, pause, retour en haut) : carrés noirs, con
 - `.btn-line` : contour fin blanc, fond transparent.
 
 ### Ma collection
-Trois boutons (`.coll-choix`, posés par `pages.js` dans tout `<div data-coll="slug">`) : Plus tard, En cours, Terminé. Le choix actif est blanc à texte noir, jamais rouge. Un jeu pas encore sorti n'a que « Plus tard ».
+Un seul petit menu par œuvre (`.coll-etat`, posé par `pages.js` dans tout `<div data-coll="slug">`) : Plus tard, En cours, Terminé, Retirer. Jamais une rangée de boutons répétée sous chaque jeu. Un jeu pas encore sorti n'a que « Plus tard ».
+Sur la page, les trois rubriques ont le même traitement : l'illustration de chaque jeu, d'un bord à l'autre de l'écran, rangées toujours pleines. Jamais une rubrique belle et les autres en petites jaquettes. Puis le catalogue pour ajouter un titre. « Personnaliser » règle l'ordre des titres et des rubriques, la taille, la vue (illustrations ou jaquettes) et le nom ; tout se fait aussi au clavier et au doigt. Les cadrages viennent de `tools/cadrages.json` (copie dans `collection.js`, vérifiée par le test). « Partager » ouvre une fenêtre qui explique le lien avant de le copier.
+
+### Fiches des œuvres
+L'essentiel reste ouvert, dans cet ordre : la présentation, les images, la version française ou « Jouer en français », « Quelle version choisir ? ». Le reste (dates de sortie, histoire de la traduction, sources) se replie en bas dans `.work-plis`, fermé au chargement. Pas de ligne « Sources » au milieu du texte. Les images sont posées après la première section par `tools/fiches.py`. Les autres jeux de la série tiennent sur une rangée qui défile ; sur téléphone, les images aussi.
 
 ### Navigation
 En-tête commun à toutes les pages, écrit par `tools/entete.py` (ne pas le modifier à la main) : logo, cinq rubriques (Nos traductions, Catalogue, Promos, Patcher, Aide), bouton Discord, recherche. Rubrique en cours soulignée en rouge. Sur téléphone, menu plein écran : rubriques en serif, liens secondaires sur deux colonnes, Discord en bas. Ne pas ajouter de sixième rubrique : le reste va dans `PLUS`.

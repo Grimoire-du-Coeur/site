@@ -33,7 +33,7 @@
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-  <link rel="stylesheet" href="../site.min.css?v=6216aac7">
+  <link rel="stylesheet" href="../site.min.css?v=81910374">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://personalegrimoireducoeur.fr/"},{"@type":"ListItem","position":2,"name":"Ma collection","item":"https://personalegrimoireducoeur.fr/ma-collection/"}]}</script>
 </head>
 <body>
@@ -58,35 +58,60 @@
 
   <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li><a href="../jeux/">Jeux Atlus en français</a></li><li aria-current="page">Ma collection</li></ol></div></nav>
   <main id="contenu">
-    <section class="band">
-      <div class="wrap">
-        <div class="coll-tete">
-          <h1 id="collTitre">Ma collection</h1>
-          <p class="lead promos-lead" id="collIntro">Les jeux, mangas et animés Atlus que vous avez finis, commencés ou gardés pour plus tard. La liste reste dans ce navigateur : pas de compte, rien n'est envoyé.</p>
-          <p class="coll-phrase" id="collPhrase" aria-live="polite"></p>
-          <div class="coll-outils" id="collMoi" hidden>
-            <button class="btn btn-line" type="button" id="collPartage">Copier le lien de ma collection</button>
-            <button class="btn btn-quiet" type="button" id="collVider">Tout effacer</button>
-          </div>
-          <div class="coll-outils" id="collRecue" hidden>
-            <button class="btn btn-line" type="button" id="collRetour">Voir la mienne</button>
-            <button class="btn btn-quiet" type="button" id="collGarder">Garder celle-ci sur cet appareil</button>
-          </div>
-        </div>
-        <div id="collection"></div>
-        <section id="collChoisir" class="coll-rangee" hidden>
-          <h2>Choisir dans le catalogue</h2>
-          <div class="search coll-cherche" role="search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 1.8a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4zM11 3.7a5.6 5.6 0 1 1 0 11.2 5.6 5.6 0 0 1 0-11.2zM20.4 22.8L22.8 20.4L16.6 14.3L14.3 16.6z"/></svg>
-            <input type="search" id="collCherche" placeholder="Titre, série, console…" autocomplete="off" spellcheck="false" aria-label="Chercher une œuvre à ajouter">
-          </div>
-          <ul class="coll-liste" id="collListe"></ul>
-          <button class="btn btn-line" type="button" id="collPlus" hidden>Voir toutes les œuvres</button>
-          <p class="coll-note">Pour passer de l'ordinateur au téléphone, copiez le lien de votre collection, ouvrez-le sur l'autre appareil et choisissez « Garder celle-ci sur cet appareil ». Vider les données du navigateur efface la liste.</p>
-        </section>
-        <noscript><p class="coll-vide">Cette page a besoin de JavaScript, car la liste est gardée par votre navigateur.</p></noscript>
+    <div class="wrap coll-tete">
+      <div>
+        <h1 id="collTitre">Ma collection</h1>
+        <p id="collIntro">Rangez les jeux, mangas et animés Atlus que vous avez finis, commencés ou gardés pour plus tard.</p>
       </div>
-    </section>
+      <div class="coll-outils" id="collMoi">
+        <button class="btn btn-heart" type="button" id="collAjout">Ajouter un titre</button>
+        <button class="btn btn-line" type="button" id="collPerso" aria-expanded="false" aria-controls="collReglages" hidden>Personnaliser</button>
+        <button class="btn btn-line" type="button" id="collPartage" hidden>Partager</button>
+      </div>
+      <div class="coll-outils" id="collRecue" hidden>
+        <button class="btn btn-heart" type="button" id="collGarder">L'enregistrer sur cet appareil</button>
+        <button class="btn btn-line" type="button" id="collRetour">Voir la mienne</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="coll-reglages" id="collReglages" hidden>
+        <label>Nom de la collection<input type="text" id="collNom" maxlength="40" placeholder="Ma collection" autocomplete="off"></label>
+        <div class="coll-vue" id="collVue" role="group" aria-label="Affichage"><span>Affichage</span><button type="button" data-vue="illustrations">Illustrations</button><button type="button" data-vue="jaquettes">Jaquettes</button></div>
+        <button class="btn btn-quiet" type="button" id="collOrigine">Remettre la présentation d'origine</button>
+        <p>Faites glisser un titre pour le changer de place ou de rubrique. Au doigt ou au clavier, servez-vous des flèches.</p>
+      </div>
+      <div class="coll-tri" id="collTri" role="group" aria-label="Afficher" hidden></div>
+      <p class="coll-lu" id="collDit" role="status"></p>
+    </div>
+    <div id="collection"></div>
+    <div class="wrap coll-corps">
+      <section id="collFavoris" class="coll-bloc" hidden><h2>Vos favoris du catalogue</h2><ul class="coll-mur"></ul></section>
+      <section id="collChoisir" class="coll-bloc" aria-labelledby="collChoisirTitre" hidden>
+        <h2 id="collChoisirTitre">Ajouter un titre</h2>
+        <div class="search coll-cherche" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 1.8a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4zM11 3.7a5.6 5.6 0 1 1 0 11.2 5.6 5.6 0 0 1 0-11.2zM20.4 22.8L22.8 20.4L16.6 14.3L14.3 16.6z"/></svg>
+          <input type="search" id="collCherche" placeholder="Titre, série, console…" autocomplete="off" spellcheck="false" aria-label="Chercher une œuvre à ajouter">
+        </div>
+        <ul class="coll-mur" id="collListe"></ul>
+        <div class="coll-pied">
+          <button class="btn btn-line" type="button" id="collPlus" hidden>Voir toutes les œuvres</button>
+          <button class="btn btn-quiet" type="button" id="collVider" hidden>Effacer ma collection</button>
+        </div>
+      </section>
+      <noscript><p class="coll-vide">Cette page a besoin de JavaScript, car la liste est gardée par votre navigateur.</p></noscript>
+    </div>
+    <dialog class="coll-partage" id="collDialogue" aria-labelledby="collDialogueTitre">
+      <h2 id="collDialogueTitre">Partager ma collection</h2>
+      <p>Votre liste est gardée dans ce navigateur, sans compte. Ce lien en contient une copie, avec votre présentation.</p>
+      <div class="coll-lien"><input type="text" id="collLien" readonly aria-label="Lien de ma collection"><button class="btn btn-heart" type="button" id="collCopier">Copier le lien</button></div>
+      <h3>Pour la montrer à quelqu'un</h3>
+      <p>Envoyez le lien, sur Discord par exemple. La personne voit vos titres et ne peut rien changer chez vous.</p>
+      <h3>Pour la retrouver sur votre téléphone</h3>
+      <p>Ouvrez le lien sur le téléphone, puis touchez « L'enregistrer sur cet appareil ».</p>
+      <h3>Vous ajoutez un titre plus tard ?</h3>
+      <p>Le lien ne se met pas à jour : copiez-en un nouveau.</p>
+      <form method="dialog"><button class="btn btn-line">Fermer</button></form>
+    </dialog>
   </main>
 
   <footer class="foot">
@@ -133,7 +158,7 @@
     </div>
   </footer>
   <script src="../data.min.js?v=17a29681" defer></script>
-  <script src="../pages.min.js?v=2512c55c" defer></script>
-  <script src="collection.js?v=078576f2" defer></script>
+  <script src="../pages.min.js?v=e62f5adb" defer></script>
+  <script src="collection.js?v=f19d32be" defer></script>
 </body>
 </html>

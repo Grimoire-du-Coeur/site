@@ -673,7 +673,7 @@
   }));
 
   /* « Ma collection » : l'état choisi pour chaque œuvre, gardé dans ce navigateur seulement.
-     <div data-coll="slug"> reçoit les trois boutons (fiches, fenêtre du catalogue, page /ma-collection/). */
+     <div data-coll="slug"> reçoit un petit menu (fiches, fenêtre du catalogue, page /ma-collection/). */
   const collCle = "grimoire_collection_v1", collEtats = [["plus-tard", "Plus tard"], ["cours", "En cours"], ["fini", "Terminé"]];
   const collLire = () => {
     try {
@@ -686,34 +686,39 @@
     const c = collLire();
     $$("[data-coll]", r).forEach(d => {
       if (!d.firstElementChild) {
-        d.classList.add("coll-choix");
-        d.setAttribute("role", "group");
-        d.setAttribute("aria-label", "Ma collection");
-        d.innerHTML = collEtats.filter(([e]) => e === "plus-tard" || !d.hasAttribute("data-coll-avenir"))
-          .map(([e, nom]) => `<button type="button" data-etat="${e}">${nom}</button>`).join("");
+        d.classList.add("coll-etat");
+        const nom = d.dataset.collNom;
+        d.innerHTML = `<select aria-label="Ma collection"><option value="">${nom ? "Ajouter" : "Ajouter à ma collection"}</option>`
+          + collEtats.filter(([e]) => e === "plus-tard" || !d.hasAttribute("data-coll-avenir")).map(([e, t]) => `<option value="${e}">${t}</option>`).join("") + `</select>`;
+        if (nom) d.firstElementChild.setAttribute("aria-label", "Ma collection, " + nom);
+        d.dataset.vide = d.firstElementChild.options[0].text;
       }
-      $$("button", d).forEach(b => b.setAttribute("aria-pressed", String(c[d.dataset.coll] === b.dataset.etat)));
+      const s = d.firstElementChild, etat = c[d.dataset.coll] || "";
+      s.value = etat;
+      if (s.selectedIndex < 0) s.value = "";
+      s.options[0].text = s.value ? "Retirer" : d.dataset.vide;
+      d.classList.toggle("choisi", !!s.value);
     });
   };
   window.maCollection = {
     CLE: collCle, tout: collLire, poser: collPoser,
     remplacer: c => { collEcrire(c); collPoser(); }
   };
-  document.addEventListener("click", e => {
-    const b = e.target.closest("[data-coll] button");
-    if (!b) return;
-    const slug = b.closest("[data-coll]").dataset.coll, c = collLire();
-    if (c[slug] === b.dataset.etat) delete c[slug]; else c[slug] = b.dataset.etat;
+  document.addEventListener("change", e => {
+    const s = e.target.closest("[data-coll] select");
+    if (!s) return;
+    const slug = s.parentElement.dataset.coll, c = collLire();
+    if (s.value) c[slug] = s.value; else delete c[slug];
     collEcrire(c);
     collPoser();
     document.dispatchEvent(new CustomEvent("macollection"));
   });
-  // fiches /jeux/<œuvre>/ : les boutons se rangent sous ceux de la fiche
+  // fiches /jeux/<œuvre>/ : le menu se range sous les boutons de la fiche
   const collFiche = location.pathname.match(/\/jeux\/([a-z0-9-]+)\/(?:index\.html)?$/), collAncre = $(".work-head .actions");
   if (collFiche && collAncre) {
     const p = document.createElement("div");
     p.className = "coll-fiche";
-    p.innerHTML = `<a href="../../ma-collection/">Ma collection</a><div data-coll="${collFiche[1]}"${$(".work-head .status.soon") ? " data-coll-avenir" : ""}></div>`;
+    p.innerHTML = `<div data-coll="${collFiche[1]}"${$(".work-head .status.soon") ? " data-coll-avenir" : ""}></div><a href="../../ma-collection/">Voir ma collection</a>`;
     collAncre.after(p);
   }
   collPoser();

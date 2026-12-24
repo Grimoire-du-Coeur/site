@@ -8,6 +8,11 @@
 const fs = require("fs");
 const path = require("path");
 const E = require(path.resolve(process.argv[2]));
+// RUP et BDF : fichiers chargés par la page après patcher.js, ici avec le même objet.
+for (const f of ["rup", "bdf"]) {
+    const code = fs.readFileSync(path.join(path.dirname(path.resolve(process.argv[2])), "formats", f + ".js"), "utf8");
+    new Function("self", "module", code)({ GrimoirePatcher: E }, undefined);
+}
 const dir = process.argv[3];
 const rd = (n) => new Uint8Array(fs.readFileSync(path.join(dir, n)));
 const has = (n) => fs.existsSync(path.join(dir, n));
@@ -140,6 +145,8 @@ report(E.sourceCheck("ppf", ascii("PPF20")) === "taille", "sourceCheck ppf2");
 }
 report(E.sourceCheck("aps", ascii("APS1")) === "taille", "sourceCheck aps gba");
 report(E.sourceCheck("aps", ascii("APS10")) === "aucun", "sourceCheck aps n64");
+report(E.sourceCheck("rup", B()) === "md5" && E.sourceCheck("bdf", B()) === "aucun", "sourceCheck rup/bdf");
+report(E.detectFormat(B(0, 0), "a.rup") === "rup" && E.detectFormat(B(0, 0), "a.bsdiff") === "bdf", "extensions rup/bdf");
 
 // vcdiffScan sur des en-têtes construits à la main (fenêtres : indicateur 0, longueur L, L octets)
 function win(len) { return [0x00, len, ...new Array(len).fill(0x11)]; }

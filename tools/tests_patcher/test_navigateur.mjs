@@ -42,6 +42,7 @@ const LANGUES = {
     rx: {
       "attend une autre version du jeu \\(CRC32": /expects a different version of the game \(expected CRC32/,
       "attend une autre version du jeu \\(taille": /expects a different version of the game \(expected size/,
+      "attend une autre version du jeu \\(MD5": /expects a different version of the game \(expected MD5/,
       "corrompu ou incomplet": /damaged or incomplete/,
       "n.est pas un patch g[ée]r[ée]": /is not a supported patch/,
       "est une archive": /is an archive/,

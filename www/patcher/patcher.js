@@ -3,6 +3,8 @@
  * Fonctionne pour n'importe quel jeu.
  * .xdelta / .vcdiff : WebAssembly xdelta3 (dans un worker).
  * .ips, .bps, .ups, .ppf, .aps : moteurs natifs ci-dessous (fonctions pures, testables).
+ * .rup, .bdf : formats/rup.js et formats/bdf.js, copiés sans changement du dépôt public
+ *   Grimoire-du-Coeur/patcher (src/formats/). Corriger là-bas d'abord, puis recopier ici.
  */
 
 // ---------- Langue et messages (FR/EN selon <html lang>) ----------
@@ -19,6 +21,10 @@ const I18N = {
         outCrc: "Le résultat ne correspond pas à ce que le patch annonce (CRC32 de sortie incorrect). Repartez d'une copie propre du jeu.",
         ppfBlock: "Le contrôle de bloc du patch PPF ne correspond pas à votre image : ce n'est sans doute pas la bonne version du jeu.",
         apsMethod: "Ce fichier APS utilise une méthode d'encodage inconnue.",
+        md5Mismatch: (e, f) => "Ce patch attend une autre version du jeu (MD5 attendu " + e + ", trouvé " + f + "). Repartez d'une copie propre de la bonne version.",
+        outMd5: "Le résultat ne correspond pas à ce que le patch annonce (MD5 de sortie incorrect). Repartez d'une copie propre du jeu.",
+        rupFichiers: (n, f) => "Ce patch RUP décrit " + n + " fichiers et aucun ne correspond au vôtre (MD5 trouvé " + f + "). Vérifiez que vous avez choisi le bon fichier du jeu, dans la bonne version.",
+        rupType: (type, f) => "Ce patch RUP vise une ROM " + type + " et votre fichier ne correspond pas (MD5 trouvé " + f + "). Si votre ROM porte un en-tête de copieur ou un autre ordre d'octets, cette conversion n'est pas gérée : utilisez une ROM sans en-tête. Sinon, ce n'est pas la bonne version du jeu.",
         unknownFormat: (f) => "Format de patch non géré : " + f,
         memMobile: (gb) => "Ce fichier fait " + gb + " Go : sur téléphone, le navigateur risque de manquer de mémoire. Préférez un ordinateur.",
         memDesktop: (gb) => "Ce fichier fait " + gb + " Go : le navigateur risque de manquer de mémoire. Fermez les autres onglets avant de continuer.",
@@ -40,7 +46,7 @@ const I18N = {
         btnApply: "APPLIQUER LE PATCH & TÉLÉCHARGER",
         btnNone: "SÉLECTIONNEZ UNE ROM ET UN PATCH",
         btnNoRom: "GLISSEZ LA ROM OU L'ISO ORIGINALE",
-        btnNoPatch: "GLISSEZ LE FICHIER DE PATCH (.xdelta, .ips, .bps, .ups, .ppf, .aps)",
+        btnNoPatch: "GLISSEZ LE FICHIER DE PATCH (.xdelta, .ips, .bps, .ups, .ppf, .aps, .rup, .bdf)",
         emptyTitle: "Fichier vide",
         emptyMsg: (nom) => "Le fichier " + nom + " est vide (0 octet). Téléchargez-le à nouveau, puis choisissez-le ici.",
         unreadableTitle: "Fichier illisible",
@@ -59,7 +65,7 @@ const I18N = {
         notPatchTitle: "Ce n'est pas un patch",
         gameNotPatch: (nom) => "Le fichier " + nom + " ressemble à un jeu, pas à un patch. Mettez-le dans la case « 1. Votre jeu », et le fichier de patch ici.",
         unknownFmtTitle: "Format de patch non reconnu",
-        unknownFmt: (nom) => "Le fichier " + nom + " n'est pas un patch géré. Formats acceptés : <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>.\nSi vous avez téléchargé une archive (.zip, .7z, .rar), extrayez-la d'abord.",
+        unknownFmt: (nom) => "Le fichier " + nom + " n'est pas un patch géré. Formats acceptés : <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>, <code>.rup</code>, <code>.bdf</code>.\nSi vous avez téléchargé une archive (.zip, .7z, .rar), extrayez-la d'abord.",
         patchReady: (f) => "Patch " + f + " prêt",
         applying: "Application en cours...",
         patched: "patché",
@@ -95,6 +101,10 @@ const I18N = {
         outCrc: "The result does not match what the patch announces (wrong output CRC32). Start again from a clean copy of the game.",
         ppfBlock: "The PPF patch block check does not match your image: this is probably not the right version of the game.",
         apsMethod: "This APS file uses an unknown encoding method.",
+        md5Mismatch: (e, f) => "This patch expects a different version of the game (expected MD5 " + e + ", found " + f + "). Start again from a clean copy of the right version.",
+        outMd5: "The result does not match what the patch announces (wrong output MD5). Start again from a clean copy of the game.",
+        rupFichiers: (n, f) => "This RUP patch describes " + n + " files and none of them matches yours (found MD5 " + f + "). Check that you picked the right game file, in the right version.",
+        rupType: (type, f) => "This RUP patch is for a " + type + " ROM and your file does not match (found MD5 " + f + "). If your ROM has a copier header or another byte order, that conversion is not handled: use a ROM without a header. Otherwise this is not the right version of the game.",
         unknownFormat: (f) => "Unrecognised patch format: " + f,
         memMobile: (gb) => "This file is " + gb + " GB: on a phone, the browser may run out of memory. Use a computer instead.",
         memDesktop: (gb) => "This file is " + gb + " GB: the browser may run out of memory. Close your other tabs before continuing.",
@@ -116,7 +126,7 @@ const I18N = {
         btnApply: "APPLY THE PATCH & DOWNLOAD",
         btnNone: "SELECT A ROM AND A PATCH",
         btnNoRom: "DROP THE ORIGINAL ROM OR ISO",
-        btnNoPatch: "DROP THE PATCH FILE (.xdelta, .ips, .bps, .ups, .ppf, .aps)",
+        btnNoPatch: "DROP THE PATCH FILE (.xdelta, .ips, .bps, .ups, .ppf, .aps, .rup, .bdf)",
         emptyTitle: "Empty file",
         emptyMsg: (nom) => "The file " + nom + " is empty (0 bytes). Download it again, then choose it here.",
         unreadableTitle: "Unreadable file",
@@ -135,7 +145,7 @@ const I18N = {
         notPatchTitle: "This is not a patch",
         gameNotPatch: (nom) => "The file " + nom + " looks like a game, not a patch. Put it in the \u201c1. Your game\u201d box, and the patch file here.",
         unknownFmtTitle: "Unrecognised patch format",
-        unknownFmt: (nom) => "The file " + nom + " is not a supported patch. Accepted formats: <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>.\nIf you downloaded an archive (.zip, .7z, .rar), extract it first.",
+        unknownFmt: (nom) => "The file " + nom + " is not a supported patch. Accepted formats: <code>.xdelta</code>, <code>.ips</code>, <code>.bps</code>, <code>.ups</code>, <code>.ppf</code>, <code>.aps</code>, <code>.rup</code>, <code>.bdf</code>.\nIf you downloaded an archive (.zip, .7z, .rar), extract it first.",
         patchReady: (f) => f + " patch ready",
         applying: "Applying...",
         patched: "patched",
@@ -569,13 +579,22 @@ const PatcherEngine = (function () {
         if (hasMagic(head, "PPF") && head.length >= 5 && head[3] >= 0x31 && head[3] <= 0x33) return "ppf";
         if (hasMagic(head, "APS1")) return "aps";
         if (hasMagic(head, "PATCH")) return "ips";
+        for (const f of ajoutes.values()) if (f.signature(head)) return f.name;
         const ext = (fileName || "").split(".").pop().toLowerCase();
         if (ext === "xdelta" || ext === "vcdiff") return "xdelta";
         if (ext === "ips" || ext === "bps" || ext === "ups" || ext === "ppf" || ext === "aps") return ext;
+        for (const f of ajoutes.values()) if (f.extensions.includes(ext)) return f.name;
         return null;
     }
 
-    // Ce que le format permet de vérifier sur le jeu source : 'crc', 'taille', 'bloc' ou 'aucun'.
+    // ---------- Formats ajoutés par www/patcher/formats/*.js ----------
+    // format : { name, label, extensions, signature(head), check(patch), apply(src, patch, opts) }
+    const ajoutes = new Map();
+    function declarer(format) {
+        ajoutes.set(format.name, format);
+    }
+
+    // Ce que le format permet de vérifier sur le jeu source : 'crc', 'md5', 'taille', 'bloc' ou 'aucun'.
     function sourceCheck(format, patch) {
         const f = String(format || "").toLowerCase();
         if (f === "bps" || f === "ups") return "crc";
@@ -586,6 +605,7 @@ const PatcherEngine = (function () {
             return "aucun";
         }
         if (f === "aps") return patch && hasMagic(patch, "APS10") ? "aucun" : "taille";
+        if (ajoutes.has(f)) return ajoutes.get(f).check(patch);
         return "aucun";
     }
 
@@ -653,7 +673,9 @@ const PatcherEngine = (function () {
             case "ups": return applyUps(src, patch);
             case "ppf": return applyPpf(src, patch, opts);
             case "aps": return applyAps(src, patch);
-            default: throw new PatchError(t("unknownFormat", format));
+            default:
+                if (ajoutes.has(format)) return ajoutes.get(format).apply(src, patch, opts);
+                throw new PatchError(t("unknownFormat", format));
         }
     }
 
@@ -681,8 +703,11 @@ const PatcherEngine = (function () {
         PatchError, crc32, applyIps, applyBps, applyUps, applyPpf, applyAps,
         detectFormat, applyPatch, memoryAdvice,
         checkSize, sourceCheck, sniff, isVcdiff, vcdiffScan, pasUnPatch, badPatch,
-        messages: I18N, setLang
+        messages: I18N, setLang,
+        declarer, outils: { hasMagic, u32, hex8, grow, checkSize, t }
     };
+    // Nom attendu par les fichiers de formats/, le même que dans le dépôt public.
+    if (typeof self !== "undefined") self.GrimoirePatcher = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     return api;
 })();
@@ -690,8 +715,8 @@ const PatcherEngine = (function () {
 if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", () => {
     let romFile = null;
     let patchFile = null;
-    let patchMode = null; // 'xdelta' | 'ips' | 'bps' | 'ups' | 'ppf' | 'aps'
-    const FORMAT_NAMES = { xdelta: "xdelta", ips: "IPS", bps: "BPS", ups: "UPS", ppf: "PPF", aps: "APS" };
+    let patchMode = null; // 'xdelta' | 'ips' | 'bps' | 'ups' | 'ppf' | 'aps' | 'rup' | 'bdf'
+    const FORMAT_NAMES = { xdelta: "xdelta", ips: "IPS", bps: "BPS", ups: "UPS", ppf: "PPF", aps: "APS", rup: "RUP", bdf: "BDF" };
     let worker = null;
     // Éléments DOM
     const zoneRom = document.getElementById("zoneRom");

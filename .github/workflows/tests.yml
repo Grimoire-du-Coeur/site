@@ -73,3 +73,6 @@ jobs:
       - name: Menu sur téléphone (vrai Chrome, ouverture et fermeture)
         if: ${{ !cancelled() }}
         run: node tools/tests_menu/test_menu.mjs
+      - name: Ma collection (vrai Chrome, boutons, lien partagé, données abîmées)
+        if: ${{ !cancelled() }}
+        run: node tools/tests_collection/test_collection.mjs

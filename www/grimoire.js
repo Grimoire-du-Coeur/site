@@ -480,6 +480,7 @@
             ${wiki ? `<a class="btn btn-line" href="${esc(wiki)}" ${ext}>${wikiLabel}</a>` : ""}
           </div>` : ""}
           ${stores.length ? `<p class="links-label">${streaming ? "Où le regarder" : "Où l'acheter"}</p><div class="link-row">${stores.map(st => `<a class="btn btn-line" href="${esc(st.url)}" ${ext}>${ICONS[st.icon] ? `<img src="${R(ICONS[st.icon])}" alt="" width="18" height="18">` : ""}${esc(st.name)}</a>`).join("")}</div>` : ""}
+          <div class="coll-fiche sheet-coll"><a href="${ROOT}ma-collection/">Ma collection</a><div data-coll="${slug}"${it.status === "blue" ? " data-coll-avenir" : ""}></div></div>
           <div class="link-row sheet-tools">
             <button class="btn btn-line ${isFav(slug) ? "is-on" : ""}" type="button" data-fav aria-pressed="${isFav(slug)}">${isFav(slug) ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
             <button class="btn btn-quiet" type="button" data-share>Copier le lien de la fiche</button>
@@ -493,6 +494,7 @@
         <button type="button" class="sn-next" data-go="${next ? slugOf(next) : ""}" ${next ? `aria-label="Fiche suivante : ${esc(next.title)}"` : "hidden"}><span>${esc(next ? next.title : "")}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9 12L7 21.9L18 12L7 2.1z"/></svg></button>
       </nav>`;
 
+    if (window.maCollection) window.maCollection.poser(sheet); // sinon pages.js le fera en se chargeant
     $("[data-close]", sheet).onclick = closeSheet;
     $("[data-fav]", sheet).onclick = e => {
       toggleFav(slug);

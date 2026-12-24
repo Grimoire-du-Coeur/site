@@ -114,6 +114,9 @@ Boutons à icône (flèches, fermer, pause, retour en haut) : carrés noirs, con
 - `.btn-heart` : fond rouge, texte blanc gras, un seul par bloc.
 - `.btn-line` : contour fin blanc, fond transparent.
 
+### Ma collection
+Trois boutons (`.coll-choix`, posés par `pages.js` dans tout `<div data-coll="slug">`) : Plus tard, En cours, Terminé. Le choix actif est blanc à texte noir, jamais rouge. Un jeu pas encore sorti n'a que « Plus tard ».
+
 ### Navigation
 En-tête commun à toutes les pages, écrit par `tools/entete.py` (ne pas le modifier à la main) : logo, cinq rubriques (Nos traductions, Catalogue, Promos, Patcher, Aide), bouton Discord, recherche. Rubrique en cours soulignée en rouge. Sur téléphone, menu plein écran : rubriques en serif, liens secondaires sur deux colonnes, Discord en bas. Ne pas ajouter de sixième rubrique : le reste va dans `PLUS`.
 Le lien « Plus » « Covers FR dans Persona » s'affiche « Covers FR » à 480 px et moins (`.nav-long`, écrit par `tools/entete.py`). Barre des séries de l'accueil : groupe centré, pause réduite à une icône, fondu sur toute la largeur à la place d'une boîte.

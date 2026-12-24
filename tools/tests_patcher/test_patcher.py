@@ -9,8 +9,11 @@
 
 Usage : python tools/tests_patcher/test_patcher.py
 """
+import bz2
+import hashlib
 import os
 import random
+import re
 import shutil
 import struct
 import subprocess
@@ -424,6 +427,101 @@ def dec_aps_n64(src, patch):
 
 
 # --------------------------------------------------------------- jeux d'essai
+# ---------- RUP (NINJA 2.0) ----------
+def _rup_int(n):
+    o = n.to_bytes((n.bit_length() + 7) // 8, "little")
+    return bytes([len(o)]) + o
+
+
+def enc_rup(src, tgt):
+    out = bytearray(b"NINJA2" + b"\x01")
+    out += b"\0" * (0x800 - len(out))
+    out += b"\x01" + _rup_int(0) + b"\0" + _rup_int(len(src)) + _rup_int(len(tgt))
+    out += hashlib.md5(src).digest() + hashlib.md5(tgt).digest()
+    n = min(len(src), len(tgt))
+    if len(src) != len(tgt):
+        reste = src[n:] if len(src) > len(tgt) else tgt[n:]
+        out += (b"M" if len(src) > len(tgt) else b"A") + _rup_int(len(reste)) + bytes(x ^ 0xFF for x in reste)
+    i = 0
+    while i < n:
+        if src[i] == tgt[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and src[j] != tgt[j]:
+            j += 1
+        out += b"\x02" + _rup_int(i) + _rup_int(j - i) + bytes(x ^ y for x, y in zip(src[i:j], tgt[i:j]))
+        i = j
+    return bytes(out + b"\0")
+
+
+def dec_rup(src, patch):
+    pos = 0x800
+
+    def lire(n):
+        nonlocal pos
+        pos += n
+        return patch[pos - n:pos]
+
+    def ent():
+        return int.from_bytes(lire(lire(1)[0]), "little")
+    assert patch[:6] == b"NINJA2" and lire(1) == b"\x01"
+    lire(ent())
+    lire(1)
+    ts, tt = ent(), ent()
+    ms, mt = lire(16), lire(16)
+    deb = b""
+    if ts != tt:
+        lire(1)
+        deb = bytes(x ^ 0xFF for x in lire(ent()))
+    aller = hashlib.md5(src).digest() == ms
+    if not aller and hashlib.md5(src).digest() != mt:
+        raise PatchError("MD5 attendu")
+    out = bytearray(src) + b"\0" * (max(ts, tt) - len(src))
+    while lire(1) == b"\x02":
+        o = ent()
+        for k, x in enumerate(lire(ent())):
+            out[o + k] ^= x
+    fin = tt if aller else ts
+    if fin > min(ts, tt):
+        out[min(ts, tt):] = deb
+    return bytes(out[:fin])
+
+
+# ---------- BDF (BSDIFF40) ----------
+def _i64(n):
+    return (abs(n) | ((1 << 63) if n < 0 else 0)).to_bytes(8, "little")
+
+
+def enc_bdf(src, tgt):
+    # Deux triplets, dont un avec recul dans la source, puis la fin en données ajoutées.
+    n = min(len(src), len(tgt))
+    m = n // 2
+    recul = 100
+    zones = [(0, m, 0), (m, n, m - recul)]
+    ctrl = _i64(m) + _i64(0) + _i64(-recul) + _i64(n - m) + _i64(len(tgt) - n) + _i64(0)
+    diff = bytes((tgt[a + k] - src[s + k]) & 255 for a, b, s in zones for k in range(b - a))
+    c, d, e = (bz2.compress(x) for x in (ctrl, diff, tgt[n:]))
+    return b"BSDIFF40" + _i64(len(c)) + _i64(len(d)) + _i64(len(tgt)) + c + d + e
+
+
+def dec_bdf(src, patch):
+    lc, ld, taille = (int.from_bytes(patch[o:o + 8], "little") for o in (8, 16, 24))
+    ctrl = bz2.decompress(patch[32:32 + lc])
+    diff = bz2.decompress(patch[32 + lc:32 + lc + ld])
+    extra = bz2.decompress(patch[32 + lc + ld:])
+    out, d, e, s = bytearray(), 0, 0, 0
+    for o in range(0, len(ctrl), 24):
+        x, y, z = (int.from_bytes(ctrl[o + k:o + k + 8], "little") for k in (0, 8, 16))
+        if z >> 63:
+            z = -(z & ((1 << 63) - 1))
+        out += bytes((diff[d + k] + (src[s + k] if s + k < len(src) else 0)) & 255 for k in range(x))
+        out += extra[e:e + y]
+        d, e, s = d + x, e + y, s + x + z
+    assert len(out) == taille
+    return bytes(out)
+
+
 def make_pair(rng, size, tgt_size=None, edits=12):
     """Source aléatoire (avec zones répétitives) et cible modifiée."""
     src = bytearray(rng.randbytes(size))
@@ -489,6 +587,14 @@ def build_cases():
     add("aps_n64", "aps", ns, enc_aps_n64(ns, nt), nt, dec_aps_n64)
     add("aps_simple", "aps", ns, enc_aps_n64(ns, nt, n64_header=False), nt, dec_aps_n64)
 
+    add("rup_meme_taille", "rup", s, enc_rup(s, t), t, dec_rup)
+    add("rup_agrandi", "rup", s2, enc_rup(s2, t2), t2, dec_rup)
+    add("rup_reduit", "rup", s3, enc_rup(s3, t3), t3, dec_rup)
+    add("rup_sens_inverse", "rup", t2, enc_rup(s2, t2), s2, dec_rup)
+    add("bdf_meme_taille", "bdf", s, enc_bdf(s, t), t, dec_bdf)
+    add("bdf_agrandi", "bdf", s2, enc_bdf(s2, t2), t2, dec_bdf)
+    add("bdf_reduit", "bdf", s3, enc_bdf(s3, t3), t3, dec_bdf)
+
     # Cas d'erreur : mauvaise source (doit lever une erreur « CRC32 attendu »)
     bad = bytearray(s)
     bad[5000] ^= 0xFF
@@ -496,11 +602,13 @@ def build_cases():
     errors = [
         ("bps_mauvaise_source", "bps", bytes(bad), enc_bps(s, t), M_CRC),
         ("ups_mauvaise_source", "ups", bytes(bad), enc_ups(s, t), M_CRC),
+        ("rup_mauvaise_source", "rup", bytes(bad), enc_rup(s, t), M_MD5),
     ]
     extras = build_extras(rng, s, t, s2, bytes(bad), gs, gt, ns, nt)
     return cases, errors, extras
 
 
+M_MD5 = r"attend une autre version du jeu \(MD5"
 M_TAILLE = r"attend une autre version du jeu \(taille"
 M_CORROMPU = r"corrompu ou incomplet"
 M_INCONNU = r"n.est pas un patch g[ée]r[ée]"
@@ -566,6 +674,9 @@ def build_extras(rng, s, t, s2, bad, gs, gt, ns, nt):
     err("aps_gba_tronque_100", "aps", gs, enc_aps_gba(gs, gt)[:-100])
     an = enc_aps_n64(ns, nt)
     err("aps_n64_tronque_milieu", "aps", ns, an[:75 + 4 + 3])
+    err("rup_tronque_moitie", "rup", s, enc_rup(s, t)[:3000])
+    err("rup_sans_fin", "rup", s, enc_rup(s, t)[:-1])
+    err("bdf_tronque_moitie", "bdf", s, enc_bdf(s, t)[:1000])
     err("bps_tronque_6", "bps", s, bps[:6])
     err("ups_tronque_6", "ups", s, ups[:6])
     err("ppf3_tronque_6", "ppf", s, p3[:6])
@@ -622,6 +733,7 @@ def detection_checks():
     return [
         (b"\xD6\xC3\xC4\x00\x00", "x.bin", "xdelta"), (b"BPS1\x80", "x.ips", "bps"),
         (b"UPS1\x80", "x.bin", "ups"), (b"PPF30\x02", "x", "ppf"), (b"PPF10", "x", "ppf"),
+        (b"NINJA2\1", "x", "rup"), (b"BSDIFF40", "x", "bdf"),
         (b"APS1\0\0", "x", "aps"), (b"APS10\0", "x", "aps"), (b"PATCH\0", "x.bps", "ips"),
         (b"\0\0\0\0", "mon.xdelta", "xdelta"), (b"\0\0\0\0", "mon.vcdiff", "xdelta"),
         (b"\0\0\0\0", "mon.zip", None),
@@ -665,12 +777,12 @@ def main():
         manifest.append("ok\t%s\t%s\t" % (name, fmt))
     for name, fmt, src, patch, regex in errors:
         if not fixtures_dir:
-            ref = {"bps": dec_bps, "ups": dec_ups}[fmt]
+            ref = {"bps": dec_bps, "ups": dec_ups, "rup": dec_rup}[fmt]
             try:
                 ref(src, patch)
                 ok, msg = False, "aucune erreur"
             except PatchError as e:
-                ok, msg = "CRC32 attendu" in str(e), str(e)
+                ok, msg = re.search("(CRC32|MD5) attendu", str(e)) is not None, str(e)
             print("  [%s] %s : %s" % ("OK" if ok else "ECHEC", name, msg))
             fails += 0 if ok else 1
         for ext, data in (("src", src), ("patch", patch)):

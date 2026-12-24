@@ -104,7 +104,7 @@
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/_MAqA4xnxDQ.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/rGHRMPw-bbo.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-2-promo.webp</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-fr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-psp-fr.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/p1/</loc>
@@ -130,7 +130,7 @@
     <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-fr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-psp-fr.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/patcher/</loc>
@@ -590,13 +590,17 @@
     <lastmod>2026-12-24</lastmod>
     <priority>0.4</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
-    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-fr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-2-innocent-sin-psp-fr.jpg</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/persona-1-psp-fr.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/guide-ppsspp/</loc>
     <lastmod>2026-12-24</lastmod>
-  </url>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/jeux/persona-6-fr/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/en/</loc>
     <lastmod>2026-12-24</lastmod>

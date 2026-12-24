@@ -31,7 +31,7 @@
 //     URL d'image unique (le banc désactive le cache) ; total et sous-total heroes/series ; au plus 2 fichiers images/heroes/m/.
 //   barre_series (bureau, mobile) : bouton pause sans texte (textContent vide), état initial « Reprendre le défilement » + aria-pressed
 //     true, un clic « Mettre en pause le défilement » + false, deux clics retour au départ, boîte >= 24x24 ; barre sans boîte
-//     (.cat-tabs sans background-image ni couleur, ::before au moins aussi large que clientWidth), hauteur 50,6 ± 1 px ; centrage des
+//     (.cat-tabs sans background-image ni couleur, aucun voile ::before depuis la v16.64), hauteur 50,6 ± 1 px ; centrage des
 //     onglets (bureau : centre de .cat-tabs-in à ± 1 px du milieu ; mobile : idem ou onglets défilants calés à gauche du cadre) ;
 //     mobile, zone non fondue = [gauche de .cat-tabs-in, droite - scroll-padding-right] (le fondu est lu en CSS, > 0) : (a) au repos
 //     (défilement 0) le bord droit de [data-filtre="smt"] y est inclus ; (b) après un clic sur smt, puis sur autres, le bouton
@@ -568,7 +568,7 @@ async function principal() {
         if (e2 !== "true|Reprendre le défilement") ec.push(`après deux clics : ${e2}`);
         if (b.bg !== "none") ec.push(`.cat-tabs background-image ${b.bg}, none attendu`);
         if (!/^(transparent|rgba\(0,\s*0,\s*0,\s*0\))$/.test(b.bgc)) ec.push(`.cat-tabs background-color ${b.bgc}, transparent attendu`);
-        if (!(b.beW + 0.5 >= b.cw)) ec.push(`::before ${arrondi(b.beW)} px < clientWidth ${b.cw}`);
+        if (b.beW) ec.push(`voile ::before de ${arrondi(b.beW)} px derrière les onglets, aucun attendu (v16.64)`);
         if (Math.abs(b.h - 50.6) > 1) ec.push(`hauteur de la barre ${arrondi(b.h, 2)}, 50,6 ± 1 attendu`);
         const centre = Math.abs(b.centre - b.cw / 2) <= 1;
         if (pf === "bureau") { if (!centre) ec.push(`centre des onglets ${arrondi(b.centre)} / ${b.cw / 2}`); }
@@ -626,11 +626,11 @@ async function principal() {
 
       ["menu_mobile", ["mobile"], async (pf, sortie) => {
         const ec = [];
-        const JS_MENU = `(()=>{const l=[...document.querySelectorAll('#navPlus a')],r=l.map(a=>a.getBoundingClientRect()),cv=l.find(a=>a.querySelector('.nav-long')),lg=cv&&cv.querySelector('.nav-long').getBoundingClientRect();
+        const JS_MENU = `(()=>{const l=[...document.querySelectorAll('#navPlus a')],r=l.map(a=>a.getBoundingClientRect()),cv=l.find(a=>a.href.includes('iqc-covers')),lg=cv&&cv.querySelector('.nav-long').getBoundingClientRect();
           return {n:l.length,h:r.map(x=>x.height),left:r.map(x=>x.left),top:r.map(x=>x.top),cvTexte:cv?cv.textContent:null,lgW:lg?lg.width:null,lgH:lg?lg.height:null,cw:document.documentElement.clientWidth}})()`;
         const nom = async () => {
           try {
-            const o = await P("Runtime.evaluate", { expression: `[...document.querySelectorAll('#navPlus a')].find(a=>a.querySelector('.nav-long'))` });
+            const o = await P("Runtime.evaluate", { expression: `[...document.querySelectorAll('#navPlus a')].find(a=>a.href.includes('iqc-covers'))` });
             await P("Accessibility.enable");
             const t = await P("Accessibility.getPartialAXTree", { objectId: o.result.objectId, fetchRelatives: false });
             const n = t.nodes && t.nodes[0] && t.nodes[0].name && t.nodes[0].name.value;
@@ -673,7 +673,7 @@ async function principal() {
           await ouvrirPage(page);
           await S.eval(`document.querySelector('.nav-more').click();true`);
           await dormir(400);
-          const w = await S.eval(`(()=>{const e=document.querySelector('.nav-plus .nav-long');return e?e.getBoundingClientRect().width:null})()`);
+          const w = await S.eval(`(()=>{const e=document.querySelector('.nav-plus a[href*=iqc-covers] .nav-long');return e?e.getBoundingClientRect().width:null})()`);
           sortie.push(`  bureau ${page} | .nav-long ${arrondi(w, 1)} px`);
           if (w === null || !(w > 20)) ec.push(`bureau ${page} : .nav-long ${arrondi(w, 1)} px, plus de 20 attendus`);
         }

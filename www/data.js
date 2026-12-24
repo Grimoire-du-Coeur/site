@@ -376,6 +376,64 @@ const megatenData = [
   },
   {
     "series": "Persona",
+    "subcategory": "Jeux Principaux Persona",
+    "title": "Persona 4 Revival",
+    "platform": "PC, PS5, XSX, NS2",
+    "notes": "Le remake complet de Persona 4. À Inaba, une petite ville de campagne, des meurtres coïncident avec la Chaîne de minuit, une émission qui n'apparaît que les soirs de pluie. Sortie le 18 février 2027 sur PC, PS5 et Xbox Series, et le 20 mai sur Switch 2, avec les textes en français.",
+    "traduction": "Officielle (annoncée)",
+    "wiki": "https://megamitensei.fandom.com/wiki/Persona_4_Revival",
+    "links": "",
+    "status": "blue",
+    "folder_name": "persona-4-revival-fr",
+    "coverUrl": "covers/persona-4-revival-fr.webp",
+    "stores": [
+      {
+        "name": "Steam",
+        "url": "https://store.steampowered.com/app/2963950/Persona_4_Revival/",
+        "icon": "steam"
+      },
+      {
+        "name": "PlayStation Store",
+        "url": "https://store.playstation.com/fr-fr/concept/10011107",
+        "icon": "playstation"
+      },
+      {
+        "name": "Xbox",
+        "url": "https://www.xbox.com/fr-FR/games/store/persona-4-revival/9n40dk5n4ld4",
+        "icon": "xbox"
+      }
+    ],
+    "developer": "Atlus",
+    "publisher": "SEGA",
+    "localization": "Officielle (annoncée)",
+    "added": "2026-12-24"
+  },
+  {
+    "series": "Persona",
+    "subcategory": "Jeux Principaux Persona",
+    "title": "Persona 6",
+    "platform": "PC, PS5, XSX, NS2",
+    "notes": "Le prochain épisode de la série, annoncé en juin 2026 : une histoire indépendante, avec de nouveaux personnages. Pas encore de date. Le français figure déjà parmi les langues annoncées sur Steam.",
+    "traduction": "Officielle (annoncée)",
+    "wiki": "https://megamitensei.fandom.com/wiki/Persona_6",
+    "links": "",
+    "status": "blue",
+    "folder_name": "persona-6-fr",
+    "coverUrl": "covers/persona-6-fr.webp",
+    "stores": [
+      {
+        "name": "Steam",
+        "url": "https://store.steampowered.com/app/2649560/Persona_6/",
+        "icon": "steam"
+      }
+    ],
+    "developer": "Atlus",
+    "publisher": "SEGA",
+    "localization": "Officielle (annoncée)",
+    "added": "2026-12-24"
+  },
+  {
+    "series": "Persona",
     "subcategory": "Spin-offs Persona",
     "title": "Persona Q: Shadow of the Labyrinth",
     "platform": "Nintendo 3DS",

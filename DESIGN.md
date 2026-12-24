@@ -133,6 +133,9 @@ Sur `/jeux/`, la barre d'outils reste collée sous l'en-tête à toutes les larg
 `/consoles/<console>/`, écrites par `tools/consoles.py` depuis `data.js` : liste à filets (jaquette, titre, plateformes, statut, prix du jour de la boutique de la console). Les liens « par console » de l'accueil et de `/jeux/` sont remplis par le même script.
 Sur `/jeux/`, le choix de la console n'est que la rangée de liens `cons-nav` (aucun filtre JavaScript) ; le menu « Trier » ne fait que trier. Le libellé court de la page rétro est « Consoles rétro ».
 
+### Images de partage
+Ce que Discord ou X affichent sous un lien : une image par page, 1200 × 630, faite par `tools/images_partage.py`. Fond noir, logo et nom du site en haut à gauche, titre en serif en bas à gauche, l'état de la traduction dans la couleur du statut, et l'illustration à droite qui se fond dans le noir. Le visuel montre toujours le sujet de la page : le jeu, la jaquette d'un manga ou d'un roman, un mur de jaquettes pour une liste, les avatars pour les partenaires, le logo pour une page pratique. Jamais une illustration prise au hasard. Pas d'adresse, pas de point rouge. Une nouvelle page s'ajoute dans la table `PAGES` du script.
+
 ### Affiches (accueil)
 Nos traductions autres que Persona 2 : une rangée d'affiches en hauteur qu'on fait glisser, image recadrée en 4:5 dans `images/affiches/`.
 

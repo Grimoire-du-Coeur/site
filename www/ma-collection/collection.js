@@ -1,6 +1,6 @@
 /* Ma collection : la page. Les états sont lus et changés par window.maCollection (pages.js).
    Lien de partage : /ma-collection/#v1.fini-abc-def.cours-ghi, trois signes par œuvre (empreinte de son slug).
-   Facultatif, si la collection est personnalisée : .g-abc (en grand), .j (vue en jaquettes), .n-… (son nom, en base64url).
+   Facultatif, si la collection est personnalisée : .u-abc (l'image du haut), .l (une par ligne) ou .j (jaquettes), .n-… (son nom, en base64url).
    L'ordre des rubriques et des titres est celui du lien. La partie après # n'est jamais envoyée au serveur. */
 (() => {
   "use strict";
@@ -43,7 +43,7 @@
   };
   const PAR_CODE = new Map(OEUVRES.map(o => [code(o.folder_name), o.folder_name]));
 
-  // la présentation choisie : nom, ordre des rubriques, titres en grand, vue
+  // la présentation choisie : nom, image du haut, affichage, ordre des rubriques
   const CLE_STYLE = "grimoire_collection_style_v1", NOM_MAX = 40;
   const styleNet = s => {
     const o = s && typeof s === "object" ? s : {}, l = x => Array.isArray(x) ? x : [];
@@ -51,8 +51,8 @@
     return {
       nom: typeof o.nom === "string" ? o.nom.trim().slice(0, NOM_MAX) : "",
       ordre: [...ordre, ...RANGEES.map(([e]) => e).filter(e => !ordre.includes(e))],
-      grands: l(o.grands).filter(s => PAR_SLUG.has(s)),
-      vue: o.vue === "jaquettes" ? "jaquettes" : "illustrations"
+      haut: PAR_SLUG.has(o.haut) ? o.haut : "",
+      vue: ["une", "jaquettes"].includes(o.vue) ? o.vue : "deux"
     };
   };
   const lireStyle = () => { try { return styleNet(JSON.parse(localStorage.getItem(CLE_STYLE))); } catch (e) { return styleNet(null); } };
@@ -63,8 +63,8 @@
   const ecrire = (etats, style) => "v1" + style.ordre.map(e => {
     const l = Object.keys(etats).filter(s => etats[s] === e && PAR_SLUG.has(s)).map(code);
     return l.length ? "." + e.replace("-", "") + "-" + l.join("-") : "";
-  }).join("") + (g => g.length ? ".g-" + g.map(code).join("-") : "")(style.grands.filter(s => etats[s]))
-    + (style.vue === "jaquettes" ? ".j" : "") + (style.nom ? ".n-" + en64(style.nom) : "");
+  }).join("") + (etats[style.haut] ? ".u-" + code(style.haut) : "")
+    + ({ une: ".l", jaquettes: ".j" }[style.vue] || "") + (style.nom ? ".n-" + en64(style.nom) : "");
   const lire = texte => {
     if (!texte.startsWith("v1.")) return null;
     const etats = {}, style = { ordre: [] };
@@ -73,7 +73,8 @@
       const slugs = codes.filter(c => PAR_CODE.has(c)).map(c => PAR_CODE.get(c));
       const r = RANGEES.find(([e]) => e.replace("-", "") === nom);
       if (r) { slugs.forEach(s => { etats[s] = r[0]; }); style.ordre.push(r[0]); }
-      else if (nom === "g") style.grands = slugs;
+      else if (nom === "u") style.haut = slugs[0];
+      else if (nom === "l") style.vue = "une";
       else if (nom === "j") style.vue = "jaquettes";
       else if (nom === "n") style.nom = de64(bloc.slice(2));
     });
@@ -87,162 +88,166 @@
   const favoris = () => { try { const f = JSON.parse(localStorage.getItem("grimoire_favorites_v1")); return Array.isArray(f) ? f : []; } catch (e) { return []; } };
   const avenir = o => o.status === "blue" ? " data-coll-avenir" : "";
   const menu = o => `<div data-coll="${esc(o.folder_name)}" data-coll-nom="${esc(o.title)}"${avenir(o)}></div>`;
-  const fleche = (cmd, sens, dit, fermee) => `<button type="button" class="coll-fleche ${sens}" data-cmd="${cmd}" aria-label="${esc(dit)}"${fermee ? " disabled" : ""}></button>`;
-  // les commandes du mode Personnaliser, posées sur chaque titre
-  const commandes = (o, i, n, grand) => `<div class="coll-cmd">${fleche("avant", "gauche", "Avancer " + o.title, !i)}${fleche("apres", "droite", "Reculer " + o.title, i === n - 1)}<button type="button" data-cmd="taille" aria-pressed="${grand}" aria-label="${esc((grand ? "Réduire " : "Agrandir ") + o.title)}">${grand ? "Réduire" : "Agrandir"}</button></div>`;
-  // sur ordinateur, des rangées de même longueur : cinq titres font 3 + 2, jamais 4 et un seul tout étiré
-  const PAR_RANGEE = { cours: 3, "plus-tard": 3, fini: 4 };
-  const parRangee = (e, n) => {
-    const rangees = Math.ceil(n / PAR_RANGEE[e]), courte = Math.floor(n / rangees), longues = n % rangees;
-    return k => k < longues * (courte + 1) ? courte + 1 : courte;
-  };
-  const attributs = (o, grand, c) => ` data-titre="${esc(o.folder_name)}"${c ? ` style="--c:${c}"` : ""}${grand ? ' class="grand"' : ""}${perso ? ' draggable="true"' : ""}`;
-  const carte = (o, attr = "", cmd = "") => `<li${attr}><a href="../jeux/${esc(o.folder_name)}/" draggable="false"><img src="../${esc(o.coverUrl)}" alt="" width="200" height="300" loading="lazy" decoding="async" draggable="false"><span>${esc(o.title)}</span></a>${recue ? "" : menu(o)}${cmd}</li>`;
-  // un panneau : l'illustration du jeu ; la jaquette en plus quand plusieurs œuvres partagent la même illustration
-  const panneau = (o, attr, cmd) => {
+  const carte = o => `<li><a href="../jeux/${esc(o.folder_name)}/"><img src="../${esc(o.coverUrl)}" alt="" width="200" height="300" loading="lazy" decoding="async"><span>${esc(o.title)}</span></a>${recue ? "" : menu(o)}</li>`;
+  const cadrage = s => CADRAGES[s] ? ` style="object-position:${CADRAGES[s]}"` : "";
+  const art = (s, sizes) => `<img class="coll-art" src="${esc(illustration(s, true))}" srcset="${esc(illustration(s, true))} 800w, ${esc(illustration(s))} 1920w" sizes="${sizes}" alt="" loading="lazy" decoding="async"${cadrage(s)}>`;
+  // un panneau : l'illustration large, entière ; la jaquette en plus quand plusieurs œuvres partagent la même illustration
+  const panneau = o => {
     const s = o.folder_name;
-    return `<li${attr}><img class="coll-art" src="${esc(illustration(s, true))}" srcset="${esc(illustration(s, true))} 800w, ${esc(illustration(s))} 1920w" sizes="(max-width: 760px) 800px, 1200px" alt="" loading="lazy" decoding="async" draggable="false"${CADRAGES[s] ? ` style="object-position:${CADRAGES[s]}"` : ""}>`
-      + (FOND.has(s) ? `<img class="coll-couv" src="../${esc(o.coverUrl)}" alt="" width="200" height="300" loading="lazy" decoding="async" draggable="false">` : "")
-      + `<a href="../jeux/${esc(s)}/" draggable="false">${esc(o.title)}</a>${recue ? "" : menu(o)}${cmd}</li>`;
+    return `<li>${art(s, "(max-width: 760px) 100vw, 1200px")}`
+      + (FOND.has(s) ? `<img class="coll-couv" src="../${esc(o.coverUrl)}" alt="" width="200" height="300" loading="lazy" decoding="async">` : "")
+      + `<a href="../jeux/${esc(s)}/">${esc(o.title).replace(" :", "\u00a0:")}</a>${recue ? "" : menu(o)}</li>`;
   };
+  const parRubrique = etats => Object.fromEntries(RANGEES.map(([e]) => [e, Object.keys(etats).filter(s => etats[s] === e && PAR_SLUG.has(s)).map(s => PAR_SLUG.get(s))]));
+  const NOMS = Object.fromEntries(RANGEES);
 
   function montrer(avecListe = true) {
     if (recue) perso = false;
     const etats = recue ? recue.etats : C.tout(), style = recue ? recue.style : lireStyle();
-    // l'ordre des titres est celui dans lequel ils sont gardés
-    const l = Object.fromEntries(RANGEES.map(([e]) => [e, Object.keys(etats).filter(s => etats[s] === e && PAR_SLUG.has(s)).map(s => PAR_SLUG.get(s))]));
+    const l = parRubrique(etats); // l'ordre des titres est celui dans lequel ils sont gardés
     const total = l.cours.length + l["plus-tard"].length + l.fini.length;
     if (!total) perso = false;
     if (tri && !l[tri].length) tri = "";
-    const nom = Object.fromEntries(RANGEES), jaquettes = style.vue === "jaquettes";
 
-    const ordre = style.ordre.filter(e => (!tri || tri === e) && (l[e].length || (perso && !tri)));
-    racine.innerHTML = ordre.map((e, i) => {
-      const seuls = !l[e].some(o => style.grands.includes(o.folder_name)) && parRangee(e, l[e].length);
-      const titres = l[e].map((o, k) => {
-        const grand = style.grands.includes(o.folder_name);
-        return (jaquettes ? carte : panneau)(o, attributs(o, grand, !jaquettes && seuls && seuls(k)), perso ? commandes(o, k, l[e].length, grand) : "");
-      }).join("");
-      const liste = titres ? `<ul class="${jaquettes ? "coll-mur" : "coll-scene"}">${titres}</ul>` : `<p class="coll-depot">Faites glisser un titre ici.</p>`;
-      return `<section class="coll-rub" data-rub="${e}"><div class="wrap coll-rub-tete"><h2>${nom[e]}</h2>`
-        + (perso && !tri ? `<div class="coll-cmd">${fleche("monter", "haut", "Monter la rubrique " + nom[e], !i)}${fleche("descendre", "bas", "Descendre la rubrique " + nom[e], i === ordre.length - 1)}</div>` : "")
-        + `</div>${jaquettes || !titres ? `<div class="wrap">${liste}</div>` : liste}</section>`;
-    }).join("");
-    racine.classList.toggle("perso", perso);
+    racine.innerHTML = perso ? "" : style.ordre.filter(e => (!tri || tri === e) && l[e].length).map(e =>
+      `<section class="coll-rub" data-rub="${e}"><div class="wrap"><h2>${NOMS[e]}</h2></div>`
+      + (style.vue === "jaquettes" ? `<div class="wrap"><ul class="coll-mur">${l[e].map(carte).join("")}</ul></div>`
+        : `<ul class="coll-scene${style.vue === "une" ? " seule" : ""}">${l[e].map(panneau).join("")}</ul>`) + `</section>`).join("");
 
     const f = recue || tri || perso ? [] : favoris().filter(s => PAR_SLUG.has(s) && !etats[s]).map(s => PAR_SLUG.get(s));
     $("#collFavoris").hidden = !f.length;
-    $("#collFavoris ul").innerHTML = f.map(o => carte(o)).join("");
+    $("#collFavoris ul").innerHTML = f.map(carte).join("");
 
-    const onglets = [["", "Tout", total], ...style.ordre.map(e => [e, nom[e], l[e].length])].filter(([, , n]) => n);
-    $("#collTri").hidden = onglets.length < 3;
+    const onglets = [["", "Tout", total], ...style.ordre.map(e => [e, NOMS[e], l[e].length])].filter(([, , n]) => n);
+    $("#collTri").hidden = perso || onglets.length < 3;
     $("#collTri").innerHTML = onglets.map(([e, t, n]) => `<button type="button" data-tri="${e}" aria-pressed="${e === tri}">${t}<span>${n}</span></button>`).join("");
+    const haut = etats[style.haut] ? style.haut : "";
+    $("#collHaut").classList.toggle("illustre", !!haut);
+    if ($("#collFond").dataset.de !== haut) { $("#collFond").dataset.de = haut; $("#collFond").innerHTML = haut ? art(haut, "100vw") : ""; }
     $("#collTitre").textContent = style.nom || (recue ? "Une collection partagée" : "Ma collection");
     $("#collIntro").textContent = recue
       ? "C'est la liste de la personne qui vous a envoyé ce lien. La vôtre n'a pas changé."
       : "Rangez les jeux, mangas et animés Atlus que vous avez finis, commencés ou gardés pour plus tard.";
     $("#collMoi").hidden = !!recue;
     $("#collRecue").hidden = !recue;
-    $("#collVider").hidden = $("#collPerso").hidden = !total;
-    $("#collPartage").hidden = !total || perso;
+    $("#collVider").hidden = !total;
+    $("#collPerso").hidden = $("#collPartage").hidden = !total || perso;
     $("#collAjout").hidden = perso;
-    $("#collPerso").classList.toggle("btn-heart", perso);
-    $("#collPerso").classList.toggle("btn-line", !perso);
-    $("#collPerso").textContent = perso ? "Terminer" : "Personnaliser";
-    $("#collPerso").setAttribute("aria-expanded", String(perso));
-    $("#collReglages").hidden = !perso;
-    if (perso) {
-      if (document.activeElement !== $("#collNom")) $("#collNom").value = style.nom;
-      document.querySelectorAll("#collVue button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vue === style.vue)));
-    }
+    $("#collFini").hidden = $("#collReglages").hidden = !perso;
+    if (perso) regler(style, l);
     $("#collChoisir").hidden = !!recue || perso;
     C.poser();
     if (!recue && avecListe) lister();
   }
 
-  /* --- Personnaliser --- */
+  /* --- Personnaliser : un écran à part, une question par bloc --- */
+  const fleche = (cmd, sens, dit, fermee) => `<button type="button" class="coll-fleche ${sens}" data-cmd="${cmd}" aria-label="${esc(dit)}"${fermee ? " disabled" : ""}></button>`;
+  function regler(style, l) {
+    const champNom = $("#collNom");
+    if (document.activeElement !== champNom) champNom.value = style.nom;
+    document.querySelectorAll("#collVue button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vue === style.vue)));
+    const tous = style.ordre.flatMap(e => l[e]), haut = tous.some(o => o.folder_name === style.haut) ? style.haut : "";
+    const rail = $("#collImages"), x = rail.scrollLeft;
+    rail.innerHTML = `<button type="button" data-haut="" aria-pressed="${!haut}"><span class="coll-rien"></span>Aucune</button>`
+      + tous.map(({ folder_name: s, title }) => `<button type="button" data-haut="${esc(s)}" aria-pressed="${s === haut}"><img src="${esc(illustration(s, true))}" alt="" width="800" height="258" loading="lazy" decoding="async"${cadrage(s)}>${esc(title)}</button>`).join("");
+    rail.scrollLeft = x;
+    $("#collOrdre").innerHTML = style.ordre.map((e, i) => `<section data-rub="${e}"><div class="coll-ordre-tete"><h3>${NOMS[e]}</h3>${fleche("monter", "haut", "Monter la rubrique " + NOMS[e], !i)}${fleche("descendre", "bas", "Descendre la rubrique " + NOMS[e], i === 2)}</div>`
+      + `<ul>${l[e].map((o, k) => `<li data-titre="${esc(o.folder_name)}"><span class="coll-poignee" aria-hidden="true"></span><img src="${esc(illustration(o.folder_name, true))}" alt="" width="800" height="258" loading="lazy" decoding="async" draggable="false"${cadrage(o.folder_name)}><b>${esc(o.title)}</b>${menu(o)}<span class="coll-monter">${fleche("avant", "haut", "Monter " + o.title, !k)}${fleche("apres", "bas", "Descendre " + o.title, k === l[e].length - 1)}</span></li>`).join("")}</ul></section>`).join("");
+  }
   const changerStyle = f => { const s = lireStyle(); f(s); garderStyle(s); montrer(false); };
   const dire = t => { $("#collDit").textContent = t; };
-  // place un titre dans une rubrique, avant ou après un autre (à la fin sans repère)
-  const deplacer = (slug, etat, repere, apres) => {
-    const l = Object.entries(C.tout()).filter(([s]) => s !== slug);
-    const k = repere ? l.findIndex(([s]) => s === repere) : -1;
-    l.splice(k < 0 ? l.length : k + (apres ? 1 : 0), 0, [slug, etat]);
-    C.remplacer(Object.fromEntries(l));
-    montrer(false);
-  };
   const permis = (slug, etat) => etat === "plus-tard" || PAR_SLUG.get(slug)?.status !== "blue";
-  $("#collPerso").addEventListener("click", () => { perso = !perso; tri = ""; dire(""); montrer(); });
+  const ouvrir = oui => {
+    perso = oui; tri = ""; dire(""); montrer();
+    scrollTo({ top: 0, behavior: "instant" });
+    $(oui ? "#collFini" : "#collPerso").focus({ preventScroll: true });
+  };
+  $("#collPerso").addEventListener("click", () => ouvrir(true));
+  $("#collFini").addEventListener("click", () => ouvrir(false));
+  $("#collFiniBas").addEventListener("click", () => ouvrir(false));
   $("#collNom").addEventListener("input", e => changerStyle(s => { s.nom = e.target.value.trim().slice(0, NOM_MAX); }));
   $("#collVue").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (b) changerStyle(s => { s.vue = b.dataset.vue; });
   });
+  $("#collImages").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const s = b.dataset.haut;
+    changerStyle(x => { x.haut = s; });
+    $(`#collImages [data-haut="${s}"]`).focus({ preventScroll: true });
+  });
   $("#collOrigine").addEventListener("click", () => { $("#collNom").value = ""; garderStyle(styleNet(null)); montrer(false); dire("Présentation d'origine remise."); });
-  racine.addEventListener("click", e => {
+
+  const ordre = $("#collOrdre");
+  // l'ordre à l'écran devient l'ordre gardé ; une œuvre retirée du catalogue reste dans la liste
+  const garderOrdre = () => {
+    const avant = C.tout(), neuf = {};
+    ordre.querySelectorAll("[data-titre]").forEach(li => { neuf[li.dataset.titre] = li.closest("[data-rub]").dataset.rub; });
+    C.remplacer({ ...neuf, ...Object.fromEntries(Object.entries(avant).filter(([s]) => !(s in neuf))) });
+    montrer(false);
+  };
+  ordre.addEventListener("click", e => {
     const b = e.target.closest("[data-cmd]");
     if (!b) return;
-    const cmd = b.dataset.cmd, li = b.closest("[data-titre]"), rub = b.closest("[data-rub]").dataset.rub;
-    let ou = "";
+    const cmd = b.dataset.cmd, li = b.closest("[data-titre]"), rub = b.closest("[data-rub]");
+    const ou = li ? `[data-titre="${li.dataset.titre}"]` : `[data-rub="${rub.dataset.rub}"] .coll-ordre-tete`;
     if (li) {
-      const slug = li.dataset.titre, nom = PAR_SLUG.get(slug).title;
-      ou = `[data-titre="${slug}"]`;
-      if (cmd === "taille") {
-        changerStyle(s => { s.grands = s.grands.includes(slug) ? s.grands.filter(x => x !== slug) : [...s.grands, slug]; });
-        dire(nom + (racine.querySelector(ou).classList.contains("grand") ? " : en grand." : " : taille normale."));
-      } else {
-        const voisin = cmd === "avant" ? li.previousElementSibling : li.nextElementSibling;
-        if (!voisin) return;
-        deplacer(slug, rub, voisin.dataset.titre, cmd === "apres");
-        const l = [...racine.querySelector(ou).parentElement.children];
-        dire(`${nom} : place ${l.findIndex(x => x.dataset.titre === slug) + 1} sur ${l.length}.`);
-      }
-    } else {
-      ou = `[data-rub="${rub}"] .coll-rub-tete`;
-      changerStyle(s => {
-        const i = s.ordre.indexOf(rub), j = i + (cmd === "monter" ? -1 : 1);
-        if (s.ordre[j]) [s.ordre[i], s.ordre[j]] = [s.ordre[j], s.ordre[i]];
-      });
-    }
-    // le clavier reste sur la même commande, ou sur sa voisine si elle vient de se fermer
-    const suite = racine.querySelector(`${ou} [data-cmd="${cmd}"]:not(:disabled)`) || racine.querySelector(`${ou} [data-cmd]:not(:disabled)`);
+      if (cmd === "avant") li.previousElementSibling?.before(li); else li.nextElementSibling?.after(li);
+      garderOrdre();
+      const l = [...ordre.querySelector(ou).parentElement.children];
+      dire(`${ordre.querySelector(ou + " b").textContent} : place ${l.indexOf(ordre.querySelector(ou)) + 1} sur ${l.length}.`);
+    } else changerStyle(s => {
+      const i = s.ordre.indexOf(rub.dataset.rub), j = i + (cmd === "monter" ? -1 : 1);
+      if (s.ordre[j]) [s.ordre[i], s.ordre[j]] = [s.ordre[j], s.ordre[i]];
+    });
+    // le clavier reste sur la même flèche, ou sur l'autre si elle vient de se fermer
+    const suite = ordre.querySelector(`${ou} [data-cmd="${cmd}"]:not(:disabled)`) || ordre.querySelector(`${ou} [data-cmd]:not(:disabled)`);
     suite?.focus({ preventScroll: true });
     suite?.scrollIntoView({ block: "nearest" });
   });
-  // à la souris : glisser un titre à sa place, ou dans une autre rubrique
-  let glisse = null;
-  const cible = e => {
-    const rub = e.target.closest?.("[data-rub]");
-    if (!glisse || !rub || !permis(glisse, rub.dataset.rub)) return null;
-    const li = e.target.closest("[data-titre]"), r = li?.getBoundingClientRect();
-    return { rub: rub.dataset.rub, el: li || rub, li, apres: !!r && e.clientX > r.left + r.width / 2 };
+  // à la souris on attrape la ligne, au doigt sa poignée ; la ligne suit tout de suite
+  let tenue = null;
+  ordre.addEventListener("pointerdown", e => {
+    const li = e.target.closest("[data-titre]");
+    if (!li || e.button || e.target.closest("select, button") || (e.pointerType !== "mouse" && !e.target.closest(".coll-poignee"))) return;
+    e.preventDefault();
+    tenue = { li, id: e.pointerId, y: e.clientY };
+    li.classList.add("tenue");
+    ordre.setPointerCapture(e.pointerId);
+  });
+  const suivre = (x, y) => {
+    const rub = [...ordre.querySelectorAll("[data-rub]")].find(s => y < s.getBoundingClientRect().bottom) || ordre.lastElementChild;
+    if (!permis(tenue.li.dataset.titre, rub.dataset.rub)) return;
+    const ul = rub.querySelector("ul");
+    const apres = [...ul.children].find(li => li !== tenue.li && y < li.getBoundingClientRect().top + li.offsetHeight / 2);
+    if (apres ? apres.previousElementSibling !== tenue.li : ul.lastElementChild !== tenue.li) ul.insertBefore(tenue.li, apres || null);
   };
-  const effacerRepere = () => racine.querySelectorAll(".ici-avant, .ici-apres, .ici").forEach(x => x.classList.remove("ici-avant", "ici-apres", "ici"));
-  racine.addEventListener("dragstart", e => {
-    const li = e.target.closest?.("[data-titre]");
-    if (!perso || !li) return;
-    glisse = li.dataset.titre;
-    e.dataTransfer.effectAllowed = "move";
-    e.dataTransfer.setData("text/plain", glisse);
-    li.classList.add("glisse");
+  ordre.addEventListener("pointermove", e => {
+    if (!tenue || e.pointerId !== tenue.id) return;
+    tenue.y = e.clientY;
+    suivre(e.clientX, e.clientY);
+    // près d'un bord, la page défile
+    if (!tenue.boucle) {
+      const pas = () => {
+        if (!tenue) return;
+        const v = tenue.y < 120 ? -10 : tenue.y > innerHeight - 90 ? 10 : 0;
+        if (!v) { tenue.boucle = 0; return; }
+        scrollBy({ top: v, behavior: "instant" }); suivre(0, tenue.y);
+        tenue.boucle = requestAnimationFrame(pas);
+      };
+      tenue.boucle = requestAnimationFrame(pas);
+    }
   });
-  racine.addEventListener("dragover", e => {
-    const c = cible(e);
-    effacerRepere();
-    if (!c) return;
-    e.preventDefault();
-    if (c.li?.dataset.titre !== glisse) c.el.classList.add(!c.li ? "ici" : c.apres ? "ici-apres" : "ici-avant");
-  });
-  racine.addEventListener("drop", e => {
-    const c = cible(e);
-    if (!c) return;
-    e.preventDefault();
-    if (c.li?.dataset.titre !== glisse) deplacer(glisse, c.rub, c.li?.dataset.titre, c.apres);
-  });
-  racine.addEventListener("dragend", () => {
-    glisse = null; effacerRepere();
-    racine.querySelector(".glisse")?.classList.remove("glisse");
-  });
+  const lacher = garder => {
+    if (!tenue) return;
+    tenue.li.classList.remove("tenue");
+    tenue = null;
+    if (garder) garderOrdre(); else montrer(false);
+  };
+  ordre.addEventListener("pointerup", () => lacher(true));
+  ordre.addEventListener("pointercancel", () => lacher(false));
+  addEventListener("keydown", e => { if (e.key === "Escape") lacher(false); });
 
   $("#collTri").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -256,7 +261,7 @@
     const q = plier(champ.value).trim().split(/\s+/).filter(Boolean);
     const l = OEUVRES.filter(o => { const t = plier([o.title, o.series, o.subcategory, o.platform].join(" ")); return q.every(m => t.includes(m)); });
     const vus = q.length || tout ? l : l.slice(0, DEBUT);
-    liste.innerHTML = vus.map(o => carte(o)).join("") || `<li class="coll-vide">Aucune œuvre du catalogue ne correspond.</li>`;
+    liste.innerHTML = vus.map(carte).join("") || `<li class="coll-vide">Aucune œuvre du catalogue ne correspond.</li>`;
     plus.hidden = vus.length === l.length;
     plus.textContent = `Voir les ${l.length} œuvres`;
     C.poser(liste);
@@ -274,7 +279,7 @@
     const y = liste.getBoundingClientRect().top;
     montrer(false);
     if (bas) scrollBy(0, liste.getBoundingClientRect().top - y);
-    else if (actif) (racine.querySelector(`[data-coll="${actif.dataset.coll}"] select`) || $("#collAjout")).focus({ preventScroll: true });
+    else if (actif) ($(`#collection [data-coll="${actif.dataset.coll}"] select, #collOrdre [data-coll="${actif.dataset.coll}"] select`) || $(perso ? "#collFini" : "#collAjout")).focus({ preventScroll: true });
   });
 
   $("#collAjout").addEventListener("click", () => {

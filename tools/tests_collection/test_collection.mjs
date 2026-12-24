@@ -76,41 +76,75 @@ try {
   dire(tri(apres) === tri(avant), "lien : « L'enregistrer » remplace", apres);
   dire(await js(`location.hash`) === "", "lien : l'adresse est nettoyée");
 
-  // personnaliser : ordre, taille, rubriques, vue, nom, glisser-déposer ; le tout part dans le lien
+  // personnaliser : nom, image du haut, affichage, ordre (flèches, souris, doigt) ; le tout part dans le lien
   await js(`(localStorage.removeItem("grimoire_collection_style_v1"), localStorage.setItem("grimoire_collection_v1", JSON.stringify({ "persona-6-fr": "plus-tard", "${P5R}": "fini", "${P3R}": "fini", "metaphor-refantazio-fr": "fini" })), 1)`);
   await aller("/ma-collection/", `document.querySelector("#collection li")`);
-  const titres = (r) => js(`[...document.querySelectorAll('[data-rub="${r}"] [data-titre]')].map(x => x.dataset.titre).join()`);
-  const cmd = (ou, c) => js(`(document.querySelector('${ou} [data-cmd="${c}"]').click(), 1)`);
+  const titres = (r) => js(`[...document.querySelectorAll('#collOrdre [data-rub="${r}"] [data-titre]')].map(x => x.dataset.titre).join()`);
+  const cmd = (ou, c) => js(`(document.querySelector('#collOrdre ${ou} [data-cmd="${c}"]').click(), 1)`);
+  const clic = (q) => js(`(document.querySelector('${q}').click(), 1)`);
   const M = "metaphor-refantazio-fr";
-  dire(await compte("[data-cmd]") === 0, "personnaliser : aucune commande hors du mode");
-  await js(`(document.querySelector("#collPerso").click(), 1)`);
+  dire(await compte("[data-cmd]") === 0 && await js(`document.querySelector("#collReglages").hidden`), "personnaliser : aucune commande hors de l'écran");
+  await clic("#collPerso");
+  dire(await compte("#collection li") === 0 && await js(`!document.querySelector("#collReglages").hidden && document.querySelector("#collChoisir").hidden && document.activeElement.id`) === "collFini", "personnaliser : un écran à part");
   await cmd(`[data-titre="${M}"]`, "avant");
-  dire(await titres("fini") === [P5R, M, P3R].join() && await js(`document.activeElement.closest("[data-titre]").dataset.titre`) === M, "personnaliser : flèche, le clavier suit", await titres("fini"));
-  await cmd(`[data-titre="${M}"]`, "taille");
-  dire(await compte(`[data-titre=${M}].grand`) === 1, "personnaliser : agrandir");
-  await cmd('[data-rub="fini"] .coll-rub-tete', "monter");
-  dire(await js(`[...document.querySelectorAll("[data-rub]")].map(x => x.dataset.rub).join()`) === "cours,fini,plus-tard", "personnaliser : ordre des rubriques");
-  const glisser = (slug, vers) => js(`(()=>{const d=new DataTransfer(),a=document.querySelector('[data-titre="${slug}"]'),b=document.querySelector('${vers}'),r=b.getBoundingClientRect(),o={bubbles:true,cancelable:true,dataTransfer:d,clientX:r.left+4,clientY:r.top+4};a.dispatchEvent(new DragEvent("dragstart",o));b.dispatchEvent(new DragEvent("dragover",o));b.dispatchEvent(new DragEvent("drop",o));(document.querySelector('[data-titre="${slug}"]')).dispatchEvent(new DragEvent("dragend",o));return 1})()`);
+  dire(await titres("fini") === [P5R, M, P3R].join() && await js(`document.activeElement.closest("[data-titre]").dataset.titre`) === M, "ordre : flèche, le clavier suit", await titres("fini"));
+  await cmd('[data-rub="fini"] .coll-ordre-tete', "monter");
+  dire(await js(`[...document.querySelectorAll("#collOrdre [data-rub]")].map(x => x.dataset.rub).join()`) === "cours,fini,plus-tard", "ordre : les rubriques");
+  await choisir(M, "cours", "#collOrdre");
+  dire(await titres("cours") === M && await js(`document.activeElement.parentElement.dataset.coll`) === M, "ordre : le menu change de rubrique, le clavier suit");
+  await choisir(M, "fini", "#collOrdre");
+  await S.page.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1600, deviceScaleFactor: 1, mobile: false });
+  await dormir(400); // la page finit de se redimensionner
+  const point = (q, bas) => js(`(()=>{const r=document.querySelector('#collOrdre ${q}').getBoundingClientRect();return [Math.round(r.left+12),Math.round(${bas ? "r.bottom-6" : "r.top+6"})]})()`);
+  const glisser = async (slug, vers, bas, doigt, avantLacher) => {
+    await js(`(document.querySelector("#collOrdre").scrollIntoView({ behavior: "instant" }), 1)`);
+    const [x, y] = await js(`(()=>{const r=document.querySelector('#collOrdre [data-titre="${slug}"] .coll-poignee').getBoundingClientRect();return [Math.round(r.left+12),Math.round(r.top+r.height/2)]})()`);
+    const [x2, y2] = await point(vers, bas);
+    const geste = (t, a, b) => doigt
+      ? S.page.send("Input.dispatchTouchEvent", { type: { d: "touchStart", m: "touchMove", f: "touchEnd" }[t], touchPoints: t === "f" ? [] : [{ x: a, y: b }] })
+      : S.page.send("Input.dispatchMouseEvent", { type: { d: "mousePressed", m: "mouseMoved", f: "mouseReleased" }[t], x: a, y: b, button: "left", buttons: t === "f" ? 0 : 1, clickCount: 1 });
+    await geste("d", x, y);
+    for (let k = 1; k <= 5; k++) { await geste("m", Math.round(x + (x2 - x) * k / 5), Math.round(y + (y2 - y) * k / 5)); await dormir(30); }
+    if (avantLacher) await avantLacher();
+    await geste("f", x2, y2);
+    await dormir(80);
+  };
   await glisser(P3R, `[data-titre="${P5R}"]`);
-  dire(await titres("fini") === [P3R, P5R, M].join(), "glisser : devant un autre titre", await titres("fini"));
-  await glisser(P5R, '[data-rub="cours"]');
+  dire(await titres("fini") === [P3R, P5R, M].join(), "glisser à la souris : devant un autre titre", await titres("fini"));
+  await glisser(P5R, '[data-rub="cours"] ul', true);
   dire((await etats())[P5R] === "cours", "glisser : dans une rubrique vide", await etats());
-  await glisser("persona-6-fr", '[data-rub="cours"]');
+  await glisser("persona-6-fr", '[data-rub="cours"] ul', true);
   dire((await etats())["persona-6-fr"] === "plus-tard", "glisser : un jeu pas sorti reste dans « Plus tard »");
-  await js(`(()=>{const n=document.querySelector("#collNom");n.value="Mes nuits à Inaba <b>";n.dispatchEvent(new Event("input",{bubbles:true}));document.querySelector('[data-vue="jaquettes"]').click()})()`);
-  dire(await js(`document.querySelector("#collTitre").textContent`) === "Mes nuits à Inaba <b>" && await compte("#collection .coll-mur") > 0, "personnaliser : nom et vue en jaquettes");
-  await js(`(document.querySelector("#collPerso").click(), document.querySelector("#collPartage").click(), 1)`);
+  await glisser(M, '[data-rub="cours"] ul', true, false, () => js(`(dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })), 1)`));
+  dire((await etats())[M] === "fini" && await titres("fini") === [P3R, M].join(), "glisser : Échap annule", await etats());
+  await S.page.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await glisser(M, `[data-titre="${P3R}"]`, false, true);
+  dire(await titres("fini") === [M, P3R].join(), "glisser au doigt, par la poignée", await titres("fini"));
+  await S.page.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  await S.page.send("Emulation.clearDeviceMetricsOverride");
+  await clic(`[data-haut="${P3R}"]`);
+  dire(await compte("#collHaut.illustre #collFond img") === 1 && await js(`document.activeElement.dataset.haut`) === P3R, "personnaliser : l'image du haut change tout de suite");
+  await js(`(()=>{const n=document.querySelector("#collNom");n.value="Mes nuits à Inaba <b>";n.dispatchEvent(new Event("input",{bubbles:true}))})()`);
+  await clic('[data-vue="une"]'); await clic("#collFini");
+  dire(await compte(".coll-scene.seule") === 3 && await js(`document.querySelector("#collReglages").hidden && document.activeElement.id`) === "collPerso", "personnaliser : en grand, puis « Terminer »");
+  await clic("#collPerso"); await clic('[data-vue="jaquettes"]'); await clic("#collFiniBas");
+  dire(await js(`document.querySelector("#collTitre").textContent`) === "Mes nuits à Inaba <b>" && await compte("#collection .coll-mur") === 3, "personnaliser : nom et jaquettes");
+  await clic("#collPartage");
   const beau = await js(`document.querySelector("#collLien").value.split("#")[1]`), style = await js(`localStorage.getItem("grimoire_collection_style_v1")`);
   await js(`(localStorage.clear(), 1)`);
   await aller("/ma-collection/#" + beau, `document.querySelector("#collection li")`);
-  dire(await js(`document.querySelector("#collTitre").textContent`) === "Mes nuits à Inaba <b>" && await compte(".grand") === 1 && await compte("#collection .coll-mur") === 3 && await compte("[data-cmd], #collPerso:not([hidden] *)") === 0, "lien : la présentation est reprise, sans commande", beau);
-  await js(`(document.querySelector("#collGarder").click(), 1)`);
+  dire(await js(`document.querySelector("#collTitre").textContent`) === "Mes nuits à Inaba <b>" && await compte("#collFond img") === 1 && await compte("#collection .coll-mur") === 3 && await compte("[data-cmd]") === 0, "lien : la présentation est reprise, sans commande", beau);
+  await clic("#collGarder");
   dire(await js(`localStorage.getItem("grimoire_collection_style_v1")`) === style, "lien : la présentation est enregistrée");
-  await js(`(document.querySelector("#collPerso").click(), document.querySelector("#collOrigine").click(), document.querySelector("#collPerso").click(), 1)`);
-  dire(await js(`document.querySelector("#collTitre").textContent`) === "Ma collection" && await compte(".coll-scene") === 3 && await compte(".grand") === 0, "personnaliser : présentation d'origine");
+  await clic("#collPerso"); await clic("#collOrigine"); await clic("#collFini");
+  dire(await js(`document.querySelector("#collTitre").textContent`) === "Ma collection" && await compte(".coll-scene:not(.seule)") === 3 && await compte("#collFond img") === 0, "personnaliser : présentation d'origine");
+  // un lien et des réglages de la v16.71 (titres « en grand ») marchent encore
+  const code = ancre.match(/fini-([0-9a-z]{3})/)[1];
+  await aller(`/ma-collection/#v1.fini-${code}.g-${code}`, `document.querySelector("#collection li")`);
+  dire(await compte("#collection li") === 1 && await compte("#collection section") === 1, "lien de la v16.71 : toujours lu");
 
   // stockage abîmé, lien inventé : la page tient
-  await js(`(localStorage.setItem("grimoire_collection_v1", "[[["), localStorage.setItem("grimoire_collection_style_v1", '{"ordre":[4,"fini","fini"],"grands":"x","nom":7}'), 1)`);
+  await js(`(localStorage.setItem("grimoire_collection_v1", "[[["), localStorage.setItem("grimoire_collection_style_v1", '{"ordre":[4,"fini","fini"],"grands":"x","haut":[1],"vue":3,"nom":7}'), 1)`);
   await aller("/ma-collection/#v1.fini-<b>-zzzz.autre-abc", `document.querySelector("#collListe li")`);
   dire(await js(`document.querySelector("#collTri").hidden && !document.querySelector("#collection li") && !document.querySelector("#collChoisir").hidden`), "données abîmées et lien inventé : page vide, sans erreur");
   dire(new Set(await js(`(()=>{const c=s=>{let h=0x811c9dc5;for(const x of s)h=Math.imul(h^x.charCodeAt(0),0x01000193)>>>0;return (h%46656).toString(36)};return megatenData.map(o=>c(o.folder_name))})()`)).size === await js(`megatenData.length`), "aucune empreinte en double dans le catalogue");

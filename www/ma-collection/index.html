@@ -33,7 +33,7 @@
   <link rel="preload" href="../fonts/zen-old-mincho-900-latin.woff2?v=8215bcd8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/zen-kaku-gothic-new-400-latin.woff2?v=303a7463" as="font" type="font/woff2" crossorigin>
   <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-  <link rel="stylesheet" href="../site.min.css?v=81910374">
+  <link rel="stylesheet" href="../site.min.css?v=1ed5ffb5">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://personalegrimoireducoeur.fr/"},{"@type":"ListItem","position":2,"name":"Ma collection","item":"https://personalegrimoireducoeur.fr/ma-collection/"}]}</script>
 </head>
 <body>
@@ -58,6 +58,8 @@
 
   <nav class="crumbs" aria-label="Fil d'Ariane"><div class="wrap"><ol><li><a href="../">Accueil</a></li><li><a href="../jeux/">Jeux Atlus en français</a></li><li aria-current="page">Ma collection</li></ol></div></nav>
   <main id="contenu">
+    <div class="coll-haut" id="collHaut">
+    <div class="coll-fond" id="collFond" aria-hidden="true"></div>
     <div class="wrap coll-tete">
       <div>
         <h1 id="collTitre">Ma collection</h1>
@@ -65,7 +67,8 @@
       </div>
       <div class="coll-outils" id="collMoi">
         <button class="btn btn-heart" type="button" id="collAjout">Ajouter un titre</button>
-        <button class="btn btn-line" type="button" id="collPerso" aria-expanded="false" aria-controls="collReglages" hidden>Personnaliser</button>
+        <button class="btn btn-line" type="button" id="collPerso" hidden>Personnaliser</button>
+        <button class="btn btn-heart" type="button" id="collFini" hidden>Terminer</button>
         <button class="btn btn-line" type="button" id="collPartage" hidden>Partager</button>
       </div>
       <div class="coll-outils" id="collRecue" hidden>
@@ -73,12 +76,14 @@
         <button class="btn btn-line" type="button" id="collRetour">Voir la mienne</button>
       </div>
     </div>
+    </div>
     <div class="wrap">
       <div class="coll-reglages" id="collReglages" hidden>
-        <label>Nom de la collection<input type="text" id="collNom" maxlength="40" placeholder="Ma collection" autocomplete="off"></label>
-        <div class="coll-vue" id="collVue" role="group" aria-label="Affichage"><span>Affichage</span><button type="button" data-vue="illustrations">Illustrations</button><button type="button" data-vue="jaquettes">Jaquettes</button></div>
-        <button class="btn btn-quiet" type="button" id="collOrigine">Remettre la présentation d'origine</button>
-        <p>Faites glisser un titre pour le changer de place ou de rubrique. Au doigt ou au clavier, servez-vous des flèches.</p>
+        <section><h2><label for="collNom">Le nom</label></h2><input type="text" id="collNom" maxlength="40" placeholder="Ma collection" autocomplete="off"></section>
+        <section><h2 id="collImagesTitre">L'image du haut</h2><div class="coll-images" id="collImages" role="group" aria-labelledby="collImagesTitre"></div></section>
+        <section><h2 id="collVueTitre">L'affichage</h2><div class="coll-vue" id="collVue" role="group" aria-labelledby="collVueTitre"><button type="button" data-vue="deux"><span class="coll-schema deux"><i></i><i></i><i></i><i></i></span>Illustrations</button><button type="button" data-vue="une"><span class="coll-schema une"><i></i><i></i></span>En grand</button><button type="button" data-vue="jaquettes"><span class="coll-schema jaquettes"><i></i><i></i><i></i><i></i><i></i></span>Jaquettes</button></div></section>
+        <section><h2>L'ordre</h2><p>Attrapez une ligne et déplacez-la, même vers une autre rubrique. Les flèches font pareil.</p><div class="coll-ordre" id="collOrdre"></div></section>
+        <div class="coll-pied"><button class="btn btn-heart" type="button" id="collFiniBas">Terminer</button><button class="btn btn-quiet" type="button" id="collOrigine">Remettre la présentation d'origine</button></div>
       </div>
       <div class="coll-tri" id="collTri" role="group" aria-label="Afficher" hidden></div>
       <p class="coll-lu" id="collDit" role="status"></p>
@@ -159,6 +164,6 @@
   </footer>
   <script src="../data.min.js?v=17a29681" defer></script>
   <script src="../pages.min.js?v=e62f5adb" defer></script>
-  <script src="collection.js?v=f19d32be" defer></script>
+  <script src="collection.js?v=cc676181" defer></script>
 </body>
 </html>

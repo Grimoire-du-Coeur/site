@@ -5,7 +5,8 @@ Sources :
   (liste de {"id": <id YouTube>, "titre": <légende>}) produit le bloc « En vidéo ».
   Le champ facultatif "captures" (liste de {"fichier": <nom>.webp, "legende": <texte>,
   "credit": {"nom": <auteur>, "lien": <page d'origine>}}, crédit absent pour nos images)
-  produit le bloc « En images », placé juste avant « En vidéo ».
+  produit le bloc « En images », placé après la première section du texte,
+  juste avant « En vidéo ».
   Une boutique Steam, PlayStation, Xbox, Switch ou Switch 2 dans "stores" ajoute
   l'emplacement du tableau des prix, rempli par le navigateur à partir de
   www/prix.json (mis à jour chaque jour par tools/prix.py).
@@ -229,9 +230,23 @@ def traiter(e, comparatifs, ecrire, problemes):
         # le </div> qui ferme la colonne de texte, juste avant l'encadré
         a = t.find('<aside class="work-side">')
         return t.rfind("</div>", 0, a) if a >= 0 else -1
+
+    def apres_debut(t):
+        # la fin de la première section : les images aèrent le texte dès le haut
+        a = t.find("</h2>", t.find('<div class="work-text">'))
+        m = re.compile(r'<h[23]>|<!-- |<div class="work-plis">|<p class="work-src">').search(t, a)
+        return min(m.start() if m else len(t), fin_texte(t)) if a >= 0 else -1
+
+    def apres_images(t):
+        # « Quelle version choisir ? » suit la section qui vient après les images
+        i = max(t.find("<!-- /captures -->"), t.find("<!-- /videos -->"))
+        if i < 0:
+            return -1
+        m = re.compile(r'<h2>Jouer en français|<div class="work-plis">|<p class="work-src">').search(t, i)
+        return min(m.start() if m else len(t), fin_texte(t))
     neuf = s
     neuf = poser(neuf, "videos", bloc_videos(videos, nl) if videos else "",
-                 ['<p class="work-src">', fin_texte], nl)
+                 [apres_debut, fin_texte], nl)
     captures = captures_valables(slug, e.get("captures") or [], problemes)
     # Les captures doivent toujours précéder directement les vidéos, quel que
     # soit l'ordre d'ajout : un bloc déjà posé ailleurs est retiré puis replacé.
@@ -239,10 +254,10 @@ def traiter(e, comparatifs, ecrire, problemes):
             and not re.search(r"<!-- /captures -->\s*<!-- videos -->", neuf)):
         neuf = poser(neuf, "captures", "", [], nl)
     neuf = poser(neuf, "captures", bloc_captures(captures, nl) if captures else "",
-                 ["<!-- videos -->", fin_texte], nl)
+                 ["<!-- videos -->", apres_debut, fin_texte], nl)
     vs = comparatifs.get(slug)
     neuf = poser(neuf, "comparatif", bloc_comparatif(slug, vs, nl) if vs else "",
-                 ["<!-- captures -->", "<!-- videos -->", '<p class="work-src">', fin_texte], nl)
+                 [apres_images, '<div class="work-plis">', '<p class="work-src">', fin_texte], nl)
     vendu = any(st.get("icon") in ("steam", "playstation", "xbox", "switch", "switch2") for st in e.get("stores") or [])
     neuf = poser(neuf, "prix", bloc_prix(slug, nl) if vendu else "",
                  ['<p class="work-report">'], nl)

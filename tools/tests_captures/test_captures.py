@@ -225,10 +225,10 @@ def sc3(mod, reel):
         _, pb = b.lancer(P4G, captures)
         egal(pb, [], "problèmes P4G")
         s = b.texte(P4G)
-        exige(s.index("<!-- /comparatif -->") < s.index("<!-- captures -->"), "comparatif pas avant captures")
+        exige(s.index("<!-- /captures -->") < s.index("<!-- comparatif -->"), "captures pas avant comparatif")
         exige(s.index('<div class="work-text">') < s.index("<!-- captures -->"), "captures hors de .work-text")
-        exige(re.search(r'<!-- /captures -->\s*</div>\s*<aside class="work-side">', s),
-              "captures pas juste avant la fin de .work-text et l'encadré")
+        exige(len(re.findall(r"<h2>", s[s.index('<div class="work-text">'):s.index("<!-- captures -->")])) == 1,
+              "captures pas juste après la première section")
         # fiche sans son bloc comparatif : il revient avant les captures
         sans = re.sub(r"[ \t]*<!-- comparatif -->.*?<!-- /comparatif -->\r?\n", "", b.initial[P4G].decode("utf-8"), flags=re.S)
         exige("<!-- comparatif -->" not in sans and sans != b.initial[P4G].decode("utf-8"), "préparation : comparatif non retiré")
@@ -238,7 +238,7 @@ def sc3(mod, reel):
         s = b.texte(P4G)
         egal(nb(s, "<!-- comparatif -->"), 1, "comparatif revenu une fois")
         egal(nb(s, "<!-- captures -->"), 1, "captures une fois")
-        exige(s.index("<!-- /comparatif -->") < s.index("<!-- captures -->"), "comparatif pas rétabli avant captures")
+        exige(s.index("<!-- /captures -->") < s.index("<!-- comparatif -->") < s.index("<h2>Jouer en français"), "comparatif pas rétabli à sa place")
     finally:
         b.close()
 
@@ -508,7 +508,7 @@ def main():
     scenarios = [
         ("1  sans clé captures, puis liste vide : rien ne change", sc1),
         ("2  deux captures : un bloc, deux liens, alt/loading/width/height, idempotent", sc2),
-        ("3  ordre : avant les vidéos (Jack Bros), après le comparatif (P4G), comparatif rétabli", sc3),
+        ("3  ordre : avant les vidéos (Jack Bros), avant le comparatif (P4G), comparatif rétabli", sc3),
         ("4  image pleine ou miniature manquante : chemin signalé en --check", sc4),
         ("5  légende absente ou vide, nom invalide : signalé, aucune carte à alt vide, aucun bloc vide", sc5),
         ("6  retrait des captures : fiche identique à l'original", sc6),

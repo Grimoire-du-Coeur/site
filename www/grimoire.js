@@ -14,7 +14,8 @@
   const STATUS = {
     green: { cls: "official", label: "Traduction officielle", short: "Officielle" },
     yellow: { cls: "done", label: "Fan-trad terminée", short: "Fan-trad terminée" },
-    orange: { cls: "wip", label: "Fan-trad en cours", short: "Fan-trad en cours" }
+    orange: { cls: "wip", label: "Fan-trad en cours", short: "Fan-trad en cours" },
+    blue: { cls: "soon", label: "Français annoncé", short: "Français annoncé" }
   };
 
   /* ---------- Données ---------- */
@@ -127,11 +128,11 @@
 
   /* ---------- Compteurs ---------- */
   function updateCounts() {
-    const c = { all: ITEMS.length, green: 0, yellow: 0, orange: 0, favorites: favs().filter(s => bySlug[s]).length };
+    const c = { all: ITEMS.length, green: 0, yellow: 0, orange: 0, blue: 0, favorites: favs().filter(s => bySlug[s]).length };
     ITEMS.forEach(it => { if (c[it.status] !== undefined) c[it.status]++; });
     $$("[data-count]").forEach(el => el.textContent = c[el.dataset.count]);
     const f = $("#heroFacts");
-    if (f) f.innerHTML = `<b>${c.all}</b> œuvres recensées, dont <b>${c.yellow}</b> fan-trads terminées, <b>${c.orange}</b> en cours et <b>${c.green}</b> traductions officielles.`;
+    if (f) f.innerHTML = `<b>${c.all}</b> œuvres recensées, dont <b>${c.yellow}</b> fan-trads terminées, <b>${c.orange}</b> en cours, <b>${c.green}</b> traductions officielles et <b>${c.blue}</b> jeux à venir.`;
   }
 
   /* ---------- Les séries : couleur, nom japonais, grande image, texte ---------- */
@@ -174,7 +175,7 @@
   const catalog = $("#universo-catalog");
   const feedback = $("#searchFeedback");
   const jump = $("#seriesList");
-  const ST_ORDER = { green: 0, yellow: 1, orange: 2 };
+  const ST_ORDER = { green: 0, yellow: 1, orange: 2, blue: 3 };
   // « Nouveau » : œuvre ajoutée au catalogue il y a moins de 60 jours (champ « added » de data.js)
   const isNew = it => !!it.added && (Date.now() - Date.parse(it.added)) < 60 * 864e5;
   // par où commencer chaque série (affiché dans son bandeau)

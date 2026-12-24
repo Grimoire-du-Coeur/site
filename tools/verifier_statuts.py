@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 WWW = Path(__file__).resolve().parent.parent / "www"
-CLS = {"green": "official", "yellow": "done", "orange": "wip"}
-NOM = {"official": "Traduction officielle", "done": "Fan-trad terminée", "wip": "Fan-trad en cours"}
+CLS = {"green": "official", "yellow": "done", "orange": "wip", "blue": "soon"}
+NOM = {"official": "Traduction officielle", "done": "Fan-trad terminée", "wip": "Fan-trad en cours", "soon": "Français annoncé"}
 
 src = (WWW / "data.js").read_text(encoding="utf-8")
 data = json.loads(src[src.index("["):src.rindex("]") + 1])

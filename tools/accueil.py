@@ -22,7 +22,7 @@ WWW = Path(__file__).resolve().parent.parent / "www"
 PAGE = WWW / "index.html"
 CHECK = "--check" in sys.argv
 SITE = "https://personalegrimoireducoeur.fr/"
-STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
+STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours"), "blue": ("soon", "Français annoncé")}
 
 
 # carrousel de l'accueil : à la une d'abord (DEBUT, le premier est au centre), puis l'ordre du catalogue :
@@ -114,7 +114,7 @@ def main():
     s = raw
 
     faits = (f"<b>{len(data)}</b> œuvres recensées, dont <b>{c['yellow']}</b> fan-trads terminées, "
-             f"<b>{c['orange']}</b> en cours et <b>{c['green']}</b> traductions officielles.")
+             f"<b>{c['orange']}</b> en cours, <b>{c['green']}</b> traductions officielles et <b>{c['blue']}</b> jeux à venir.")
     s = re.sub(r'(<p class="facts" id="heroFacts">).*?(</p>)', lambda m: m.group(1) + faits + m.group(2), s, flags=re.S)
 
     def statut(m):
@@ -125,8 +125,8 @@ def main():
         return f'<span class="status {cls}" data-status-of="{m.group(1)}">{nom}</span>'
     s = re.sub(r'<span class="status[^"]*" data-status-of="([^"]+)">[^<]*</span>', statut, s)
 
-    phrase = (f"{len(data)} jeux, mangas, romans et animés de l'univers Atlus qu'on peut jouer, lire ou regarder en français, "
-              "officiels ou traduits par des fans, avec une page pour chacun.")
+    phrase = (f"{len(data) - c['blue']} jeux, mangas, romans et animés de l'univers Atlus qu'on peut jouer, lire ou regarder en français, "
+              "officiels ou traduits par des fans, avec une page pour chacun, et " + str(c["blue"]) + " autres à venir.")
     s = re.sub(r'(<span data-accueil="phrase-catalogue">).*?(</span>)', lambda m: m.group(1) + phrase + m.group(2), s, flags=re.S)
 
     series = Counter(e["series"] for e in data)

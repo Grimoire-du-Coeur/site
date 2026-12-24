@@ -35,12 +35,16 @@ def lire(chemin):
     return chemin.read_text(encoding="utf-8", errors="replace")
 
 
+# fiche courte dont le rel=canonical mène à la page complète : Google ne garde que celle-ci
+ALIAS = {"jeux/persona-4-revival-fr/index.html"}
+
+
 def pages_indexables():
     """{url: fichier} de toutes les pages à lister dans le sitemap."""
     pages = {}
     for f in sorted(WWW.rglob("*.html")):
         rel = f.relative_to(WWW)
-        if ".agents" in rel.parts or f.name.startswith(("google", "_")) or f.name == "404.html":
+        if ".agents" in rel.parts or f.name.startswith(("google", "_")) or f.name == "404.html" or rel.as_posix() in ALIAS:
             continue
         if any("noindex" in m.group(0).lower() for m in RE_ROBOTS.finditer(lire(f))):
             continue

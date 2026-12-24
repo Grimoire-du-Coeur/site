@@ -252,6 +252,17 @@ def main():
     if m:
         items.append((f"changelog.html#{m.group(1)}", "Le site", f"{m.group(2)} : {html.unescape(m.group(4))}", age(m.group(3) + "T12:00:00Z") <= 7))
 
+    # dernier article publié (tools/actualites/AAAA-MM-JJ-slug.html), pendant un mois
+    for f in sorted((Path(__file__).resolve().parent / "actualites").glob("20*.html"), reverse=True):
+        tete = f.read_text(encoding="utf-8").split("\n---", 1)[0]
+        nom, brouillon = re.search(r"(?m)^titre:\s*(.+)$", tete), re.search(r"(?mi)^brouillon:\s*oui", tete)
+        if not nom or brouillon:
+            continue
+        jours = age(f.stem[:10] + "T12:00:00Z")
+        if jours <= 30:
+            items.insert(0, (f"actualites/{f.stem[11:]}/", "Actualité", nom[1].strip(), jours <= 14))
+        break
+
     src = (WWW / "data.js").read_text(encoding="utf-8")
     titres = {e["folder_name"]: e["title"] for e in json.loads(src[src.index("["):src.rindex("]") + 1])}
     prix = json.loads((WWW / "prix.json").read_text(encoding="utf-8")).get("jeux", {})

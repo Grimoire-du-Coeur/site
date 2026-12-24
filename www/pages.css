@@ -367,10 +367,12 @@
 .press-logo img { width: 160px; height: 160px; }
 .press-text { display: grid; gap: 12px; justify-items: start; max-width: 70ch; margin: 0 0 22px; }
 .press-text p { margin: 0; padding: 16px 18px; border-left: 2px solid var(--heart); background: rgba(255,255,255,.03); font-size: 16.5px; }
-.press-vis { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-.press-vis a { display: grid; gap: 6px; color: var(--white); text-decoration: none; font-weight: 700; }
-.press-vis img { width: 100%; height: auto; border: 1px solid var(--rule); }
-.press-vis small { color: var(--dim); font-weight: 400; }
+.press-vis { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+.press-img { display: block; cursor: zoom-in; }
+.press-vis img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.press-vis p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 10px 0 0; }
+.press-vis b { color: var(--white); }
+@media (max-width: 640px) { .press-vis { grid-template-columns: 1fr; } }
 .to-top { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 25; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.82); color: var(--white); border: 1px solid rgba(255,255,255,.28); box-shadow: 0 8px 24px rgba(0,0,0,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
 .to-top:active { transform: scale(.94); }
 .to-top[hidden] { display: none; }
@@ -387,7 +389,6 @@ a.entry:hover .t { text-decoration: underline; }
 /* V12 : appel vers le kit presse */
 .press-cta h2 { font: 900 clamp(26px, 3vw, 36px)/1.1 var(--display); color: var(--white); margin: 0 0 10px; }
 .press-cta p { margin: 0; font-size: 17px; }
-.press-vis a { cursor: zoom-in; }
 /* V12 : plus d'encadré avec bande de couleur (jugé « très IA ») : texte simple entre deux filets */
 .press-text p { padding: 14px 0; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: none; }
 /* V13 : flou « verre dépoli » gardé seulement sur l'en-tête ; ailleurs, fond noir plein, plus net */
@@ -805,12 +806,15 @@ a.entry:hover .t { text-decoration: underline; }
 /* Actualités, Prochaines sorties, Par où commencer */
 .promos-lead a, .actus-flux a, .choix-suite a, .sortie-src a { color: var(--white); text-underline-offset: 3px; }
 .actus { list-style: none; margin: 44px 0 0; padding: 0; border-top: 1px solid var(--rule); }
-.actu { border-bottom: 1px solid var(--rule); }
-.actu > a { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: center; padding: 26px 0; color: var(--text); text-decoration: none; }
+.actu { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.actu > a { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 62ch); gap: 32px; align-items: center; width: fit-content; max-width: 100%; color: var(--text); text-decoration: none; }
 .actu img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 .actu-txt { display: grid; gap: 10px; max-width: 62ch; }
 .actu-txt b { font: 900 clamp(23px, 2.5vw, 34px)/1.12 var(--display); color: var(--white); text-wrap: balance; }
-.actu > a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.actu img, .actu-txt b { transition: filter .25s, transform .25s var(--ease); }
+.actu > a:hover img { filter: brightness(1.14); }
+.actu > a:hover b { transform: translateX(8px); }
+@media (prefers-reduced-motion: reduce) { .actu > a:hover b { transform: none; } }
 .actu-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: 14.5px; font-weight: 700; color: var(--white); }
 .actu-meta time { font-weight: 400; color: var(--dim); }
 .actus-flux, .actus-vide { margin: 32px 0 0; color: var(--dim); }

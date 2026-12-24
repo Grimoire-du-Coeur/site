@@ -25,6 +25,7 @@ import re
 import sys
 from pathlib import Path
 
+import images_partage as partage
 from fiches import poser
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -88,10 +89,7 @@ def tete(page, titre, desc, url, image, noindex, fil, extra=""):
                       ('name="robots"', "noindex" if noindex else "index, follow, max-image-preview:large")):
         page = re.sub(rf'(<meta {re.escape(attr)} content=")[^"]*', lambda m: m[1] + val, page, count=1)
     page = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m[1] + url, page, count=1)
-    if image:
-        page = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m[1] + SITE + image, page)
-        page = re.sub(r'\s*<meta property="og:image:(?:width|height|type)"[^>]*>', "", page)
-        page = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*', lambda m: m[1] + t, page)
+    page = partage.poser_page(page, "actualites/") if not image else partage.poser(page, partage.nom_article(url.rstrip("/").rsplit("/", 1)[1]), titre.rsplit(" | ", 1)[0])
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + c} for i, (n, c) in enumerate(fil)]}
     bloc = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>' + extra
@@ -99,8 +97,22 @@ def tete(page, titre, desc, url, image, noindex, fil, extra=""):
                   lambda m: bloc, page, count=1, flags=re.S)
 
 
+def vignette(image):
+    """image réduite à 800 px pour les listes d'articles (demande Pillow la première fois)"""
+    petite = image.removesuffix(".webp") + "-800.webp"
+    if not (WWW / petite).is_file():
+        if "--check" in sys.argv:
+            sys.exit(f"www/{petite} manque : lancer python tools/actualites.py")
+        from PIL import Image
+        im = Image.open(WWW / image).convert("RGB")
+        im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS).save(WWW / petite, quality=78, method=6)
+    return petite
+
+
 def carte(a, r):
-    return (f'<li class="actu"><a href="{r}actualites/{a["slug"]}/"><img src="{r}{a["image"]}" alt="" width="{a["l"]}" height="{a["h"]}" loading="lazy">'
+    petite = vignette(a["image"])
+    l, h = taille(WWW / petite)
+    return (f'<li class="actu"><a href="{r}actualites/{a["slug"]}/"><img src="{r}{petite}" alt="" width="{l}" height="{h}" loading="lazy">'
             f'<span class="actu-txt"><span class="actu-meta">{e(a["sujet"])}<time datetime="{a["date"]}">{a["jour"]}</time></span>'
             f'<b>{e(a["titre"])}{" (brouillon)" if a["brouillon"] else ""}</b><span>{e(a["resume"])}</span></span></a></li>')
 
@@ -109,9 +121,8 @@ def bloc_accueil(arts):
     if not arts:
         return "<!-- actus --><!-- /actus -->"
     return ('<!-- actus -->\n    <section class="accueil-actus" aria-labelledby="actusTitle">\n      <div class="wrap">\n'
-            '        <h2 id="actusTitle">Actualités</h2>\n        <ul class="actus">' + "".join(carte(a, "") for a in arts[:2]) + "</ul>\n"
-            '        <div class="actions"><a class="btn btn-line" href="actualites/">Toutes les actualités</a>'
-            '<a class="btn btn-line" href="persona-4-revival/">Persona 4 Revival en français</a></div>\n'
+            '        <h2 id="actusTitle">Actualités</h2>\n        <ul class="actus">' + "".join(carte(a, "") for a in arts[:3]) + "</ul>\n"
+            '        <div class="actions"><a class="btn btn-line" href="actualites/">Toutes les actualités</a></div>\n'
             "      </div>\n    </section>\n    <!-- /actus -->")
 
 

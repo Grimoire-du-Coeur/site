@@ -12,6 +12,8 @@ import re
 import sys
 from pathlib import Path
 
+import images_partage
+
 WWW = Path(__file__).resolve().parent.parent / "www"
 CHECK = "--check" in sys.argv
 SITE = "https://personalegrimoireducoeur.fr/"
@@ -30,7 +32,7 @@ TITRE = {"retro": "les anciennes consoles", "psp": "PSP et PS Vita"}
 # nom du fil d'Ariane (visible et JSON-LD) là où « Sur <console> » ne convient pas
 FIL = {"retro": "Consoles rétro"}
 LISIBLE = {"NS": "Switch", "NS2": "Switch 2", "XB1": "Xbox One", "XSX": "Xbox Series", "PSX": "PS1"}
-STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours")}
+STATUT = {"green": ("official", "Traduction officielle"), "yellow": ("done", "Fan-trad terminée"), "orange": ("wip", "Fan-trad en cours"), "blue": ("soon", "Français annoncé")}
 PATCH = ("Pour une fan-trad, il faut votre propre copie du jeu et le patch du projet : le site ne fournit ni ISO ni ROM. "
          "Le <a href=\"../../patcher/\">patcher web</a> l'applique dans le navigateur.")
 e_ = html.escape
@@ -41,7 +43,9 @@ def codes(e):
 
 
 def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
-    jeux = [e for e in data if set(codes(e)) & codes_c]
+    tout = [e for e in data if set(codes(e)) & codes_c]
+    jeux = [e for e in tout if e["status"] != "blue"]
+    bientot = [e for e in tout if e["status"] == "blue"]
     off = [e for e in jeux if e["status"] == "green"]
     fan = [e for e in jeux if e["status"] != "green"]
     titre = f"Persona et Shin Megami Tensei en français sur {TITRE.get(slug, court)}"
@@ -85,6 +89,7 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
         f'        <ul class="cons-nav" aria-label="Choisir une console">{autres}</ul>\n'
         + bloc("Traduits officiellement", off)
         + bloc("Traduits par des fans", fan, PATCH)
+        + bloc("Bientôt en français", bientot)
         + '        <p class="cons-more">Les mangas, romans et animés sont dans <a href="../../jeux/">le catalogue complet</a>. '
           'Une réduction en cours ? Elle est aussi sur <a href="../../promos/">la page des promos</a>.</p>\n'
         '      </div>\n    </section>\n  </main>'
@@ -111,10 +116,11 @@ def page(tpl, slug, court, nom, codes_c, boutique, data, toutes):
         {"@type": "ListItem", "position": 3, "name": fil, "item": url}]}
     liste = {"@context": "https://schema.org", "@type": "ItemList", "name": titre, "itemListElement": [
         {"@type": "ListItem", "position": i, "name": e["title"], "url": f'{SITE}jeux/{e["folder_name"]}/'}
-        for i, e in enumerate(off + fan, 1)]}
+        for i, e in enumerate(off + fan + bientot, 1)]}
     nl = "\r\n" if "\r\n" in tpl else "\n"
     ld = "".join(f'  <script type="application/ld+json">{json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>{nl}'
                  for o in (crumb, liste))
+    s = images_partage.poser_page(s, f"consoles/{slug}/")
     return s.replace("</head>", ld + "</head>", 1)
 
 
@@ -122,7 +128,7 @@ def main():
     src = (WWW / "data.js").read_text(encoding="utf-8")
     data = json.loads(src[src.index("["):src.rindex("]") + 1])
     tpl = (WWW / "promos" / "index.html").read_bytes().decode("utf-8")
-    toutes = [(s, c, sum(1 for e in data if set(codes(e)) & k)) for s, c, _, k, _ in CONSOLES]
+    toutes = [(s, c, sum(1 for e in data if set(codes(e)) & k and e["status"] != "blue")) for s, c, _, k, _ in CONSOLES]
     a_refaire = []
     for slug, court, nom, k, boutique in CONSOLES:
         f = WWW / "consoles" / slug / "index.html"

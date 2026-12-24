@@ -55,7 +55,7 @@
   const findBtn = $(".nav-search");
   if (findBtn) {
     const root = findBtn.dataset.search.replace(/data\.min\.js.*$/, "");
-    const STATUS = { green: ["official", "Traduction officielle"], yellow: ["done", "Fan-trad terminée"], orange: ["wip", "Fan-trad en cours"] };
+    const STATUS = { green: ["official", "Traduction officielle"], yellow: ["done", "Fan-trad terminée"], orange: ["wip", "Fan-trad en cours"], blue: ["soon", "Français annoncé"] };
     const QUICK = [["Nos traductions", root ? root + "#traductions" : "#traductions"], ["Tout le catalogue", root + "jeux/"], ["Promos du moment", root + "promos/"], ["Patcher un jeu", root + "patcher/"], ["Aide et installation", root + "faq.html"]];
     const ALIAS = { smt: "shin megami tensei", p1: "persona psp", p2: "persona 2", p2is: "persona 2 innocent sin", p2ep: "persona 2 eternal punishment", p3: "persona 3", p3p: "persona 3 portable", p3r: "persona 3 reload", p4: "persona 4", p4g: "persona 4 golden", p5: "persona 5", p5r: "persona 5 royal", p5s: "persona 5 strikers", p5t: "persona 5 tactica", p5x: "persona 5 phantom x", pq: "persona q", pq2: "persona q2", p4au: "persona 4 arena ultimax", smtv: "shin megami tensei v", tms: "tokyo mirage", eo: "etrian odyssey", sh2: "soul hackers 2", dds: "digital devil" };
     const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -205,7 +205,7 @@
         const centre = k === c;
         li.classList.toggle("is-centre", centre);
         li.setAttribute("aria-hidden", String(!centre));
-        li.querySelectorAll("a").forEach(x => { x.tabIndex = centre ? 0 : -1; });
+        li.querySelectorAll("a").forEach(x => { x.tabIndex = centre && x.getAttribute("aria-hidden") !== "true" ? 0 : -1; });
       });
     };
     const aller = cible => { pos = Math.round(cible); place(true); };
@@ -483,9 +483,12 @@
       pauseBtn.title = t;
     };
     majPause();
-    pauseBtn.addEventListener("click", () => { pause = !pause; majPause(); dernier = 0; });
-    boite.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") survol = true; });
-    boite.addEventListener("pointerleave", () => { survol = false; });
+    pauseBtn.addEventListener("click", () => {
+      pause = !pause; majPause(); dernier = 0;
+      if (!pause && centre) aller(iCentre + 1);  // il repart tout de suite, même avec la souris encore sur le bouton
+    });
+    flow.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") survol = true; });
+    flow.addEventListener("pointerleave", () => { survol = false; });
     ["pointerdown", "wheel", "keydown", "touchstart"].forEach(t => boite.addEventListener(t, () => { dernier = Date.now(); }, { passive: true }));
     setInterval(() => {
       if (pause || survol || !vu || !centre || document.hidden || Date.now() - dernier < 7000 || flow.contains(document.activeElement) || centre.classList.contains("flip")) return;
@@ -958,6 +961,7 @@
       const langue = e => {
         const par = String(e.traduction || "").replace(/\s*\(.*?\)/g, "").trim();
         if (e.status === "green") return "Disponible en français, traduction officielle.";
+        if (e.status === "blue") return "Pas encore sorti, textes en français annoncés.";
         if (e.status === "yellow") return `Pas de version française officielle. Il existe une fan-traduction terminée${par ? ", par " + par : ""}.`;
         if (e.status === "orange") return `Pas de version française officielle. Une fan-traduction est en cours${par ? ", par " + par : ""}.`;
         return "Pas de version française connue.";

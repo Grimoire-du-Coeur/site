@@ -40,8 +40,8 @@ EN_PLUS = {"Actualités": "News (in French)", "Prochaines sorties": "Upcoming ga
            "Guide PPSSPP": "PPSSPP guide", "Covers FR dans Persona": "French covers in Persona", "Vidéos": "Videos",
            "Partenaires": "Partners", "Jeux par console": "Games by console", "Changelog": "Changelog"}
 # forme courte sur petit écran : le début reste visible, le reste est masqué en CSS (.nav-long)
-COURT = {"Covers FR dans Persona": ("Covers FR", " dans Persona")}
-EN_COURT = {"French covers in Persona": ("French covers", " in Persona")}
+COURT = {"Covers FR dans Persona": ("Covers FR", " dans Persona"), "Dans quel ordre jouer ?": ("Dans quel ordre", " jouer ?"), "Par où commencer ?": ("Par où commencer", " ?")}
+EN_COURT = {"Play order (in French)": ("Play order", " (in French)"), "News (in French)": ("News", " (in French)"), "French covers in Persona": ("French covers", " in Persona")}
 
 
 def libelle(n, en):
@@ -100,7 +100,7 @@ def entete(rel, logo, nl):
     lignes += [
         f'      <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">{DISCORD} {"Join the Discord" if en else "Rejoindre le Discord"}</a>',
         '    </nav>',
-        f'    <button class="nav-search" type="button" data-search="{r}data.min.js" aria-label="{"Search for a game, manga or anime" if en else "Chercher un jeu, un manga, un animé"}">{LOUPE}<span>{"Search a game" if en else "Chercher un jeu"}</span><kbd>/</kbd></button>',
+        f'    <button class="nav-search" type="button" data-search="{r}data.min.js" aria-label="{"Search for a game, manga or anime" if en else "Chercher un jeu, un manga, un animé"}">{LOUPE}<span>{"Search a game" if en else "Chercher un jeu"}</span></button>',
         f'    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="{"Open the menu" if en else "Ouvrir le menu"}">{BURGER}</button>',
         '  </div>',
         '</header>',
@@ -110,7 +110,8 @@ def entete(rel, logo, nl):
 
 BLOC = re.compile(r'([ \t]*)<header class="top">.*?</header>', re.S)
 VSEARCH = re.compile(r'data-search="[^"]*data\.min\.js\?v=([0-9a-f]+)"')
-LOGO = re.compile(r'<a class="brand"[^>]*><img src="([^"]+)"')
+LOGO = re.compile(r'<a class="brand"[^>]*><img src="([^"]*)images/logo')
+EMPREINTE = re.compile(r"\?v=[0-9a-f]+")
 
 def main():
     a_refaire = []
@@ -121,15 +122,15 @@ def main():
         if not m:
             continue
         nl = "\r\n" if "\r\n" in s else "\n"
-        logo = LOGO.search(m.group(0))
-        logo = logo.group(1) if logo else "../" * rel.count("/") + "images/logo.svg"
+        ancien = LOGO.search(m.group(0))
+        logo = (ancien.group(1) if ancien else "../" * rel.count("/")) + "images/logo.svg"  # la 404 garde ses chemins absolus
         ind = m.group(1)
         neuf = ind + entete(rel, logo, nl).replace(nl, nl + ind)
         # finition.py ajoute ensuite les empreintes ?v= : on garde celle déjà en place
         v = VSEARCH.search(m.group(0))
         if v:
             neuf = neuf.replace('data.min.js"', f'data.min.js?v={v.group(1)}"', 1)
-        if neuf != m.group(0):
+        if EMPREINTE.sub("", neuf) != EMPREINTE.sub("", m.group(0)):
             a_refaire.append(rel)
             if not CHECK:
                 f.write_bytes((s[:m.start()] + neuf + s[m.end():]).encode("utf-8"))

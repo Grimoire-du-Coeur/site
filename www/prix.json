@@ -1,6 +1,6 @@
 {
- "date": "2026-12-22",
- "maj": "2026-12-22T00:57Z",
+ "date": "2026-12-24",
+ "maj": "2026-12-24T07:28Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -109,6 +109,20 @@
     "remise": 61,
     "url": "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Persona-3-Reload-2882297.html",
     "fin": "2026-12-31T22:59:59Z"
+   }
+  },
+  "persona-4-revival-fr": {
+   "steam": {
+    "prix": "69,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.steampowered.com/app/2963950/Persona_4_Revival/"
+   },
+   "playstation": {
+    "prix": "69,99 €",
+    "initial": null,
+    "remise": 0,
+    "url": "https://store.playstation.com/fr-fr/concept/10011107"
    }
   },
   "persona-5-scramble-the-phantom-strikers-fr": {

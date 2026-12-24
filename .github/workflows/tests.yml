@@ -76,3 +76,6 @@ jobs:
       - name: Ma collection (vrai Chrome, boutons, lien partagé, données abîmées)
         if: ${{ !cancelled() }}
         run: node tools/tests_collection/test_collection.mjs
+      - name: Connexion avec Discord (vrai Worker, faux Discord, vrai Chrome)
+        if: ${{ !cancelled() }}
+        run: node tools/tests_compte/test_compte.mjs

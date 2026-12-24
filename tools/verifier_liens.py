@@ -29,6 +29,8 @@ def page_ids(f):
 def target(url, base):
     if url.startswith(SITE):
         url = "/" + url[len(SITE):]
+    if url.startswith("/api/"):  # un Worker Cloudflare répond, pas un fichier du site
+        return None, None
     if url.startswith(("http:", "https:", "mailto:", "tel:", "data:", "javascript:", "//", "{", "$")) or "${" in url:
         return None, None
     path, _, anchor = url.partition("#")

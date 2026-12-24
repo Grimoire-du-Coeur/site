@@ -92,6 +92,7 @@ node --test tools/tests_validation/test_validation.mjs   # une pull request non 
 python tools/tests_captures/test_captures.py   # bloc « En images » des fiches : création, mise à jour, retrait, image manquante (hors ligne, sur une copie temporaire)
 node tools/tests_signaler/test_worker.mjs   # Worker « Signaler » : champs, jeux, supports, captures, limites et doublons, avec un faux GitHub et un faux KV (hors ligne)
 node tools/tests_signaler/test_page.mjs   # page « Signaler » : mêmes jeux, supports et limites que le Worker, champs envoyés et HTML du formulaire (hors ligne ; options `--worker` et `--page` pour viser une autre copie)
+node tools/tests_compte/test_compte.mjs   # connexion avec Discord : sécurité du Worker `worker/compte` et parcours complet dans Chrome, contre un faux Discord (hors ligne)
 ```
 
 L'aller-retour sur une vraie ISO (`--iso`, `--xdelta`, `--mauvais-jeu`, `--travail`) se lance à la main avec sa propre ISO et ne va jamais dans la CI.

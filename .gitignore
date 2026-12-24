@@ -20,3 +20,6 @@ __pycache__/
 
 # Compteur de clics et hash du mot de passe des stats : hors du depot, sur le serveur
 .grimoire_*
+
+# Fichiers de travail de wrangler (Workers Cloudflare)
+.wrangler/

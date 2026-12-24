@@ -672,7 +672,7 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
   }));
 
-  /* « Ma collection » : l'état choisi pour chaque œuvre, gardé dans ce navigateur seulement.
+  /* « Ma collection » : l'état choisi pour chaque œuvre, gardé dans ce navigateur (et dans le compte, si la personne s'est connectée).
      <div data-coll="slug"> reçoit un petit menu (fiches, fenêtre du catalogue, page /ma-collection/). */
   const collCle = "grimoire_collection_v1", collEtats = [["plus-tard", "Plus tard"], ["cours", "En cours"], ["fini", "Terminé"]];
   const collLire = () => {
@@ -681,7 +681,7 @@
       return c && typeof c === "object" && !Array.isArray(c) ? c : {};
     } catch (e) { return {}; }
   };
-  const collEcrire = c => { try { localStorage.setItem(collCle, JSON.stringify(c)); return true; } catch (e) { return false; } };
+  const collEcrire = c => { try { localStorage.setItem(collCle, JSON.stringify(c)); } catch (e) {} document.dispatchEvent(new CustomEvent("grimoire:garde")); };
   const collPoser = (r = document) => {
     const c = collLire();
     $$("[data-coll]", r).forEach(d => {
@@ -700,8 +700,107 @@
       d.classList.toggle("choisi", !!s.value);
     });
   };
+
+  /* Compte facultatif (connexion avec Discord, worker/compte) : une copie de la collection, de sa présentation et des favoris.
+     Sans connexion, rien n'est jamais demandé au serveur. grimoire_compte_v1 = { id, pseudo, avatar, rev, copie } :
+     « copie » est ce que le compte contenait au dernier échange ; elle sert à voir ce qui a changé ici ou ailleurs. */
+  const compte = (() => {
+    const CLE = "grimoire_compte_v1", FAVORIS = "grimoire_favorites_v1", STYLE = "grimoire_collection_style_v1", API = "/api/compte";
+    const lire = (cle, sinon) => { try { return JSON.parse(localStorage.getItem(cle)) ?? sinon; } catch (e) { return sinon; } };
+    const poser = (cle, v) => { try { v === null ? localStorage.removeItem(cle) : localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} };
+    const memoire = () => { const m = lire(CLE, null); return m && typeof m === "object" ? m : null; };
+    const liste = x => Array.isArray(x) ? x.filter(s => typeof s === "string") : [];
+    const net = d => {
+      const s = d && d.style || {};
+      return { collection: d && d.collection || {}, favoris: liste(d && d.favoris), style: { nom: s.nom || "", ordre: liste(s.ordre), haut: s.haut || "", vue: s.vue || "deux" } };
+    };
+    const ici = () => net({ collection: collLire(), favoris: lire(FAVORIS, []), style: lire(STYLE, {}) });
+    const texte = d => JSON.stringify(net(d));
+    const ecrire = d => { poser(collCle, d.collection); poser(FAVORIS, d.favoris); poser(STYLE, d.style); };
+    // ce qui a changé ici l'emporte, le reste vient du compte ; à la première connexion, les deux s'ajoutent
+    const fusion = (base, moi, la) => {
+      if (!base) return { collection: { ...la.collection, ...Object.fromEntries(Object.entries(moi.collection).filter(([s]) => !(s in la.collection))) }, favoris: [...new Set([...la.favoris, ...moi.favoris])], style: la.style };
+      const garde = (s, b, m, l) => m[s] !== b[s] ? m[s] : l[s];
+      const change = JSON.stringify(moi.collection) !== JSON.stringify(base.collection), c = {};
+      Object.keys(change ? { ...moi.collection, ...la.collection } : { ...la.collection, ...moi.collection }).forEach(s => {
+        const e = garde(s, base.collection, moi.collection, la.collection);
+        if (e) c[s] = e;
+      });
+      const a = (l, s) => l.includes(s);
+      return {
+        collection: c,
+        favoris: [...new Set([...la.favoris, ...moi.favoris])].filter(s => a(moi.favoris, s) !== a(base.favoris, s) ? a(moi.favoris, s) : a(la.favoris, s)),
+        style: JSON.stringify(moi.style) !== JSON.stringify(base.style) ? moi.style : la.style
+      };
+    };
+    let probleme = "", enCours = null, minuteur = 0, vu = false;
+    const dire = () => document.dispatchEvent(new CustomEvent("macompte"));
+    const demander = async (methode, chemin = "", corps) => {
+      const r = await fetch(API + chemin, { method: methode, credentials: "same-origin", cache: "no-store", keepalive: methode === "PUT", ...(corps ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) } : {}) });
+      if (!r.ok && r.status !== 401 && r.status !== 409) throw new Error(String(r.status));
+      return r.json();
+    };
+    const recevoir = d => { ecrire(d); collPoser(); document.dispatchEvent(new CustomEvent("macollection")); };
+    const perdu = () => { poser(CLE, null); probleme = "session"; };
+    async function echanger() {
+      let la = null;
+      if (!vu) {
+        la = await demander("GET");
+        if (!la.connecte) return perdu();
+        vu = true;
+      }
+      for (let essai = 0; essai < 4; essai++) {
+        const m = memoire();
+        if (!m) return;
+        if (la) {
+          const autre = m.id && m.id !== la.id, base = m.copie && !autre ? JSON.parse(m.copie) : null, moi = ici(), deja = la.donnees && net(la.donnees);
+          const suivi = { id: la.id, pseudo: la.pseudo, avatar: la.avatar, rev: la.rev };
+          if (deja) {
+            const d = autre ? deja : base && la.rev === m.rev ? moi : fusion(base, moi, deja);
+            if (texte(d) !== texte(moi)) recevoir(d);
+            suivi.copie = texte(deja);
+          }
+          poser(CLE, suivi);
+          la = null;
+          continue;
+        }
+        const envoi = ici(), t = texte(envoi);
+        if (t === m.copie) { probleme = ""; return; }
+        const r = await demander("PUT", "", { rev: m.rev, donnees: envoi });
+        if (!r.connecte) return perdu();
+        if (r.rev !== undefined && !r.conflit) poser(CLE, { ...m, rev: r.rev, copie: t });
+        else la = r;
+      }
+    }
+    const synchro = () => {
+      clearTimeout(minuteur);
+      if (!memoire()) return Promise.resolve();
+      if (!enCours) enCours = echanger().catch(() => { probleme = "reseau"; }).finally(() => { enCours = null; dire(); });
+      return enCours;
+    };
+    const change = () => { const m = memoire(); return !!m && texte(ici()) !== m.copie; };
+    // un choix part peu après ; en quittant la page, tout de suite
+    const garder = () => { if (memoire()) { clearTimeout(minuteur); minuteur = setTimeout(synchro, 700); } };
+    const partir = async (methode, chemin) => { await synchro(); const r = await demander(methode, chemin); if (r.connecte) throw new Error("encore connecté"); poser(CLE, null); probleme = ""; vu = false; };
+    document.addEventListener("grimoire:garde", garder);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && change()) synchro(); });
+    // retour de Discord : /ma-collection/?connexion=ok
+    const mot = new URLSearchParams(location.search).get("connexion");
+    if (mot) {
+      history.replaceState(null, "", location.pathname + location.hash);
+      if (mot === "ok") poser(CLE, memoire() || {}); else probleme = mot;
+    }
+    setTimeout(synchro);
+    return {
+      etat: () => { const m = memoire(); return { connecte: !!(m && m.id), pseudo: m && m.pseudo || "", avatar: m && m.avatar && m.id ? `https://cdn.discordapp.com/avatars/${m.id}/${m.avatar}.webp?size=64` : "", probleme }; },
+      synchro,
+      // la collection quitte aussi l'appareil : elle reste dans le compte, et la personne suivante ne la mélange pas à la sienne
+      quitter: async () => { await synchro(); if (change()) throw new Error("pas encore envoyé"); await partir("POST", "/deconnexion"); recevoir(net(null)); poser(FAVORIS, null); poser(STYLE, null); dire(); },
+      effacer: async () => { await partir("DELETE", ""); dire(); }
+    };
+  })();
   window.maCollection = {
-    CLE: collCle, tout: collLire, poser: collPoser,
+    CLE: collCle, tout: collLire, poser: collPoser, compte,
     remplacer: c => { collEcrire(c); collPoser(); }
   };
   document.addEventListener("change", e => {

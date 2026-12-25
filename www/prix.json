@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "maj": "2026-12-24T23:12Z",
+ "date": "2026-12-25",
+ "maj": "2026-12-25T07:41Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -329,9 +329,10 @@
    },
    "playstation": {
     "prix": "25,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/concept/10001029"
+    "initial": "39,99 €",
+    "remise": 35,
+    "url": "https://store.playstation.com/fr-fr/concept/10001029",
+    "fin": "2027-01-08T23:59:00Z"
    },
    "xbox": {
     "prix": "25,99 €",

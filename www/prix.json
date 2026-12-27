@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "maj": "2026-12-27T12:21Z",
+ "maj": "2026-12-27T17:53Z",
  "jeux": {
   "persona-4-golden-fr": {
    "steam": {
@@ -11,9 +11,10 @@
    },
    "playstation": {
     "prix": "9,99 €",
-    "initial": null,
-    "remise": 0,
-    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA33874_00-DAYLIGHT00000000"
+    "initial": "19,99 €",
+    "remise": 50,
+    "url": "https://store.playstation.com/fr-fr/product/EP0177-CUSA33874_00-DAYLIGHT00000000",
+    "fin": "2027-01-08T23:59:00Z"
    },
    "xbox": {
     "prix": "19,99 €",

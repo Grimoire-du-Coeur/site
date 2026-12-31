@@ -131,6 +131,12 @@ def bloc_fiche(arts, nl):
     return f'<!-- actus -->{nl}          <h2>Dans l\'actualité</h2>{nl}          <ul class="work-actus">{lis}</ul>{nl}          <!-- /actus -->'
 
 
+def fin_texte(s):
+    """fin de la colonne de texte, juste avant les blocs dépliables (fiches sans captures ni vidéos)"""
+    i = s.find('<div class="work-text work-suite">')
+    return s.rfind("</div>", 0, i) if i >= 0 else -1
+
+
 def placer(arts, ecrire):
     """accueil et fiches : renvoie les pages qui ont changé"""
     faits = []
@@ -148,7 +154,7 @@ def placer(arts, ecrire):
         nl = "\r\n" if "\r\n" in s else "\n"
         siens = [a for a in arts if p.parent.name in a["fiches"]]
         neuf = poser(s, "actus", bloc_fiche(siens, nl) if siens else "",
-                     ["<!-- comparatif -->", "<!-- captures -->", "<!-- videos -->", '<p class="work-src">'], nl)
+                     ["<!-- comparatif -->", "<!-- captures -->", "<!-- videos -->", '<p class="work-src">', fin_texte], nl)
         pages.append((p, s, neuf))
     for p, s, neuf in pages:
         if neuf != s:

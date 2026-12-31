@@ -124,6 +124,18 @@ def t_hors_fiche(mod):
     egal(h(XBOX_ID, "https://www.xbox.com/fr-FR/"), True, "accueil Xbox")
 
 
+def t_connexion(mod):
+    ancien = mod.requete
+    try:
+        for err, attendu in (("Remote end closed connection without response", "manuel"),
+                             ("[Errno 104] Connection reset by peer", "manuel"), ("timed out", "manuel"),
+                             ("[Errno -2] Name or service not known", "mort")):
+            mod.requete = lambda url, methode, err=err: (None, err, None)
+            egal(mod.tester(PAGE)[0], attendu, f"erreur {err!r}")
+    finally:
+        mod.requete = ancien
+
+
 def t_rapport(mod):
     prix = [STEAM, XBOX_ID]
     texte = mod.rapport(5, [(XBOX_ID, "HTTP 404", {"p"})], [(STEAM, "HTTP 403", {"p"})],
@@ -143,6 +155,7 @@ SCENARIOS = [
     ("D  liens_boutiques() : boutiques oui, mangacollec non", t_boutiques),
     ("E  hors_fiche() : cas Steam, Xbox, accueils", t_hors_fiche),
     ("F  rapport() : ligne Boutiques (prix.json) et section", t_rapport),
+    ("G  connexion coupée ou lente : à vérifier, pas mort", t_connexion),
 ]
 
 

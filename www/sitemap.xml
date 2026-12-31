@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://personalegrimoireducoeur.fr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-02-ecran-titre.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/captures/persona-2-innocent-sin-fr-35-joker-apparition.webp</image:loc></image:image>
@@ -156,7 +156,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/changelog.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.5</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/metaphor.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/og/le-grimoire-du-coeur.jpg</image:loc></image:image>
@@ -380,19 +380,19 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-1-psx-fr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/shin-megami-tensei-1-psx-fr.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-ii-psx-fr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/shin-megami-tensei-ii-psx-fr.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-iv-fr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/shin-megami-tensei-iv-fr.webp</image:loc></image:image>
   </url>
@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-iii-nocturne-hd-remaster-fr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/shin-megami-tensei-iii-nocturne-hd-remaster-fr.webp</image:loc></image:image>
   </url>
@@ -416,7 +416,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-v-vengeance-fr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/covers/shin-megami-tensei-v-vengeance-fr.webp</image:loc></image:image>
   </url>
@@ -566,7 +566,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/videos.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/series/persona-2-innocent-sin-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://personalegrimoireducoeur.fr/images/videos/_MAqA4xnxDQ.webp</image:loc></image:image>
@@ -600,6 +600,14 @@
   <url>
     <loc>https://personalegrimoireducoeur.fr/jeux/persona-6-fr/</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/actualites/persona-super-live-2027/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://personalegrimoireducoeur.fr/actualites/shin-megami-tensei-35-ans/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/en/</loc>
@@ -669,11 +677,11 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/actualites/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/actualites/p5x-persona-4-revival-elizabeth/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/par-ou-commencer/</loc>
@@ -681,7 +689,7 @@
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/prochaines-sorties/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://personalegrimoireducoeur.fr/dans-quel-ordre/</loc>

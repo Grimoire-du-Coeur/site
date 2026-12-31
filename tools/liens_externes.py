@@ -4,6 +4,7 @@ python tools/liens_externes.py --issue    → crée / met à jour / ferme l'issu
                                             (variables GITHUB_TOKEN et GITHUB_REPOSITORY)
 Sont scannés : les pages *.html, data.js et les liens de boutiques de www/prix.json.
 Mort = 404, 410, ou erreur DNS / connexion après 2 essais.
+Délai dépassé ou connexion coupée par le site = « à vérifier à la main » (souvent un anti-robot).
 Lien de boutique redirigé hors de la fiche produit (accueil de la boutique, etc.) = « redirigé ».
 Page de recherche de boutique (/search/) = « à vérifier à la main » (ce n'est pas une fiche produit).
 403 / 429 / 5xx = « à vérifier à la main » (anti-bot ou panne passagère), jamais compté mort.
@@ -169,8 +170,8 @@ def tester(url, boutique=False):
             return "ok", f"HTTP {code}"
         return "manuel", f"HTTP {code}"
     # erreurs de connexion répétées
-    if "timed out" in detail or "timeout" in detail.lower():
-        return "manuel", detail  # lenteur : on ne conclut pas
+    if re.search(r"timed out|timeout|closed connection|connection reset|10054", detail, re.I):
+        return "manuel", detail  # lenteur ou connexion coupée par le site : on ne conclut pas
     return "mort", detail
 
 

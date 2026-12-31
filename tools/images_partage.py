@@ -96,7 +96,8 @@ CADRES = {"catherine-classic-fr": "82", "catherine-full-body-fr": "35", "etrian-
           "shin-megami-tensei-v-vengeance-fr": "76", "soul-hackers-2-fr": "50", "tokyo-mirage-sessions-fe-encore-fr": "56", "trauma-center-new-blood-wii-fr": "72",
           "trauma-center-second-opinion-wii-fr": "66", "trauma-center-under-the-knife-ds-fr": "32"}
 # articles : visuel de partage quand l'image de l'article porte déjà du texte
-ARTICLES = {"p5x-persona-4-revival-elizabeth": ("art", "images/actualites/p5x-1-5-anniversaire/elizabeth.webp", "72 45 1.15")}
+ARTICLES = {"p5x-persona-4-revival-elizabeth": ("art", "images/actualites/p5x-1-5-anniversaire/elizabeth.webp", "72 45 1.15"),
+            "persona-super-live-2027": ("art", "images/actualites/persona-super-live-2027/affiche.webp", "100 60 1.5")}
 
 
 def nom_article(slug):

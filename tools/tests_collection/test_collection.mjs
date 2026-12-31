@@ -137,7 +137,7 @@ try {
   await clic("#collGarder");
   dire(await js(`localStorage.getItem("grimoire_collection_style_v1")`) === style, "lien : la présentation est enregistrée");
   await clic("#collPerso"); await clic("#collOrigine"); await clic("#collFini");
-  dire(await js(`document.querySelector("#collTitre").textContent`) === "Ma collection" && await compte(".coll-scene:not(.seule)") === 3 && await compte("#collFond img") === 0, "personnaliser : présentation d'origine");
+  dire(await js(`document.querySelector("#collTitre").textContent`) === "Ma collection" && await compte(".coll-scene") === 3 && await compte('[data-rub]:not([data-rub=cours]) .seule') === 0 && await js(`JSON.parse(localStorage.getItem("grimoire_collection_style_v1")).haut`) === "" && await compte("#collFond img") === 1, "personnaliser : présentation d'origine");
   // un lien et des réglages de la v16.71 (titres « en grand ») marchent encore
   const code = ancre.match(/fini-([0-9a-z]{3})/)[1];
   await aller(`/ma-collection/#v1.fini-${code}.g-${code}`, `document.querySelector("#collection li")`);

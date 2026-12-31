@@ -334,7 +334,12 @@
   }
   $("#compteAvatar").addEventListener("error", e => { e.target.hidden = true; });
   document.addEventListener("macompte", montrerCompte);
-  $("#compteOuvrir").addEventListener("click", () => { dansBoite.textContent = ""; boite.showModal(); });
+  const ouvrirCompte = () => { dansBoite.textContent = ""; if (!boite.open) boite.showModal(); };
+  $("#compteOuvrir").addEventListener("click", ouvrirCompte);
+  // le lien du menu « Plus » mène ici : /ma-collection/#compte
+  const parLeMenu = () => { if (location.hash === "#compte") { history.replaceState(null, "", location.pathname + location.search); ouvrirCompte(); } };
+  parLeMenu();
+  addEventListener("hashchange", parLeMenu);
   boite.addEventListener("click", e => { if (e.target === boite) boite.close(); });
   const agir = (bouton, quoi, reussi) => $(bouton).addEventListener("click", async e => {
     if (bouton === "#compteEffacer" && !confirm("Supprimer votre compte et tout ce qu'il contient ? C'est définitif. La collection affichée ici reste sur cet appareil.")) return;

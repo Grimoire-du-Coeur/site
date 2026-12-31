@@ -803,6 +803,23 @@
     CLE: collCle, tout: collLire, poser: collPoser, compte,
     remplacer: c => { collEcrire(c); collPoser(); }
   };
+  /* Le lien du compte, en bas du menu « Plus » : l'avatar et le pseudo une fois connecté */
+  const lienCompte = document.querySelector(".nav-compte");
+  if (lienCompte) {
+    const depart = lienCompte.innerHTML;
+    const montrer = () => {
+      const e = compte.etat();
+      if (!e.connecte) { if (lienCompte.dataset.qui) { delete lienCompte.dataset.qui; lienCompte.innerHTML = depart; } return; }
+      if (lienCompte.dataset.qui === e.pseudo + e.avatar) return;
+      lienCompte.dataset.qui = e.pseudo + e.avatar;
+      const nom = document.createElement("span"), en = document.documentElement.lang === "en";
+      nom.textContent = (en ? "My account: " : "Mon compte : ") + e.pseudo;
+      lienCompte.replaceChildren(nom);
+      if (e.avatar) { const i = new Image(24, 24); i.alt = ""; i.src = e.avatar; i.onerror = () => i.remove(); lienCompte.prepend(i); }
+    };
+    montrer();
+    document.addEventListener("macompte", montrer);
+  }
   document.addEventListener("change", e => {
     const s = e.target.closest("[data-coll] select");
     if (!s) return;

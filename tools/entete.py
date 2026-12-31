@@ -96,7 +96,9 @@ def entete(rel, logo, nl):
         cur = ' aria-current="page"' if cle == on else ""
         lignes.append(f'      <a class="nav-main" href="{href}" data-sec="{cle}"{cur}>{EN_MENU[cle] if en else nom}</a>')
     lignes.append(f'      <button class="nav-more" type="button" aria-expanded="false" aria-controls="navPlus">{"More" if en else "Plus"}<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11.9L2.1 7L12 18L21.9 7z"/></svg></button>')
-    lignes.append('      <div class="nav-plus" id="navPlus">' + "".join(f'<a href="{r}{c}">{libelle(n, en)}</a>' for n, c in PLUS) +
+    lignes.append('      <div class="nav-plus" id="navPlus">' +
+                  f'<a class="nav-compte" href="{r}ma-collection/#compte">{DISCORD}<span>{"Sign in with Discord" if en else "Se connecter avec Discord"}</span></a>' +
+                  "".join(f'<a href="{r}{c}">{libelle(n, en)}</a>' for n, c in PLUS) +
                   '<a href="https://github.com/Grimoire-du-Coeur" target="_blank" rel="noopener noreferrer">GitHub</a></div>')
     lignes += [
         f'      <a class="nav-discord" href="https://discord.gg/personafr" target="_blank" rel="noopener noreferrer">{DISCORD} {"Join the Discord" if en else "Rejoindre le Discord"}</a>',

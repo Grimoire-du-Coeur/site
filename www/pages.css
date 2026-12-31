@@ -951,6 +951,9 @@ a.entry:hover .t { text-decoration: underline; }
 #compteOuvrir.connecte svg { display: none; }
 .coll-partage p + p { margin-top: 12px; }
 .coll-partage .compte-actions form { margin: 0; }
+.compte-discord { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; padding-block: 15px; font-size: 17px; }
+.coll-partage .compte-note { margin-top: 16px; font-size: 14.5px; color: var(--dim); }
+.coll-partage #compteSans form { margin-top: 20px; }
 .compte-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .coll-partage .compte-fin { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 18px 0 0; font-size: 15px; }
 /* l'image du haut, choisie par la personne */

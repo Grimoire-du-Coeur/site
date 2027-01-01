@@ -20,9 +20,18 @@ DISCORD_CLIENT_ID = "1585633002149646389"
 name = "COMPTES"
 class_name = "Compte"
 
+# Les articles écrits depuis le site : un seul objet pour tous (articles.js).
+[[durable_objects.bindings]]
+name = "ARTICLES"
+class_name = "Articles"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Compte"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Articles"]
 
 # Par adresse IP : 10 connexions par minute. Par compte : 120 demandes par minute.
 [[ratelimits]]
@@ -36,4 +45,5 @@ namespace_id = "7202"
 simple = { limit = 120, period = 60 }
 
 # Le secret DISCORD_CLIENT_SECRET se pose avec « npx wrangler secret put DISCORD_CLIENT_SECRET »
-# (depuis ce dossier). Il ne se met jamais dans ce fichier.
+# (depuis ce dossier). Il ne se met jamais dans ce fichier. Pareil pour ADMINS_DISCORD : les identifiants Discord
+# des personnes qui valident les articles, séparés par des virgules. Sans lui, personne ne peut publier.

@@ -26,6 +26,14 @@ deux ans s'efface tout seul.
 Si le secret a fuité : en créer un nouveau dans Discord, puis refaire `secret put`. Toutes les sessions se ferment, les
 collections restent.
 
+## Les articles (page `/ecrire/`)
+
+- **Administration** : secret `ADMINS_DISCORD` (identifiants Discord, séparés par des virgules). Elle publie, retire et
+  nomme les rédacteurs depuis la page. **Rédacteurs** : ils ne voient que leurs articles et les envoient en relecture.
+- Un article est une liste de blocs (paragraphe, titre, liste, citation, image, vidéo, code). Jamais de HTML.
+- `GET /api/compte/articles/publies` donne ce qui est validé. Le robot `.github/workflows/articles.yml` le lit, le vérifie
+  une seconde fois (`tools/articles_site.py`), réencode les images et met le site à jour. Le Worker n'a aucune clé GitHub.
+
 ## Essayer et tester
 
 - `node tools/tests_compte/serveur.mjs 8000` : le site avec un faux Discord, sur http://localhost:8000/ma-collection/.

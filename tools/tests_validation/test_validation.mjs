@@ -57,6 +57,9 @@ test("un simple commentaire n'annule pas une approbation", () => {
 
 test("le robot des prix passe, mais seulement sur ses fichiers", () => {
   assert.equal(commitDuRobot(commitPrix("www/prix.json", "tools/sorties.json")), true);
+  assert.equal(commitDuRobot(commitPrix("www/actualites/a/index.html", "tools/actualites/2027-01-01-a.html", "tools/images_partage.json")), true);
+  assert.equal(commitDuRobot(commitPrix("tools/actualites/a.py")), false);
+  assert.equal(commitDuRobot(commitPrix("tools/actualites.py")), false);
   assert.equal(commitDuRobot(commitPrix("www/prix.json", ".github/workflows/deploy.yml")), false);
   assert.equal(commitDuRobot({ ...commitPrix("www/prix.json"), committer: { login: "Chene" } }), false);
   assert.equal(commitDuRobot({ ...commitPrix(), files: [] }), false);

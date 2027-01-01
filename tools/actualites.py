@@ -214,7 +214,7 @@ def main():
         sorties[f'{a["slug"]}/index.html'] = corps(page, ariane(
             '<li><a href="../../">Accueil</a></li><li><a href="../">Actualités</a></li><li aria-current="page">' + e(a["sujet"]) + "</li>") + f'''  <main id="contenu">
     <section class="band">
-      <article class="wrap article">
+      <article class="wrap article"{f" data-fiches=" + chr(34) + ",".join(a["fiches"]) + chr(34) if a["fiches"] else ""}>
         <p class="actu-meta">{e(a["sujet"])}<time datetime="{a["date"]}">{a["jour"]}</time></p>
         <h1>{e(a["titre"])}</h1>
         <p class="lead">{e(a["resume"])}</p>

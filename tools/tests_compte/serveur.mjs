@@ -6,20 +6,21 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const { default: worker, Compte } = await import(pathToFileURL(path.join(RACINE, "worker", "compte", "index.js")));
+const { default: worker, Compte, Articles } = await import(pathToFileURL(path.join(RACINE, "worker", "compte", "index.js")));
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", svg: "image/svg+xml", webp: "image/webp", jpg: "image/jpeg", png: "image/png", woff2: "font/woff2", json: "application/json", xml: "text/xml", txt: "text/plain" };
 export const SECRET = "secret-de-test";
 export const PERSONNES = { "100000000000000001": "Yu Narukami", "100000000000000002": "Makoto Yuki" };
 
 // objets durables en mémoire, avec la même promesse que les vrais : une demande à la fois par compte
-export function fauxComptes() {
+export function fauxComptes(Classe = Compte) {
   const tous = new Map(), juridictions = new Set();
   const espace = {
     idFromName: n => n,
     get: n => {
       if (!tous.has(n)) {
         const v = new Map(), o = { v, alarme: null, file: Promise.resolve() };
-        o.compte = new Compte({ storage: {
+        o.compte = new Classe({ storage: {
+          delete: async k => v.delete(k), list: async ({ prefix }) => new Map([...v].filter(([k]) => k.startsWith(prefix)).sort().map(([k, x]) => [k, structuredClone(x)])),
           get: async k => structuredClone(v.get(k)), put: async (k, x) => { v.set(k, structuredClone(x)); },
           deleteAll: async () => v.clear(), setAlarm: async t => { o.alarme = t; }, deleteAlarm: async () => { o.alarme = null; } } });
         tous.set(n, o);
@@ -55,7 +56,7 @@ export function fauxDiscord(site) {
 }
 
 export async function demarrer({ racine = path.join(RACINE, "www"), port = 0 } = {}) {
-  const env = { DISCORD_CLIENT_ID: "1585633002149646389", DISCORD_CLIENT_SECRET: SECRET, COMPTES: fauxComptes() };
+  const env = { DISCORD_CLIENT_ID: "1585633002149646389", DISCORD_CLIENT_SECRET: SECRET, COMPTES: fauxComptes(), ARTICLES: fauxComptes(Articles), ADMINS_DISCORD: "100000000000000001" };
   const S = { env, panne: false };
   const serveur = http.createServer(async (req, res) => {
     const u = new URL(req.url, env.SITE);
@@ -94,5 +95,5 @@ export async function demarrer({ racine = path.join(RACINE, "www"), port = 0 } =
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const S = await demarrer({ port: Number(process.argv[2] || 8000) });
-  console.log(`Essai local, avec un faux Discord : ${S.site}/ma-collection/   (Ctrl+C pour arrêter)`);
+  console.log(`Essai local, avec un faux Discord : ${S.site}/ma-collection/ et ${S.site}/ecrire/   (Ctrl+C pour arrêter)`);
 }

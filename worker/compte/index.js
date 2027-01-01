@@ -8,7 +8,11 @@
 //   DELETE /api/compte              efface le compte et tout ce qu'il contient
 // Ce qui est gardé : l'identifiant Discord, le pseudo, l'avatar et la collection. Jamais d'e-mail ni de jeton Discord.
 // Chaque compte a son propre objet durable (classe Compte), stocké dans l'Union européenne.
-// Variables : SITE, DISCORD_CLIENT_ID. Secret : DISCORD_CLIENT_SECRET.
+//   /api/compte/articles…           les articles écrits depuis le site (voir articles.js)
+// Variables : SITE, DISCORD_CLIENT_ID. Secrets : DISCORD_CLIENT_SECRET, ADMINS_DISCORD (qui valide les articles).
+
+import { appelerArticles, articles, methodes, publies, roleDe } from "./articles.js";
+export { Articles } from "./articles.js";
 
 const JOUR = 86400000;
 const DUREE_SESSION = 90 * JOUR;
@@ -20,6 +24,9 @@ const MAX_TITRES = 500;
 const COOKIE = "__Host-grimoire_session", COOKIE_ETAT = "__Host-grimoire_etat";
 const RUBRIQUES = ["plus-tard", "cours", "fini"], VUES = ["deux", "une", "jaquettes"];
 const SLUG = /^[a-z0-9-]{1,100}$/;
+
+// où revenir après Discord : seulement ces pages, jamais une adresse reçue
+const PAGES = { collection: "/ma-collection/", ecrire: "/ecrire/" };
 
 const json = (statut, corps, entetes = {}) => new Response(JSON.stringify(corps), {
   status: statut,
@@ -69,14 +76,18 @@ const appeler = async (env, id, action, corps = {}) => {
   const r = await espace.get(espace.idFromName(id)).fetch("https://compte/" + action, { method: "POST", body: JSON.stringify({ ...corps, maintenant: Date.now() }) });
   return r.json();
 };
+// même habillage pour les réponses des articles : rien en cache, type jamais deviné, image jamais exécutée
+const habiller = async r => new Response(await r.arrayBuffer(), { status: r.status, headers: { "Content-Type": r.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; sandbox" } });
 const permis = async (limite, cle) => !limite || (await limite.limit({ key: cle })).success;
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), chemin = url.pathname.replace(/\/+$/, ""), methode = request.method;
     const routes = { "/api/compte": ["GET", "PUT", "DELETE"], "/api/compte/connexion": ["GET"], "/api/compte/retour": ["GET"], "/api/compte/deconnexion": ["POST"] };
-    if (!routes[chemin]) return json(404, { erreur: "Introuvable." });
-    if (!routes[chemin].includes(methode)) return json(405, { erreur: "Méthode non autorisée." });
+    const reste = chemin === "/api/compte/articles" ? "" : chemin.startsWith("/api/compte/articles/") ? chemin.slice(21) : null;
+    const permises = reste === null ? routes[chemin] : env.ARTICLES && methodes(reste);
+    if (!permises) return json(404, { erreur: "Introuvable." });
+    if (!permises.includes(methode)) return json(405, { erreur: "Méthode non autorisée." });
     // Rien ne change depuis un autre site : l'origine doit être exactement la nôtre.
     if (methode !== "GET" && request.headers.get("Origin") !== env.SITE) return json(403, { erreur: "Origine non autorisée." });
     if (!env.DISCORD_CLIENT_SECRET) return json(503, { erreur: "La connexion n'est pas encore ouverte." });
@@ -84,14 +95,20 @@ export default {
       const ip = request.headers.get("CF-Connecting-IP") || "inconnue";
       if (chemin === "/api/compte/connexion") return await connexion(request, env, ip);
       if (chemin === "/api/compte/retour") return await retour(request, env, url, ip);
+      if (reste !== null && reste.startsWith("publies")) return await permis(env.LIMITE_COMPTE, "publies:" + ip) ? habiller(await publies(env, reste)) : json(429, { erreur: "Trop de demandes." });
 
       const s = await session(request, env);
-      if (!s) return json(methode === "GET" ? 200 : 401, { connecte: false }, lireCookie(request, COOKIE) ? { "Set-Cookie": retirer(COOKIE, "Strict") } : {});
+      if (!s) return json(methode === "GET" && reste === null ? 200 : 401, { connecte: false }, lireCookie(request, COOKIE) ? { "Set-Cookie": retirer(COOKIE, "Strict") } : {});
       if (!(await permis(env.LIMITE_COMPTE, s.id))) return json(429, { erreur: "Trop de demandes. Réessayez dans une minute." });
 
       if (chemin === "/api/compte/deconnexion") {
         await appeler(env, s.id, "fermer", { jeton: s.jeton });
         return json(200, { connecte: false }, { "Set-Cookie": retirer(COOKIE, "Strict") });
+      }
+      if (reste !== null) {
+        const c = await appeler(env, s.id, "lire", { jeton: s.jeton }); // la session est vérifiée dans le compte, pas seulement sa signature
+        if (c.refus) return json(401, { connecte: false }, { "Set-Cookie": retirer(COOKIE, "Strict") });
+        return habiller(await articles(request, env, reste, { id: s.id, pseudo: c.pseudo }));
       }
       let r;
       if (methode === "PUT") {
@@ -100,8 +117,10 @@ export default {
         r = await appeler(env, s.id, "garder", { jeton: s.jeton, ...recu });
       } else r = await appeler(env, s.id, methode === "DELETE" ? "effacer" : "lire", { jeton: s.jeton });
       if (r.refus) return json(methode === "GET" ? 200 : 401, { connecte: false }, { "Set-Cookie": retirer(COOKIE, "Strict") });
+      if (r.efface && env.ARTICLES) await appelerArticles(env, "oublier", { id: s.id });
       if (r.efface) return json(200, { connecte: false, efface: true }, { "Set-Cookie": retirer(COOKIE, "Strict") });
-      return json(r.conflit ? 409 : 200, { connecte: true, id: s.id, ...r });
+      const redacteur = methode === "GET" ? { redacteur: !!(await roleDe(env, s.id)) } : {};
+      return json(r.conflit ? 409 : 200, { connecte: true, id: s.id, ...r, ...redacteur });
     } catch (e) {
       console.error("Erreur inattendue", e && e.name);
       return chemin.endsWith("/retour") ? partir(env.SITE + "/ma-collection/?connexion=erreur", retirer(COOKIE_ETAT, "Lax")) : json(500, { erreur: "Une erreur est survenue de notre côté. Réessayez dans un moment." });
@@ -113,17 +132,17 @@ async function connexion(request, env, ip) {
   // Un lien posé sur un autre site ne lance pas la connexion : il faut le bouton de la page.
   if (request.headers.get("Sec-Fetch-Site") === "cross-site") return partir(env.SITE + "/ma-collection/");
   if (!(await permis(env.LIMITE_CONNEXION, ip))) return partir(env.SITE + "/ma-collection/?connexion=attendre");
-  const etat = hasard(), preuve = hasard();
+  const etat = hasard(), preuve = hasard(), vers = new URL(request.url).searchParams.get("vers") === "ecrire" ? "ecrire" : "collection";
   const q = new URLSearchParams({
     client_id: env.DISCORD_CLIENT_ID, response_type: "code", scope: "identify", redirect_uri: env.SITE + "/api/compte/retour",
     state: etat, code_challenge: await empreinte(preuve), code_challenge_method: "S256", prompt: "none",
   });
-  return partir("https://discord.com/oauth2/authorize?" + q, poser(COOKIE_ETAT, `${etat}.${preuve}`, DUREE_ETAT, "Lax"));
+  return partir("https://discord.com/oauth2/authorize?" + q, poser(COOKIE_ETAT, `${etat}.${preuve}.${vers}`, DUREE_ETAT, "Lax"));
 }
 
 async function retour(request, env, url, ip) {
-  const fini = (mot, ...cookies) => partir(`${env.SITE}/ma-collection/?connexion=${mot}`, retirer(COOKIE_ETAT, "Lax"), ...cookies);
-  const [etat, preuve] = lireCookie(request, COOKIE_ETAT).split("."), recu = url.searchParams.get("state") || "";
+  const [etat, preuve, vers] = lireCookie(request, COOKIE_ETAT).split("."), recu = url.searchParams.get("state") || "";
+  const fini = (mot, ...cookies) => partir(`${env.SITE}${vers === "ecrire" ? PAGES.ecrire : PAGES.collection}?connexion=${mot}`, retirer(COOKIE_ETAT, "Lax"), ...cookies);
   if (!etat || !preuve || !egal(etat, recu)) return fini("erreur");
   if (url.searchParams.get("error")) return fini(url.searchParams.get("error") === "access_denied" ? "refus" : "erreur");
   const code = url.searchParams.get("code") || "";

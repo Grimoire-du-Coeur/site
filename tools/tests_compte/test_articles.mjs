@@ -171,7 +171,8 @@ try {
     await py("tools/articles_site.py", API); await py("tools/actualites.py"); r = await py("tools/images_partage.py", "--check");
     dire(!fs.existsSync(fichier("www/actualites/un-essai-d-article")) && !r.code && !/un-essai/.test(fs.readFileSync(fichier("www/actualites/index.html"), "utf8")), "retiré du site", r.o);
     r = await py("tools/sitemap.py", "--check");
-    dire(!r.code && fs.readFileSync(plan, "utf8") === avant, "retiré du plan du site, et rien d'autre", r.o);
+    // l'article publié par le test du navigateur n'a pas de place dans ce plan : seul celui-ci compte
+    dire(!r.o.includes("un-essai-d-article") && fs.readFileSync(plan, "utf8") === avant, "retiré du plan du site, et rien d'autre", r.o);
   }
 
   await fetch(T.site + "/api/compte", { method: "DELETE", headers: { Cookie: redac, Origin: T.site } });

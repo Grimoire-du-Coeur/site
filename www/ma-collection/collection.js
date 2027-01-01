@@ -91,15 +91,17 @@
   const carte = o => `<li><a href="../jeux/${esc(o.folder_name)}/"><img src="../${esc(o.coverUrl)}" alt="" width="200" height="300" loading="lazy" decoding="async"><span>${esc(o.title)}</span></a>${recue ? "" : menu(o)}</li>`;
   const cadrage = s => CADRAGES[s] ? ` style="object-position:${CADRAGES[s]}"` : "";
   const art = (s, sizes) => `<img class="coll-art" src="${esc(illustration(s, true))}" srcset="${esc(illustration(s, true))} 800w, ${esc(illustration(s))} 1920w" sizes="${sizes}" alt="" loading="lazy" decoding="async"${cadrage(s)}>`;
-  // un panneau : l'illustration large, entière ; la jaquette en plus quand plusieurs œuvres partagent la même illustration
+  // une carte : l'illustration, puis le titre et l'état dessous ; la jaquette en plus quand plusieurs œuvres partagent la même illustration
   const panneau = o => {
     const s = o.folder_name;
-    return `<li>${art(s, "(max-width: 760px) 100vw, 1200px")}`
+    return `<li><a href="../jeux/${esc(s)}/"><span class="coll-cadre">${art(s, "(max-width: 760px) 100vw, 640px")}`
       + (FOND.has(s) ? `<img class="coll-couv" src="../${esc(o.coverUrl)}" alt="" width="200" height="300" loading="lazy" decoding="async">` : "")
-      + `<a href="../jeux/${esc(s)}/">${esc(o.title).replace(" :", "\u00a0:")}</a>${recue ? "" : menu(o)}</li>`;
+      + `</span><b>${esc(o.title).replace(" :", "\u00a0:")}</b></a>${recue ? "" : menu(o)}</li>`;
   };
   const parRubrique = etats => Object.fromEntries(RANGEES.map(([e]) => [e, Object.keys(etats).filter(s => etats[s] === e && PAR_SLUG.has(s)).map(s => PAR_SLUG.get(s))]));
   const NOMS = Object.fromEntries(RANGEES);
+  // sans choix, le haut prend le premier titre terminé, sinon le premier de la collection
+  const hautAuto = (style, l) => [...l.fini, ...style.ordre.flatMap(e => l[e])][0]?.folder_name || "";
 
   function montrer(avecListe = true) {
     if (recue) perso = false;
@@ -112,7 +114,7 @@
     racine.innerHTML = perso ? "" : style.ordre.filter(e => (!tri || tri === e) && l[e].length).map(e =>
       `<section class="coll-rub" data-rub="${e}"><div class="wrap"><h2>${NOMS[e]}</h2></div>`
       + (style.vue === "jaquettes" ? `<div class="wrap"><ul class="coll-mur">${l[e].map(carte).join("")}</ul></div>`
-        : `<ul class="coll-scene${style.vue === "une" ? " seule" : ""}">${l[e].map(panneau).join("")}</ul>`) + `</section>`).join("");
+        : `<div class="wrap"><ul class="coll-scene${style.vue === "une" || (e === "cours" && l[e].length === 1) ? " seule" : e === "cours" && [2, 4].includes(l[e].length) ? " paire" : ""}">${l[e].map(panneau).join("")}</ul></div>`) + `</section>`).join("");
 
     const f = recue || tri || perso ? [] : favoris().filter(s => PAR_SLUG.has(s) && !etats[s]).map(s => PAR_SLUG.get(s));
     $("#collFavoris").hidden = !f.length;
@@ -121,13 +123,14 @@
     const onglets = [["", "Tout", total], ...style.ordre.map(e => [e, NOMS[e], l[e].length])].filter(([, , n]) => n);
     $("#collTri").hidden = perso || onglets.length < 3;
     $("#collTri").innerHTML = onglets.map(([e, t, n]) => `<button type="button" data-tri="${e}" aria-pressed="${e === tri}">${t}<span>${n}</span></button>`).join("");
-    const haut = etats[style.haut] ? style.haut : "";
+    const haut = etats[style.haut] ? style.haut : hautAuto(style, l);
     $("#collHaut").classList.toggle("illustre", !!haut);
     if ($("#collFond").dataset.de !== haut) { $("#collFond").dataset.de = haut; $("#collFond").innerHTML = haut ? art(haut, "100vw") : ""; }
     $("#collTitre").textContent = style.nom || (recue ? "Une collection partagée" : "Ma collection");
     $("#collIntro").textContent = recue
       ? "C'est la liste de la personne qui vous a envoyé ce lien. La vôtre n'a pas changé."
       : "Rangez les jeux, mangas et animés Atlus que vous avez finis, commencés ou gardés pour plus tard.";
+    $("#collIntro").hidden = !recue && !!total;
     $("#collMoi").hidden = !!recue;
     montrerCompte();
     $("#collRecue").hidden = !recue;
@@ -149,7 +152,7 @@
     document.querySelectorAll("#collVue button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vue === style.vue)));
     const tous = style.ordre.flatMap(e => l[e]), haut = tous.some(o => o.folder_name === style.haut) ? style.haut : "";
     const rail = $("#collImages"), x = rail.scrollLeft;
-    rail.innerHTML = `<button type="button" data-haut="" aria-pressed="${!haut}"><span class="coll-rien"></span>Aucune</button>`
+    rail.innerHTML = `<button type="button" data-haut="" aria-pressed="${!haut}"><img src="${esc(illustration(hautAuto(style, l), true))}" alt="" width="800" height="258" decoding="async"${cadrage(hautAuto(style, l))}>Automatique</button>`
       + tous.map(({ folder_name: s, title }) => `<button type="button" data-haut="${esc(s)}" aria-pressed="${s === haut}"><img src="${esc(illustration(s, true))}" alt="" width="800" height="258" loading="lazy" decoding="async"${cadrage(s)}>${esc(title)}</button>`).join("");
     rail.scrollLeft = x;
     $("#collOrdre").innerHTML = style.ordre.map((e, i) => `<section data-rub="${e}"><div class="coll-ordre-tete"><h3>${NOMS[e]}</h3>${fleche("monter", "haut", "Monter la rubrique " + NOMS[e], !i)}${fleche("descendre", "bas", "Descendre la rubrique " + NOMS[e], i === 2)}</div>`
@@ -279,7 +282,7 @@
     const actif = document.activeElement?.closest("[data-coll]"), bas = actif && liste.contains(actif);
     const y = liste.getBoundingClientRect().top;
     montrer(false);
-    if (bas) scrollBy(0, liste.getBoundingClientRect().top - y);
+    if (bas) scrollBy({ top: liste.getBoundingClientRect().top - y, behavior: "instant" });
     else if (actif) ($(`#collection [data-coll="${actif.dataset.coll}"] select, #collOrdre [data-coll="${actif.dataset.coll}"] select`) || $(perso ? "#collFini" : "#collAjout")).focus({ preventScroll: true });
   });
 

@@ -79,3 +79,9 @@ jobs:
       - name: Connexion avec Discord (vrai Worker, faux Discord, vrai Chrome)
         if: ${{ !cancelled() }}
         run: node tools/tests_compte/test_compte.mjs
+
+      - name: Articles du site (droits, éditeur dans un vrai Chrome, robot sur une copie)
+        if: ${{ !cancelled() }}
+        run: |
+          pip install rcssmin==1.1.2 rjsmin==1.2.2 pillow==11.3.0 fonttools==4.69.1 brotli==1.2.1
+          node tools/tests_compte/test_articles.mjs

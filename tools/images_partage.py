@@ -49,7 +49,7 @@ CONSOLE = {"pc": {"PC"}, "playstation": {"PS4", "PS5"}, "switch": {"NS", "NS2"},
 ACCUEIL = ("le-grimoire-du-coeur", "Le Grimoire du Cœur", "Persona et Shin Megami Tensei en français", P3R)
 PAGES = {
     "": ACCUEIL, "404.html": ACCUEIL, "mentions-legales.html": ACCUEIL, "signaler/": ACCUEIL,
-    "kit-presse.html": ACCUEIL,
+    "kit-presse.html": ACCUEIL, "ecrire/": ACCUEIL,
     "actualites/": ("actualites", "Actualités", "Les nouvelles de Persona et des jeux Atlus", ("grand", H + "persona-5-the-phantom-x-fr.webp", "58 40")),
     "prochaines-sorties/": ("prochaines-sorties", "Prochaines sorties", "Les dates, et si ce sera en français",
                             jaquettes("persona-4-revival-fr", "persona-6-fr")),

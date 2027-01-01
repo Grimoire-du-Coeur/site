@@ -754,7 +754,7 @@
         if (!m) return;
         if (la) {
           const autre = m.id && m.id !== la.id, base = m.copie && !autre ? JSON.parse(m.copie) : null, moi = ici(), deja = la.donnees && net(la.donnees);
-          const suivi = { id: la.id, pseudo: la.pseudo, avatar: la.avatar, rev: la.rev };
+          const suivi = { id: la.id, pseudo: la.pseudo, avatar: la.avatar, rev: la.rev, redacteur: la.redacteur ?? !!m.redacteur };
           if (deja) {
             const d = autre ? deja : base && la.rev === m.rev ? moi : fusion(base, moi, deja);
             if (texte(d) !== texte(moi)) recevoir(d);
@@ -792,7 +792,7 @@
     }
     setTimeout(synchro);
     return {
-      etat: () => { const m = memoire(); return { connecte: !!(m && m.id), pseudo: m && m.pseudo || "", avatar: m && m.avatar && m.id ? `https://cdn.discordapp.com/avatars/${m.id}/${m.avatar}.webp?size=64` : "", probleme }; },
+      etat: () => { const m = memoire(); return { connecte: !!(m && m.id), redacteur: !!(m && m.id && m.redacteur), pseudo: m && m.pseudo || "", avatar: m && m.avatar && m.id ? `https://cdn.discordapp.com/avatars/${m.id}/${m.avatar}.webp?size=64` : "", probleme }; },
       synchro,
       // la collection quitte aussi l'appareil : elle reste dans le compte, et la personne suivante ne la mélange pas à la sienne
       quitter: async () => { await synchro(); if (change()) throw new Error("pas encore envoyé"); await partir("POST", "/deconnexion"); recevoir(net(null)); poser(FAVORIS, null); poser(STYLE, null); dire(); },
@@ -809,6 +809,13 @@
     const depart = lienCompte.innerHTML;
     const montrer = () => {
       const e = compte.etat();
+      // l'équipe trouve ici la page pour écrire ; le serveur vérifie le rôle à chaque demande
+      const deja = document.querySelector(".nav-ecrire");
+      if (e.redacteur && !deja) {
+        const a = document.createElement("a");
+        a.className = "nav-ecrire"; a.href = lienCompte.getAttribute("href").replace("ma-collection/#compte", "ecrire/"); a.textContent = "Écrire un article";
+        lienCompte.after(a);
+      } else if (!e.redacteur && deja) deja.remove();
       if (!e.connecte) { if (lienCompte.dataset.qui) { delete lienCompte.dataset.qui; lienCompte.innerHTML = depart; } return; }
       if (lienCompte.dataset.qui === e.pseudo + e.avatar) return;
       lienCompte.dataset.qui = e.pseudo + e.avatar;

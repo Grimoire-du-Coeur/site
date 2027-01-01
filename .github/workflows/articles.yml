@@ -1,0 +1,81 @@
+name: Articles du site
+
+# Toutes les demi-heures, regarde si un article a été validé, corrigé ou retiré sur la page /ecrire/
+# (tools/articles_site.py). Si oui : refait les pages, passe les contrôles, commite sur main et met en ligne.
+# Un contrôle raté arrête tout : le site en ligne ne bouge pas.
+on:
+  schedule:
+    - cron: '8,38 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+# le même groupe que les prix : les deux robots ne poussent jamais en même temps
+concurrency:
+  group: prix
+  cancel-in-progress: false
+
+jobs:
+  articles:
+    runs-on: ubuntu-latest
+    environment: robot
+    steps:
+      - name: Jeton du robot
+        id: robot
+        if: ${{ vars.ROBOT_CLIENT_ID }}
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.ROBOT_CLIENT_ID }}
+          private-key: ${{ secrets.ROBOT_CLE_PRIVEE }}
+          permission-contents: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0 # sitemap.py lit les dates dans l'historique
+          token: ${{ steps.robot.outputs.token || github.token }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - run: pip install rcssmin==1.1.2 rjsmin==1.2.2 pillow==11.3.0 fonttools==4.69.1 brotli==1.2.1
+
+      - name: Articles validés
+        id: articles
+        run: |
+          python tools/articles_site.py
+          [ -z "$(git status --porcelain -- tools/actualites)" ] || echo "change=oui" >> "$GITHUB_OUTPUT"
+
+      - name: Refaire les pages
+        if: steps.articles.outputs.change
+        run: |
+          python tools/actualites.py
+          python tools/images_partage.py
+          python tools/accueil.py
+          python tools/finition.py
+          git add www tools/actualites tools/images_partage.json
+          python tools/sitemap.py
+          python tools/finition.py
+          git add www
+
+      - name: Contrôler avant de publier
+        if: steps.articles.outputs.change
+        run: |
+          for f in finition fiches entete actualites consoles images_partage sitemap accueil; do python "tools/$f.py" --check; done
+          python tools/verifier_liens.py
+
+      - name: Commiter et mettre en ligne
+        if: steps.articles.outputs.change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Articles du $(date -u +%d/%m/%Y)"
+          git push
+          # Un push de l'application lance déjà la mise en ligne ; un push du jeton intégré, non.
+          [ -n "$ROBOT" ] || gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROBOT: ${{ steps.robot.outputs.app-slug }}

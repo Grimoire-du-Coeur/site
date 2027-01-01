@@ -8,7 +8,8 @@
 //   - a approuvé son dernier commit (un commit ajouté après coup annule l'approbation) ;
 //   - ou l'a fusionnée elle-même.
 // Les PR des personnes de SANS_RELECTURE passent sans approbation, quand elles les fusionnent elles-mêmes.
-// Les commits du robot des prix passent s'ils ne touchent que www/ et tools/sorties.json.
+// Les commits des robots (prix, articles validés sur /ecrire/) passent s'ils ne touchent que www/, le texte des articles
+// et deux fichiers de suivi.
 
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
@@ -19,6 +20,7 @@ export const DEPART = "a5b60c52642436f6977987c3fb56eb559cdede0c";
 const VALIDEURS_PAR_DEFAUT = "CodeByHaamza chenetulipe RimuruLeThug vikmorp gc-ultimate117 acepliplp";
 const SANS_RELECTURE = ["codebyhaamza", "chenetulipe"];
 const ROBOT = "github-actions[bot]";
+const FICHIERS_ROBOT = /^(www\/.+|tools\/(sorties|images_partage)\.json|tools\/actualites\/[a-z0-9-]+\.html)$/;
 const DECISIONS = new Set(["APPROVED", "CHANGES_REQUESTED", "DISMISSED"]);
 
 export function lireValideurs(texte) {
@@ -44,7 +46,7 @@ export function prValidee(pr, avis, valideurs) {
 export function commitDuRobot(commit) {
   return commit.author?.login === ROBOT && commit.committer?.login === ROBOT && commit.files?.length > 0
     && commit.files.every((f) => [f.filename, f.previous_filename ?? f.filename]
-      .every((nom) => nom.startsWith("www/") || nom === "tools/sorties.json"));
+      .every((nom) => FICHIERS_ROBOT.test(nom)));
 }
 
 // `shas` : commits de main (premier parent), du plus récent au plus ancien. On s'arrête au premier déjà validé.
